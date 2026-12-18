@@ -1,0 +1,441 @@
+framework_id: nist-ai-rmf
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "nist-ai-rmf:GOVERN-1.1"
+    control_id: CC-GOV-07
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-1.2"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-1.3"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-1.3"
+    control_id: CC-GOV-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "GOVERN 1.3 uses an existing risk tolerance as the input for scaling risk management and does not itself call for an appetite or tolerances to be stated, integrated into enterprise risk, or tracked through indicators. MAP 1.5 is where tolerances are set, so this link is context only."
+  - requirement_id: "nist-ai-rmf:GOVERN-1.3"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-1.4"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-1.5"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-1.5"
+    control_id: CC-GOV-08
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-1.6"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-1.7"
+    control_id: CC-MON-06
+    verdict: disputed
+    issue: both
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The control requires retirement to cover data and model disposal, dependencies, and inventory updates, none of which GOVERN 1.7 states, so meeting the subcategory would not necessarily meet the control and the equivalence test fails in that direction. The rationale's claim that such a process would cover those items is inference, which also rules out high confidence."
+  - requirement_id: "nist-ai-rmf:GOVERN-2.1"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-2.2"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-2.3"
+    control_id: CC-GOV-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale names only what the subcategory lacks (board involvement and regular portfolio reporting) and nothing that it adds. Executive responsibility for AI risk decisions sits wholly inside the control's senior management accountability, so meeting the control meets the subcategory and not the reverse."
+  - requirement_id: "nist-ai-rmf:GOVERN-3.1"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-3.2"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-3.2"
+    control_id: CC-GOV-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The control defines governance roles across owners, builders, control functions, and audit, and says nothing about roles within human-AI configurations, so meeting it would not necessarily meet GOVERN 3.2 and the narrower test fails. Each side has elements the other lacks: human-AI configuration roles on one side, and named owners and escalation paths on the other."
+  - requirement_id: "nist-ai-rmf:GOVERN-4.1"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-4.2"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-4.2"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-4.3"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-4.3"
+    control_id: CC-INC-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-5.1"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-5.1"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-5.2"
+    control_id: CC-INC-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-5.2"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-6.1"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-6.1"
+    control_id: CC-DATA-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-6.1"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-6.2"
+    control_id: CC-TPA-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:GOVERN-6.2"
+    control_id: CC-MON-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-1.1"
+    control_id: CC-RISK-01
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "MAP 1.1 is about understanding and documenting context, and the rationale itself says it sets context only, so reading its list of considerations as part of a use-case risk assessment is an interpretation. The more explicit link from the same text to CC-RISK-02 is rated medium, which makes high inconsistent here."
+  - requirement_id: "nist-ai-rmf:MAP-1.1"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-1.1"
+    control_id: CC-GOV-07
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "MAP 1.1 explicitly requires the context-specific laws that apply to the system to be understood and documented, which is the per use-case screening element of the control, so the subcategory does itself call for part of the control. It lacks regulatory classification and tracking to closure, and the organisation-wide GOVERN 1.1 is already rated partial on a weaker per use-case basis."
+  - requirement_id: "nist-ai-rmf:MAP-1.2"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-1.4"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-1.5"
+    control_id: CC-GOV-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Determining and documenting risk tolerances is one element of the control, which also requires enterprise risk integration, key risk indicators, and escalation, and the rationale identifies nothing that MAP 1.5 adds. Meeting the control meets the subcategory, and not the reverse."
+  - requirement_id: "nist-ai-rmf:MAP-1.6"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-2.1"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-2.1"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-2.2"
+    control_id: CC-TRAN-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale lists only what the subcategory lacks (data, performance, and tier scaling). Knowledge limits and information on how output is used and overseen fall within the control's limitations and user-information elements, so meeting the control meets MAP 2.2 and not the reverse."
+  - requirement_id: "nist-ai-rmf:MAP-2.2"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-2.2"
+    control_id: CC-HUM-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-2.3"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-2.3"
+    control_id: CC-DATA-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "MAP 2.3 asks for test and evaluation considerations to be identified and documented, and cites data suitability only as an example, so it does not itself call for data to be governed or checked. Representativeness appears in the same parenthetical and its link to CC-DATA-04 is rated related, so the two should match."
+  - requirement_id: "nist-ai-rmf:MAP-2.3"
+    control_id: CC-DATA-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-3.2"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-3.3"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-3.4"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-3.4"
+    control_id: CC-HUM-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-3.4"
+    control_id: CC-HUM-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-3.5"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-3.5"
+    control_id: CC-HUM-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-4.1"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-4.1"
+    control_id: CC-DATA-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-4.1"
+    control_id: CC-SEC-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-4.2"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-4.2"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-5.1"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-5.1"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-5.1"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-5.2"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MAP-5.2"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-1.1"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-1.2"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-1.2"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-1.3"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.1"
+    control_id: CC-ROB-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The control requires documented metrics and thresholds, but not documentation of the test sets or of the tools used, so meeting the control would not fully meet MEASURE 2.1 and the narrower test fails. Each side has elements the other lacks."
+  - requirement_id: "nist-ai-rmf:MEASURE-2.1"
+    control_id: CC-ROB-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.2"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.3"
+    control_id: CC-ROB-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale concedes that acceptance thresholds and pre-deployment timing are not stated in MEASURE 2.3, so meeting the subcategory does not meet the control and the two are not equivalent. Meeting the control would meet the subcategory, which is the narrower test."
+  - requirement_id: "nist-ai-rmf:MEASURE-2.4"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.5"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.5"
+    control_id: CC-ROB-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.5"
+    control_id: CC-TRAN-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "MEASURE 2.5 also requires the system to be demonstrated valid and reliable, which documentation under the control would not achieve, so meeting the control does not meet the subcategory. Only the sentence on generalisability limits falls inside the control, which is overlap with elements on both sides and not a subset."
+  - requirement_id: "nist-ai-rmf:MEASURE-2.6"
+    control_id: CC-ROB-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.6"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.6"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.7"
+    control_id: CC-SEC-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.7"
+    control_id: CC-ROB-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.7"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.8"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.8"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.9"
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.9"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.9"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.10"
+    control_id: CC-DATA-03
+    verdict: disputed
+    issue: both
+    proposed_relationship: related
+    proposed_confidence: medium
+    reason: "MEASURE 2.10 requires privacy risk to be examined and documented, while the control requires lawful use, minimisation, and privacy-preserving measures, and the rationale identifies no shared element beyond the topic. The identically structured MEASURE 2.8 is rated related to the transparency controls on exactly this reasoning, and a link that rests on topic alone cannot be high."
+  - requirement_id: "nist-ai-rmf:MEASURE-2.11"
+    control_id: CC-FAIR-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale names only what the subcategory lacks (metrics, thresholds, and timing). Evaluating fairness and bias and documenting the results is what the control already requires with more specificity, so meeting the control meets MEASURE 2.11 and not the reverse."
+  - requirement_id: "nist-ai-rmf:MEASURE-2.11"
+    control_id: CC-FAIR-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.11"
+    control_id: CC-DATA-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.13"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-2.13"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-3.1"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-3.1"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-3.2"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-3.2"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-3.3"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-3.3"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-4.1"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-4.2"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-4.2"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MEASURE-4.3"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-1.1"
+    control_id: CC-RISK-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-1.2"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-1.3"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-1.4"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-1.4"
+    control_id: CC-TPA-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-2.1"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-2.1"
+    control_id: CC-GOV-09
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-2.2"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-2.3"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-2.3"
+    control_id: CC-MON-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-2.4"
+    control_id: CC-HUM-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-2.4"
+    control_id: CC-MON-05
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-3.1"
+    control_id: CC-TPA-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-3.2"
+    control_id: CC-TPA-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-3.2"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-3.2"
+    control_id: CC-SEC-04
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-4.1"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-4.1"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-4.1"
+    control_id: CC-MON-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-4.1"
+    control_id: CC-HUM-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "MANAGE 4.1 requires the implemented plan to include mechanisms for appeal, so it does itself call for part of the control. Incident response and change management come from the same list and are rated partial against CC-INC-01 and CC-MON-03, so appeal should be treated the same way."
+  - requirement_id: "nist-ai-rmf:MANAGE-4.1"
+    control_id: CC-MON-06
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "MANAGE 4.1 requires the implemented plan to include decommissioning mechanisms, so it does itself call for part of the control. Other items in the same list are rated partial, and nothing in the text distinguishes decommissioning from them."
+  - requirement_id: "nist-ai-rmf:MANAGE-4.2"
+    control_id: CC-INC-03
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-4.3"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "nist-ai-rmf:MANAGE-4.3"
+    control_id: CC-INC-02
+    verdict: agreed
+missing:
+  - requirement_id: "nist-ai-rmf:MANAGE-4.1"
+    control_id: CC-HUM-04
+    proposed_relationship: partial
+    proposed_confidence: medium
+    reason: "MANAGE 4.1 names override, alongside appeal, as a mechanism the monitoring plan must include, which overlaps the control's intervention and override mechanism, although it does not require prompt action or testing. It is the only mechanism in the subcategory's list with a matching control and no mapping."
+other_findings:
+  - "Source check: all 72 subcategory statements were read in NIST AI 100-1 (PDF from nvlpubs.nist.gov, fetched for this review) and the requirement summaries are faithful paraphrases. No clause reference looked doubtful."
+  - "Status check: the NIST AI RMF landing page still presents AI RMF 1.0 as the current framework and describes the SI RMF 2.0 draft of 9 December 2026 with comments due by 8 February 2027. The statement about an executive order of 29 September 2026 appears in the draft document (NIST SP 2400-101 ipd), not on the landing page. The status note is not stale."
+  - "Convention needed for narrower: the drafter sometimes rates narrower on the slice of a subcategory that touches the control (GOVERN 3.2 to CC-GOV-02, MEASURE 2.5 to CC-TRAN-04) and elsewhere rates the same pattern partial (GOVERN 6.1 and MAP 4.1 to CC-DATA-05). I applied the guide's test to the whole requirement. The maintainer should confirm which reading applies, because it changes several verdicts in both directions."
+  - "Several partial mappings that I agreed have rationales that name only what the subcategory lacks, which reads as narrower: GOVERN 6.2 to CC-TPA-04 (the subcategory adds third-party data), MAP 3.2 to CC-RISK-01 (adds the link to risk tolerance), and MANAGE 1.3 to CC-RISK-04 (adds planned and documented responses, including transfer and avoidance). The type is defensible, but each rationale should state the element the subcategory adds."
+  - "GOVERN 1.3 reads most naturally as the organisational process behind tiering, yet CC-RISK-03 is the weakest of its three links (related) and CC-RISK-04 the strongest (partial, high). I left both as agreed because each is defensible on the text, but the ordering is worth a second look at adjudication."
+  - "The three unmapped subcategories (MAP 1.3, MAP 3.1, and MEASURE 2.12) are reasonable gaps in the control library and not mapping omissions."

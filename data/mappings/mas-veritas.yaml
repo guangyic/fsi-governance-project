@@ -7,221 +7,265 @@ mappings:
     relationship: narrower
     rationale: G1 asks only whether AIDA is defined in the firm, which is one element of the control, and does not cover the identification process, embedded third-party AI, or an arbiter for unclear cases.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:G1-G2
     control_id: CC-GOV-02
     relationship: narrower
     rationale: G2 asks for a framework of roles and responsibilities for AIDA projects, a subset of the control, which also expects a named owner per use case and escalation paths.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:G3_G8
     control_id: CC-RISK-03
     relationship: narrower
     rationale: The questions require a materiality framework with defined levels and a rating for each use case, as the control does, but do not require a control function to approve the rating.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:G4
     control_id: CC-INV-01
     relationship: narrower
     rationale: G4 asks for an up-to-date inventory of material use cases only, and does not specify the fields the control expects, such as owner, models, data, and review status.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:G5-G7
     control_id: CC-TRAN-04
     relationship: narrower
     rationale: Documenting objectives, scope boundaries, and the justification for using AIDA supplies the purpose part of system documentation, but not design, performance, limitations, or information for users.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:G5-G7
     control_id: CC-GOV-07
     relationship: related
     rationale: G7 lists a valid legal basis among the grounds that justify using AIDA, which touches on legal screening without requiring a structured check against applicable laws and classifications.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:G9-G10
     control_id: CC-DATA-02
     relationship: equivalent
     rationale: Documenting each dataset's source, meaning, vintage, and pre-processing serves the same purpose as recording origin, acquisition, and transformation so that data can be traced, although labelling is not named.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:G9-G10
     control_id: CC-DATA-01
     relationship: narrower
     rationale: G9 asks for a documented data quality profile, which is evidence of quality checks, but does not itself require data governance or a fitness-for-purpose test.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:G9-G10
     control_id: CC-DATA-03
     relationship: narrower
     rationale: G9 covers informed consent and a data protection impact assessment for personal data, but not data minimisation or privacy-preserving measures.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:G9-G10
     control_id: CC-DATA-04
     relationship: related
     rationale: G9 asks for representativeness to be documented, while the examination of datasets for bias sits in fairness questions F4 and F5.
     confidence: medium
+    review_status: disputed
   - requirement_id: mas-veritas:G11
     control_id: CC-TRAN-04
     relationship: narrower
     rationale: G11 documents system composition, the role of each component, and performance estimates, which are the design and performance parts of the control, without limitations or user information.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:G11
     control_id: CC-ROB-01
     relationship: partial
     rationale: Both expect documented performance estimates, but G11 adds uncertainty and system composition, and does not require acceptance thresholds or suitable test data.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:G12
     control_id: CC-MON-01
     relationship: narrower
     rationale: G12 requires a monitoring regime that detects abnormal operation such as drift, a subset of the control, which also covers thresholds, emerging risks, user feedback, and acting on alerts.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:G13
     control_id: CC-MON-05
     relationship: narrower
     rationale: G13 requires fallback or mitigation plans tied to monitoring triggers, but not wider business continuity arrangements or testing of those plans.
     confidence: high
+    review_status: agreed
   # Fairness checklist
   - requirement_id: mas-veritas:F0
     control_id: CC-FAIR-01
     relationship: partial
     rationale: F0 sets an organisation-wide process for identifying at-risk groups and fairness objectives, which enables the control, while the control operates per use case and also covers trade-offs.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:F0
     control_id: CC-FAIR-02
     relationship: partial
     rationale: F0 requires a standard process for identifying personal attributes and proxies, which overlaps with identification in the control, but leaves justification and approval to use-case questions.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:F0
     control_id: CC-FAIR-03
     relationship: partial
     rationale: F0 requires standard fairness measures, thresholds, and algorithmic methods to detect unfairness, which frames bias testing, but it does not itself require a model to be tested.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:F1-F2
     control_id: CC-FAIR-01
     relationship: narrower
     rationale: Identifying who is at risk of systematic disadvantage, and the relevant harms and benefits, is the first element of the control, with objectives and trade-offs left to F3 and F10.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:F1-F2
     control_id: CC-RISK-02
     relationship: narrower
     rationale: F2 documents harms and benefits to individuals and groups, but only through a fairness lens, not the wider effects on rights, safety, wellbeing, and society.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:F3
     control_id: CC-FAIR-01
     relationship: narrower
     rationale: F3 requires documented fairness objectives for the identified groups, which is the central element of the control, without the trade-off analysis.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:F3
     control_id: CC-FAIR-03
     relationship: partial
     rationale: F3 fixes the fairness metrics that testing will use, which overlaps with the control's suitable metrics, but measurement itself happens under F9.
     confidence: medium
+    review_status: disputed
   - requirement_id: mas-veritas:F4-F5
     control_id: CC-DATA-04
     relationship: equivalent
     rationale: Both require datasets to be examined for errors and bias that could affect fairness, and for the issues found to be mitigated or documented.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:F4-F5
     control_id: CC-FAIR-04
     relationship: narrower
     rationale: F5 covers mitigation of bias that originates in data, one part of the control, which also covers model-level mitigation and post-deployment fairness review.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:F6-F8
     control_id: CC-FAIR-02
     relationship: equivalent
     rationale: Both require personal attributes and their proxies to be identified and their use justified; the checklist asks for documented justification rather than explicit approval, and adds a link to ethical objectives.
     confidence: medium
+    review_status: disputed
   - requirement_id: mas-veritas:F9-F11
     control_id: CC-FAIR-03
     relationship: broader
     rationale: Quantitative estimates against fairness objectives match the control's bias testing, and the questions go further by requiring uncertainty estimates, trade-off analysis, and a justified final outcome.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:F9-F11
     control_id: CC-FAIR-01
     relationship: narrower
     rationale: F10 and F11 address the trade-offs between fairness and other objectives, which is the last element of the control, with objectives themselves set under F3.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:F12
     control_id: CC-FAIR-04
     relationship: narrower
     rationale: F12 requires monitoring that keeps impacts aligned with fairness objectives after deployment, which is the ongoing review part of the control, without the mitigation part.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:F12
     control_id: CC-MON-01
     relationship: narrower
     rationale: F12 applies ongoing monitoring to one dimension, alignment with commercial and fairness objectives, within the control's wider performance, drift, and feedback scope.
     confidence: medium
+    review_status: agreed
   # Ethics and accountability checklist
   - requirement_id: mas-veritas:EA1-EA3
     control_id: CC-GOV-03
     relationship: narrower
     rationale: The questions require organisational values and ethical AI principles to be defined, which is the principles element of the control, without a definition of AI, process standards, or a review cycle.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:EA4
     control_id: CC-GOV-05
     relationship: narrower
     rationale: EA4 covers training on values-based decision making only, a narrow slice of the role-based competence, awareness, and speak-up culture the control expects.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:EA5-EA6
     control_id: CC-GOV-02
     relationship: partial
     rationale: Naming commitment owners and the stakeholders who hold them to account overlaps with a named accountable owner per use case, but the checklist frames ownership around ethical commitments, not roles across functions.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:EA7
     control_id: CC-HUM-03
     relationship: partial
     rationale: EA7 presumes recourse channels exist and adds a check on whether they are used, with an explanation for unusual usage, while the control focuses on providing channels and acting on requests.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:EA8
     control_id: CC-MON-04
     relationship: partial
     rationale: Both call for periodic revisiting after deployment, but EA8 reviews ethical commitments and their measures, not the fitness of the whole use case at a tier-based frequency.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:EA8
     control_id: CC-INC-03
     relationship: related
     rationale: Recalibrating commitments is a form of continual improvement, but EA8 is not triggered by incidents, monitoring findings, or audits as the control is.
     confidence: medium
+    review_status: agreed
   # Transparency checklist
   - requirement_id: mas-veritas:T-EXT
     control_id: CC-TRAN-01
     relationship: partial
     rationale: The questions make firms decide, by defined factors, whether customer-facing transparency is needed and plan proactive communication, which overlaps with disclosure of AI use but leaves it conditional.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:T-EXT
     control_id: CC-TRAN-03
     relationship: partial
     rationale: Planning reactive communication across the customer lifecycle prepares for explanations on request, but the questions do not fix what an explanation must contain.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:T-INT
     control_id: CC-TRAN-02
     relationship: partial
     rationale: Setting the extent and audience of internal transparency, and building reports to match, overlaps with proportionate explainability, while explanation methods and their limits sit in other questions.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:T-INT
     control_id: CC-TRAN-04
     relationship: related
     rationale: Internal transparency dashboards and reports inform reviewers about the system, but the questions do not call for system documentation covering purpose, design, data, and limitations.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:T-METHOD
     control_id: CC-TRAN-02
     relationship: narrower
     rationale: Approved explanation methods and minimum accuracy standards for them correspond to the control's suitable methods and understanding of their limits, without the wider duty to explain outputs.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:T12-T13
     control_id: CC-ROB-03
     relationship: narrower
     rationale: T12 requires first and second line teams, including model validation, to review and approve explanation outputs before go-live, a subset of the control's independent challenge of design, data, and testing.
     confidence: high
+    review_status: disputed
   - requirement_id: mas-veritas:T12-T13
     control_id: CC-TRAN-02
     relationship: partial
     rationale: T13 requires action where explanations are inadequate, such as a simpler model, which enforces proportionate explainability, but it also covers remedies outside the control such as added human oversight.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:T14-T17
     control_id: CC-TRAN-03
     relationship: partial
     rationale: Building and sustaining the functions and service processes that deliver agreed customer explanations supports the control, but applies only where the firm has decided external transparency is needed.
     confidence: high
+    review_status: agreed
   - requirement_id: mas-veritas:T14-T17
     control_id: CC-HUM-03
     relationship: partial
     rationale: T15 adapts customer service and complaint handling and trains staff to answer AI-related queries, which overlaps with enquiry channels but does not cover appeals or corrected information.
     confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:T14-T17
     control_id: CC-TRAN-01
     relationship: partial
     rationale: Updating customer terms and conditions under T16 is one way to disclose AI use, but it is not the timely, context-specific notice the control describes.
     confidence: medium
+    review_status: agreed

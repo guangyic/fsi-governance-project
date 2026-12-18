@@ -1,0 +1,175 @@
+framework_id: imda-mgf-agentic
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "imda-mgf-agentic:2.1.1-suitability"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.1-suitability"
+    control_id: CC-AGT-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.1-suitability"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.1-threat-modelling"
+    control_id: CC-SEC-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.2-limits-access"
+    control_id: CC-AGT-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The control requires access to be reviewed regularly, and the rationale concedes that this requirement does not cover review. The two sibling mappings to this control, from 2.1.2-authorisation and 2.3.1-component-controls, cite the same missing review as a reason for partial, so equivalent is inconsistent."
+  - requirement_id: "imda-mgf-agentic:2.1.2-limits-autonomy"
+    control_id: CC-AGT-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.2-limits-impact"
+    control_id: CC-AGT-06
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.2-limits-impact"
+    control_id: CC-HUM-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.2-identity"
+    control_id: CC-AGT-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.2-identity"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.2-authorisation"
+    control_id: CC-AGT-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.2-authorisation"
+    control_id: CC-AGT-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.1.2-residual-risk"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.1-internal-roles"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.1-internal-roles"
+    control_id: CC-GOV-06
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The requirement is to allocate responsibilities across teams. Defining permitted use cases appears only as an illustrative responsibility that decision makers 'can' hold, so the text does not itself call for a statement of permitted and prohibited uses. The mapping from the same illustration to CC-GOV-01 is typed related."
+  - requirement_id: "imda-mgf-agentic:2.2.1-internal-roles"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.1-adaptive-governance"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.1-external-contracts"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.1-third-party-opacity"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.1-third-party-opacity"
+    control_id: CC-TPA-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.2-approval-checkpoints"
+    control_id: CC-AGT-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.2-approval-checkpoints"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.2-oversight-effectiveness"
+    control_id: CC-HUM-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.2-automated-monitoring"
+    control_id: CC-AGT-08
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.2.2-automated-monitoring"
+    control_id: CC-AGT-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.1-control-selection"
+    control_id: CC-SEC-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.1-control-selection"
+    control_id: CC-AGT-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.1-component-controls"
+    control_id: CC-AGT-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.1-component-controls"
+    control_id: CC-SEC-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.1-component-controls"
+    control_id: CC-AGT-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.1-multi-agent-controls"
+    control_id: CC-AGT-07
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.2-testing"
+    control_id: CC-AGT-08
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.2-testing"
+    control_id: CC-ROB-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.2-testing"
+    control_id: CC-AGT-07
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.3-gradual-rollout"
+    control_id: CC-AGT-08
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.3-monitoring"
+    control_id: CC-AGT-08
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.3-monitoring"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.3-monitoring"
+    control_id: CC-AGT-06
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.3-logging"
+    control_id: CC-AGT-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.3-logging"
+    control_id: CC-MON-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.3.3-change-management"
+    control_id: CC-MON-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The requirement adds environmental, performance, and regulatory triggers that start a review without any change to the system, which the control does not require, and it omits the control's testing, approval, and recording of changes. Meeting the control would not meet the requirement, so the test for narrower fails."
+  - requirement_id: "imda-mgf-agentic:2.4.2-user-transparency"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.4.2-user-transparency"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.4.2-user-transparency"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.4.3-user-training"
+    control_id: CC-HUM-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The requirement covers only users who integrate agents into their work, while the control covers users of all AI systems, and the rationale itself says the framework applies the control to agents. The file types the other agent-specific applications of general controls as narrower, for example 2.3.3-monitoring to CC-MON-01 and 2.3.3-logging to CC-MON-02."
+  - requirement_id: "imda-mgf-agentic:2.4.3-user-training"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.4.3-tradecraft"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-agentic:2.4.3-tradecraft"
+    control_id: CC-MON-05
+    verdict: agreed
+missing:
+  - requirement_id: "imda-mgf-agentic:2.4.2-user-transparency"
+    control_id: CC-HUM-05
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The section asks organisations to define users' responsibilities clearly, such as double-checking information the agent provides. That is the control's element on users' own responsibility for checking outputs, and it is not mapped."
+  - requirement_id: "imda-mgf-agentic:2.3.2-testing"
+    control_id: CC-ROB-01
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The section expects pre-deployment testing of whether agents complete tasks accurately, using representative datasets and suitable metrics, which is pre-deployment evaluation applied to agents. The file maps the other agent requirements to the matching general control as narrower (monitoring to CC-MON-01, logging to CC-MON-02, and change management to CC-MON-03) but omits this one."
+other_findings:
+  - "Source check: I fetched the PDF from the IMDA site on 2026-12-19 (Singapore time). The cover reads version 1.5, published 20 May 2026 and updated 5 June 2026, and the requirement summaries match sections 2.1 to 2.4. This is the most carefully typed of my four files."
+  - "The framework's normative voice is 'organisations should consider', and several requirements rest on lists introduced by 'can include' or on a table of sample controls (2.3.1-component-controls). I did not treat that voice as making every item optional, because it is used throughout, but the high confidence on 2.3.1-component-controls to CC-AGT-02 rests on a sample list and the maintainer may prefer medium."
+  - "Close call I agreed: 2.4.3-tradecraft to CC-GOV-05 is typed partial, but the rationale says the requirement is about non-AI operational skills and the control is about AI competence, which reads closer to related. I accepted partial because domain skill is part of the competence a user needs to check agent output."
+  - "The opening of section 2.3 asks for change management and version control processes, but the body of 2.3.3 develops only change management, and no requirement or mapping touches CC-ROB-05. This is a thin basis, so I did not propose a mapping."

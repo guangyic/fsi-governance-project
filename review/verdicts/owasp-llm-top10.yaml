@@ -1,0 +1,122 @@
+framework_id: owasp-llm-top10
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "owasp-llm-top10:LLM01"
+    control_id: CC-SEC-02
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM01"
+    control_id: CC-SEC-05
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM01"
+    control_id: CC-AGT-04
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM01"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM02"
+    control_id: CC-DATA-06
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM02"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM02"
+    control_id: CC-SEC-03
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM02"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM03"
+    control_id: CC-AGT-02
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM03"
+    control_id: CC-AGT-04
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM03"
+    control_id: CC-AGT-01
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM03"
+    control_id: CC-AGT-08
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM04"
+    control_id: CC-SEC-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: broader
+    reason: "The entry's mitigations cover vetting, integrity checks, and tracking as the control does, but go beyond it into supplier terms and licence tracking, evaluation of third-party models, and protection of edge deployments, and this file maps part of that surplus to CC-TPA-01. Meeting the control would not meet the entry, so the relationship is broader, not equivalent."
+  - requirement_id: "owasp-llm-top10:LLM04"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM04"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM05"
+    control_id: CC-SEC-02
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM05"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM05"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM05"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM06"
+    control_id: CC-SEC-05
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM06"
+    control_id: CC-SEC-02
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM06"
+    control_id: CC-AGT-06
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM07"
+    control_id: CC-ROB-04
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM07"
+    control_id: CC-HUM-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The mapping leans on the risk description, which names overreliance as a factor. The only mitigation on point is one line on separating verified facts from assumptions in outputs, which does not call for overseers with competence, information, time, and authority, or for organisational measures against automation bias."
+  - requirement_id: "owasp-llm-top10:LLM07"
+    control_id: CC-AGT-04
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM08"
+    control_id: CC-SEC-03
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM08"
+    control_id: CC-SEC-02
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM09"
+    control_id: CC-DATA-06
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM09"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM09"
+    control_id: CC-SEC-02
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM09"
+    control_id: CC-MON-02
+    verdict: agreed
+  - requirement_id: "owasp-llm-top10:LLM10"
+    control_id: CC-SEC-05
+    verdict: agreed
+missing:
+  - requirement_id: "owasp-llm-top10:LLM05"
+    control_id: CC-ROB-05
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "Mitigation 8 asks for data version control that tracks dataset changes, keeps version history, and enables rollback, which is the control's versioning and rollback requirement applied to datasets. The requirement summary mentions it, but no mapping records it."
+  - requirement_id: "owasp-llm-top10:LLM07"
+    control_id: CC-ROB-06
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "Mitigation 10 asks for regular adversarial evaluation of workflows against misleading scenarios. The file maps the comparable testing mitigations of LLM01, LLM02, and LLM05 to this control as narrower but omits this one."
+other_findings:
+  - "Source check: I fetched the ten 2026 entry files from the project's GitHub repository on 2026-12-19 (Singapore time). The summaries are faithful to the Prevention and Mitigation Strategies sections."
+  - "On the point I was asked to test: each entry has a mitigation section written in the imperative, and the framework description says mappings reflect how far those mitigations line up with a control. On that convention, 28 of the 30 mappings typed stronger than related rest on explicit mitigation text and I agreed them. LLM04 to CC-SEC-04 is also supported by the mitigations but is broader, not equivalent. The one that rests on the risk description is LLM07 to CC-HUM-02. The maintainer should still decide whether a risk entry whose mitigations are a recommended menu can ever give full coverage. If not, LLM04 to CC-SEC-04 should be capped at partial, and that is the only mapping affected."
+  - "Cross-file consistency: the reviewer of nist-ai-600-1 resolved 14 risk-based mappings to related, on the ground that the cited risk sections contain no actions and the suggested actions sit in a separate, optional section tagged to several risks. I did not apply that result here because the structure differs: each OWASP entry carries its own risk-specific mitigation section, so the cited requirement does itself call for the measures. If the maintainer prefers one rule for all risk lists, the alternative is to cap every OWASP mapping at related, or to model the ten entries as a risk taxonomy like data/risk-taxonomies/mindforge.yaml. That is a modelling decision for the maintainer, and it would remove this framework's coverage of all 18 controls it maps to."
+  - "LLM03 to CC-AGT-04: the rationale says the entry does not address hard-to-reverse actions or defined checkpoints. Mitigation 7 of the 2026 text routes high-consequence or irreversible actions to human review at a pre-execution policy decision point, so that statement is wrong. I agreed partial because approval is one item in a menu of mitigations, which is how the file treats LLM01 and LLM07 for the same control, but the rationale needs correcting. If the full mitigation list is treated as the requirement, this mapping would be broader."
+  - "The file leans on partial where the relevant mitigation is a subset of the control, for example LLM01 to CC-AGT-04, LLM03 to CC-AGT-08, and LLM06 to CC-AGT-06, while typing the same pattern narrower elsewhere, for example LLM01 to CC-ROB-06 and LLM06 to CC-SEC-05. I did not dispute these, because each entry has other mitigations the control lacks, so partial passes the literal test, and coverage is unaffected."

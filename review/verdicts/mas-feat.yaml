@@ -1,0 +1,93 @@
+framework_id: mas-feat
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "mas-feat:P1"
+    control_id: CC-FAIR-01
+    verdict: agreed
+  - requirement_id: "mas-feat:P1"
+    control_id: CC-FAIR-03
+    verdict: agreed
+  - requirement_id: "mas-feat:P2"
+    control_id: CC-FAIR-02
+    verdict: agreed
+  - requirement_id: "mas-feat:P3"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "mas-feat:P3"
+    control_id: CC-FAIR-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The principle's aim 'to minimize unintentional bias' is itself mitigation, so the gap the rationale relies on is doubtful, and it names nothing the principle has that the control lacks. Regular review of data and models for bias is a subset of the control, which also reviews fairness outcomes after deployment."
+  - requirement_id: "mas-feat:P3"
+    control_id: CC-DATA-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale lists only what the principle lacks (data governance and fitness across the life cycle). Review of data for accuracy and relevance is a subset of the control, and mas-veritas G9-G10 is typed narrower to this control on the same reasoning."
+  - requirement_id: "mas-feat:P3"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "mas-feat:P4"
+    control_id: CC-MON-01
+    verdict: disputed
+    issue: both
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The rationale lists only what the principle lacks (metrics, thresholds, drift, and feedback), which describes a subset, as mas-veritas G12 is typed. The principle says decisions are 'regularly reviewed', so reading it as ongoing monitoring needs interpretation, and its closer link to CC-MON-04 is rated only medium."
+  - requirement_id: "mas-feat:P4"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "mas-feat:P4"
+    control_id: CC-FAIR-04
+    verdict: agreed
+  - requirement_id: "mas-feat:P5"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "mas-feat:P6"
+    control_id: CC-GOV-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The rationale says the principle 'sets a benchmark rather than requiring approved AI policies and standards', which is the definition of related. A standard that decisions must meet does not itself call for a policy framework."
+  - requirement_id: "mas-feat:P7"
+    control_id: CC-RISK-05
+    verdict: agreed
+  - requirement_id: "mas-feat:P7"
+    control_id: CC-GOV-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Clear responsibility for and ownership of AIDA-driven decisions (para 7.1) is one element of the control, and the rationale names only what is missing. mas-veritas G1-G2 and mas-airg 4.5-4.9 are typed narrower to this control for the same pattern."
+  - requirement_id: "mas-feat:P8"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "mas-feat:P8"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "mas-feat:P9"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "mas-feat:P10"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "mas-feat:P11"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "mas-feat:P12"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "mas-feat:P13"
+    control_id: CC-TRAN-03
+    verdict: agreed
+  - requirement_id: "mas-feat:P13"
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - requirement_id: "mas-feat:P14"
+    control_id: CC-TRAN-03
+    verdict: agreed
+other_findings:
+  - "Source check: the 14 principles, the section headings, and the paragraphs cited in notes (2.1 to 2.3, 5.4 to 5.7, 6.3, 7.1, 7.6, 8.1, 8.2, and 8.4) were compared with the FEAT PDF fetched from mas.gov.sg for this review. The summaries are accurate. The statement that the MAS Guidelines on AI Risk Management say FEAT continues to apply was confirmed in para 1.2 and footnote 35 of the final Guidelines."
+  - "The P7 to CC-GOV-02 mapping rests on the commentary in para 7.1, not on the text of Principle 7, which is about approval only. The requirement's ref is 'Principle 7', so either the ref should include para 7.1 or the mapping should say plainly that it is based on commentary."
+  - "Consistency across the three MAS frameworks: the same pattern (a short requirement that covers one element of a control and adds nothing) is typed partial in several mas-feat mappings (P3, P4, and P7) and narrower in mas-veritas and mas-airg. The disputes above follow the narrower reading. P3 to CC-MON-04, P4 to CC-MON-04, and P4 to CC-FAIR-04 were left as agreed because their rationales name a difference on the principle's side, but the maintainer may want to settle them the same way."
+  - "fsi_lens is true for mas-feat and false for mas-veritas, although Veritas is the assessment methodology for FEAT. Worth confirming this is intended."

@@ -1,0 +1,286 @@
+framework_id: hkma-ai
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "hkma-ai:art-1"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-1"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-1"
+    control_id: CC-GOV-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-2"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-2"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-2"
+    control_id: CC-HUM-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-3"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-3"
+    control_id: CC-INV-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-3"
+    control_id: CC-GOV-06
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4"
+    control_id: CC-RISK-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The control requires the tier to be approved by a control function, and the principle asks only for effective challenge by control and audit functions, as the rationale concedes. The principle in turn adds regular refresh of the assessment, which the control lacks, so neither fully meets the other."
+  - requirement_id: "hkma-ai:art-4"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4"
+    control_id: CC-RISK-05
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-testing"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-testing"
+    control_id: CC-ROB-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-testing"
+    control_id: CC-ROB-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Independent validation is expected only where a use case is material or higher-risk, while the control summary applies independent challenge to use cases generally, with depth scaled to tier, so the requirement is a subset. The same conditionality is typed narrower for CC-ROB-06 in this file."
+  - requirement_id: "hkma-ai:art-4-testing"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-testing"
+    control_id: CC-MON-03
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-monitoring"
+    control_id: CC-MON-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The rationale concedes that user feedback, a named element of the control, is absent, so meeting the guidance would not meet the control. The guidance also adds corroborating checks on AI that monitors AI and oversight of intermediate steps, which the control lacks."
+  - requirement_id: "hkma-ai:art-4-monitoring"
+    control_id: CC-AGT-08
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-response"
+    control_id: CC-MON-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The control requires contingency arrangements to be tested for material use cases, and the rationale concedes that the guidance does not state this, so meeting the guidance would not meet the control. The rest of the guidance sits within the control's scope."
+  - requirement_id: "hkma-ai:art-4-response"
+    control_id: CC-HUM-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-response"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-response"
+    control_id: CC-INC-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-response"
+    control_id: CC-AGT-06
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-records"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-4-records"
+    control_id: CC-MON-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-5-data"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-5-data"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-5-data"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-5-third-party"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-5-third-party"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-5-third-party"
+    control_id: CC-TPA-03
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-5-third-party"
+    control_id: CC-TPA-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-5-cyber"
+    control_id: CC-SEC-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-5-cyber"
+    control_id: CC-SEC-03
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-5-cyber"
+    control_id: CC-SEC-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-6"
+    control_id: CC-GOV-09
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-6"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-7"
+    control_id: CC-ROB-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-7"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-7"
+    control_id: CC-AGT-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-8"
+    control_id: CC-TRAN-02
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "The body text asks institutions to understand and document how explainable a use case is and names no explainability methods, while the control requires the ability to explain outputs using suitable methods. Treating these as the same scope rests on the heading's phrase 'suitably explainable' and needs interpretation, and the rationale restates the control inaccurately."
+  - requirement_id: "hkma-ai:art-8"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-8"
+    control_id: CC-TRAN-03
+    verdict: agreed
+  - requirement_id: "hkma-ai:art-9"
+    control_id: CC-FAIR-04
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "The sentence relied on asks for monitoring and benchmarking of the reasonableness of outputs and action on anomalies. It does not mention fairness outcomes or bias, so reading it as ongoing fairness review depends on the surrounding paragraph and is an interpretation."
+  - requirement_id: "hkma-ai:art-9"
+    control_id: CC-FAIR-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The principle states an outcome, that decisions must not discriminate, and a post-deployment sample review. The rationale itself says it specifies no pre-deployment bias testing, metrics, or thresholds, so it does not call for this control. The pre-deployment fairness testing expectation sits in the Principle 4 testing sub-area."
+  - requirement_id: "hkma-ai:art-9"
+    control_id: CC-HUM-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The principle covers clarification, review, and re-assessment, but not the control's channels to give feedback and submit corrected information, as the rationale concedes. The same omission is the stated reason that hkma-ai:genai-2 is typed partial for this control."
+  - requirement_id: "hkma-ai:art-9"
+    control_id: CC-TRAN-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: broader
+    reason: "The rationale states that the principle adds a duty to inform consumers of the relevant risks, which the control does not require. A requirement that fully covers the control and goes beyond it is broader, because meeting the control would not meet the requirement."
+  - requirement_id: "hkma-ai:bdai-1"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:bdai-1"
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:bdai-1"
+    control_id: CC-GOV-07
+    verdict: agreed
+  - requirement_id: "hkma-ai:bdai-1"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:bdai-1"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:bdai-2"
+    control_id: CC-FAIR-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The control is an organisational activity: defining fairness objectives, affected groups, and trade-offs for each use case. The rationale states that the circular does not ask for this and only sets outcome expectations, which is the definition of related."
+  - requirement_id: "hkma-ai:bdai-2"
+    control_id: CC-GOV-07
+    verdict: agreed
+  - requirement_id: "hkma-ai:bdai-2"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:bdai-3"
+    control_id: CC-TRAN-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: broader
+    reason: "The rationale states that the circular adds disclosure of the associated risks, which the control does not require. A requirement that fully covers the control and goes beyond it is broader, because meeting the control would not meet the requirement."
+  - requirement_id: "hkma-ai:bdai-3"
+    control_id: CC-HUM-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The circular covers enquiry, review, complaints, and redress, but gives customers no channel to submit corrected information, which the control names. hkma-ai:genai-2 is typed partial for this control on the ground of the same omission, so equivalent here is inconsistent."
+  - requirement_id: "hkma-ai:bdai-3"
+    control_id: CC-TRAN-03
+    verdict: agreed
+  - requirement_id: "hkma-ai:bdai-4"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "hkma-ai:bdai-4"
+    control_id: CC-DATA-06
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-1"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-1"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-1"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-1"
+    control_id: CC-GOV-06
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-1"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-2"
+    control_id: CC-FAIR-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-2"
+    control_id: CC-DATA-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-2"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-3"
+    control_id: CC-TRAN-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The circular applies only to customer-facing generative AI, a specific case of the control, which covers all AI interactions and AI-driven decisions. The other mappings of the 2024 circular that rest on that scope limit, such as genai-1 to CC-GOV-01 and CC-GOV-03, are typed narrower."
+  - requirement_id: "hkma-ai:genai-3"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-4"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "hkma-ai:genai-4"
+    control_id: CC-DATA-06
+    verdict: disputed
+    issue: both
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The circular expressly requires effective protection measures to safeguard customer data, so it does call for data security, in generic terms that the control would satisfy. The identical sentence in the 2019 circular (hkma-ai:bdai-4) is typed partial for this control, and the basis is explicit primary text, not inference."
+missing:
+  - requirement_id: "hkma-ai:art-4-testing"
+    control_id: CC-RISK-04
+    proposed_relationship: narrower
+    proposed_confidence: high
+    reason: "The testing sub-area requires material findings to be remediated or mitigated and residual risk to be documented and accepted by the approving authority before deployment or continued use, which is the residual risk acceptance element of the control. The rationale for hkma-ai:art-4 to CC-RISK-04 points to this sub-area, but no mapping records it."
+  - requirement_id: "hkma-ai:art-4-testing"
+    control_id: CC-FAIR-03
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "Pre-deployment testing against defined acceptance criteria is expected to cover fairness among the key metrics. This is the only place where the 2026 guidance calls for bias testing before deployment, and it is not mapped."
+other_findings:
+  - "Source check: I fetched the three circular PDFs from the HKMA repository on 2026-12-19 (Singapore time) and compared every requirement summary with the text. The summaries are faithful, and the 15 October 2026 guidance does state that it supersedes the 2019 High-level Principles."
+  - "Convention gap in the guide: all 21 equivalent mappings sit on requirements that are also mapped to other controls. I judged each on the part of the requirement that addresses the control. Read against the whole requirement, as mas-mindforge:C1 to CC-GOV-02 was at the time of review (typed broader because the requirement has content the control lacks), none of the 21 would be equivalent, because meeting the control would not meet the rest of the requirement. Each would be broader, or partial where the requirement also falls short of the control. The eleven I agreed (art-2 to CC-HUM-01 and CC-HUM-02, art-3 to CC-INV-01, art-4-testing to CC-ROB-01, art-5-data to CC-DATA-03, art-5-third-party to CC-TPA-01, CC-TPA-02, and CC-TPA-03, art-5-cyber to CC-SEC-02, art-6 to CC-GOV-09, and bdai-4 to CC-DATA-03) stand only under the part-of-requirement reading. Coverage scores are the same under either reading. The maintainer should state one convention in docs/MAPPING_GUIDE.md."
+  - "Eight of the 21 equivalent rationales contain a concession (though, although, or apart from) that names something the requirement lacks. I disputed the five where a distinct activity in the control summary is missing (CC-RISK-03, CC-ROB-03, CC-MON-01, CC-MON-05, and art-9 to CC-HUM-03) and agreed the three where the difference is one of wording or generality (art-2 to CC-HUM-01, art-5-third-party to CC-TPA-03, and art-6 to CC-GOV-09). Those three are the closest calls among the agreed equivalents."
+  - "The file uses partial and narrower inconsistently for the same pattern, a requirement whose relevant part is a subset of the control. Examples typed partial: art-3 to CC-INV-02, art-4 to CC-RISK-04, art-4-testing to CC-ROB-02 and CC-MON-03, art-5-third-party to CC-TPA-04, art-6 to CC-GOV-05, and bdai-1 to CC-TRAN-02. Examples typed narrower: art-4-testing to CC-ROB-06, art-4-records to CC-MON-02, and bdai-2 to CC-GOV-07. bdai-1 to CC-GOV-07 (partial) and bdai-2 to CC-GOV-07 (narrower) rest on the same kind of compliance clause. I did not dispute these one by one, because partial passes the literal test when the whole requirement is compared and the coverage score is the same, but they should be aligned once the convention is fixed."
+  - "bdai-4 to CC-DATA-03: the circular says institutions should 'consider' privacy by design and data minimisation. The rationale presents them as required. I agreed equivalent because the mandatory duty to comply with the privacy ordinance carries the control's core, but the rationale should say 'consider'."
+  - "fsi_lens is false for this framework although it is banking supervisory guidance. This may be deliberate if the lens is Singapore only, but it looks odd beside nist-ai-rmf and iso-42001, which are in the lens."
