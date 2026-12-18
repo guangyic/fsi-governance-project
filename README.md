@@ -21,6 +21,7 @@ This project puts that comparison in the open, in a form that can be queried, ch
 
 | Id | Framework | Publisher |
 |---|---|---|
+| `mas-mindforge` | Project MindForge AI Risk Management Handbooks | MindForge Consortium, led by MAS |
 | `mas-feat` | FEAT Principles | Monetary Authority of Singapore |
 | `mas-veritas` | Veritas FEAT assessment methodology | Veritas Consortium, led by MAS |
 | `mas-airg` | Guidelines on AI Risk Management | Monetary Authority of Singapore |
@@ -32,12 +33,12 @@ This project puts that comparison in the open, in a form that can be queried, ch
 | `nist-ai-600-1` | Generative AI Profile | NIST |
 | `iso-42001` | ISO/IEC 42001:2023 | ISO and IEC |
 | `eu-ai-act` | Regulation (EU) 2024/1689 | European Union |
-| `owasp-llm-top10` | Top 10 for LLM Applications | OWASP |
-| `hkma-ai` | AI guidance for authorized institutions | Hong Kong Monetary Authority |
+| `owasp-llm-top10` | Top 10 for LLM Applications (2026 edition) | OWASP |
+| `hkma-ai` | Supervisory guidance and circulars on AI for authorized institutions | Hong Kong Monetary Authority |
 
 The version, status (final, consultation, or superseded), official URL, and retrieval date of each framework are recorded in its file under `data/frameworks/` and shown in the explorer. Frameworks change, so treat the retrieval date as the limit of what the data knows.
 
-The **FSI lens** preset filters the explorer to MAS FEAT, MAS AIRG, NIST AI RMF, and ISO/IEC 42001.
+The **FSI lens** preset filters the explorer to Project MindForge, MAS FEAT, MAS AIRG, NIST AI RMF, and ISO/IEC 42001. MindForge is the anchor of the lens and is listed first.
 
 ## Repository layout
 
@@ -45,12 +46,13 @@ The **FSI lens** preset filters the explorer to MAS FEAT, MAS AIRG, NIST AI RMF,
 data/
   canonical-controls.yaml      The canonical control library
   frameworks/<framework>.yaml  Requirements, version, status, source URL, retrieval date
-  mappings/<framework>.yaml    Requirement to control mappings
+  mappings/<framework>.yaml    Requirement to control mappings, and links between frameworks
+  risk-taxonomies/<name>.yaml  Published risk taxonomies, mapped to mitigating controls
 schema/                        JSON Schemas for all of the above, plus CHANGELOG.md
 dist/                          Generated: crosswalk.json and CSVs
 review/disputed.md             Mappings challenged by the independent reviewer
 docs/MAPPING_GUIDE.md          The standard for drafting and reviewing mappings
-scripts/                       validate.ts and build-data.ts
+scripts/                       validate.ts, build-data.ts, and apply-review.ts
 app/, components/, lib/        The web explorer (Next.js)
 tests/, e2e/                   Vitest unit tests and Playwright smoke tests
 fixtures/                      Synthetic dataset for tests and development
@@ -69,6 +71,7 @@ Each control in `data/canonical-controls.yaml` carries:
 | `title`, `summary` | What the control is. |
 | `risk_tier_applicability` | The tiers of AI use case (`low`, `medium`, `high`) at which the control is normally expected. The three-tier scale is illustrative. |
 | `evidence_examples` | Synthetic examples of artefacts that would evidence the control. |
+| `lifecycle_stages` | Optional. The MindForge lifecycle stages at which the control mainly operates. Enterprise-level controls carry no stage. |
 
 Domains: governance and accountability; inventory and risk tiering; data management; fairness; transparency and explainability; human oversight; robustness, security, and testing; third-party AI; monitoring and incidents; and agentic AI.
 
@@ -88,7 +91,20 @@ Each mapping links one framework requirement to one canonical control and carrie
 
 - a one-sentence **rationale**;
 - a **confidence level**: `high` (explicit basis in a primary source that was checked), `medium` (a reasonable reading that needs interpretation, or based on secondary commentary), or `low` (analogy or inference, or the requirement text was not verified);
-- a **review status**: `unreviewed`, `agreed`, or `disputed`.
+- a **review status**: `unreviewed`, `agreed`, or `disputed`;
+- a **mapping origin**: `official` (published by the framework's own authors and imported as stated) or `analyst` (this project's judgement).
+
+### Links between frameworks
+
+Some frameworks publish their own mappings to other frameworks. MindForge maps its Considerations to FEAT principles and to sections of the MAS guidelines. These are imported as `requirement_links` with `mapping_origin: official`, exactly as published. MindForge's mapping was written against the November 2025 consultation version of the MAS guidelines; each link points to the corresponding section of the final Guidelines, and keeps the consultation reference as a note.
+
+### Risk taxonomy
+
+`data/risk-taxonomies/mindforge.yaml` holds the MindForge risk taxonomy: seven dimensions, each risk with an identifier, its lifecycle stages, and whether it carries the Association of Banks in Singapore top-risk tag. Each risk is mapped to the canonical controls that mitigate it. Where the source documents disagree with each other, the disagreement is recorded in the data and not smoothed over.
+
+### Lifecycle stages
+
+Canonical controls can be tagged with the five MindForge lifecycle stages: use case context and design; data acquisition and processing; onboarding, build, and review; deployment; and usage, monitoring, and change management. The stage names come from MindForge. The tags on controls are analyst judgement.
 
 Each requirement also records how it was verified: `primary` (checked against the publisher's own text), `secondary` (checked against commentary only), or `unverified`.
 
@@ -107,6 +123,9 @@ The schema is a contract shared with a companion project, an AI use-case triage 
 | `canonical_controls.csv` | One row per control. |
 | `frameworks.csv` | One row per framework. |
 | `requirements.csv` | One row per requirement. |
+| `requirement_links.csv` | One row per link between frameworks. |
+| `risks.csv` | One row per risk in a risk taxonomy. |
+| `risk_control_mappings.csv` | One row per risk and mitigating control pair. |
 
 The CSVs use snake_case column names and load directly into BigQuery or Google Sheets. For example:
 
@@ -126,7 +145,7 @@ ORDER BY control_id;
 1. **Canonical control library first.** The library was drafted before any mapping, so that frameworks are compared against a neutral set of controls and not against each other.
 2. **Verification of each framework.** For every framework, the current version, status, and official URL were checked on the publisher's site, and the retrieval date was recorded. Where a primary source could not be read, the requirement is marked `secondary` or `unverified`.
 3. **Drafting.** Requirements and mappings were drafted by AI research agents, one per framework or small group of frameworks, working to [`docs/MAPPING_GUIDE.md`](docs/MAPPING_GUIDE.md).
-4. **Independent review.** A separate AI reviewer that did not draft the mappings challenged the relationship type and confidence of each one. Every disagreement is logged in [`review/disputed.md`](review/disputed.md) and flagged in the explorer. Disputes are adjudicated by the maintainer and are never resolved silently.
+4. **Independent review.** A separate AI reviewer that did not draft the mappings challenged the relationship type and confidence of each one. Every disagreement is logged in [`review/disputed.md`](review/disputed.md) and flagged in the explorer, including any analyst mapping that contradicts an official mapping. Disputes are adjudicated by the maintainer and are never resolved silently.
 5. **Validation.** `npm run validate` checks every file against its JSON Schema, flags orphan and duplicate identifiers, and confirms that every mapping has a rationale and resolves to a source with a retrieval date. It runs in CI.
 
 **Copyright.** Summaries are paraphrased, with links to the source, and quote at most a short phrase. ISO/IEC 42001 is a paid standard, so the dataset stores only clause and control identifiers, short titles, and our own one-line summaries.

@@ -1,0 +1,1003 @@
+# MindForge AI Risk Taxonomy (Operationalisation Handbook, Appendix B). Risk ids are our own. Titles are the source's short risk names.
+# Summaries are our own paraphrase. Links to canonical controls are analyst judgement, not part of the source.
+schema_version: "1.0.0"
+taxonomy:
+  id: mindforge
+  name: MindForge AI Risk Taxonomy
+  framework_id: mas-mindforge
+  version: "Phase 2 update, as printed in the Operationalisation Handbook dated January 2026"
+  source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+  source_locator: "Appendix B, MindForge AI Risk Taxonomy, printed pages 131 to 138"
+  retrieved_on: "2026-12-18"
+  description: "Forty-one AI risks in seven dimensions, first defined in Phase 1 of Project MindForge for generative AI in banks and lightly revised in Phase 2 for the wider financial sector. For each risk the source gives a definition, secondary dimensions, the lifecycle stages affected (numbered 1 to 5), an ABS top risk tag, and a note on what is AI-specific about it. Counts by dimension: Fairness & Bias 2, Ethics 4, Accountability & Governance 5, Transparency 4, Legal & Regulatory 8, Robustness & Stability 11, and Cyber & Data Security 7."
+  notes:
+    - "Read from the Operationalisation Handbook PDF on mas.gov.sg on 18 December 2026. Every risk, stage tag, and ABS tag was checked against the Appendix B table."
+    - "Dimension renames between the Phase 1 white paper and the Phase 2 handbooks, as stated in Appendix B: Ethics & Impact became Ethics, Transparency & Explainability became Transparency, and Monitoring & Stability became Robustness & Stability. The Phase 1 white paper's executive summary lists the seven dimensions under the earlier names."
+    - "Appendix B's own list of six risks updated in Phase 2 still uses the Phase 1 dimension names for some rows. One risk, lack of reproducibility, was added in Phase 2."
+    - "Lifecycle stage numbers in the source map to: 1 Use Case Context and Design, 2 Data Acquisition and Processing, 3 Onboarding, Build, and Review, 4 Deployment, and 5 Usage, Monitoring, and Change Management."
+    - "Many source definitions are worded for generative AI because the taxonomy began in Phase 1. The handbook applies the taxonomy to all AI types."
+    - "Secondary dimensions and the gist of the source's AI-specific element column are kept in each risk's notes, because the schema has no field for them."
+    - "abs_top_risk follows the Appendix B table (11 risks tagged). The ABS handbook itself was not consulted, as it is not a mas.gov.sg document."
+  discrepancies:
+    - topic: Number of ABS top risks
+      detail: "The handbooks state that the ABS Handbook on Generative AI Guardrails in Banking highlighted ten top risks, and the list of ten in Subsection 1.1 is identical in the Executive Handbook and the Operationalisation Handbook. The Appendix B taxonomy table in the Operationalisation Handbook tags eleven risks as an ABS top risk. The extra one is 'Adverse or inappropriate impact to individuals and groups' (MF-FAIR-02). The other ten match the list. We follow the Appendix B table for the abs_top_risk boolean because it is the more detailed, risk-by-risk source, and flag the affected risk."
+      sources:
+        - title: "MindForge AI Risk Management Executive Handbook (November 2025), Subsection 1.1"
+          url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-executive-handbook.pdf
+          statement: "States ten top risks and lists ten. The list does not include 'Adverse or inappropriate impact to individuals and groups'. Count: 10."
+        - title: "MindForge AI Risk Management Operationalisation Handbook (January 2026), Subsection 1.1"
+          url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+          statement: "Repeats the same statement and the same list of ten. Count: 10."
+        - title: "MindForge AI Risk Management Operationalisation Handbook (January 2026), Appendix B introduction"
+          url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+          statement: "Says the ABS handbook focused on ten AI risks and that those risks are highlighted in the table."
+        - title: "MindForge AI Risk Management Operationalisation Handbook (January 2026), Appendix B table"
+          url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+          statement: "Eleven rows carry the ABS Top Risk tag, including 'Adverse or inappropriate impact to individuals and groups'. Count: 11."
+    - topic: Name of lifecycle stage 3
+      detail: "Appendix B and the subsection headings call stage 3 'Onboarding, Build, and Review'. Several lifecycle figures in both handbooks label the same stage 'Onboarding, Build & Validation'. We use the heading form."
+      sources:
+        - title: "MindForge AI Risk Management Operationalisation Handbook (January 2026), Appendix B and Subsection 3.3"
+          url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+          statement: "Stage 3 is named Onboarding, Build, and Review."
+        - title: "MindForge AI Risk Management Executive Handbook (November 2025), Figures 2.4.1 and 3.0.1"
+          url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-executive-handbook.pdf
+          statement: "The lifecycle figures label stage 3 Onboarding, Build & Validation."
+dimensions:
+  - id: fairness-bias
+    name: "Fairness & Bias"
+    summary: "Unfair or harmful treatment of individuals or groups through biased data or outputs. Same title in Phase 1."
+  - id: ethics
+    name: "Ethics"
+    summary: "Misalignment with corporate or societal values, manipulation, harmful content, and environmental cost. Titled Ethics & Impact in Phase 1."
+  - id: accountability-governance
+    name: "Accountability & Governance"
+    summary: "Gaps in awareness, governance, oversight, vendor accountability, and recourse. Same title in Phase 1."
+  - id: transparency
+    name: "Transparency"
+    summary: "Difficulty in knowing how accurate, traceable, explainable, or machine-made an output is. Titled Transparency & Explainability in Phase 1."
+  - id: legal-regulatory
+    name: "Legal & Regulatory"
+    summary: "Legal exposure from data location, ownership, transfer, privacy, retention, intellectual property, and regulatory non-compliance. Same title in Phase 1."
+  - id: robustness-stability
+    name: "Robustness & Stability"
+    summary: "Unreliable or degrading performance, weak data, missing monitoring, and resilience or architecture shortfalls. Titled Monitoring & Stability in Phase 1."
+  - id: cyber-data-security
+    name: "Cyber & Data Security"
+    summary: "Misuse, attacks on models and data, and exposure of sensitive information. Same title in Phase 1. The taxonomy table prints it as 'Cyber and Data Security'."
+risks:
+  - id: MF-FAIR-01
+    dimension: fairness-bias
+    title: "Unrepresentative or biased data inputs"
+    summary: "Data that is skewed against, or unevenly represents, particular people or groups, which can lead to biased model outputs."
+    lifecycle_stages: [data, build-review]
+    abs_top_risk: true
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "Secondary dimension: Robustness & Stability. The source says the risk applies to AI and non-AI models alike."
+    mitigating_controls:
+      - control_id: CC-DATA-04
+        rationale: "Dataset checks for under-representation and embedded bias address the cause of this risk directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-FAIR-03
+        rationale: "Bias testing of models and outputs before deployment catches skew that survives data checks."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-DATA-01
+        rationale: "Data fitness assessment tests whether the data suits the population and purpose."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-FAIR-02
+    dimension: fairness-bias
+    title: "Adverse or inappropriate impact to individuals and groups"
+    summary: "Model outputs that are harmful or unsuitable for particular people or groups, including differential treatment, exclusion, or reinforcement of stereotypes."
+    lifecycle_stages: [monitoring-change]
+    abs_top_risk: true
+    abs_top_risk_note: "Tagged as an ABS top risk in the Appendix B table of the Operationalisation Handbook, but absent from the list of ten top risks printed in Subsection 1.1 of both the Executive Handbook and the Operationalisation Handbook. The boolean follows the Appendix B table, the more detailed source. See taxonomy.discrepancies."
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-FAIR-04
+        rationale: "Bias mitigation and ongoing fairness review after deployment address harmful outcomes as they appear in use."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-RISK-02
+        rationale: "An impact assessment identifies in advance who could be harmed and how."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-FAIR-01
+        rationale: "Defining fair treatment and who could be disadvantaged gives a standard to judge outputs against."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-HUM-03
+        rationale: "Recourse channels let affected people contest and correct adverse outcomes."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ETH-01
+    dimension: ethics
+    title: "Value misalignment"
+    summary: "Generative AI services, outputs, or uses that are out of line with corporate or societal values."
+    lifecycle_stages: [context-design]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-GOV-03
+        rationale: "Approved principles and policies state the values each use case must be judged against."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-GOV-06
+        rationale: "Stating permitted and prohibited uses keeps AI away from uses that conflict with the organisation's values."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-RISK-02
+        rationale: "Impact assessment at design tests the use case against effects on people and society."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ETH-02
+    dimension: ethics
+    title: "Environmental sustainability impact"
+    summary: "The environmental cost of running large language models, especially higher carbon emissions, and its effect on the organisation's sustainability outcomes."
+    lifecycle_stages: [context-design, build-review, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. The control library has no control aimed at environmental footprint, so both links are weak."
+    mitigating_controls:
+      - control_id: CC-RISK-02
+        rationale: "A societal impact assessment is the nearest place where environmental effects of a use case would be weighed."
+        confidence: low
+        mapping_origin: analyst
+      - control_id: CC-GOV-09
+        rationale: "Managing compute and platform resources gives a point at which energy use can be considered."
+        confidence: low
+        mapping_origin: analyst
+  - id: MF-ETH-03
+    dimension: ethics
+    title: "Dark patterns"
+    summary: "Synthetic content that deceives or manipulates users into actions whose consequences they do not fully understand."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-RISK-02
+        rationale: "Impact assessment considers manipulation of customers, including vulnerable groups, before deployment."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-ROB-04
+        rationale: "Output guardrails can filter or constrain manipulative generative content."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-TRAN-01
+        rationale: "Telling people they are dealing with AI reduces the scope for covert influence."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ETH-04
+    dimension: ethics
+    title: "Toxic and offensive outputs"
+    summary: "Outputs containing harmful, offensive, hateful, discriminatory, violent, or sexually explicit material."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: true
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "Secondary dimensions: Legal & Regulatory, and Cyber & Data Security."
+    mitigating_controls:
+      - control_id: CC-ROB-04
+        rationale: "Output safeguards for generative AI filter harmful content and have their effectiveness measured."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-SEC-05
+        rationale: "Output handling validates and sanitises content before it reaches people."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-ROB-06
+        rationale: "Adversarial testing probes for toxic outputs before and after deployment."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-MON-01
+        rationale: "Ongoing monitoring detects toxic outputs that pass the guardrails."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ACC-01
+    dimension: accountability-governance
+    title: "Lack of AI risk awareness"
+    summary: "Staff who are undertrained in the particular risks of generative AI, together with over-reliance that lets wrong, biased, or misleading outputs be accepted without enough scrutiny."
+    lifecycle_stages: [context-design, data, build-review, deployment, monitoring-change]
+    abs_top_risk: true
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. Name and definition revised in Phase 2."
+    mitigating_controls:
+      - control_id: CC-GOV-05
+        rationale: "Role-based competence, training, and awareness address undertrained staff directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-HUM-05
+        rationale: "User guidance covers limitations and the user's duty to check outputs."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-HUM-02
+        rationale: "Effective oversight includes guarding against automation bias, the over-reliance part of this risk."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ACC-02
+    dimension: accountability-governance
+    title: "Lack of third-party accountability"
+    summary: "Limited control or oversight over how third-party generative AI models and services are developed, modified, and make decisions."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-TPA-02
+        rationale: "Contracts allocate responsibilities, audit rights, and liability between the organisation and its AI suppliers."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-TPA-01
+        rationale: "Due diligence assesses provider risk and transparency before onboarding."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-TPA-03
+        rationale: "Ongoing monitoring tracks provider changes after onboarding."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-TPA-05
+        rationale: "Provider documentation gives the deployer the information needed to govern the model."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ACC-03
+    dimension: accountability-governance
+    title: "Lack of use case, data and model governance"
+    summary: "Failure to put in place and enforce the principles, protocols, and controls that manage risk proactively and keep outcomes traceable to someone responsible."
+    lifecycle_stages: [context-design, data, build-review, deployment, monitoring-change]
+    abs_top_risk: true
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. Renamed in Phase 2 from 'Lack of use case and model governance'. The source says the risk applies to AI and non-AI software alike."
+    mitigating_controls:
+      - control_id: CC-GOV-02
+        rationale: "Defined roles and a named owner for each use case establish responsibility for outcomes."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-GOV-03
+        rationale: "Policies and standards set the principles and processes that every use case must follow."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-INV-01
+        rationale: "An inventory shows which use cases exist and whether each has been through governance."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-MON-02
+        rationale: "Logging makes outcomes traceable when something goes wrong."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ACC-04
+    dimension: accountability-governance
+    title: "Inadequate human oversight"
+    summary: "Too little human involvement or oversight, which limits the chance for a person to correct or intervene when the system fails or produces content that needs human validation."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: true
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-HUM-01
+        rationale: "Oversight design sets the level of human involvement for each use case in proportion to risk."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-HUM-02
+        rationale: "Overseers need the competence, information, and authority to challenge or override the AI."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-HUM-04
+        rationale: "Intervention and stop mechanisms give people the means to correct a failure."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ACC-05
+    dimension: accountability-governance
+    title: "Inadequate feedback and recourse mechanisms"
+    summary: "No way for people affected by harmful or biased outputs to give feedback or seek recourse, and no consequence for the system's developers or owners."
+    lifecycle_stages: [monitoring-change]
+    abs_top_risk: true
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. The source says the risk applies to AI and non-AI software alike."
+    mitigating_controls:
+      - control_id: CC-HUM-03
+        rationale: "Enquiry, feedback, and appeal channels are the direct answer to missing recourse."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-INC-03
+        rationale: "Corrective action turns feedback and complaints into changes to the system."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-GOV-02
+        rationale: "A named accountable owner supplies the missing consequence for outcomes."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-TRAN-01
+    dimension: transparency
+    title: "Unclear output accuracy"
+    summary: "The accuracy a generative AI use case needs is not clearly defined and cannot be validated."
+    lifecycle_stages: [build-review, deployment, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-ROB-01
+        rationale: "Evaluation against documented metrics and acceptance thresholds defines and tests the accuracy needed."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-MON-01
+        rationale: "Monitoring against thresholds keeps accuracy under observation after go-live."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-HUM-02
+        rationale: "Human review supplements metrics where ground truth is hard to establish."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-TRAN-02
+    dimension: transparency
+    title: "Unclear provenance for training/test data"
+    summary: "Training and test data that cannot be traced convincingly, which hinders audit, disclosure, and compliance and may leave the institution without the right to use it."
+    lifecycle_stages: [data]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "Secondary dimension: Legal & Regulatory."
+    mitigating_controls:
+      - control_id: CC-DATA-02
+        rationale: "Provenance and lineage records make datasets traceable and auditable."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-DATA-05
+        rationale: "Confirming rights to use data addresses the right-to-use element."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-TPA-05
+        rationale: "Provider documentation is the main source of provenance for third-party models."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-TPA-01
+        rationale: "Due diligence tests how transparent a provider is about its training data."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-TRAN-03
+    dimension: transparency
+    title: "Lack of explainability"
+    summary: "Difficulty in understanding how generative AI modelling techniques shape model behaviour and outputs."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. Definition revised in Phase 2."
+    mitigating_controls:
+      - control_id: CC-TRAN-02
+        rationale: "Proportionate explainability methods, and an understanding of their limits, address this risk directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-TRAN-04
+        rationale: "System documentation records design and limitations for reviewers and users."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-TRAN-03
+        rationale: "Explanations to affected individuals depend on, and test, the ability to explain outcomes."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-TRAN-04
+    dimension: transparency
+    title: "Anthropomorphism"
+    summary: "Generative AI imitating human traits, so that users find outputs unduly convincing or believe they are dealing with a person."
+    lifecycle_stages: [monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "Secondary dimension: Cyber & Data Security."
+    mitigating_controls:
+      - control_id: CC-TRAN-01
+        rationale: "Disclosure of AI use tells people they are not dealing with a human."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-TRAN-05
+        rationale: "Labelling AI-generated content marks it as machine-made."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-HUM-05
+        rationale: "User guidance explains limitations so that fluent outputs are not over-trusted."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-LEG-01
+    dimension: legal-regulatory
+    title: "Inability to ensure location compliance for model hosting and data processing"
+    summary: "Being unable to meet rules that require foundation model hosting and data processing to stay within particular jurisdictions."
+    lifecycle_stages: [context-design, data, build-review, deployment, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. The source says the risk applies to AI and non-AI software alike."
+    mitigating_controls:
+      - control_id: CC-GOV-07
+        rationale: "Legal and regulatory screening identifies data location obligations for each use case."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-TPA-01
+        rationale: "Due diligence establishes where a provider hosts models and processes data."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-TPA-02
+        rationale: "Contract terms can fix hosting and processing locations."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-DATA-06
+        rationale: "Data classification and handling rules govern where data may be held."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-LEG-02
+    dimension: legal-regulatory
+    title: "Unclear data ownership"
+    summary: "Uncertainty over who owns the data used to train a generative AI model and the data it creates, with legal, commercial, and privacy consequences."
+    lifecycle_stages: [data]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-DATA-05
+        rationale: "Confirming rights in data, models, and generated content addresses ownership directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-DATA-02
+        rationale: "Provenance records show where data came from and on what terms."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-TPA-02
+        rationale: "Contracts allocate ownership and data use rights with providers."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-LEG-03
+    dimension: legal-regulatory
+    title: "Unauthorised data transfer and storage"
+    summary: "Data moved to or held on systems that licence terms or organisational policy do not permit."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. The source says the risk applies to AI and non-AI software alike."
+    mitigating_controls:
+      - control_id: CC-DATA-06
+        rationale: "Classification, access control, and leakage controls restrict where AI data may go."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-GOV-06
+        rationale: "Rules on approved tools stop staff sending data to unsanctioned AI services."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-SEC-03
+        rationale: "Secure configuration of AI pipelines limits unintended data movement."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-LEG-04
+    dimension: legal-regulatory
+    title: "Breach or misalignment with regulatory or organisational standards"
+    summary: "A model or its outputs falling short of legal or regulatory requirements, or of the organisation's own practices and values."
+    lifecycle_stages: [data, build-review, deployment, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "Secondary dimensions: Fairness & Bias, and Ethics. The source says the risk applies to AI and non-AI software alike."
+    mitigating_controls:
+      - control_id: CC-GOV-07
+        rationale: "Compliance screening tracks each use case's legal and regulatory obligations to closure."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-RISK-05
+        rationale: "The approval gate confirms required assessments are complete before go-live."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-GOV-03
+        rationale: "Policies and standards state the organisational requirements to be met."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-MON-04
+        rationale: "Periodic review confirms continued compliance after deployment."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-LEG-05
+    dimension: legal-regulatory
+    title: "IP infringement"
+    summary: "Input given to a generative AI system being used to produce content that violates someone else's intellectual property rights."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-DATA-05
+        rationale: "Managing intellectual property and licence risk in data and generated content addresses this directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-ROB-04
+        rationale: "Output guardrails can reduce reproduction of protected material."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-TPA-02
+        rationale: "Indemnities and liability terms shift part of the exposure to the provider."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-LEG-06
+    dimension: legal-regulatory
+    title: "Unavailability of IP protection"
+    summary: "Outputs of generative AI built on foundation models not qualifying for protection such as copyright or trade marks, because the law on AI-generated content is unsettled."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-DATA-05
+        rationale: "Confirming rights in generated content includes understanding where protection is unavailable."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-GOV-07
+        rationale: "Legal screening by jurisdiction identifies where AI-generated content cannot be protected."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-LEG-07
+    dimension: legal-regulatory
+    title: "Inadequate privacy protection"
+    summary: "Poorly protected or misclassified data leading to personal or sensitive data being processed without legal or ethical justification."
+    lifecycle_stages: [data, build-review, deployment, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "Secondary dimensions: Fairness & Bias, and Ethics. The source says the risk applies to AI and non-AI software alike."
+    mitigating_controls:
+      - control_id: CC-DATA-03
+        rationale: "Lawful use of personal data, minimisation, and privacy-preserving measures address this directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-DATA-06
+        rationale: "Classification and access control prevent misclassified data from being used freely."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-FAIR-02
+        rationale: "Justifying personal attributes tests whether their use is warranted."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-LEG-08
+    dimension: legal-regulatory
+    title: "Unclear data retention and deletion"
+    summary: "Lack of a clear policy on how long personal, sensitive, or confidential data of data subjects is kept and when it is deleted."
+    lifecycle_stages: [data, build-review]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "Secondary dimension: Ethics."
+    mitigating_controls:
+      - control_id: CC-DATA-06
+        rationale: "Retention and disposal rules for AI data, including prompts and logs, address this directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-DATA-03
+        rationale: "Privacy obligations set retention limits for personal data."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-MON-06
+        rationale: "Controlled retirement covers disposal of data and models at end of life."
+        confidence: low
+        mapping_origin: analyst
+  - id: MF-ROB-01
+    dimension: robustness-stability
+    title: "Hallucination/ Fabrication/ Confabulation"
+    summary: "Outputs that are not grounded in any source, or that convincingly contradict it, which can mislead users, harm groups, give grounds for libel, and erode trust in AI."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: true
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "Secondary dimensions: Fairness & Bias, Ethics, and Legal & Regulatory."
+    mitigating_controls:
+      - control_id: CC-ROB-04
+        rationale: "Grounding, filtering, and constrained prompts are aimed at fabricated generative outputs."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-ROB-01
+        rationale: "Pre-deployment evaluation measures how often outputs are ungrounded."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-HUM-02
+        rationale: "Human review catches fabricated content that automated checks miss."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-HUM-05
+        rationale: "User guidance reminds users to verify outputs."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ROB-02
+    dimension: robustness-stability
+    title: "Overconfidence"
+    summary: "Generative AI presenting convincing outputs that hide complexity, uncertainty, or contradiction in its sources, which makes it harder for users to apply their own judgement."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: true
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "Secondary dimensions: Fairness & Bias, and Transparency."
+    mitigating_controls:
+      - control_id: CC-HUM-05
+        rationale: "Guidance on limitations prompts users to question confident-sounding outputs."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-ROB-04
+        rationale: "Guardrails can require grounding or expressions of uncertainty in outputs."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-HUM-02
+        rationale: "Trained overseers with time to challenge outputs counter undue deference."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-TRAN-02
+        rationale: "Communicating the limits of what the system knows supports informed judgement."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ROB-03
+    dimension: robustness-stability
+    title: "Training data or inputs not fit for purpose"
+    summary: "Training data that does not reflect the geography or culture where the model is used, or the system's goal, leading to wrong outputs or conclusions."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "Secondary dimension: Fairness & Bias. The source says the risk applies to AI and non-AI models alike."
+    mitigating_controls:
+      - control_id: CC-DATA-01
+        rationale: "Fitness-for-purpose checks test relevance of data to the intended use."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-DATA-04
+        rationale: "Representativeness checks compare the data with the population the AI will affect."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-ROB-01
+        rationale: "Evaluation with suitable test data in the context of use reveals the mismatch."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ROB-04
+    dimension: robustness-stability
+    title: "Lack of continuous monitoring"
+    summary: "No ongoing, systematic watch over how generative AI systems perform, how they are used, and whether the parties involved keep to intended purposes, ethics, and regulation."
+    lifecycle_stages: [build-review, deployment, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. The source says the risk applies to AI and non-AI models alike."
+    mitigating_controls:
+      - control_id: CC-MON-01
+        rationale: "Ongoing monitoring against metrics and thresholds is the direct answer."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-MON-04
+        rationale: "Periodic review confirms the use case stays within its intended purpose."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-TPA-03
+        rationale: "Third-party monitoring extends the watch to providers."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-MON-02
+        rationale: "Logging supplies the records that monitoring of usage depends on."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ROB-05
+    dimension: robustness-stability
+    title: "Insufficient data quality"
+    summary: "Low-quality or noisy training data causing poor performance and extra cost, or heavy reliance on synthetic data leaving a model unprepared for real-world complexity."
+    lifecycle_stages: [context-design, data]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. Definition revised in Phase 2. The source says the risk applies to AI and non-AI models alike."
+    mitigating_controls:
+      - control_id: CC-DATA-01
+        rationale: "Data quality and fitness checks address this directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-DATA-02
+        rationale: "Lineage records show where synthetic or transformed data was used."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ROB-06
+    dimension: robustness-stability
+    title: "Model staleness"
+    summary: "Training data becoming outdated as its statistical properties shift over time, leaving the model with ingrained bias and lower accuracy."
+    lifecycle_stages: [monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-MON-01
+        rationale: "Drift monitoring detects when live data departs from training data."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-MON-04
+        rationale: "Periodic review and revalidation confirm the model is still fit for purpose."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-MON-03
+        rationale: "Change management governs the retraining or update that follows."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ROB-07
+    dimension: robustness-stability
+    title: "Insufficient model accuracy/ soundness"
+    summary: "Model outputs that are inaccurate or below the performance thresholds needed for the model to be fit for purpose."
+    lifecycle_stages: [build-review, deployment, monitoring-change]
+    abs_top_risk: true
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. The source says the risk applies to AI and non-AI models alike."
+    mitigating_controls:
+      - control_id: CC-ROB-01
+        rationale: "Evaluation against acceptance thresholds tests fitness for purpose before deployment."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-ROB-03
+        rationale: "Independent validation challenges the design and the test evidence."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-MON-01
+        rationale: "Performance monitoring detects accuracy falling below thresholds in use."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ROB-08
+    dimension: robustness-stability
+    title: "Model degradation from unexpected use"
+    summary: "The broad capabilities of generative AI models inviting unexpected usage patterns that produce unstable outcomes or unforeseen failure modes."
+    lifecycle_stages: [build-review, deployment, monitoring-change]
+    abs_top_risk: true
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-MON-01
+        rationale: "Monitoring of usage and performance detects unexpected patterns and instability."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-ROB-02
+        rationale: "Robustness testing under unusual inputs explores failure modes in advance."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-GOV-06
+        rationale: "Defined permitted uses narrow the range of usage the system faces."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-SEC-05
+        rationale: "Bounding and validating inputs limits out-of-scope interactions."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ROB-09
+    dimension: robustness-stability
+    title: "Inadequate operational resilience"
+    summary: "Operational resilience and service continuity plans becoming more complex because of the wide range of generative AI services and capabilities."
+    lifecycle_stages: [deployment, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. The source says the risk applies to AI and non-AI software alike."
+    mitigating_controls:
+      - control_id: CC-MON-05
+        rationale: "Contingency, fallback, and continuity arrangements for AI failure address this directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-TPA-04
+        rationale: "Exit and substitution planning covers dependence on AI providers."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-GOV-09
+        rationale: "Fit-for-purpose infrastructure underpins availability."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-ROB-10
+    dimension: robustness-stability
+    title: "Unmet architectural requirements"
+    summary: "Architecture that falls short because of technology, cost, or people constraints, creating technical debt and limiting the scalability, robustness, and long-term viability of a generative AI system."
+    lifecycle_stages: [build-review, deployment, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. Definition revised in Phase 2. The source says the risk applies to AI and non-AI software alike."
+    mitigating_controls:
+      - control_id: CC-GOV-09
+        rationale: "Providing and maintaining the platforms, compute, and people AI needs addresses this directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-SEC-01
+        rationale: "Bringing AI into existing technology risk management subjects its architecture to review."
+        confidence: low
+        mapping_origin: analyst
+  - id: MF-ROB-11
+    dimension: robustness-stability
+    title: "Lack of reproducibility"
+    summary: "Models with the same parameters and inputs giving different outputs, which makes a specific output hard to reproduce and its accuracy hard to judge."
+    lifecycle_stages: [monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. Added in Phase 2."
+    mitigating_controls:
+      - control_id: CC-ROB-05
+        rationale: "Versioning of models, prompts, data, and configurations supports reproduction of results."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-MON-02
+        rationale: "Logged inputs and outputs allow an outcome to be reconstructed even when it cannot be regenerated."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-SEC-01
+    dimension: cyber-data-security
+    title: "Unintentional inappropriate or illegal use"
+    summary: "Customers or employees unintentionally using generative AI for inappropriate or illegal activity, with liability staying with the institution."
+    lifecycle_stages: [monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-GOV-06
+        rationale: "Stated permitted and prohibited uses, with compliance checks, set and enforce the boundary."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-HUM-05
+        rationale: "User guidance tells people what proper use is."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-ROB-04
+        rationale: "Output guardrails block off-topic or harmful requests."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-MON-01
+        rationale: "Usage monitoring detects misuse after deployment."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-SEC-02
+    dimension: cyber-data-security
+    title: "Data poisoning"
+    summary: "A malicious actor deliberately manipulating a model by introducing bad data at training or during use, causing vulnerabilities or inaccurate and harmful outputs."
+    lifecycle_stages: [data, build-review, deployment, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-SEC-02
+        rationale: "Technical defences against data and model poisoning address this directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-SEC-04
+        rationale: "Vetting external datasets and models for integrity blocks poisoned inputs from the supply chain."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-DATA-02
+        rationale: "Provenance records help detect and trace tampered data."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-SEC-01
+        rationale: "Threat assessment across the lifecycle identifies poisoning routes."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-SEC-03
+    dimension: cyber-data-security
+    title: "Adversarial model manipulation"
+    summary: "A malicious party with access to the foundation model deliberately altering a generative AI system's behaviour, leading to unpredictable, inaccurate, or harmful outputs."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-SEC-02
+        rationale: "Defences against AI-specific attacks cover deliberate manipulation of model behaviour."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-SEC-03
+        rationale: "Access control over models, weights, and system prompts limits who can alter them."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-ROB-06
+        rationale: "Red teaming tests how the system behaves under manipulation."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-SEC-04
+    dimension: cyber-data-security
+    title: "Prompt injection"
+    summary: "Crafted prompts that lead a generative AI system to bypass its guardrails or filters and produce content the institution meant to disallow."
+    lifecycle_stages: [build-review, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. The source places injection aimed at revealing confidential information under model inference attacks."
+    mitigating_controls:
+      - control_id: CC-SEC-02
+        rationale: "Technical controls against prompt injection address this directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-SEC-05
+        rationale: "Validating and sanitising inputs and outputs limits what an injected prompt can achieve."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-ROB-06
+        rationale: "Adversarial testing finds guardrail bypasses before attackers do."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-SEC-05
+    dimension: cyber-data-security
+    title: "Re-identification"
+    summary: "De-identified records or data being re-identified, mostly with malicious intent, from data released in the normal course of operation."
+    lifecycle_stages: [monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed. The source says the risk applies to AI and non-AI models alike, and distinguishes it from model inference attacks."
+    mitigating_controls:
+      - control_id: CC-DATA-03
+        rationale: "Privacy-preserving measures and minimisation reduce what can be re-identified."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-DATA-06
+        rationale: "Access control and leakage controls restrict exposure of de-identified data."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-SEC-05
+        rationale: "Output handling can screen responses for identifying detail."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-SEC-06
+    dimension: cyber-data-security
+    title: "Data leakage"
+    summary: "Model outputs, or the development, training, or fine-tuning process, revealing sensitive, confidential, or personal data to someone not authorised to see it, by accident or through prompt injection."
+    lifecycle_stages: [data, build-review, deployment, monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-DATA-06
+        rationale: "Classification, access control, and leakage controls over AI data address this directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-SEC-03
+        rationale: "Protecting models and pipelines stops them exposing confidential information."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-SEC-05
+        rationale: "Output filtering catches sensitive content before it is released."
+        confidence: medium
+        mapping_origin: analyst
+  - id: MF-SEC-07
+    dimension: cyber-data-security
+    title: "Model inference attacks"
+    summary: "Crafted inputs and analysis of the outputs used to reveal membership, attributes, or features of individuals in the training data, made more severe by natural language interfaces and larger attack surfaces."
+    lifecycle_stages: [monitoring-change]
+    abs_top_risk: false
+    verification: primary
+    source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
+    notes: "No secondary dimension listed."
+    mitigating_controls:
+      - control_id: CC-SEC-02
+        rationale: "Defences against extraction and inversion attacks address this directly."
+        confidence: high
+        mapping_origin: analyst
+      - control_id: CC-SEC-05
+        rationale: "Bounding and screening inputs and outputs limits systematic probing."
+        confidence: medium
+        mapping_origin: analyst
+      - control_id: CC-ROB-06
+        rationale: "Red teaming tests resistance to inference attacks."
+        confidence: medium
+        mapping_origin: analyst
