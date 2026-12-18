@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import RisksExplorer from "@/components/RisksExplorer";
+import { PageHeader } from "@/components/ui";
+import { getCrosswalk } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Risk taxonomy",
+  description: "AI risks by dimension, with lifecycle stages, the ABS top risk tag, and the canonical controls that mitigate each risk.",
+};
+
+export default function RisksPage() {
+  const cw = getCrosswalk();
+  return (
+    <div>
+      <PageHeader
+        title="Risk taxonomy"
+        intro="AI risks grouped by dimension, each with the lifecycle stages at which it arises and the canonical controls that mitigate it."
+      />
+      <RisksExplorer
+        taxonomies={cw.risk_taxonomies}
+        stages={cw.lifecycle_stages}
+        controls={cw.controls.map(({ id, title }) => ({ id, title }))}
+        frameworks={cw.frameworks.map(({ id, short_name }) => ({ id, short_name }))}
+      />
+    </div>
+  );
+}

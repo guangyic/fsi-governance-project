@@ -189,6 +189,55 @@ export interface Mapping {
   confidence: Confidence;
   review_status: ReviewStatus;
   source_url: string;
+  /** Resolved; defaults to "analyst" (schema 1.1.0). */
+  mapping_origin: MappingOrigin;
+}
+
+/** A direct link from one framework's requirement to another framework (schema 1.1.0). */
+export interface RequirementLink {
+  framework_id: string;
+  requirement_id: string;
+  target_framework_id: string;
+  target_ref: string;
+  target_requirement_ids: string[];
+  relationship?: Relationship;
+  rationale?: string;
+  confidence?: Confidence;
+  mapping_origin: MappingOrigin;
+  note?: string;
+  source_locator?: string;
+  review_status: ReviewStatus;
+  source_url: string;
+}
+
+export interface RiskControl {
+  control_id: string;
+  rationale: string;
+  confidence: Confidence;
+  mapping_origin: MappingOrigin;
+  review_status: ReviewStatus;
+}
+
+export interface Risk extends Omit<RiskSource, "mitigating_controls" | "source_url"> {
+  source_url: string;
+  mitigating_controls: RiskControl[];
+}
+
+export type RiskDiscrepancy = NonNullable<RiskTaxonomyFile["taxonomy"]["discrepancies"]>[number];
+
+export interface RiskTaxonomy {
+  id: string;
+  name: string;
+  framework_id: string;
+  version: string;
+  source_url: string;
+  source_locator?: string;
+  retrieved_on: string;
+  description?: string;
+  notes: string[];
+  discrepancies: RiskDiscrepancy[];
+  dimensions: RiskTaxonomyFile["dimensions"];
+  risks: Risk[];
 }
 
 export interface Crosswalk {
@@ -200,4 +249,8 @@ export interface Crosswalk {
   requirements: Requirement[];
   mappings: Mapping[];
   unmapped: { framework_id: string; requirement_id: string; reason: string }[];
+  /** Schema 1.1.0 additions. */
+  lifecycle_stages: LifecycleStage[];
+  requirement_links: RequirementLink[];
+  risk_taxonomies: RiskTaxonomy[];
 }
