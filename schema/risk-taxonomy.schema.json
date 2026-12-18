@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guangyic/fsi-governance-project/schema/risk-taxonomy.schema.json",
+  "title": "Risk taxonomy file",
+  "description": "A published AI risk taxonomy, with each risk mapped to the canonical controls that mitigate it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "taxonomy",
+    "dimensions",
+    "risks"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "framework_id",
+        "version",
+        "source_url",
+        "retrieved_on"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Must equal the file name without extension."
+        },
+        "name": {
+          "type": "string"
+        },
+        "framework_id": {
+          "type": "string",
+          "description": "The framework this taxonomy belongs to."
+        },
+        "version": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "source_locator": {
+          "type": "string"
+        },
+        "retrieved_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "discrepancies": {
+          "type": "array",
+          "description": "Places where the source documents disagree with each other, recorded as found.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "topic",
+              "detail"
+            ],
+            "properties": {
+              "topic": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "title",
+                    "statement"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "statement": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "dimension",
+          "title",
+          "summary",
+          "lifecycle_stages",
+          "abs_top_risk",
+          "verification",
+          "mitigating_controls"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)+$",
+            "description": "Our identifier for the risk. Stable."
+          },
+          "dimension": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 140,
+            "description": "Short title of the risk."
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 600,
+            "description": "Our own paraphrase."
+          },
+          "lifecycle_stages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Lifecycle stage ids the source tags the risk with."
+          },
+          "abs_top_risk": {
+            "type": "boolean",
+            "description": "True if the source marks the risk as a top risk identified by the Association of Banks in Singapore."
+          },
+          "abs_top_risk_note": {
+            "type": "string",
+            "description": "Set where source documents disagree on the tag for this risk."
+          },
+          "verification": {
+            "enum": [
+              "primary",
+              "secondary",
+              "unverified"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "mitigating_controls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "control_id",
+                "rationale",
+                "confidence"
+              ],
+              "properties": {
+                "control_id": {
+                  "type": "string",
+                  "pattern": "^CC-[A-Z]{3,4}-\\d{2}$"
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 20,
+                  "maxLength": 400
+                },
+                "confidence": {
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                  ]
+                },
+                "mapping_origin": {
+                  "enum": [
+                    "official",
+                    "analyst"
+                  ]
+                },
+                "review_status": {
+                  "enum": [
+                    "unreviewed",
+                    "agreed",
+                    "disputed"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,581 @@
+# Mappings from the MAS Guidelines on AI Risk Management (final, 7 October 2026) to canonical controls.
+# Relationship reads as "the requirement is ... the canonical control".
+schema_version: "1.0.0"
+framework_id: mas-airg
+mappings:
+  # ---------------------------------------------------------------- Sections 1 and 2
+  - requirement_id: mas-airg:1.3-1.4
+    control_id: CC-INV-02
+    relationship: related
+    rationale: The paragraphs give the regulator's own definition of AI, which informs an institution's definition but does not itself ask for an identification process (that is in para 4.2).
+    confidence: high
+  - requirement_id: mas-airg:1.5-2.2
+    control_id: CC-RISK-04
+    relationship: partial
+    rationale: Both scale controls to risk materiality, but the requirement also scales by institution size and allows group frameworks, while the control adds formal acceptance of residual risk.
+    confidence: medium
+  - requirement_id: mas-airg:1.7
+    control_id: CC-INC-03
+    relationship: partial
+    rationale: Both expect the governance framework to be improved over time, but the requirement is triggered by AI developments while the control is driven by lessons from incidents, reviews, and audits.
+    confidence: medium
+  - requirement_id: mas-airg:2.3-2.4
+    control_id: CC-RISK-03
+    relationship: related
+    rationale: The test is an institution-level threshold that decides whether the full Guidelines apply, not a tier assigned to each use case, although it uses similar impact criteria.
+    confidence: medium
+  - requirement_id: mas-airg:2.5(a)
+    control_id: CC-GOV-01
+    relationship: narrower
+    rationale: The requirement asks only for clear accountability for AI oversight, for example one designated senior manager, without the board role and regular reporting in the control.
+    confidence: high
+  - requirement_id: mas-airg:2.5(b)-(c)-(e)
+    control_id: CC-GOV-06
+    relationship: equivalent
+    rationale: Stated permitted and prohibited uses, an approved tool list with an approval process, and regular compliance checks together match the control's boundaries and checking.
+    confidence: high
+  - requirement_id: mas-airg:2.5(b)-(c)-(e)
+    control_id: CC-HUM-01
+    relationship: narrower
+    rationale: The requirement sets policy-level circumstances for mandatory human review of outputs, which is one part of choosing an oversight mode for each use case.
+    confidence: medium
+  - requirement_id: mas-airg:2.5(d)
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: Educating staff on AI policies is one element of the control, which also covers role-based competence and a culture of raising concerns.
+    confidence: high
+  - requirement_id: mas-airg:2.5(d)
+    control_id: CC-HUM-05
+    relationship: partial
+    rationale: Policy education overlaps with guiding users on proper use, but it does not expressly cover system limitations or the user's duty to check outputs.
+    confidence: medium
+
+  # ---------------------------------------------------------------- Section 3
+  - requirement_id: mas-airg:3.1-3.2
+    control_id: CC-GOV-01
+    relationship: partial
+    rationale: Both place oversight and risk culture with the board and senior management, but regular reporting sits in para 3.5(f) and the requirement adds a duty to protect regulatory compliance.
+    confidence: high
+  - requirement_id: mas-airg:3.1-3.2
+    control_id: CC-GOV-04
+    relationship: narrower
+    rationale: The requirement covers only the integration of AI risk into existing risk management frameworks, without the appetite, tolerances, and indicators in the control.
+    confidence: high
+  - requirement_id: mas-airg:3.1-3.2
+    control_id: CC-GOV-07
+    relationship: related
+    rationale: The requirement states an institution-level outcome that AI use must not undermine regulatory compliance, but does not call for screening each use case against laws.
+    confidence: medium
+  - requirement_id: mas-airg:3.3
+    control_id: CC-GOV-02
+    relationship: partial
+    rationale: Both require clear accountability and a defined operating model, but the requirement stresses consistency and coordination across functions while the control adds a named owner per use case.
+    confidence: high
+  - requirement_id: mas-airg:3.4
+    control_id: CC-GOV-01
+    relationship: partial
+    rationale: Board approval and review of the governance approach and defined board roles match the control, but reporting to the board is not in these sub-paragraphs and AI strategy is added.
+    confidence: high
+  - requirement_id: mas-airg:3.4
+    control_id: CC-GOV-03
+    relationship: partial
+    rationale: Both require approved key policies that are reviewed regularly, but the requirement does not specify policy content such as an AI definition or responsible AI principles.
+    confidence: medium
+  - requirement_id: mas-airg:3.4
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: The requirement addresses only the board's own understanding of AI, a subset of the competence the control expects across all roles.
+    confidence: high
+  - requirement_id: mas-airg:3.4(b)
+    control_id: CC-GOV-04
+    relationship: narrower
+    rationale: The requirement puts AI risk into the risk appetite framework with qualitative and quantitative measures, but tracking and escalation of breaches sits in para 3.5(e).
+    confidence: high
+  - requirement_id: mas-airg:3.5(a)-(c)
+    control_id: CC-GOV-01
+    relationship: partial
+    rationale: Senior management's duty to implement and review the framework is part of the control's accountability, but the requirement omits the board and adds life cycle control strategy.
+    confidence: medium
+  - requirement_id: mas-airg:3.5(a)-(c)
+    control_id: CC-GOV-03
+    relationship: partial
+    rationale: Both require policies and procedures to be implemented and kept current through regular review, but the requirement does not prescribe their content.
+    confidence: medium
+  - requirement_id: mas-airg:3.5(d)
+    control_id: CC-GOV-02
+    relationship: partial
+    rationale: Both define roles across business and control functions, but the requirement names control functions for identification, inventory, and materiality and does not ask for a named owner per use case.
+    confidence: high
+  - requirement_id: mas-airg:3.5(d)
+    control_id: CC-GOV-08
+    relationship: related
+    rationale: A footnote says internal audit could provide independent assurance on the framework, but this is an illustration of the three lines model and not a stated expectation.
+    confidence: medium
+  - requirement_id: mas-airg:3.5(e)-(f)
+    control_id: CC-INC-01
+    relationship: narrower
+    rationale: The requirement covers the escalation and timely action steps for AI incidents, not the full detect, classify, investigate, and resolve process in the control.
+    confidence: high
+  - requirement_id: mas-airg:3.5(e)-(f)
+    control_id: CC-GOV-04
+    relationship: narrower
+    rationale: Escalating breaches of risk thresholds is the tracking and escalation element of the control, without the appetite statement itself.
+    confidence: high
+  - requirement_id: mas-airg:3.5(e)-(f)
+    control_id: CC-GOV-01
+    relationship: narrower
+    rationale: Timely updates to the board on material AI risk issues are the reporting element of the control.
+    confidence: high
+  - requirement_id: mas-airg:3.5(g)
+    control_id: CC-GOV-05
+    relationship: partial
+    rationale: Both require competence supported by training, but the requirement is framed around AI risk management staff and does not mention a culture of raising concerns.
+    confidence: high
+  - requirement_id: mas-airg:3.5(g)
+    control_id: CC-GOV-09
+    relationship: partial
+    rationale: Both require adequate human and technological resources, but the requirement targets resources for risk management and the control also covers platforms for building and running AI.
+    confidence: high
+  - requirement_id: mas-airg:3.6
+    control_id: CC-GOV-01
+    relationship: narrower
+    rationale: The requirement applies senior management accountability to the specific case of a Singapore entity relying on a group framework.
+    confidence: medium
+
+  # ---------------------------------------------------------------- Section 4
+  - requirement_id: mas-airg:4.2-4.4
+    control_id: CC-INV-02
+    relationship: equivalent
+    rationale: Both require a consistent definition and identification process that reaches AI embedded in third-party services and shadow AI, with a designated control function as final arbiter.
+    confidence: high
+  - requirement_id: mas-airg:4.2-4.4
+    control_id: CC-GOV-06
+    relationship: related
+    rationale: A footnote offers staff guidance on allowed and disallowed AI uses as an example mitigant for unidentified AI, but the paragraphs do not themselves require such a policy.
+    confidence: medium
+  - requirement_id: mas-airg:4.5-4.9
+    control_id: CC-INV-01
+    relationship: equivalent
+    rationale: Both require an accurate, maintained inventory with attributes such as purpose, scope, models, data, dependencies, materiality, review status, and owners, and the listed attributes align closely.
+    confidence: high
+  - requirement_id: mas-airg:4.5-4.9
+    control_id: CC-GOV-02
+    relationship: narrower
+    rationale: The requirement assigns one specific role, a control function that sets inventory policy and oversees its accuracy, within the wider operating model.
+    confidence: high
+  - requirement_id: mas-airg:4.5-4.9
+    control_id: CC-AGT-03
+    relationship: related
+    rationale: A footnote suggests agent identifiers, tool access, and guardrails as possible inventory attributes for AI agents, but does not require unique agent identities or a named accountable human.
+    confidence: medium
+  - requirement_id: mas-airg:4.10-4.13
+    control_id: CC-RISK-03
+    relationship: equivalent
+    rationale: Both require a consistent method that rates each use case on impact, complexity, and reliance, with a control function approving or arbitrating the rating.
+    confidence: high
+  - requirement_id: mas-airg:4.10-4.13
+    control_id: CC-RISK-04
+    relationship: narrower
+    rationale: The requirement states that materiality drives proportionate and more stringent controls, but residual risk and acceptance are dealt with in para 4.11 and 5.2.
+    confidence: high
+  - requirement_id: mas-airg:4.10-4.13
+    control_id: CC-RISK-02
+    relationship: partial
+    rationale: The impact dimension considers consequences for customers and stakeholders, including fairness and consumer protection, but as an input to a rating and not a documented impact assessment covering society.
+    confidence: medium
+  - requirement_id: mas-airg:4.11
+    control_id: CC-RISK-01
+    relationship: partial
+    rationale: Both assess each use case on an inherent and residual basis with regular review, but the requirement produces a materiality rating and not a full documented identification of the use case's risks.
+    confidence: medium
+  - requirement_id: mas-airg:4.11
+    control_id: CC-RISK-04
+    relationship: narrower
+    rationale: The requirement insists that residual risk materiality meets risk appetite before deployment, without the control's alternative of formal risk acceptance.
+    confidence: high
+  - requirement_id: mas-airg:4.11
+    control_id: CC-RISK-05
+    relationship: related
+    rationale: The paragraph sets a condition that must be true before deployment but does not describe an approval authority or gate.
+    confidence: medium
+
+  # ---------------------------------------------------------------- Section 5: general, data
+  - requirement_id: mas-airg:5.1-5.2
+    control_id: CC-RISK-04
+    relationship: partial
+    rationale: Both scale controls to materiality and keep residual risk within appetite, but the requirement adds mitigants for practical constraints and the control adds formal risk acceptance.
+    confidence: high
+  - requirement_id: mas-airg:5.3
+    control_id: CC-MON-05
+    relationship: narrower
+    rationale: The requirement expects tested contingency and fallback plans only for use cases assessed as high risk, whereas the control expects arrangements more widely with testing for material use cases.
+    confidence: high
+  - requirement_id: mas-airg:5.3
+    control_id: CC-HUM-04
+    relationship: partial
+    rationale: Where a kill switch exists its activation protocol must be defined and tested, but the requirement does not oblige every system to have an intervention or stop mechanism.
+    confidence: medium
+  - requirement_id: mas-airg:5.4(a)-(c)
+    control_id: CC-DATA-01
+    relationship: equivalent
+    rationale: Both require governed data that is checked for quality, relevance, and fitness for the intended purpose across the AI life cycle.
+    confidence: high
+  - requirement_id: mas-airg:5.4(a)-(c)
+    control_id: CC-DATA-05
+    relationship: narrower
+    rationale: The requirement applies general data governance standards on intellectual property rights to AI data, but does not address rights in models or generated content.
+    confidence: medium
+  - requirement_id: mas-airg:5.4(b)
+    control_id: CC-DATA-04
+    relationship: partial
+    rationale: Both test whether datasets are representative, but the requirement measures this against operating and stressed conditions while the control focuses on the affected population and embedded bias.
+    confidence: high
+  - requirement_id: mas-airg:5.4(d)-(e)
+    control_id: CC-DATA-06
+    relationship: equivalent
+    rationale: Classification, secure life cycle handling with timely destruction, encryption, and securing of AI inputs and outputs match the control's classification, access, retention, disposal, and leakage scope.
+    confidence: medium
+  - requirement_id: mas-airg:5.4(f)
+    control_id: CC-DATA-03
+    relationship: narrower
+    rationale: The requirement calls for privacy measures that follow applicable rules, with consent as the example, but does not mention data minimisation or privacy-preserving techniques.
+    confidence: high
+  - requirement_id: mas-airg:5.4(g)
+    control_id: CC-DATA-02
+    relationship: equivalent
+    rationale: Both require documented sourcing, processing, and lineage so that data used for AI can be traced and audited.
+    confidence: high
+
+  # ---------------------------------------------------------------- Section 5: transparency, fairness, oversight
+  - requirement_id: mas-airg:5.5-5.6
+    control_id: CC-TRAN-02
+    relationship: partial
+    rationale: Both require explainability proportionate to the use case, including key drivers of outputs, but the requirement does not ask the institution to understand the limits of its explanation methods.
+    confidence: high
+  - requirement_id: mas-airg:5.5-5.6
+    control_id: CC-TRAN-01
+    relationship: partial
+    rationale: Informing customers of AI use is a matter to attend to for use cases needing higher transparency, not a general disclosure duty, and timing and form are not specified.
+    confidence: medium
+  - requirement_id: mas-airg:5.5-5.6
+    control_id: CC-TRAN-03
+    relationship: partial
+    rationale: The definition of transparency includes explanations where relevant and requested, and consequences of decisions, but does not set out what an explanation must contain.
+    confidence: medium
+  - requirement_id: mas-airg:5.5-5.6
+    control_id: CC-HUM-03
+    relationship: narrower
+    rationale: The requirement points to channels for redress and enquiry for higher-need use cases, without the control's detail on corrected information, review requests, and acting on them.
+    confidence: medium
+  - requirement_id: mas-airg:5.5-5.6
+    control_id: CC-FAIR-02
+    relationship: partial
+    rationale: Greater attention to input features and the justification for using them overlaps with justifying personal attributes, but covers all features and does not ask for approval.
+    confidence: medium
+  - requirement_id: mas-airg:5.7-5.8
+    control_id: CC-FAIR-01
+    relationship: partial
+    rationale: Both require the institution to define fair outcomes and consider groups that could be systematically disadvantaged, but the requirement does not mention fairness objectives or trade-offs.
+    confidence: high
+  - requirement_id: mas-airg:5.7-5.8
+    control_id: CC-FAIR-03
+    relationship: narrower
+    rationale: Fairness assessments using suitable metrics are expected where relevant, but the text does not require defined thresholds or fix the timing before deployment.
+    confidence: high
+  - requirement_id: mas-airg:5.7-5.8
+    control_id: CC-FAIR-04
+    relationship: equivalent
+    rationale: Controls to identify and mitigate harmful bias across the whole life cycle, with mitigation documented, match the control's mitigation and ongoing review.
+    confidence: medium
+  - requirement_id: mas-airg:5.7-5.8
+    control_id: CC-FAIR-02
+    relationship: related
+    rationale: Protected attributes and their proxies are defined for the purpose of measuring disadvantage, not to justify or approve their use as model inputs.
+    confidence: medium
+  - requirement_id: mas-airg:5.9
+    control_id: CC-HUM-01
+    relationship: equivalent
+    rationale: Both require human oversight chosen in proportion to risk and designed into the system from the outset, with defined points for escalation to human review.
+    confidence: high
+  - requirement_id: mas-airg:5.9
+    control_id: CC-HUM-02
+    relationship: equivalent
+    rationale: Competent overseers with authority and ability to intervene, attention to automation bias and decision fatigue, and review of oversight effectiveness match the control.
+    confidence: high
+  - requirement_id: mas-airg:5.9
+    control_id: CC-HUM-04
+    relationship: partial
+    rationale: Overseers must have the authority and ability to intervene, but the paragraph does not require a tested pause or stop mechanism.
+    confidence: medium
+  - requirement_id: mas-airg:5.9
+    control_id: CC-MON-02
+    relationship: partial
+    rationale: Logs and records from development through incident management must be kept, but the text does not specify logging of inputs, outputs, and decisions or retention.
+    confidence: medium
+
+  # ---------------------------------------------------------------- Section 5: third-party AI
+  - requirement_id: mas-airg:5.10
+    control_id: CC-TPA-01
+    relationship: partial
+    rationale: Both require materiality-scaled assessment of third-party AI before use, but the requirement stresses testing in the institution's own context and the control stresses provider risk and transparency review.
+    confidence: high
+  - requirement_id: mas-airg:5.10
+    control_id: CC-TPA-02
+    relationship: narrower
+    rationale: The requirement addresses one contract matter, visibility over the introduction of AI and later changes, out of the wider allocation of responsibilities in the control.
+    confidence: high
+  - requirement_id: mas-airg:5.11
+    control_id: CC-TPA-02
+    relationship: narrower
+    rationale: The requirement states the retained-accountability principle found at the end of the control, without the contractual allocation of responsibilities.
+    confidence: high
+  - requirement_id: mas-airg:5.11
+    control_id: CC-RISK-04
+    relationship: narrower
+    rationale: The requirement applies the residual-risk-within-appetite test to the specific case of third-party AI, with limiting, suspending, or replacing as the treatments.
+    confidence: high
+  - requirement_id: mas-airg:5.11(a)
+    control_id: CC-TPA-01
+    relationship: narrower
+    rationale: The requirement covers the transparency and assurance-evidence part of due diligence, including independent certifications, and not the full pre-onboarding assessment.
+    confidence: high
+  - requirement_id: mas-airg:5.11(a)
+    control_id: CC-TPA-05
+    relationship: related
+    rationale: The requirement depends on provider disclosures but places the duty on the institution as deployer, whereas the control is an obligation on providers.
+    confidence: high
+  - requirement_id: mas-airg:5.11(b)
+    control_id: CC-SEC-04
+    relationship: narrower
+    rationale: The requirement covers vetting of external models, datasets, and dependencies for provenance, integrity, and vulnerabilities, but not tracking them after onboarding.
+    confidence: high
+  - requirement_id: mas-airg:5.11(c)-(e)
+    control_id: CC-TPA-04
+    relationship: equivalent
+    rationale: Both address concentration on key AI providers and contingency for failure or vendor withdrawal for material use cases, though the requirement frames them as considerations.
+    confidence: medium
+  - requirement_id: mas-airg:5.11(c)-(e)
+    control_id: CC-MON-05
+    relationship: narrower
+    rationale: The requirement expects contingency plans for the third-party subset of AI and does not mention testing them.
+    confidence: medium
+  - requirement_id: mas-airg:5.11(d)
+    control_id: CC-TPA-03
+    relationship: narrower
+    rationale: The requirement covers change notification and impact assessment only, while the control also covers ongoing review of provider performance and terms.
+    confidence: high
+  - requirement_id: mas-airg:5.11(d)
+    control_id: CC-MON-03
+    relationship: narrower
+    rationale: The requirement asks for third-party changes to be assessed and managed, a specific case of the control's change assessment and approval.
+    confidence: medium
+  - requirement_id: mas-airg:5.11(f)
+    control_id: CC-TPA-02
+    relationship: partial
+    rationale: Both expect agreements to allocate provider responsibilities including data protection and audit rights, but the requirement adds AI notification clauses and omits incident duties and liability.
+    confidence: high
+  - requirement_id: mas-airg:5.11(g)-(h)
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: The requirement covers awareness and capability of staff who procure and use third-party AI, a subset of the roles in the control.
+    confidence: medium
+  - requirement_id: mas-airg:5.11(g)-(h)
+    control_id: CC-TPA-01
+    relationship: narrower
+    rationale: The requirement deepens due diligence for complex or unfamiliar third-party AI, which is one way the control's depth is scaled.
+    confidence: medium
+
+  # ---------------------------------------------------------------- Section 5: selection, testing, security, documentation, review
+  - requirement_id: mas-airg:5.12-5.13
+    control_id: CC-TRAN-04
+    relationship: narrower
+    rationale: Documenting the selection rationale in proportion to materiality supplies the design element of system documentation, without the rest of the control's content or user information.
+    confidence: medium
+  - requirement_id: mas-airg:5.12-5.13
+    control_id: CC-RISK-01
+    relationship: related
+    rationale: Weighing the benefits of complex or novel models against risks such as hallucination informs the use-case risk assessment, but the paragraphs are about design choice and not risk assessment.
+    confidence: medium
+  - requirement_id: mas-airg:5.14
+    control_id: CC-ROB-01
+    relationship: equivalent
+    rationale: Both require evaluation before deployment against documented measures and acceptance thresholds that reflect the intended use, using representative test data.
+    confidence: high
+  - requirement_id: mas-airg:5.14
+    control_id: CC-ROB-02
+    relationship: partial
+    rationale: Sensitivity, stability, stress, and edge-case testing cover behaviour under unusual and changing conditions, but the requirement does not ask for evidence of failing safely.
+    confidence: high
+  - requirement_id: mas-airg:5.15
+    control_id: CC-ROB-04
+    relationship: broader
+    rationale: The requirement expects guardrails for identified limitations of any AI and testing of guardrail effectiveness for generative AI, which covers the control and extends beyond generative outputs.
+    confidence: medium
+  - requirement_id: mas-airg:5.15
+    control_id: CC-AGT-08
+    relationship: partial
+    rationale: Testing of AI agents must cover key failure modes and guardrail effectiveness, but ongoing agent monitoring is in para 5.23(a) and realistic environments are not specified.
+    confidence: medium
+  - requirement_id: mas-airg:5.16
+    control_id: CC-SEC-01
+    relationship: partial
+    rationale: The requirement ties AI into existing technology risk management, as the control does, but lists controls and does not ask for an AI-specific threat assessment.
+    confidence: high
+  - requirement_id: mas-airg:5.16
+    control_id: CC-SEC-03
+    relationship: equivalent
+    rationale: Role-based, privileged, and multi-factor access control over AI components in hardened environments, with data loss prevention, matches the control's protection of AI assets.
+    confidence: medium
+  - requirement_id: mas-airg:5.16
+    control_id: CC-SEC-05
+    relationship: narrower
+    rationale: Input validation is listed as a technical control, but output handling and limits on resource consumption are not mentioned in this paragraph.
+    confidence: high
+  - requirement_id: mas-airg:5.16
+    control_id: CC-SEC-04
+    relationship: partial
+    rationale: Third-party components such as plugins and APIs must be governed and monitored for security issues, but vetting for integrity before use is in para 5.11(b).
+    confidence: medium
+  - requirement_id: mas-airg:5.17
+    control_id: CC-ROB-05
+    relationship: partial
+    rationale: Both aim at reproducibility, but the requirement relies on documentation, including code versions, while the control requires versioning of artefacts and the ability to roll back.
+    confidence: high
+  - requirement_id: mas-airg:5.17
+    control_id: CC-TRAN-04
+    relationship: partial
+    rationale: Materiality-scaled documentation of data, design choices, performance, and limitations matches the control, but the requirement is aimed at reviewers and auditors and not at users.
+    confidence: high
+  - requirement_id: mas-airg:5.18-5.21
+    control_id: CC-ROB-03
+    relationship: equivalent
+    rationale: Both require pre-deployment challenge of design, data, testing, and controls by parties independent of development, with depth and independence scaled to materiality.
+    confidence: high
+  - requirement_id: mas-airg:5.18-5.21
+    control_id: CC-RISK-05
+    relationship: partial
+    rationale: Review findings and conditions go to an approval body that ensures action, which implies a gate, but the text does not expressly require sign-off before go-live or scale the authority by tier.
+    confidence: medium
+  - requirement_id: mas-airg:5.22
+    control_id: CC-SEC-01
+    relationship: partial
+    rationale: A pre-deployment security review of AI architecture and controls overlaps with the security assessment, but it is a go-live review and not a life cycle threat assessment.
+    confidence: high
+  - requirement_id: mas-airg:5.22
+    control_id: CC-SEC-02
+    relationship: equivalent
+    rationale: Testing against manipulation, evasion, and poisoning, and implementing safeguards such as input validation and anomaly detection, match the control's technical defences against AI-specific attacks.
+    confidence: medium
+  - requirement_id: mas-airg:5.22
+    control_id: CC-ROB-06
+    relationship: narrower
+    rationale: Red teaming and adversarial testing are required for security weaknesses before deployment, while the control also covers safety weaknesses and testing after deployment.
+    confidence: high
+  - requirement_id: mas-airg:5.22
+    control_id: CC-SEC-05
+    relationship: narrower
+    rationale: Input validation and throttling are named safeguards, covering input checks and consumption limits but not validation of outputs passed downstream.
+    confidence: medium
+
+  # ---------------------------------------------------------------- Section 5: monitoring, change, retirement
+  - requirement_id: mas-airg:5.23(a)
+    control_id: CC-MON-01
+    relationship: narrower
+    rationale: Metrics, thresholds, and drift checks for all deployed AI match the core of the control, while user feedback and acting on alerts sit in para 5.23(b).
+    confidence: high
+  - requirement_id: mas-airg:5.23(a)
+    control_id: CC-FAIR-04
+    relationship: narrower
+    rationale: Fairness is named as a possible monitoring metric, which supports ongoing fairness review but does not cover bias mitigation.
+    confidence: medium
+  - requirement_id: mas-airg:5.23(a)
+    control_id: CC-AGT-08
+    relationship: partial
+    rationale: Monitoring of reasoning, actions taken, and tools used across AI workflows is expected where relevant, but agent testing and phased rollout are outside this paragraph.
+    confidence: medium
+  - requirement_id: mas-airg:5.23(b)
+    control_id: CC-INC-01
+    relationship: equivalent
+    rationale: Both require a defined process to report, track, escalate, and resolve AI incidents and issues, though the requirement does not mention classification criteria.
+    confidence: medium
+  - requirement_id: mas-airg:5.23(b)
+    control_id: CC-HUM-04
+    relationship: partial
+    rationale: Kill switches or override mechanisms are something to consider for high risk materiality AI, not a firm requirement, and testing is addressed in para 5.3.
+    confidence: medium
+  - requirement_id: mas-airg:5.23(b)
+    control_id: CC-MON-01
+    relationship: narrower
+    rationale: User feedback and issue reporting mechanisms, and resolution of monitoring breaches, supply the feedback and response elements of the control.
+    confidence: high
+  - requirement_id: mas-airg:5.23(c)-(e)
+    control_id: CC-GOV-02
+    relationship: narrower
+    rationale: The requirement assigns roles and a designated accountable person for monitoring and incidents, one part of the wider operating model.
+    confidence: medium
+  - requirement_id: mas-airg:5.23(c)-(e)
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: Training for people who monitor AI is a role-specific slice of the competence the control expects across all AI roles.
+    confidence: medium
+  - requirement_id: mas-airg:5.23(c)-(e)
+    control_id: CC-HUM-05
+    relationship: partial
+    rationale: Users are trained to recognise and report unintended behaviour, which overlaps with user guidance but does not cover proper use or checking outputs.
+    confidence: medium
+  - requirement_id: mas-airg:5.23(d)
+    control_id: CC-MON-02
+    relationship: partial
+    rationale: Monitoring records and access logs are required, but logging of prompts and responses is only suggested for generative AI and agents and not expected for all AI.
+    confidence: high
+  - requirement_id: mas-airg:5.23(d)
+    control_id: CC-SEC-03
+    relationship: narrower
+    rationale: Strictly controlled and logged access to models, training data, pipelines, and configuration files is the access control element of the control.
+    confidence: high
+  - requirement_id: mas-airg:5.23(d)
+    control_id: CC-AGT-05
+    relationship: related
+    rationale: Logging of reasoning processes for AI agents is offered as an enhancement that could be considered, so it does not itself call for full action traceability.
+    confidence: medium
+  - requirement_id: mas-airg:5.24
+    control_id: CC-MON-04
+    relationship: equivalent
+    rationale: Both require review or re-validation at a frequency and rigour set by materiality to confirm the AI remains appropriate, with independent re-validation for the highest tier.
+    confidence: high
+  - requirement_id: mas-airg:5.25
+    control_id: CC-MON-03
+    relationship: broader
+    rationale: The requirement covers significance-based assessment, review, and re-approval of changes as in the control, and adds prevention of unauthorised change and enhanced controls for automatic updates.
+    confidence: high
+  - requirement_id: mas-airg:5.25
+    control_id: CC-ROB-05
+    relationship: partial
+    rationale: Version control over code, data, parameters, and artefacts with rollback is given as a supporting means and not a firm expectation, and reproducing results is not its purpose here.
+    confidence: medium
+  - requirement_id: mas-airg:5.26
+    control_id: CC-MON-06
+    relationship: equivalent
+    rationale: Both require controlled retirement that deals with dependencies, data retention and removal, and notification, with inventory updates covered separately in para 4.5.
+    confidence: high
+
+  # ---------------------------------------------------------------- Section 6
+  - requirement_id: mas-airg:6.1-6.2
+    control_id: CC-GOV-05
+    relationship: equivalent
+    rationale: Both require role-appropriate competence for people who develop, deploy, and use AI, supported by training, culture, and regular review of capability.
+    confidence: high
+  - requirement_id: mas-airg:6.1-6.2
+    control_id: CC-GOV-09
+    relationship: partial
+    rationale: Human, technological, and financial resources must be allocated in proportion to risk, but platforms and tooling are addressed in para 6.3.
+    confidence: medium
+  - requirement_id: mas-airg:6.3
+    control_id: CC-GOV-09
+    relationship: narrower
+    rationale: The requirement covers the infrastructure element, compute, network, and pipelines that are adequate and resilient, and not people or control tooling.
+    confidence: high
+
+unmapped:
+  - requirement_id: mas-airg:1.9-1.11
+    reason: Descriptive account of AI, generative AI, and AI agent risks. It informs risk assessment but sets no expectation of its own.

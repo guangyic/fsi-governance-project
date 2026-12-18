@@ -13,6 +13,11 @@
  *  6. Every requirement is either mapped or listed under `unmapped` with a reason.
  *  7. ids-and-titles-only frameworks keep summaries to one short line.
  *  8. No em dashes in data text.
+ *  9. Lifecycle stage tags on controls and risks use declared stage ids.
+ * 10. Requirement links point to an existing framework and, where given, existing requirements;
+ *     official mappings and links carry a source locator or note of where they are published.
+ * 11. Risk taxonomies are schema-valid, risk ids are unique, dimensions are declared,
+ *     and every mitigating control exists.
  * Warnings (do not fail the build): canonical controls with no mappings, frameworks without mappings.
  */
 import { readFileSync } from "node:fs";
@@ -33,6 +38,7 @@ const schema = (name: string) => ajv.compile(JSON.parse(readFileSync(join("schem
 const vControls = schema("canonical-controls.schema.json");
 const vFramework = schema("framework.schema.json");
 const vMappings = schema("mappings.schema.json");
+const vTaxonomy = schema("risk-taxonomy.schema.json");
 
 function check(validate: ReturnType<typeof schema>, data: unknown, file: string) {
   if (!validate(data)) {
@@ -55,6 +61,7 @@ const controlsFile = join(dataDir, "canonical-controls.yaml");
 
 // 1 and 2: controls
 const controlIds = new Set<string>();
+const stageIds = new Set<string>((raw.controls.lifecycle_stages ?? []).map((s) => s.id));
 if (check(vControls, raw.controls, controlsFile)) {
   const domainIds = new Set<string>();
   for (const d of raw.controls.domains) {
@@ -65,6 +72,8 @@ if (check(vControls, raw.controls, controlsFile)) {
     if (controlIds.has(c.id)) err(`${controlsFile}: duplicate control id ${c.id}`);
     controlIds.add(c.id);
     if (!domainIds.has(c.domain)) err(`${controlsFile}: ${c.id} uses unknown domain "${c.domain}"`);
+    for (const s of c.lifecycle_stages ?? [])
+      if (!stageIds.has(s)) err(`${controlsFile}: ${c.id} uses unknown lifecycle stage "${s}"`);
   }
   for (const d of domainIds)
     if (!raw.controls.controls.some((c) => c.domain === d)) warn(`${controlsFile}: domain ${d} has no controls`);
@@ -92,6 +101,7 @@ for (const { file, data } of raw.frameworks) {
 }
 
 // 4 to 6: mappings
+const pendingLinks: { at: string; target: string; ids: string[] }[] = [];
 const mappedControls = new Set<string>();
 const frameworksWithMappings = new Set<string>();
 for (const { file, data } of raw.mappings) {
@@ -121,6 +131,15 @@ for (const { file, data } of raw.mappings) {
     covered.add(m.requirement_id);
     mappedControls.add(m.control_id);
   }
+  for (const [i, l] of (data.requirement_links ?? []).entries()) {
+    const at = `${file}: requirement_links[${i}] (${l.requirement_id} -> ${l.target_framework_id} ${l.target_ref})`;
+    if (!reqById.has(l.requirement_id)) err(`${at}: orphan requirement id, not found in framework ${fwId}`);
+    pendingLinks.push({ at, target: l.target_framework_id, ids: l.target_requirement_ids ?? [] });
+    if (l.mapping_origin === "official" && !l.source_locator && !l.source_url)
+      err(`${at}: an official link must say where it is published (source_locator or source_url)`);
+    if (l.mapping_origin === "analyst" && (!l.relationship || !l.rationale || !l.confidence))
+      err(`${at}: an analyst link needs relationship, rationale, and confidence`);
+  }
   for (const u of data.unmapped ?? []) {
     if (!reqById.has(u.requirement_id)) err(`${file}: unmapped entry ${u.requirement_id} is not in framework ${fwId}`);
     if (covered.has(u.requirement_id)) err(`${file}: ${u.requirement_id} is both mapped and listed as unmapped`);
@@ -128,6 +147,39 @@ for (const { file, data } of raw.mappings) {
   }
   for (const r of fw.requirements)
     if (!covered.has(r.id)) err(`${file}: requirement ${r.id} has no mapping and is not listed under unmapped`);
+  noEmDash(data, file);
+}
+
+// 10: link targets, checked once all frameworks are loaded
+for (const l of pendingLinks) {
+  if (!frameworks.has(l.target)) err(`${l.at}: target framework "${l.target}" does not exist`);
+  for (const id of l.ids)
+    if (requirementIds.get(id) !== l.target) err(`${l.at}: target requirement ${id} is not in framework ${l.target}`);
+}
+
+// 11: risk taxonomies
+let riskCount = 0;
+const riskIds = new Set<string>();
+for (const { file, data } of raw.riskTaxonomies) {
+  if (!check(vTaxonomy, data, file)) continue;
+  if (data.taxonomy.id !== stem(file)) err(`${file}: taxonomy.id "${data.taxonomy.id}" does not match the file name`);
+  if (!frameworks.has(data.taxonomy.framework_id))
+    err(`${file}: framework "${data.taxonomy.framework_id}" does not exist`);
+  const dims = new Set(data.dimensions.map((d) => d.id));
+  for (const r of data.risks) {
+    riskCount++;
+    if (riskIds.has(r.id)) err(`${file}: duplicate risk id ${r.id}`);
+    riskIds.add(r.id);
+    if (!dims.has(r.dimension)) err(`${file}: ${r.id} uses unknown dimension "${r.dimension}"`);
+    for (const s of r.lifecycle_stages) if (!stageIds.has(s)) err(`${file}: ${r.id} uses unknown lifecycle stage "${s}"`);
+    const seen = new Set<string>();
+    for (const m of r.mitigating_controls) {
+      if (!controlIds.has(m.control_id)) err(`${file}: ${r.id} -> ${m.control_id}: orphan control id`);
+      if (seen.has(m.control_id)) err(`${file}: ${r.id} -> ${m.control_id}: duplicate mapping`);
+      seen.add(m.control_id);
+    }
+    if (!r.mitigating_controls.length) warn(`${file}: risk ${r.id} has no mitigating controls`);
+  }
   noEmDash(data, file);
 }
 
@@ -143,5 +195,5 @@ if (errors.length) {
 }
 const mappingCount = raw.mappings.reduce((n, m) => n + (m.data.mappings?.length ?? 0), 0);
 console.log(
-  `Validation passed: ${controlIds.size} controls, ${frameworks.size} frameworks, ${requirementIds.size} requirements, ${mappingCount} mappings, ${warnings.length} warning(s).`,
+  `Validation passed: ${controlIds.size} controls, ${frameworks.size} frameworks, ${requirementIds.size} requirements, ${mappingCount} mappings, ${riskCount} risks, ${warnings.length} warning(s).`,
 );

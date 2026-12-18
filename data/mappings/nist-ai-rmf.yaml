@@ -1,0 +1,636 @@
+# Mappings from NIST AI RMF 1.0 subcategories to canonical controls. Drafted, not yet independently reviewed.
+schema_version: 1.0.0
+framework_id: nist-ai-rmf
+mappings:
+- requirement_id: nist-ai-rmf:GOVERN-1.1
+  control_id: CC-GOV-07
+  relationship: partial
+  rationale: Both require AI legal and regulatory obligations to be understood and managed, but the subcategory is organisation-wide and does not call for per use-case screening or regulatory classification.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-1.2
+  control_id: CC-GOV-03
+  relationship: partial
+  rationale: Embedding trustworthiness characteristics in policy matches the control's responsible AI principles element, but the subcategory does not ask for an AI definition, approval, or a review cycle.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-1.3
+  control_id: CC-RISK-04
+  relationship: partial
+  rationale: Both scale risk management effort to risk, but the subcategory sets the organisational process and does not cover selecting treatments or accepting residual risk for a use case.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-1.3
+  control_id: CC-GOV-04
+  relationship: partial
+  rationale: The subcategory relies on a defined risk tolerance to drive effort, which overlaps the control's appetite and tolerances, but it does not ask for key risk indicators or escalation.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-1.3
+  control_id: CC-RISK-03
+  relationship: related
+  rationale: Deciding the needed level of risk management is commonly done through tiering, but the subcategory does not itself require a tier or its approval.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-1.4
+  control_id: CC-GOV-03
+  relationship: partial
+  rationale: Both call for documented policies that define the AI risk process, but the subcategory stresses transparency and risk priorities and leaves out AI definitions, ethical principles, and review cycles.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-1.5
+  control_id: CC-GOV-03
+  relationship: partial
+  rationale: The planned review frequency overlaps the control's set review cycle for policies, but the subcategory reviews the whole risk management process and outcomes, and does not cover policy content.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-1.5
+  control_id: CC-GOV-08
+  relationship: related
+  rationale: Periodic review of the risk management process is on the same topic as framework assurance, but the subcategory does not require the review to be independent.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-1.6
+  control_id: CC-INV-01
+  relationship: partial
+  rationale: Both require an AI inventory, but the subcategory adds risk-based resourcing and does not specify the recorded attributes, completeness, or currency that the control expects.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-1.7
+  control_id: CC-MON-06
+  relationship: equivalent
+  rationale: Both require a defined, controlled process for retiring AI systems safely; the control only spells out the items such a process would cover.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-2.1
+  control_id: CC-GOV-02
+  relationship: partial
+  rationale: Both require defined and documented AI risk roles, but the subcategory does not call for a named accountable owner per use case, and the control does not mention lines of communication.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-2.2
+  control_id: CC-GOV-05
+  relationship: partial
+  rationale: Both require role-relevant AI training, but the subcategory extends to partners and is limited to risk management duties, while the control also covers wider literacy and a speak-up culture.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-2.3
+  control_id: CC-GOV-01
+  relationship: partial
+  rationale: Both place accountability for AI risk at the top of the organisation, but the subcategory names executive leadership only and does not require board involvement or regular portfolio reporting.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-3.1
+  control_id: CC-GOV-05
+  relationship: related
+  rationale: Team diversity bears on the competence and culture behind AI decisions, but the control asks for role-based skills and training and does not call for diverse composition.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-3.2
+  control_id: CC-HUM-01
+  relationship: partial
+  rationale: Both require human roles in overseeing AI to be deliberately defined, but the subcategory works at policy level and does not require a risk-proportionate choice for each use case.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-3.2
+  control_id: CC-GOV-02
+  relationship: narrower
+  rationale: Defining oversight and human-AI roles is one specific part of the wider set of AI roles and responsibilities that the control requires.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-4.1
+  control_id: CC-GOV-05
+  relationship: partial
+  rationale: The safety-first mindset overlaps the control's culture element, but the subcategory does not address competence or training, and the control does not name safety-first design practices.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-4.2
+  control_id: CC-RISK-01
+  relationship: partial
+  rationale: Both require the risks of AI to be documented, but the subcategory adds wider communication and does not require inherent and residual analysis or refresh on change.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-4.2
+  control_id: CC-RISK-02
+  relationship: partial
+  rationale: Both require potential impacts to be documented, but the subcategory does not specify impacts on individuals and society or timing before deployment.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-4.3
+  control_id: CC-INC-01
+  relationship: partial
+  rationale: Both cover detecting AI incidents, but the subcategory also covers testing and information sharing, and does not require classification, escalation, investigation, or resolution.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-4.3
+  control_id: CC-INC-02
+  relationship: related
+  rationale: Information sharing about incidents is on the same topic as external communication, but the subcategory does not require reports to regulators or affected parties.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-5.1
+  control_id: CC-HUM-03
+  relationship: partial
+  rationale: Both require channels for outside parties to give feedback that is acted on, but the subcategory concerns general impact feedback and does not cover review or appeal of individual decisions.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-5.1
+  control_id: CC-RISK-02
+  relationship: related
+  rationale: External feedback on individual and societal impacts informs an impact assessment, but the subcategory does not itself require one.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-5.2
+  control_id: CC-INC-03
+  relationship: partial
+  rationale: Both close the loop from findings to system improvements, but the subcategory draws on stakeholder feedback only, while the control draws on incidents, monitoring, reviews, and audits.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-5.2
+  control_id: CC-HUM-03
+  relationship: related
+  rationale: Acting on feedback echoes the control's expectation that requests are acted on, but the subcategory concerns design changes and not recourse for an affected person.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-6.1
+  control_id: CC-TPA-01
+  relationship: partial
+  rationale: Both address the risk of third-party AI, but the subcategory requires policies in general and does not specify pre-onboarding assessment scaled to materiality.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-6.1
+  control_id: CC-DATA-05
+  relationship: partial
+  rationale: The subcategory names third-party intellectual property infringement explicitly, which the control manages, but it does not cover confirming rights to data, models, and generated content.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-6.1
+  control_id: CC-TPA-02
+  relationship: related
+  rationale: Third-party risk policies usually lead to contractual terms, but the subcategory does not itself require responsibilities to be allocated by agreement.
+  confidence: medium
+- requirement_id: nist-ai-rmf:GOVERN-6.2
+  control_id: CC-TPA-04
+  relationship: partial
+  rationale: Both require contingency arrangements for important third-party AI, but the subcategory does not cover concentration, exit, or substitution planning.
+  confidence: high
+- requirement_id: nist-ai-rmf:GOVERN-6.2
+  control_id: CC-MON-05
+  relationship: narrower
+  rationale: The subcategory covers contingency only for high-risk third-party data and systems, a subset of the control's contingency and fallback planning for AI failure in general.
+  confidence: high
+- requirement_id: nist-ai-rmf:MAP-1.1
+  control_id: CC-RISK-01
+  relationship: partial
+  rationale: Both require the use case to be understood and documented in its context of use, but the subcategory sets context only and does not require inherent and residual risk analysis.
+  confidence: high
+- requirement_id: nist-ai-rmf:MAP-1.1
+  control_id: CC-RISK-02
+  relationship: partial
+  rationale: The subcategory asks for impacts on individuals, communities, and society to be considered when setting context, but stops short of a documented impact assessment before deployment.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-1.1
+  control_id: CC-GOV-07
+  relationship: related
+  rationale: Context-specific laws are to be understood as part of framing the system, but the subcategory does not require screening against regulatory classifications or tracking obligations.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-1.2
+  control_id: CC-GOV-05
+  relationship: related
+  rationale: Interdisciplinary competence for context setting touches the control's skills theme, but the control does not call for diversity or documented participation.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-1.4
+  control_id: CC-INV-01
+  relationship: related
+  rationale: The business purpose defined here is one of the attributes an inventory records, but the subcategory does not require an inventory entry.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-1.5
+  control_id: CC-GOV-04
+  relationship: partial
+  rationale: Both require documented AI risk tolerances, but the subcategory does not ask for integration into enterprise risk management, key risk indicators, or escalation on breach.
+  confidence: high
+- requirement_id: nist-ai-rmf:MAP-1.6
+  control_id: CC-RISK-04
+  relationship: related
+  rationale: Design decisions that address AI risks are a form of risk treatment, but the subcategory concerns requirements elicitation and does not call for tier-proportionate controls or residual risk acceptance.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-2.1
+  control_id: CC-TRAN-04
+  relationship: narrower
+  rationale: Defining the system's tasks and methods supplies the purpose and design part of the system documentation that the control requires in full.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-2.1
+  control_id: CC-INV-01
+  relationship: related
+  rationale: Task and method type are attributes an inventory would hold, but the subcategory does not require them to be inventoried.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-2.2
+  control_id: CC-TRAN-04
+  relationship: partial
+  rationale: Both require documented limitations and information that lets people use the system properly, but the subcategory does not cover data, performance, or tier-scaled documentation.
+  confidence: high
+- requirement_id: nist-ai-rmf:MAP-2.2
+  control_id: CC-HUM-01
+  relationship: related
+  rationale: Documenting how output is overseen by people informs oversight design, but the subcategory does not require the level of human involvement to be chosen by risk.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-2.2
+  control_id: CC-HUM-05
+  relationship: related
+  rationale: Information on limits and proper use of output supports user guidance, but the subcategory does not require users to be trained or guided.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-2.3
+  control_id: CC-ROB-01
+  relationship: partial
+  rationale: Both concern a sound, documented basis for evaluation, but the subcategory addresses test design and construct validity and does not require metrics with acceptance thresholds.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-2.3
+  control_id: CC-DATA-01
+  relationship: partial
+  rationale: The subcategory covers the suitability and availability of data selected for the system, which overlaps data fitness for purpose, but it does not require ongoing data governance or quality checks.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-2.3
+  control_id: CC-DATA-04
+  relationship: related
+  rationale: Representativeness is cited as a data selection consideration, but the subcategory does not require datasets to be examined for under-representation or bias.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-3.2
+  control_id: CC-RISK-01
+  relationship: partial
+  rationale: Examining and documenting the costs of AI errors is part of analysing use-case risk, but the subcategory does not cover risk identification, residual risk, or refresh on change.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-3.3
+  control_id: CC-INV-01
+  relationship: narrower
+  rationale: A specified and documented application scope is one of the fields the control's inventory records, alongside owner, models, data, and review status.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-3.4
+  control_id: CC-GOV-05
+  relationship: narrower
+  rationale: The subcategory covers the competence of operators and practitioners specifically, a subset of the staff groups and culture measures in the control.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-3.4
+  control_id: CC-HUM-05
+  relationship: partial
+  rationale: Both aim for people who operate AI to do so competently, but the subcategory assesses proficiency and does not require guidance on limitations or on checking outputs.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-3.4
+  control_id: CC-HUM-02
+  relationship: related
+  rationale: Operator proficiency supports effective oversight, but the subcategory does not address authority to override or automation bias.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-3.5
+  control_id: CC-HUM-01
+  relationship: partial
+  rationale: Both require human oversight to be deliberately defined for the system, but the subcategory adds assessment and documentation and does not require the form of oversight to be proportionate to risk.
+  confidence: high
+- requirement_id: nist-ai-rmf:MAP-3.5
+  control_id: CC-HUM-02
+  relationship: related
+  rationale: Assessing oversight processes bears on whether oversight works in practice, but the subcategory does not address reviewer competence, authority, or automation bias.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-4.1
+  control_id: CC-TPA-01
+  relationship: partial
+  rationale: Both require third-party components to be assessed for risk, but the subcategory covers risk mapping in general and does not specify pre-onboarding due diligence scaled to materiality.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-4.1
+  control_id: CC-DATA-05
+  relationship: partial
+  rationale: The subcategory explicitly covers the risk of infringing third-party intellectual property, which the control manages, but it does not require rights of use to be confirmed.
+  confidence: high
+- requirement_id: nist-ai-rmf:MAP-4.1
+  control_id: CC-SEC-04
+  relationship: related
+  rationale: Mapping technology risks of third-party data and software is on the same topic as supply chain vetting, but the subcategory does not call for integrity or vulnerability checks.
+  confidence: low
+- requirement_id: nist-ai-rmf:MAP-4.2
+  control_id: CC-RISK-04
+  relationship: partial
+  rationale: Both require controls to be identified for the system's risks, but the subcategory works at component level and does not address proportionality to tier or residual risk acceptance.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-4.2
+  control_id: CC-TPA-01
+  relationship: related
+  rationale: Documenting controls for third-party AI components follows from due diligence, but the subcategory does not require an assessment before onboarding.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-5.1
+  control_id: CC-RISK-01
+  relationship: partial
+  rationale: Both require identified risks to be analysed and documented, but the subcategory also covers beneficial impacts and does not require an inherent and residual view or refresh on change.
+  confidence: high
+- requirement_id: nist-ai-rmf:MAP-5.1
+  control_id: CC-RISK-02
+  relationship: partial
+  rationale: Both require impacts to be assessed and documented, but the subcategory is not limited to individuals and society and does not fix the timing before deployment.
+  confidence: high
+- requirement_id: nist-ai-rmf:MAP-5.1
+  control_id: CC-RISK-03
+  relationship: related
+  rationale: Likelihood and magnitude ratings are the usual inputs to tiering, but the subcategory does not require a tier to be assigned or approved.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-5.2
+  control_id: CC-MON-01
+  relationship: partial
+  rationale: Both require feedback about the system in use to be gathered and acted on, but the subcategory concerns impact feedback and does not require metrics, thresholds, or alerts.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MAP-5.2
+  control_id: CC-HUM-03
+  relationship: related
+  rationale: Regular engagement with affected parties is on the same topic as enquiry channels, but the subcategory does not provide for review or appeal of decisions.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-1.1
+  control_id: CC-ROB-01
+  relationship: partial
+  rationale: Both require documented metrics chosen for the system, but the subcategory spans all mapped risks and records what is not measured, and does not require acceptance thresholds.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-1.2
+  control_id: CC-MON-04
+  relationship: partial
+  rationale: Both require regular reassessment after deployment, but the subcategory reviews metrics and control effectiveness, while the control revalidates the whole use case at a tier-based frequency.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-1.2
+  control_id: CC-MON-01
+  relationship: related
+  rationale: Error reports and metric upkeep support ongoing monitoring, but the subcategory does not itself require monitoring against thresholds.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-1.3
+  control_id: CC-ROB-03
+  relationship: partial
+  rationale: Both require challenge from people independent of development, but the subcategory applies to regular assessments and adds stakeholder consultation, and does not require a pre-deployment review scaled to tier.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-2.1
+  control_id: CC-ROB-01
+  relationship: narrower
+  rationale: The subcategory covers only the documentation of test sets, metrics, and tools, a subset of the control's evaluation against thresholds before deployment.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-2.1
+  control_id: CC-ROB-05
+  relationship: related
+  rationale: Recording test sets and tools supports reproducibility, but the subcategory does not require versioning or the ability to roll back.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.2
+  control_id: CC-ROB-01
+  relationship: related
+  rationale: Representative human-subject evaluation bears on the suitability of test data, but the control does not address human subject protection or study participants.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.3
+  control_id: CC-ROB-01
+  relationship: equivalent
+  rationale: Both require performance to be measured against documented criteria that reflect the intended setting; the control's explicit thresholds and pre-deployment timing are implied but not stated in the subcategory.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.4
+  control_id: CC-MON-01
+  relationship: partial
+  rationale: Both require deployed AI to be monitored, but the subcategory includes component behaviour and does not specify thresholds, drift, user feedback, or acting on alerts.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-2.5
+  control_id: CC-ROB-01
+  relationship: partial
+  rationale: Both require evidence before deployment that the system performs as intended, but the subcategory adds reliability and generalisability limits and does not specify metrics and thresholds.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-2.5
+  control_id: CC-ROB-02
+  relationship: related
+  rationale: Limits on generalisation relate to behaviour under changed conditions, but the subcategory does not require stress or resilience testing.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.5
+  control_id: CC-TRAN-04
+  relationship: narrower
+  rationale: Documenting generalisability limits supplies the limitations element of the fuller system documentation that the control requires.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.6
+  control_id: CC-ROB-02
+  relationship: partial
+  rationale: Both require evidence that the system behaves robustly and fails safely outside normal conditions, but the subcategory frames this as regular safety evaluation and adds residual risk and response time measures.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-2.6
+  control_id: CC-RISK-04
+  relationship: partial
+  rationale: The subcategory requires residual negative risk to stay within risk tolerance, which overlaps the control's residual risk test, but it does not cover selecting treatments or formal acceptance.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.6
+  control_id: CC-MON-01
+  relationship: related
+  rationale: Safety metrics that reflect real-time monitoring connect to ongoing monitoring, but the subcategory does not set out a monitoring process.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.7
+  control_id: CC-SEC-01
+  relationship: partial
+  rationale: Both require AI system security to be assessed, but the subcategory does not require a lifecycle threat view or integration with existing technology and cyber risk management.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-2.7
+  control_id: CC-ROB-02
+  relationship: partial
+  rationale: Evaluating resilience overlaps the control's resilience testing, but the subcategory does not specify unusual inputs, stress, or safe failure.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.7
+  control_id: CC-ROB-06
+  relationship: related
+  rationale: Adversarial testing is a common way to evaluate security, but the subcategory does not require red teaming.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.8
+  control_id: CC-TRAN-04
+  relationship: related
+  rationale: Examining transparency risk is on the same topic as system documentation and user information, but the subcategory assesses the risk and does not require the documentation.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.8
+  control_id: CC-TRAN-01
+  relationship: related
+  rationale: Transparency risk includes whether people know AI is in use, but the subcategory does not require disclosure.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.9
+  control_id: CC-TRAN-02
+  relationship: partial
+  rationale: Both require the organisation to be able to explain the model and interpret its output, but the subcategory does not address proportionality or the limits of explanation methods.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-2.9
+  control_id: CC-TRAN-04
+  relationship: partial
+  rationale: The subcategory requires the model to be documented, which overlaps system documentation, but it does not cover information for deployers and users.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.9
+  control_id: CC-ROB-03
+  relationship: related
+  rationale: The subcategory requires the model to be validated, but it does not say that validation must be independent of development.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.10
+  control_id: CC-DATA-03
+  relationship: partial
+  rationale: Both address privacy in AI, but the subcategory requires privacy risk to be examined and documented, while the control requires lawful use, minimisation, and privacy-preserving measures.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-2.11
+  control_id: CC-FAIR-03
+  relationship: partial
+  rationale: Both require fairness and bias to be evaluated and recorded, but the subcategory does not specify metrics, thresholds, or pre-deployment timing.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-2.11
+  control_id: CC-FAIR-04
+  relationship: related
+  rationale: Evaluation results would feed mitigation and ongoing fairness review, but the subcategory does not require either.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.11
+  control_id: CC-DATA-04
+  relationship: related
+  rationale: Bias evaluation often includes dataset checks, but the subcategory does not specifically require datasets to be examined for representativeness.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.13
+  control_id: CC-ROB-01
+  relationship: related
+  rationale: The subcategory evaluates whether the evaluation approach itself works, which is context for the control's metrics, but it does not require system performance to be evaluated.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-2.13
+  control_id: CC-ROB-03
+  relationship: related
+  rationale: Challenging the adequacy of testing is part of what an independent reviewer does, but the subcategory does not require independence.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-3.1
+  control_id: CC-MON-01
+  relationship: partial
+  rationale: Both require deployed AI to be watched for emerging risks using actual performance, but the subcategory does not specify thresholds, drift, user feedback, or alert handling.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-3.1
+  control_id: CC-RISK-01
+  relationship: partial
+  rationale: Regular identification of new and unanticipated risks overlaps keeping the risk assessment current, but the subcategory does not cover the initial inherent and residual assessment.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-3.2
+  control_id: CC-MON-01
+  relationship: related
+  rationale: Tracking hard-to-measure risks sits alongside metric-based monitoring, but the subcategory asks only that approaches be considered and sets no monitoring requirement.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-3.2
+  control_id: CC-RISK-01
+  relationship: related
+  rationale: Risks that resist measurement would still belong in the use-case risk assessment, but the subcategory does not call for that assessment.
+  confidence: low
+- requirement_id: nist-ai-rmf:MEASURE-3.3
+  control_id: CC-HUM-03
+  relationship: partial
+  rationale: Both require channels for affected people to report problems and appeal outcomes, but the subcategory ties them to evaluation metrics and does not mention enquiries, corrected information, or acting on requests.
+  confidence: high
+- requirement_id: nist-ai-rmf:MEASURE-3.3
+  control_id: CC-MON-01
+  relationship: partial
+  rationale: Integrating user feedback into evaluation metrics overlaps the control's collection of user feedback, but the subcategory does not cover drift, thresholds, or alerts.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-4.1
+  control_id: CC-ROB-01
+  relationship: partial
+  rationale: Both require measurement that reflects the intended use and is documented, but the subcategory stresses expert consultation and does not require thresholds or pre-deployment evaluation.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-4.2
+  control_id: CC-MON-04
+  relationship: partial
+  rationale: Both seek confirmation over time that the system still performs as intended, but the subcategory relies on expert input to measurement and sets no tier-based review frequency.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-4.2
+  control_id: CC-MON-01
+  relationship: related
+  rationale: Results gathered in deployment are the product of ongoing monitoring, but the subcategory concerns their validation and does not require the monitoring process.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MEASURE-4.3
+  control_id: CC-MON-01
+  relationship: partial
+  rationale: Both require changes in deployed performance to be detected using field data and feedback, but the subcategory does not specify thresholds or acting on alerts.
+  confidence: high
+- requirement_id: nist-ai-rmf:MANAGE-1.1
+  control_id: CC-RISK-05
+  relationship: partial
+  rationale: Both require an explicit decision on whether the system should proceed, but the subcategory does not specify a tier-scaled authority or confirmation that assessments, tests, and reviews are complete.
+  confidence: high
+- requirement_id: nist-ai-rmf:MANAGE-1.2
+  control_id: CC-RISK-04
+  relationship: partial
+  rationale: Both require risk treatment to be scaled to the significance of the risk, but the subcategory covers prioritisation only and does not address residual risk against appetite.
+  confidence: high
+- requirement_id: nist-ai-rmf:MANAGE-1.3
+  control_id: CC-RISK-04
+  relationship: partial
+  rationale: Both require documented treatment decisions that include acceptance, but the subcategory is limited to high-priority risks and does not tie treatment to tier or stated appetite.
+  confidence: high
+- requirement_id: nist-ai-rmf:MANAGE-1.4
+  control_id: CC-RISK-01
+  relationship: narrower
+  rationale: Documenting residual risk is one part of the control's inherent and residual assessment, here limited to risks to acquirers and end users.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-1.4
+  control_id: CC-TPA-05
+  relationship: related
+  rationale: Residual risk to downstream acquirers is information a provider would pass on, but the subcategory requires it to be documented and does not require it to be shared.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-2.1
+  control_id: CC-RISK-04
+  relationship: partial
+  rationale: Considering non-AI alternatives is a treatment option within the control, but the subcategory also covers resourcing and does not address tier-based proportionality or residual risk.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-2.1
+  control_id: CC-GOV-09
+  relationship: related
+  rationale: The subcategory weighs the resources needed to manage risk for a system, but it does not require resources and infrastructure to be provided and kept fit for purpose.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-2.2
+  control_id: CC-MON-04
+  relationship: related
+  rationale: Sustaining value implies checking that a system remains fit for purpose, but the subcategory is not specific enough to require periodic review or revalidation.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-2.3
+  control_id: CC-INC-01
+  relationship: partial
+  rationale: Both require a defined response when something unexpected emerges, but the subcategory covers newly identified risks and recovery and does not require classification, escalation, or investigation.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-2.3
+  control_id: CC-MON-05
+  relationship: related
+  rationale: Recovery from an unforeseen risk draws on contingency arrangements, but the subcategory does not require fallback plans to exist or be tested.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-2.4
+  control_id: CC-HUM-04
+  relationship: partial
+  rationale: Both require a working means for assigned people to override or switch off the system, but the subcategory adds understood responsibilities and does not require the mechanism to be tested or prompt.
+  confidence: high
+- requirement_id: nist-ai-rmf:MANAGE-2.4
+  control_id: CC-MON-05
+  relationship: related
+  rationale: Deactivating a system usually triggers fallback arrangements, but the subcategory does not require contingency plans.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-3.1
+  control_id: CC-TPA-03
+  relationship: partial
+  rationale: Both require third-party AI to be monitored after onboarding, but the subcategory adds applying controls and does not specify model updates, new AI features, or changes in terms.
+  confidence: high
+- requirement_id: nist-ai-rmf:MANAGE-3.2
+  control_id: CC-TPA-03
+  relationship: narrower
+  rationale: The subcategory covers ongoing monitoring of pre-trained models only, one kind of the third-party AI that the control monitors.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-3.2
+  control_id: CC-MON-01
+  relationship: narrower
+  rationale: Including pre-trained models in regular monitoring is a specific case of the control's monitoring of deployed AI.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-3.2
+  control_id: CC-SEC-04
+  relationship: related
+  rationale: Pre-trained models are external components that the control tracks after vetting, but the subcategory does not address integrity or vulnerability checks.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-4.1
+  control_id: CC-MON-01
+  relationship: partial
+  rationale: Both require implemented post-deployment monitoring with user input, but the subcategory bundles several other mechanisms and does not specify metrics, thresholds, or drift.
+  confidence: high
+- requirement_id: nist-ai-rmf:MANAGE-4.1
+  control_id: CC-INC-01
+  relationship: partial
+  rationale: The monitoring plan must include incident response and recovery, which overlaps the control, but the subcategory does not detail classification, escalation, or investigation.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-4.1
+  control_id: CC-MON-03
+  relationship: partial
+  rationale: The monitoring plan must include change management, which overlaps the control, but the subcategory does not require changes to be assessed, tested, and approved by significance.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-4.1
+  control_id: CC-HUM-03
+  relationship: related
+  rationale: Appeal is listed as a mechanism within the monitoring plan, but the subcategory does not describe channels for affected people or how requests are handled.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-4.1
+  control_id: CC-MON-06
+  relationship: related
+  rationale: Decommissioning is listed as a mechanism within the monitoring plan, but the subcategory does not set out a retirement process.
+  confidence: medium
+- requirement_id: nist-ai-rmf:MANAGE-4.2
+  control_id: CC-INC-03
+  relationship: partial
+  rationale: Both require continual improvement of AI systems, but the subcategory draws on stakeholder engagement and does not name incidents, audits, or improvement of the governance framework.
+  confidence: high
+- requirement_id: nist-ai-rmf:MANAGE-4.3
+  control_id: CC-INC-01
+  relationship: partial
+  rationale: Both require a followed, documented process to track, respond to, and recover from incidents, but the subcategory does not mention near misses, classification, escalation, or links to existing incident management.
+  confidence: high
+- requirement_id: nist-ai-rmf:MANAGE-4.3
+  control_id: CC-INC-02
+  relationship: partial
+  rationale: Both require incidents to be communicated to affected parties, but the subcategory does not mention regulators or timelines, and it covers errors as well as serious incidents.
+  confidence: high
+unmapped:
+- requirement_id: nist-ai-rmf:MAP-1.3
+  reason: Strategic alignment of AI with organisational mission has no counterpart in the canonical control library.
+- requirement_id: nist-ai-rmf:MAP-3.1
+  reason: Benefit assessment has no counterpart in the canonical control library, which is framed around risk and control.
+- requirement_id: nist-ai-rmf:MEASURE-2.12
+  reason: The canonical control library has no control for environmental impact or sustainability of AI.

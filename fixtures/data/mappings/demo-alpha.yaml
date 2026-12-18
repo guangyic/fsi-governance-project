@@ -7,6 +7,7 @@ mappings:
     rationale: Both call for board-level accountability and regular reporting on AI risk.
     confidence: high
     review_status: agreed
+    mapping_origin: official
   - requirement_id: demo-alpha:1.2
     control_id: CC-INV-01
     relationship: broader
@@ -28,6 +29,23 @@ mappings:
     relationship: related
     rationale: Oversight effectiveness is implied by the topic but not called for.
     confidence: low
+requirement_links:
+  - requirement_id: demo-alpha:1.1
+    target_framework_id: demo-beta
+    target_ref: A.1
+    target_requirement_ids: ["demo-beta:A.1"]
+    mapping_origin: official
+    source_locator: Synthetic Appendix D
+    note: The synthetic source cites the draft numbering "Section 2".
+  - requirement_id: demo-alpha:2.1
+    target_framework_id: demo-beta
+    target_ref: Annex A, incident handling
+    target_requirement_ids: ["demo-beta:A.4"]
+    relationship: related
+    rationale: Both concern what people do when the system misbehaves, from different angles.
+    confidence: low
+    mapping_origin: analyst
+    review_status: disputed
 unmapped:
   - requirement_id: demo-alpha:2.2
     reason: Definitional section with no control content.

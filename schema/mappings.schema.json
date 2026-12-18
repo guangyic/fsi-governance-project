@@ -5,33 +5,85 @@
   "description": "Mappings from one framework's requirements to canonical controls. One entry per requirement and control pair.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "framework_id", "mappings"],
+  "required": [
+    "schema_version",
+    "framework_id",
+    "mappings"
+  ],
   "properties": {
-    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-    "framework_id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "framework_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
     "mappings": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 0,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["requirement_id", "control_id", "relationship", "rationale", "confidence"],
+        "required": [
+          "requirement_id",
+          "control_id",
+          "relationship",
+          "rationale",
+          "confidence"
+        ],
         "properties": {
-          "requirement_id": { "type": "string" },
-          "control_id": { "type": "string", "pattern": "^CC-[A-Z]{3,4}-\\d{2}$" },
+          "requirement_id": {
+            "type": "string"
+          },
+          "control_id": {
+            "type": "string",
+            "pattern": "^CC-[A-Z]{3,4}-\\d{2}$"
+          },
           "relationship": {
-            "enum": ["equivalent", "partial", "broader", "narrower", "related"],
+            "enum": [
+              "equivalent",
+              "partial",
+              "broader",
+              "narrower",
+              "related"
+            ],
             "description": "Read as 'the requirement is ... the canonical control'. equivalent: same scope and intent. broader: the requirement fully covers the control and goes beyond it. narrower: the requirement covers only a specific subset or case of the control. partial: scopes overlap, and each has elements the other lacks. related: same topic, but the requirement does not itself call for the control."
           },
-          "rationale": { "type": "string", "minLength": 20, "maxLength": 400, "description": "One sentence explaining the relationship." },
+          "rationale": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 400,
+            "description": "One sentence explaining the relationship."
+          },
           "confidence": {
-            "enum": ["high", "medium", "low"],
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
             "description": "high: explicit textual basis in a primary source. medium: reasonable reading that needs some interpretation, or based on secondary sources. low: analogy or inference, or the requirement text was not verified."
           },
-          "source_url": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Optional override. Defaults to the requirement source, then the framework source." },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://",
+            "description": "Optional override. Defaults to the requirement source, then the framework source."
+          },
           "review_status": {
-            "enum": ["unreviewed", "agreed", "disputed"],
+            "enum": [
+              "unreviewed",
+              "agreed",
+              "disputed"
+            ],
             "description": "Outcome of the independent review pass. Defaults to unreviewed. disputed entries are listed in /review/disputed.md and await adjudication by the maintainer."
+          },
+          "mapping_origin": {
+            "enum": [
+              "official",
+              "analyst"
+            ],
+            "description": "official: the mapping is published by the framework's own authors and imported as stated. analyst: our own judgement. Defaults to analyst."
           }
         }
       }
@@ -42,10 +94,100 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["requirement_id", "reason"],
+        "required": [
+          "requirement_id",
+          "reason"
+        ],
         "properties": {
-          "requirement_id": { "type": "string" },
-          "reason": { "type": "string", "minLength": 10 }
+          "requirement_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "requirement_links": {
+      "type": "array",
+      "description": "Direct links from this framework's requirements to another framework's sections or requirements. Used to import mappings that a framework publishes about itself (mapping_origin: official).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirement_id",
+          "target_framework_id",
+          "target_ref",
+          "mapping_origin"
+        ],
+        "properties": {
+          "requirement_id": {
+            "type": "string"
+          },
+          "target_framework_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "target_ref": {
+            "type": "string",
+            "description": "Citation in the target framework as it stands in its current version, for example 'P7' or 'Section 3, AI Oversight'."
+          },
+          "target_requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Requirement ids in the target framework's file that fall under target_ref, where they exist."
+          },
+          "relationship": {
+            "enum": [
+              "equivalent",
+              "partial",
+              "broader",
+              "narrower",
+              "related"
+            ],
+            "description": "Omit where the source states a link without characterising it."
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "mapping_origin": {
+            "enum": [
+              "official",
+              "analyst"
+            ],
+            "description": "official: the mapping is published by the framework's own authors and imported as stated. analyst: our own judgement. Defaults to analyst."
+          },
+          "note": {
+            "type": "string",
+            "description": "For example the reference used in an earlier version of the target framework. Never present superseded numbering as current."
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "source_locator": {
+            "type": "string",
+            "description": "Where in the source the link is published, for example an appendix."
+          },
+          "review_status": {
+            "enum": [
+              "unreviewed",
+              "agreed",
+              "disputed"
+            ]
+          }
         }
       }
     }

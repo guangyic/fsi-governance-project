@@ -5,20 +5,40 @@
   "description": "The canonical AI governance controls that every framework requirement maps to. Shared contract with the AI use-case triage app (Project 2), which consumes risk_tier_applicability and evidence_examples.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "domains", "controls"],
+  "required": [
+    "schema_version",
+    "domains",
+    "controls"
+  ],
   "properties": {
-    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
     "domains": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "name", "description"],
+        "required": [
+          "id",
+          "name",
+          "description"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-          "name": { "type": "string", "minLength": 3 },
-          "description": { "type": "string", "minLength": 10 }
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3
+          },
+          "description": {
+            "type": "string",
+            "minLength": 10
+          }
         }
       }
     },
@@ -26,35 +46,106 @@
       "type": "array",
       "minItems": 40,
       "maxItems": 70,
-      "items": { "$ref": "#/$defs/control" }
+      "items": {
+        "$ref": "#/$defs/control"
+      }
+    },
+    "lifecycle_stages": {
+      "type": "array",
+      "description": "AI lifecycle stages that controls can be tagged with. Taken from the MindForge AI Risk Management Handbook.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "number",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        }
+      }
     }
   },
   "$defs": {
     "control": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "domain", "title", "summary", "risk_tier_applicability", "evidence_examples"],
+      "required": [
+        "id",
+        "domain",
+        "title",
+        "summary",
+        "risk_tier_applicability",
+        "evidence_examples"
+      ],
       "properties": {
         "id": {
           "type": "string",
           "pattern": "^CC-[A-Z]{3,4}-\\d{2}$",
           "description": "Stable identifier. Never reused or renumbered once published."
         },
-        "domain": { "type": "string", "description": "Domain id from the domains list." },
-        "title": { "type": "string", "minLength": 3, "maxLength": 90 },
-        "summary": { "type": "string", "minLength": 20, "maxLength": 500 },
+        "domain": {
+          "type": "string",
+          "description": "Domain id from the domains list."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 90
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 500
+        },
         "risk_tier_applicability": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "enum": ["low", "medium", "high"] },
+          "items": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
           "description": "Risk tiers of AI use case at which this control is normally expected. Illustrative three-tier scale."
         },
         "evidence_examples": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string", "minLength": 3 },
+          "items": {
+            "type": "string",
+            "minLength": 3
+          },
           "description": "Synthetic examples of artefacts that would evidence the control."
+        },
+        "lifecycle_stages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional. Ids of the lifecycle stages at which the control mainly operates. Enterprise-level controls that are not tied to a stage leave this out."
         }
       }
     }

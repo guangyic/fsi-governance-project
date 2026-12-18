@@ -1,0 +1,362 @@
+schema_version: "1.0.0"
+framework:
+  id: ai-verify
+  name: AI Verify Testing Framework for Traditional and Generative AI
+  short_name: AI Verify
+  publisher: Infocomm Media Development Authority (IMDA) and AI Verify Foundation, Singapore
+  jurisdiction: Singapore
+  version: "2025 update (Traditional and Generative AI)"
+  status: final
+  status_note: >-
+    The updated testing framework, which extends the original traditional AI framework to generative AI, is the
+    current version. The AI Verify Foundation site gives 29 May 2025 as the release date, and the related press
+    release on its news page is dated 28 May 2025. The publisher gives no version number, so the version label
+    here is ours. No later edition of the testing framework was found on 18 December 2026, although the
+    Foundation has since added crosswalks, the latest dated November 2026. Use of the framework is voluntary.
+  nature: voluntary-framework
+  published_on: "2025-05-29"
+  source_url: https://aiverifyfoundation.sg/what-is-ai-verify/
+  additional_sources:
+    - title: AI Verify Testing Framework for Traditional and Generative AI (PDF, the text checked for every requirement)
+      url: https://go.gov.sg/aivtf-pdf
+      kind: primary
+    - title: AI Verify Testing Framework process checklist (Excel)
+      url: https://go.gov.sg/aivtf-excel
+      kind: primary
+    - title: AI Verify Foundation news (press release on the enhanced testing framework and the NIST crosswalk)
+      url: https://aiverifyfoundation.sg/news/
+      kind: primary
+    - title: Project Moonshot (generative AI testing tool that complements the framework)
+      url: https://aiverifyfoundation.sg/tools/moonshot/
+      kind: primary
+    - title: Global AI Assurance Sandbox
+      url: https://aiverifyfoundation.sg/ai-assurance/sandbox/
+      kind: primary
+  retrieved_on: "2026-12-18"
+  content_policy: paraphrase
+  fsi_lens: false
+  description: >-
+    A voluntary testing framework for assessing an AI system against 11 internationally recognised AI
+    governance principles: transparency, explainability, repeatability and reproducibility, safety, security,
+    robustness, fairness, data governance, accountability, human agency and oversight, and inclusive growth
+    with societal and environmental well-being. Each principle has outcomes, processes that achieve them, and
+    the evidence that validates each process. Most checks are process checks, with technical tests for
+    explainability, safety, robustness, and fairness. It is designed for self-assessment by system owners and
+    compliance teams, and for validation by external auditors.
+  change_notes:
+    - The framework for traditional AI was first released in 2022. The 2025 update added generative AI processes, and each process is now labelled as applying to traditional AI, generative AI, or both.
+    - The document contains 11 principles, 86 numbered outcomes, and 112 processes. To keep the crosswalk usable, requirements here are groups of related outcomes within a principle. The groupings and titles are ours, and each ref lists the outcome numbers it covers.
+    - Related tools and programmes are not mapped. These include the AI Verify Toolkit, Project Moonshot for generative AI testing, the Global AI Assurance Sandbox (which followed the 2025 Global AI Assurance Pilot), and the AI Tester Accreditation Programme.
+    - The Foundation publishes its own crosswalks from this framework to NIST AI RMF, the NIST Generative AI Profile, ISO/IEC 42001:2023, the Hiroshima Process Code of Conduct, and a CAICT standard. The mappings in this project were drafted independently of those.
+  timeline:
+    - date: "2025-05-29"
+      event: Updated testing framework covering traditional and generative AI released, with a crosswalk to the NIST Generative AI Profile
+      source_url: https://aiverifyfoundation.sg/what-is-ai-verify/
+      verification: primary
+requirements:
+  - id: ai-verify:1.1_1.7
+    ref: "Principle 1 Transparency, Outcomes 1.1 and 1.7"
+    section: Transparency
+    title: Informing stakeholders about AI use, AI-generated content, and system information
+    summary: >-
+      Organisations set a communication policy, tell stakeholders that AI is used, and tell those affected when
+      a decision was made or materially influenced by an automated system and what factors led to it. For
+      generative AI, labels or disclaimers let users know they are dealing with AI and understand content
+      origin. Information such as intended use, accuracy, limitations, and risk assessment is reported, and
+      model or system cards are published where the public interest warrants it.
+    verification: primary
+  - id: ai-verify:1.2-1.4
+    ref: "Principle 1 Transparency, Outcomes 1.2 to 1.4"
+    section: Transparency
+    title: Guidance on proper use and information on personal data use
+    summary: >-
+      End users receive accessible information on the purpose, intended use, and intended response of the AI
+      system so that they can use it properly. Organisations align with data protection law and publish a
+      privacy policy that explains how personal data is used in the AI system.
+    verification: primary
+  - id: ai-verify:1.5-1.6
+    ref: "Principle 1 Transparency, Outcomes 1.5 to 1.6"
+    section: Transparency
+    title: Incident communication and reporting of adverse impacts
+    summary: >-
+      Processes exist to tell end users when an incident has occurred, and to let end users and other external
+      parties report adverse impacts of the AI system to the organisation, with protection for whistleblowers.
+    verification: primary
+  - id: ai-verify:2.1-2.2
+    ref: "Principle 2 Explainability, Outcomes 2.1 to 2.2"
+    section: Explainability
+    title: Explainability methods and preference for explainable models
+    summary: >-
+      For each model, explainability methods are run to show users what drives its output, including technical
+      testing of feature contributions for traditional AI. Organisations prefer models that explain their
+      output or are interpretable by default. Where a less explainable approach is chosen, the rationale, risk
+      assessment, and trade-offs are documented.
+    verification: primary
+  - id: ai-verify:3.1-3.4
+    ref: "Principle 3 Repeatability / Reproducibility, Outcomes 3.1 to 3.4"
+    section: Repeatability and reproducibility
+    title: Model provenance, traceability, and logging
+    summary: >-
+      Version control records each model version with its code, parameters, and source data. The data used to
+      train a model version and to produce inferences is logged, outputs can be linked back to the model and
+      code that produced them, and inputs and outputs are logged and kept long enough to be reviewed.
+    verification: primary
+  - id: ai-verify:3.5-3.12
+    ref: "Principle 3 Repeatability / Reproducibility, Outcomes 3.5 to 3.12"
+    section: Repeatability and reproducibility
+    title: Reproducible training and repeatable outputs
+    summary: >-
+      Model artefacts, experiments, and training data are versioned so that training can be reproduced, and the
+      development process and its assessment metrics are defined. Repeated inferences are checked for
+      consistency, input and output distributions are recorded to flag divergence on retraining, deployments
+      are logged in an audit trail, and a vendor's accuracy claims for black box or third-party models are
+      checked on a curated test set.
+    verification: primary
+  - id: ai-verify:4.1_4.8-4.10
+    ref: "Principle 4 Safety, Outcomes 4.1 and 4.8 to 4.10"
+    section: Safety
+    title: Safety testing, harmful content safeguards, and content provenance
+    summary: >-
+      Generative AI is tested regularly for harms such as hallucination and toxicity, using benchmarks and
+      red teaming. Measures such as guardrails, content filters, and moderation prevent unlawful or harmful
+      output, and output is monitored. Policies address content provenance, and test, evaluation,
+      verification, and validation considerations are documented, including fact-checking techniques.
+    verification: primary
+  - id: ai-verify:4.2-4.4_4.7
+    ref: "Principle 4 Safety, Outcomes 4.2 to 4.4 and 4.7"
+    section: Safety
+    title: Materiality assessment, use-case risk assessment, and residual risk
+    summary: >-
+      A materiality assessment is completed, justified, and submitted to the parties accountable for the AI
+      system. Risks, risk metrics, and risk levels are assessed for each use case, with intended use and
+      limitations documented and safeguards stated. Outcomes and risks are reassessed after deployment by a
+      reviewer who knows the downstream use, and residual risk is documented with reasons for the tolerance
+      level.
+    verification: primary
+  - id: ai-verify:4.5-4.6
+    ref: "Principle 4 Safety, Outcomes 4.5 to 4.6"
+    section: Safety
+    title: Failure detection, contingency, and fault tolerance
+    summary: >-
+      Organisations consider how the AI system might fail, for example by using confidence scores and outlier
+      detection, and keep contingency processes, including for failures of third-party systems. Fault tolerance
+      is planned through staged deployment strategies, backup model servers, and fallback to sensible default
+      behaviour when the model fails or has low confidence.
+    verification: primary
+  - id: ai-verify:5.1-5.2
+    ref: "Principle 5 Security, Outcomes 5.1 to 5.2"
+    section: Security
+    title: Security awareness and security risk assessment
+    summary: >-
+      All relevant personnel, including developers, system owners, and senior leaders, are trained on AI
+      security risks. Threats and risks to the AI system are modelled in line with industry standards and best
+      practice, with metrics for the effectiveness of security measures.
+    verification: primary
+  - id: ai-verify:5.3-5.7
+    ref: "Principle 5 Security, Outcomes 5.3 to 5.7"
+    section: Security
+    title: Securing the supply chain, AI assets, and environments
+    summary: >-
+      Security risks in the AI supply chain are assessed and monitored across the lifecycle, and suppliers are
+      held to security standards. Security is weighed when selecting a model. AI assets such as models, data,
+      prompts, and logs are tracked, authenticated, versioned, and secured, and development and deployment
+      environments apply access control, logging, segregation, and secure-by-default configuration.
+    verification: primary
+  - id: ai-verify:5.9-5.12
+    ref: "Principle 5 Security, Outcomes 5.9 to 5.12"
+    section: Security
+    title: Secure release, input and output monitoring, and secure updates
+    summary: >-
+      Models, applications, and systems are released only after appropriate security checks and evaluation.
+      Inputs such as prompts and queries are monitored and logged, outputs and behaviour are monitored after
+      deployment with alerts to system owners, and the risks of model updates and continuous learning are
+      managed.
+    verification: primary
+  - id: ai-verify:5.8_5.13-5.14
+    ref: "Principle 5 Security, Outcomes 5.8, 5.13, and 5.14"
+    section: Security
+    title: Incident response, vulnerability disclosure, and secure disposal
+    summary: >-
+      Incident response, escalation, and remediation plans are in place. A feedback process lets users report
+      findings that may reveal vulnerabilities. Data and models are disposed of or destroyed securely in line
+      with industry standards or regulations.
+    verification: primary
+  - id: ai-verify:6.1-6.3_6.7
+    ref: "Principle 6 Robustness, Outcomes 6.1 to 6.3 and 6.7"
+    section: Robustness
+    title: Performance and robustness testing, data currency, and continued validity
+    summary: >-
+      Tests document and monitor performance, for example accuracy with and without added noise for
+      traditional AI, and benchmarking with perturbed prompts for generative AI. Data is kept current,
+      complete, and representative, with drift monitoring. Intended uses, risks, and limitations are
+      documented, and a policy provides for continuous monitoring and periodic validation of output quality
+      before and after go-live.
+    verification: primary
+  - id: ai-verify:6.4-6.6
+    ref: "Principle 6 Robustness, Outcomes 6.4 to 6.6"
+    section: Robustness
+    title: Change-triggered robustness review and defence against adversarial attacks
+    summary: >-
+      Organisations consider whether operation of the system could invalidate its training assumptions, for
+      example through feedback loops or adversarial attacks. A review process highlights changes in code, input
+      data, and output data that merit a new robustness review. Known adversarial attacks are mitigated at
+      training time, live requests are monitored for suspicious use, and action is taken against suspicious
+      users.
+    verification: primary
+  - id: ai-verify:7.1-7.3_7.5
+    ref: "Principle 7 Fairness, Outcomes 7.1 to 7.3 and 7.5"
+    section: Fairness
+    title: Fairness metric selection and fairness testing
+    summary: >-
+      The system owner selects fairness metrics suited to the intended application, for example with a
+      fairness decision tree, and measures disparities across groups for the sensitive features. Generative AI
+      is benchmarked and red teamed for harms against individuals or groups, and counterfactual fairness
+      assessment is applied to check within-group fairness.
+    verification: primary
+  - id: ai-verify:7.6-7.7
+    ref: "Principle 7 Fairness, Outcomes 7.6 to 7.7"
+    section: Fairness
+    title: Defining sensitive features and consulting on fairness
+    summary: >-
+      Organisations define sensitive features, with their privileged and unprivileged groups, in a way that is
+      consistent with legislation and corporate values. Where feasible, they consult affected communities on
+      the right definition of fairness.
+    verification: primary
+  - id: ai-verify:7.4_7.9-7.10
+    ref: "Principle 7 Fairness, Outcomes 7.4, 7.9, and 7.10"
+    section: Fairness
+    title: Lifecycle fairness monitoring and flagging of bias issues
+    summary: >-
+      Fairness metric values are monitored across the lifecycle of the AI system and on the latest data for the
+      deployed model. Threshold violations and actual harms are monitored after deployment, so that issues of
+      bias, discrimination, or poor performance are flagged and can be mitigated.
+    verification: primary
+  - id: ai-verify:7.8_7.11
+    ref: "Principle 7 Fairness, Outcomes 7.8 and 7.11"
+    section: Fairness
+    title: Representative training data and handling of imbalanced datasets
+    summary: >-
+      Exploratory data analysis tests how well each group is represented in the training data relative to the
+      end-user population. Where a group is under-represented or the data is overly homogeneous, data is
+      resampled or more is collected, using techniques such as oversampling, undersampling, or synthetic
+      samples.
+    verification: primary
+  - id: ai-verify:8.1-8.2
+    ref: "Principle 8 Data Governance, Outcomes 8.1 to 8.2"
+    section: Data governance
+    title: Data quality over time and data lineage
+    summary: >-
+      Data quality is verified against factors such as accuracy, completeness, veracity, recency, relevance,
+      integrity, and usability, including checks for privacy and intellectual property risk and unsafe content.
+      A data provenance record shows where data came from and how it was collected, curated, and transformed.
+    verification: primary
+  - id: ai-verify:8.3-8.5
+    ref: "Principle 8 Data Governance, Outcomes 8.3 to 8.5"
+    section: Data governance
+    title: Data protection compliance, data governance competency, and third-party rights
+    summary: >-
+      Data consent, collection, use, and retention follow regulatory requirements and industry standards. For
+      generative AI, personal or sensitive data in outputs is detected and privacy-enhancing techniques are
+      applied. Team members know their data governance responsibilities. Practices manage third-party
+      intellectual property in training data and outputs, including responding to infringement claims.
+    verification: primary
+  - id: ai-verify:9.1
+    ref: "Principle 9 Accountability, Outcome 9.1"
+    section: Accountability
+    title: AI policies aligned with other organisational policies
+    summary: >-
+      The organisation sets policies on the development and use of AI that fit with its other policies. They
+      identify acceptable, unacceptable, and illegal uses of the model and its output, take account of end
+      users' expectations, provide mechanisms for recourse, and are reviewed regularly for continued
+      suitability and effectiveness in proportion to risk.
+    verification: primary
+  - id: ai-verify:9.2_9.10-9.12
+    ref: "Principle 9 Accountability, Outcomes 9.2 and 9.10 to 9.12"
+    section: Accountability
+    title: Documented context of use, stakeholder feedback, AI alternatives, and AI inventory
+    summary: >-
+      The intended purpose, deployment setting, applicable laws, and norms are documented. Practices and people
+      support regular feedback from external AI actors before and after deployment. An impact assessment
+      compares AI with non-AI alternatives and the resources needed to manage AI risk. An inventory of AI
+      systems, including third-party entities, records the data, tooling, computing, and people each needs,
+      with risk priorities and exemptions.
+    verification: primary
+  - id: ai-verify:9.3_9.7_9.9
+    ref: "Principle 9 Accountability, Outcomes 9.3, 9.7, and 9.9"
+    section: Accountability
+    title: Supplier selection, supply chain responsibilities, and third-party model suitability
+    summary: >-
+      Suppliers are chosen for alignment with the organisation's approach, with remedial action when they
+      underperform. Responsibilities across partners, suppliers, and customers are communicated and set in
+      contracts and service level agreements, and third parties are risk assessed and monitored. For
+      third-party black box models, the organisation assesses necessity, how the model was built and tested,
+      and where it performs poorly.
+    verification: primary
+  - id: ai-verify:9.4
+    ref: "Principle 9 Accountability, Outcome 9.4"
+    section: Accountability
+    title: Safe deactivation and decommissioning of AI systems
+    summary: >-
+      A policy and manual cover how to deactivate, decommission, and phase out an AI model safely, taking
+      account of data security, retention, leakage, and users' dependency on the model, with a plan for
+      communicating the change to stakeholders.
+    verification: primary
+  - id: ai-verify:9.5
+    ref: "Principle 9 Accountability, Outcome 9.5"
+    section: Accountability
+    title: Internal governance mechanisms, roles, and incident management process
+    summary: >-
+      Existing structures, such as the three lines of defence, are adapted or new ones created to give clear
+      roles and responsibilities for AI. A cross-functional team or AI governance committee oversees the
+      lifecycle where AI is used across departments. Staff are trained on their duties and risk management
+      practices, and an incident management process covers reporting, response, and review.
+    verification: primary
+  - id: ai-verify:9.6_9.8
+    ref: "Principle 9 Accountability, Outcomes 9.6 and 9.8"
+    section: Accountability
+    title: Role-based access rights and auditability by design
+    summary: >-
+      Fine-grained access control governs who can reach code, data, and execution environments for training and
+      deploying models, and who can perform each action. Processes or technology support auditability through
+      version control of code, models, and data, deployment audit trails, and logging that ties predictions to
+      the originating model.
+    verification: primary
+  - id: ai-verify:10.1_10.4-10.5
+    ref: "Principle 10 Human Agency and Oversight, Outcomes 10.1, 10.4, and 10.5"
+    section: Human agency and oversight
+    title: Independent review, pre-production review, and periodic re-evaluation
+    summary: >-
+      Reviewers are distinct from the people who train and deploy models. Before production, a systematic
+      review presents performance, explainability, and fairness metrics in a form that decision-makers across
+      functions can understand. After deployment, models are re-evaluated continuously or at set intervals,
+      on a time or event basis, and after substantial modification.
+    verification: primary
+  - id: ai-verify:10.2
+    ref: "Principle 10 Human Agency and Oversight, Outcome 10.2"
+    section: Human agency and oversight
+    title: Training, tools, and information for those who oversee AI
+    summary: >-
+      People who use, review, and sponsor the AI system are trained and given the tools and information they
+      need for oversight, including guided documentation such as model cards and a data management system that
+      organises information by role, so that past decisions can be examined.
+    verification: primary
+  - id: ai-verify:10.3_10.6
+    ref: "Principle 10 Human Agency and Oversight, Outcomes 10.3 and 10.6"
+    section: Human agency and oversight
+    title: Defined human role and control measures for autonomous or self-learning systems
+    summary: >-
+      The human's role in oversight and control is defined, for example in the loop, over the loop, or out of
+      the loop. Low-confidence or outlier cases are flagged and triaged for human review, and human overrides
+      are monitored. Accountable parties consider and declare how and where the AI system complements or
+      replaces the human in decision-making.
+    verification: primary
+  - id: ai-verify:11.1-11.2
+    ref: "Principle 11 Inclusive Growth, Societal and Environmental Well-being, Outcomes 11.1 to 11.2"
+    section: Inclusive growth, societal and environmental well-being
+    title: Beneficial outcomes for the environment, individuals, and society
+    summary: >-
+      A process determines that the AI system is developed and deployed for the benefit of the environment,
+      people, and society, where applicable. Examples include impact assessments on the natural environment
+      and on matters such as health, work, and skills, measures to minimise negative impact, and monitoring of
+      energy use.
+    verification: primary

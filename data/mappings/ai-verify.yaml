@@ -1,0 +1,453 @@
+schema_version: "1.0.0"
+framework_id: ai-verify
+mappings:
+  - requirement_id: ai-verify:1.1_1.7
+    control_id: CC-TRAN-01
+    relationship: broader
+    rationale: Processes 1.1.2 to 1.1.4 cover telling stakeholders and affected people that AI is used or made a decision, and the outcomes go further into public reporting and early user consultation.
+    confidence: high
+  - requirement_id: ai-verify:1.1_1.7
+    control_id: CC-TRAN-05
+    relationship: partial
+    rationale: Process 1.1.3 asks for labelling or disclaimers so users understand content lineage and origin, but only where possible and appropriate and without requiring machine-detectable provenance.
+    confidence: high
+  - requirement_id: ai-verify:1.1_1.7
+    control_id: CC-TRAN-04
+    relationship: partial
+    rationale: Processes 1.1.6 and 1.7.2 call for model or system cards covering intended use, accuracy, and limitations, aimed at external reporting and not at tier-scaled internal documentation.
+    confidence: medium
+  - requirement_id: ai-verify:1.1_1.7
+    control_id: CC-TRAN-03
+    relationship: partial
+    rationale: Process 1.1.4 asks that people affected by a decision be told the factors behind it, which overlaps individual explanations but does not cover the data used or consequences.
+    confidence: medium
+  - requirement_id: ai-verify:1.2-1.4
+    control_id: CC-HUM-05
+    relationship: partial
+    rationale: Outcome 1.2 gives end users information on purpose and intended use to guide proper use, but it does not cover training or users' responsibility for checking outputs.
+    confidence: medium
+  - requirement_id: ai-verify:1.2-1.4
+    control_id: CC-DATA-03
+    relationship: partial
+    rationale: Outcomes 1.3 and 1.4 require alignment with data protection law and a published privacy policy, covering lawfulness and notice but not minimisation or privacy-preserving measures.
+    confidence: high
+  - requirement_id: ai-verify:1.5-1.6
+    control_id: CC-INC-02
+    relationship: partial
+    rationale: Outcome 1.5 covers communicating incidents to end users, which is the affected-party half of the control, and it is silent on reporting to regulators and on timelines.
+    confidence: high
+  - requirement_id: ai-verify:1.5-1.6
+    control_id: CC-HUM-03
+    relationship: partial
+    rationale: Outcome 1.6 gives end users and external parties a means to report adverse impacts, which overlaps the feedback channel but does not provide for review or correction of decisions.
+    confidence: medium
+  - requirement_id: ai-verify:1.5-1.6
+    control_id: CC-INC-01
+    relationship: related
+    rationale: External reports of adverse impact feed incident detection, but these outcomes do not set out classification, escalation, or investigation.
+    confidence: medium
+  - requirement_id: ai-verify:2.1-2.2
+    control_id: CC-TRAN-02
+    relationship: equivalent
+    rationale: Both ask the organisation to apply suitable explainability methods to each model and to document the rationale and trade-offs where a less explainable approach is used.
+    confidence: high
+  - requirement_id: ai-verify:3.1-3.4
+    control_id: CC-ROB-05
+    relationship: equivalent
+    rationale: Outcome 3.1 asks for version control of code, parameters, hyperparameters, and source data for each model version, which matches the control's versioning for reproduction and traceability.
+    confidence: high
+  - requirement_id: ai-verify:3.1-3.4
+    control_id: CC-MON-02
+    relationship: equivalent
+    rationale: Outcomes 3.2 to 3.4 ask for inputs and inference outputs to be logged, retained for review, and linked back to the model, matching the control's logging and traceability scope.
+    confidence: high
+  - requirement_id: ai-verify:3.1-3.4
+    control_id: CC-DATA-02
+    relationship: partial
+    rationale: Logging which data trained each model version records part of the data lineage, without the origin, acquisition, and labelling history the control expects.
+    confidence: medium
+  - requirement_id: ai-verify:3.5-3.12
+    control_id: CC-ROB-05
+    relationship: broader
+    rationale: The outcomes cover versioning of artefacts, experiments, and training data for reproduction, and go beyond the control into repeatability checks on outputs and retraining divergence.
+    confidence: high
+  - requirement_id: ai-verify:3.5-3.12
+    control_id: CC-ROB-01
+    relationship: partial
+    rationale: Outcome 3.7 asks for technical and business metrics that models are assessed against, and Outcome 3.12 applies a curated test set, but acceptance thresholds are not required.
+    confidence: medium
+  - requirement_id: ai-verify:3.5-3.12
+    control_id: CC-TPA-01
+    relationship: narrower
+    rationale: Outcome 3.12 tests a vendor's accuracy claim for a black box or third-party model, which is one check within third-party due diligence.
+    confidence: medium
+  - requirement_id: ai-verify:4.1_4.8-4.10
+    control_id: CC-ROB-04
+    relationship: equivalent
+    rationale: Outcome 4.8 asks for guardrails, content filters, and moderation against unlawful or harmful generative output with regular output review, and Outcome 4.1 measures hallucination and toxicity.
+    confidence: high
+  - requirement_id: ai-verify:4.1_4.8-4.10
+    control_id: CC-ROB-06
+    relationship: partial
+    rationale: Process 4.1.1 requires benchmarking and red teaming of generative AI for possible harms, focused on safety and content harms more than security weaknesses.
+    confidence: high
+  - requirement_id: ai-verify:4.1_4.8-4.10
+    control_id: CC-TRAN-05
+    relationship: partial
+    rationale: Outcome 4.9 asks for content provenance policies and evaluation of how provenance mechanisms perform, which supports labelling without itself requiring that content be labelled.
+    confidence: medium
+  - requirement_id: ai-verify:4.2-4.4_4.7
+    control_id: CC-RISK-03
+    relationship: partial
+    rationale: Outcome 4.2 requires a justified materiality assessment submitted to accountable parties, but it does not prescribe a tiering scale or approval of the tier by a control function.
+    confidence: high
+  - requirement_id: ai-verify:4.2-4.4_4.7
+    control_id: CC-RISK-01
+    relationship: equivalent
+    rationale: Outcomes 4.3, 4.4, and 4.7 call for documented use-case risks, metrics, and levels, reassessment after deployment and on fine-tuning, and tracking of residual risk.
+    confidence: high
+  - requirement_id: ai-verify:4.2-4.4_4.7
+    control_id: CC-RISK-04
+    relationship: partial
+    rationale: Outcome 4.7 asks for residual risk to be documented with reasons for the tolerance level, and Process 4.3.1 for safeguards to be stated, without tying treatment to a tier.
+    confidence: medium
+  - requirement_id: ai-verify:4.2-4.4_4.7
+    control_id: CC-MON-01
+    relationship: partial
+    rationale: Outcome 4.4 requires continuous assessment and monitoring of outcomes and risks after deployment, framed around risk review by a designated reviewer and not metric thresholds.
+    confidence: medium
+  - requirement_id: ai-verify:4.5-4.6
+    control_id: CC-MON-05
+    relationship: equivalent
+    rationale: Both call for contingency processes and fallback arrangements for AI failure, here through backup model servers and default behaviour, with third-party failure included.
+    confidence: high
+  - requirement_id: ai-verify:4.5-4.6
+    control_id: CC-ROB-02
+    relationship: partial
+    rationale: Confidence scores, outlier detection, and designed fallback address failing safely, but these outcomes concern design and deployment strategy and not stress testing.
+    confidence: medium
+  - requirement_id: ai-verify:4.5-4.6
+    control_id: CC-TPA-03
+    relationship: partial
+    rationale: Process 4.5.2 calls for continuous monitoring of third-party systems and of the controls around them, without addressing notification of model updates or changed terms.
+    confidence: medium
+  - requirement_id: ai-verify:4.5-4.6
+    control_id: CC-MON-03
+    relationship: related
+    rationale: Staged release strategies such as blue-green and canary deployment support controlled change, but the outcome is about fault tolerance and not change assessment and approval.
+    confidence: low
+  - requirement_id: ai-verify:5.1-5.2
+    control_id: CC-SEC-01
+    relationship: equivalent
+    rationale: Outcome 5.2 asks for threats and risks to the AI system to be modelled holistically in line with industry standards, which matches the control's lifecycle security risk assessment.
+    confidence: high
+  - requirement_id: ai-verify:5.1-5.2
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: Outcome 5.1 covers training and guidance for all personnel on AI security risks only, which is one subject within the control's wider competence and culture scope.
+    confidence: high
+  - requirement_id: ai-verify:5.3-5.7
+    control_id: CC-SEC-04
+    relationship: equivalent
+    rationale: Outcome 5.3 requires supply chain security risks to be assessed and monitored across the lifecycle, including checking components for vulnerabilities and holding suppliers to standards.
+    confidence: high
+  - requirement_id: ai-verify:5.3-5.7
+    control_id: CC-SEC-03
+    relationship: equivalent
+    rationale: Outcomes 5.5 to 5.7 ask for AI assets such as models, prompts, and logs to be tracked and secured, with access control and secure configuration of development and deployment environments.
+    confidence: high
+  - requirement_id: ai-verify:5.3-5.7
+    control_id: CC-DATA-06
+    relationship: partial
+    rationale: Securing and tracking data, prompts, and logs as AI assets overlaps the control's access and leakage protections, while classification and retention are not addressed here.
+    confidence: medium
+  - requirement_id: ai-verify:5.9-5.12
+    control_id: CC-RISK-05
+    relationship: narrower
+    rationale: Outcome 5.9 gates release on security checks and evaluation only, which is one of the confirmations the control's approval gate covers.
+    confidence: medium
+  - requirement_id: ai-verify:5.9-5.12
+    control_id: CC-MON-02
+    relationship: partial
+    rationale: Outcome 5.10 requires inputs such as prompts and queries to be monitored and logged for audit and investigation, covering inputs but not outputs or decisions.
+    confidence: high
+  - requirement_id: ai-verify:5.9-5.12
+    control_id: CC-MON-01
+    relationship: partial
+    rationale: Outcome 5.11 monitors deployed models for intended performance and alerts system owners, from a security perspective and without defined metrics or user feedback.
+    confidence: medium
+  - requirement_id: ai-verify:5.9-5.12
+    control_id: CC-MON-03
+    relationship: partial
+    rationale: Outcome 5.12 asks for the risks of model updates and continuous learning to be considered and managed, without the control's testing, approval, and recording steps.
+    confidence: medium
+  - requirement_id: ai-verify:5.9-5.12
+    control_id: CC-SEC-05
+    relationship: related
+    rationale: Monitoring inputs and outputs is adjacent to input and output handling, but the outcomes do not call for validation, sanitisation, or resource limits.
+    confidence: medium
+  - requirement_id: ai-verify:5.8_5.13-5.14
+    control_id: CC-INC-01
+    relationship: partial
+    rationale: Outcome 5.8 asks for incident response, escalation, and remediation plans, scoped to security and without classification or near-miss handling.
+    confidence: high
+  - requirement_id: ai-verify:5.8_5.13-5.14
+    control_id: CC-MON-06
+    relationship: narrower
+    rationale: Outcome 5.14 covers secure disposal or destruction of data and models, which is the disposal element of controlled retirement.
+    confidence: high
+  - requirement_id: ai-verify:5.8_5.13-5.14
+    control_id: CC-HUM-03
+    relationship: related
+    rationale: The vulnerability disclosure process is a user feedback channel, but its purpose is to surface security weaknesses and not to give recourse on decisions.
+    confidence: low
+  - requirement_id: ai-verify:6.1-6.3_6.7
+    control_id: CC-ROB-01
+    relationship: partial
+    rationale: Outcome 6.1 puts tests in place to document accuracy and benchmark performance on use-case data, but the framework leaves acceptance thresholds to the system owner.
+    confidence: high
+  - requirement_id: ai-verify:6.1-6.3_6.7
+    control_id: CC-ROB-02
+    relationship: partial
+    rationale: Process 6.1.1 compares performance with and without noise or perturbed prompts, which tests stability under unusual inputs but not stress conditions or safe failure.
+    confidence: high
+  - requirement_id: ai-verify:6.1-6.3_6.7
+    control_id: CC-MON-01
+    relationship: equivalent
+    rationale: Outcome 6.7 sets a policy for continuous monitoring of feature and inference drift, accuracy, error rates, and negative impacts after go-live, matching the control.
+    confidence: high
+  - requirement_id: ai-verify:6.1-6.3_6.7
+    control_id: CC-DATA-01
+    relationship: partial
+    rationale: Outcome 6.2 keeps development data current, complete, and representative and watches for drift against production data, covering part of the control's quality scope.
+    confidence: medium
+  - requirement_id: ai-verify:6.1-6.3_6.7
+    control_id: CC-MON-04
+    relationship: partial
+    rationale: Process 6.7.1 includes periodic validation of output quality and safety measures after go-live, without a tier-based frequency or fitness-for-purpose sign-off.
+    confidence: medium
+  - requirement_id: ai-verify:6.4-6.6
+    control_id: CC-SEC-02
+    relationship: partial
+    rationale: Outcome 6.6 mitigates known adversarial attacks at training time and detects and blocks suspicious querying of live systems, without naming prompt injection or poisoning controls.
+    confidence: high
+  - requirement_id: ai-verify:6.4-6.6
+    control_id: CC-MON-03
+    relationship: partial
+    rationale: Outcome 6.5 sets a mechanism to identify changes in code, input data, and output data that merit a new robustness review, without the approval and recording steps of change management.
+    confidence: medium
+  - requirement_id: ai-verify:6.4-6.6
+    control_id: CC-SEC-05
+    relationship: narrower
+    rationale: Process 6.6.3 rate-limits or blocks suspicious users, which is the resource and request bounding element of the control.
+    confidence: medium
+  - requirement_id: ai-verify:7.1-7.3_7.5
+    control_id: CC-FAIR-03
+    relationship: equivalent
+    rationale: The outcomes require quantitative measurement of disparities across groups with selected fairness metrics, plus counterfactual assessment and generative AI bias benchmarking.
+    confidence: high
+  - requirement_id: ai-verify:7.1-7.3_7.5
+    control_id: CC-FAIR-01
+    relationship: partial
+    rationale: Outcome 7.5 asks for a strategy to select fairness metrics aligned with the intended application, which sets objectives in part but does not ask who could be disadvantaged or which trade-offs apply.
+    confidence: medium
+  - requirement_id: ai-verify:7.1-7.3_7.5
+    control_id: CC-ROB-06
+    relationship: narrower
+    rationale: Process 7.2.1 red teams generative AI specifically for toxic output against individuals or groups, one target within the control's wider adversarial testing.
+    confidence: medium
+  - requirement_id: ai-verify:7.6-7.7
+    control_id: CC-FAIR-01
+    relationship: partial
+    rationale: Defining sensitive features and groups and consulting affected communities on the definition of fairness covers who could be disadvantaged, but not objectives and trade-offs per use case.
+    confidence: high
+  - requirement_id: ai-verify:7.6-7.7
+    control_id: CC-FAIR-02
+    relationship: partial
+    rationale: Both require sensitive attributes to be identified, but the framework identifies them for testing and does not ask that their use as model inputs be justified and approved.
+    confidence: medium
+  - requirement_id: ai-verify:7.4_7.9-7.10
+    control_id: CC-FAIR-04
+    relationship: equivalent
+    rationale: The outcomes monitor fairness metrics across the lifecycle and for threshold violations after deployment so that practitioners can act to mitigate bias, matching the control.
+    confidence: high
+  - requirement_id: ai-verify:7.8_7.11
+    control_id: CC-DATA-04
+    relationship: equivalent
+    rationale: Outcome 7.8 tests the representation of each group against the end-user population and Outcome 7.11 adjusts for under-representation, matching the control's check and remediation.
+    confidence: high
+  - requirement_id: ai-verify:7.8_7.11
+    control_id: CC-FAIR-04
+    relationship: narrower
+    rationale: Resampling and synthetic sampling for minority groups is one data-level bias mitigation technique within the control's wider mitigation and review scope.
+    confidence: medium
+  - requirement_id: ai-verify:8.1-8.2
+    control_id: CC-DATA-01
+    relationship: equivalent
+    rationale: Outcome 8.1 verifies data quality over time against accuracy, completeness, veracity, recency, relevance, and integrity for the intended purpose.
+    confidence: high
+  - requirement_id: ai-verify:8.1-8.2
+    control_id: CC-DATA-02
+    relationship: equivalent
+    rationale: Outcome 8.2 maintains a data provenance record of where data came from and how it was collected, curated, and transformed, which is the control's scope.
+    confidence: high
+  - requirement_id: ai-verify:8.3-8.5
+    control_id: CC-DATA-03
+    relationship: equivalent
+    rationale: Outcome 8.3 requires consent, collection, use, and retention to follow data protection requirements and adds anonymisation and privacy-enhancing techniques for generative output.
+    confidence: high
+  - requirement_id: ai-verify:8.3-8.5
+    control_id: CC-DATA-05
+    relationship: equivalent
+    rationale: Outcome 8.5 manages third-party intellectual property in training data and outputs, including practices for use of external data and responses to infringement claims.
+    confidence: high
+  - requirement_id: ai-verify:8.3-8.5
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: Outcome 8.4 ensures team members know their roles and responsibilities for data governance, a single competence area within the control.
+    confidence: medium
+  - requirement_id: ai-verify:9.1
+    control_id: CC-GOV-03
+    relationship: partial
+    rationale: Both require approved AI policies that are regularly reviewed, but the outcome does not ask the policy to define what counts as AI or to set out ethical principles.
+    confidence: high
+  - requirement_id: ai-verify:9.1
+    control_id: CC-GOV-06
+    relationship: partial
+    rationale: Process 9.1.1 identifies acceptable, unacceptable, and illegal uses of the model and its output, without requiring checks that staff and business units stay within them.
+    confidence: high
+  - requirement_id: ai-verify:9.1
+    control_id: CC-HUM-03
+    relationship: related
+    rationale: The policy process mentions implementing mechanisms for recourse and compiling violations and take-down requests, without describing the channels.
+    confidence: low
+  - requirement_id: ai-verify:9.2_9.10-9.12
+    control_id: CC-INV-01
+    relationship: partial
+    rationale: Outcome 9.12 requires an inventory of AI systems with resources, risk priorities, and third-party entities, but does not list owner, purpose, approved scope, or review status as fields.
+    confidence: high
+  - requirement_id: ai-verify:9.2_9.10-9.12
+    control_id: CC-GOV-09
+    relationship: partial
+    rationale: Outcomes 9.11 and 9.12 ask that data, tooling, computing, and human resources be identified and taken into account, without requiring that they be kept fit for purpose.
+    confidence: medium
+  - requirement_id: ai-verify:9.2_9.10-9.12
+    control_id: CC-RISK-02
+    relationship: partial
+    rationale: Outcome 9.2 documents context, norms, and expectations, and Outcome 9.10 gathers feedback on unanticipated impacts, which supports but does not amount to a documented impact assessment.
+    confidence: medium
+  - requirement_id: ai-verify:9.2_9.10-9.12
+    control_id: CC-RISK-01
+    relationship: partial
+    rationale: Outcome 9.2 documents intended purpose and deployment setting as the context for risk work, and Process 9.11.1 assesses AI against non-AI alternatives, which the control does not cover.
+    confidence: medium
+  - requirement_id: ai-verify:9.2_9.10-9.12
+    control_id: CC-INV-02
+    relationship: related
+    rationale: Process 9.12.1 allows documented inventory exemptions such as generative AI embedded in application software, which touches identification of embedded AI without defining a process for it.
+    confidence: low
+  - requirement_id: ai-verify:9.3_9.7_9.9
+    control_id: CC-TPA-01
+    relationship: equivalent
+    rationale: Outcomes 9.3 and 9.9 require supplier selection and an assessment of how a third-party model was built, tested, and where it performs poorly before relying on it.
+    confidence: high
+  - requirement_id: ai-verify:9.3_9.7_9.9
+    control_id: CC-TPA-02
+    relationship: equivalent
+    rationale: Outcome 9.7 sets clear responsibilities across partners, suppliers, and customers through contracts and service level agreements covering usage rights and security requirements.
+    confidence: high
+  - requirement_id: ai-verify:9.3_9.7_9.9
+    control_id: CC-TPA-03
+    relationship: partial
+    rationale: Process 9.7.1 evaluates and monitors third-party performance and Outcome 9.3 provides for remedial action, without addressing notification of model updates or new features.
+    confidence: medium
+  - requirement_id: ai-verify:9.4
+    control_id: CC-MON-06
+    relationship: equivalent
+    rationale: Both require a controlled way to deactivate and phase out AI systems that covers data security and retention, dependencies, and communication.
+    confidence: high
+  - requirement_id: ai-verify:9.5
+    control_id: CC-GOV-02
+    relationship: equivalent
+    rationale: Outcome 9.5 establishes clear roles and responsibilities through adapted structures such as three lines of defence and a cross-functional AI governance committee.
+    confidence: high
+  - requirement_id: ai-verify:9.5
+    control_id: CC-INC-01
+    relationship: partial
+    rationale: Process 9.5.4 enables an incident management process with reporting criteria, skilled responders, and review, without explicit classification or near-miss coverage.
+    confidence: high
+  - requirement_id: ai-verify:9.5
+    control_id: CC-GOV-05
+    relationship: partial
+    rationale: Process 9.5.3 trains staff on their duties and the organisation's risk management practices, without addressing culture or role-specific competence for builders and reviewers.
+    confidence: medium
+  - requirement_id: ai-verify:9.5
+    control_id: CC-INC-03
+    relationship: partial
+    rationale: Process 9.5.4 measures how quickly recommendations from security checks and incidents are implemented, which tracks corrective action without covering lessons from audits or reviews.
+    confidence: medium
+  - requirement_id: ai-verify:9.5
+    control_id: CC-GOV-01
+    relationship: related
+    rationale: The framework defines accountability as proper management oversight of AI, but Outcome 9.5 does not assign duties or reporting to the board or senior management.
+    confidence: medium
+  - requirement_id: ai-verify:9.6_9.8
+    control_id: CC-SEC-03
+    relationship: partial
+    rationale: Outcome 9.6 requires fine-grained role-based access to code, data, and execution environments, covering the access control element but not secure configuration or confidentiality of outputs.
+    confidence: high
+  - requirement_id: ai-verify:9.6_9.8
+    control_id: CC-MON-02
+    relationship: partial
+    rationale: Outcome 9.8 asks for deployment audit trails and logging of inputs and outputs tied to the originating model, as an auditability mechanism without retention requirements.
+    confidence: high
+  - requirement_id: ai-verify:9.6_9.8
+    control_id: CC-ROB-05
+    relationship: partial
+    rationale: Outcome 9.8 lists version control of code, models, and data as auditability features, overlapping versioning without the reproduction and rollback aims.
+    confidence: high
+  - requirement_id: ai-verify:10.1_10.4-10.5
+    control_id: CC-ROB-03
+    relationship: partial
+    rationale: Outcome 10.1 requires reviewers to be distinct from those who train and deploy models, but does not specify challenge of design, data, and controls or depth scaled to tier.
+    confidence: high
+  - requirement_id: ai-verify:10.1_10.4-10.5
+    control_id: CC-RISK-05
+    relationship: partial
+    rationale: Outcome 10.4 puts a review before production in front of cross-functional decision-makers, but does not state that go-live depends on confirmed completion of assessments and tests.
+    confidence: medium
+  - requirement_id: ai-verify:10.1_10.4-10.5
+    control_id: CC-MON-04
+    relationship: equivalent
+    rationale: Outcome 10.5 sets a frequency and process for re-evaluating deployed AI on a time or event basis, including after substantial modification.
+    confidence: high
+  - requirement_id: ai-verify:10.2
+    control_id: CC-HUM-02
+    relationship: partial
+    rationale: Both require overseers to be trained and given the information needed for oversight, but the outcome does not address authority to override, time, or automation bias.
+    confidence: high
+  - requirement_id: ai-verify:10.2
+    control_id: CC-TRAN-04
+    relationship: partial
+    rationale: Process 10.2.1 sets a guided flow for documenting key information through model cards, serving internal reviewers and not deployers and users.
+    confidence: medium
+  - requirement_id: ai-verify:10.3_10.6
+    control_id: CC-HUM-01
+    relationship: equivalent
+    rationale: Process 10.3.1 defines the human's role using the in, over, and out of the loop terms, and Outcome 10.6 has accountable parties consider where AI complements or replaces the human.
+    confidence: high
+  - requirement_id: ai-verify:10.3_10.6
+    control_id: CC-HUM-04
+    relationship: partial
+    rationale: Process 10.3.2 flags uncertain cases for human review and monitors human overrides, which presumes an override path without requiring a tested stop mechanism.
+    confidence: medium
+  - requirement_id: ai-verify:10.3_10.6
+    control_id: CC-HUM-02
+    relationship: related
+    rationale: Monitoring and evaluating instances of human override gives evidence on how oversight works in practice, without requirements on overseer competence or automation bias.
+    confidence: low
+  - requirement_id: ai-verify:11.1-11.2
+    control_id: CC-RISK-02
+    relationship: partial
+    rationale: Both call for an assessment of impact on people and society, and the principle adds environmental impact while not fixing the assessment to pre-deployment or to change events.
+    confidence: high

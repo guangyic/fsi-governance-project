@@ -12,6 +12,7 @@ export type FrameworkNature =
   | "voluntary-framework"
   | "standard"
   | "industry-guidance";
+export type MappingOrigin = "official" | "analyst";
 export type Verification = "primary" | "secondary" | "unverified";
 
 export interface Domain {
@@ -27,11 +28,22 @@ export interface Control {
   summary: string;
   risk_tier_applicability: RiskTier[];
   evidence_examples: string[];
+  /** Optional. Ids of lifecycle stages at which the control mainly operates (schema 1.1.0). */
+  lifecycle_stages?: string[];
+}
+
+export interface LifecycleStage {
+  id: string;
+  number: number;
+  name: string;
+  description?: string;
+  source_url?: string;
 }
 
 export interface ControlsFile {
   schema_version: string;
   domains: Domain[];
+  lifecycle_stages?: LifecycleStage[];
   controls: Control[];
 }
 
@@ -89,12 +101,69 @@ export interface MappingSource {
   confidence: Confidence;
   source_url?: string;
   review_status?: ReviewStatus;
+  mapping_origin?: MappingOrigin;
+}
+
+export interface RequirementLinkSource {
+  requirement_id: string;
+  target_framework_id: string;
+  target_ref: string;
+  target_requirement_ids?: string[];
+  relationship?: Relationship;
+  rationale?: string;
+  confidence?: Confidence;
+  mapping_origin: MappingOrigin;
+  note?: string;
+  source_url?: string;
+  source_locator?: string;
+  review_status?: ReviewStatus;
+}
+
+export interface RiskControlSource {
+  control_id: string;
+  rationale: string;
+  confidence: Confidence;
+  mapping_origin?: MappingOrigin;
+  review_status?: ReviewStatus;
+}
+
+export interface RiskSource {
+  id: string;
+  dimension: string;
+  title: string;
+  summary: string;
+  lifecycle_stages: string[];
+  abs_top_risk: boolean;
+  abs_top_risk_note?: string;
+  verification: Verification;
+  source_url?: string;
+  notes?: string;
+  mitigating_controls: RiskControlSource[];
+}
+
+export interface RiskTaxonomyFile {
+  schema_version: string;
+  taxonomy: {
+    id: string;
+    name: string;
+    framework_id: string;
+    version: string;
+    source_url: string;
+    source_locator?: string;
+    retrieved_on: string;
+    description?: string;
+    notes?: string[];
+    discrepancies?: { topic: string; detail: string; sources?: { title: string; url?: string; statement: string }[] }[];
+  };
+  dimensions: { id: string; name: string; summary?: string }[];
+  risks: RiskSource[];
 }
 
 export interface MappingsFile {
   schema_version: string;
   framework_id: string;
   mappings: MappingSource[];
+  requirement_links?: RequirementLinkSource[];
   unmapped?: { requirement_id: string; reason: string }[];
 }
 

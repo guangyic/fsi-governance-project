@@ -1,0 +1,512 @@
+# ISO/IEC 42001:2023. Paywalled standard: identifiers, short titles, and our own one-line summaries only.
+# No control text, objectives, or implementation guidance from the standard is reproduced here.
+schema_version: "1.0.0"
+framework:
+  id: iso-42001
+  name: "ISO/IEC 42001:2023 Information technology, Artificial intelligence, Management system"
+  short_name: ISO/IEC 42001
+  publisher: ISO and IEC
+  jurisdiction: International
+  version: "ISO/IEC 42001:2023 (Edition 1)"
+  status: final
+  status_note: >-
+    Published and current as a first edition. The IEC webstore lifecycle data, checked on 2026-12-18, shows the
+    standard as published with no later edition and nothing listed as under development. The ISO catalogue page
+    could not be fetched in this session (HTTP 403), so the absence of an amendment, corrigendum, or revision
+    rests on the IEC record and on secondary trackers. The standard is certifiable: accredited bodies can certify
+    an organisation's AI management system against clauses 4 to 10 and the applicable Annex A controls.
+    Certification attests to the management system, not to the safety, fairness, or legal compliance of any
+    given AI use case.
+  nature: standard
+  published_on: "2023-12-18"
+  source_url: https://www.iso.org/standard/42001
+  additional_sources:
+    - title: IEC webstore record for ISO/IEC 42001:2023 (publication date, edition, and lifecycle status)
+      url: https://webstore.iec.ch/publication/90574
+      kind: primary
+    - title: Table of contents of ISO/IEC 42001:2023 as distributed by DIN (clause and sub-clause titles, annex titles)
+      url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+      kind: primary
+    - title: Modulos documentation, ISO/IEC 42001 Annexes A to D (Annex A control identifiers and titles)
+      url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+      kind: secondary
+    - title: TCSA framework catalogue, ISO/IEC 42001 controls (cross-check of Annex A identifiers and grouping)
+      url: https://www.tcsa.in/frameworks/iso-42001/controls
+      kind: secondary
+    - title: GAICC overview of the ISO/IEC 42000 family (status of 42001 and related standards from ISO open data)
+      url: https://gaicc.org/blog/iso-42000-standards-family/
+      kind: secondary
+  retrieved_on: "2026-12-18"
+  content_policy: ids-and-titles-only
+  fsi_lens: true
+  description: >-
+    The international management system standard for AI. Clauses 4 to 10 set requirements for establishing,
+    running, and improving an AI management system, following the same high-level structure as other ISO
+    management system standards. Annex A (normative) lists 38 reference controls under nine objectives, A.2 to
+    A.10; Annex B (normative) gives implementation guidance; Annexes C and D are informative. This file holds
+    identifiers, short titles, and our own one-line summaries only, written from general understanding and not
+    from the control wording. Titles keep the spelling used by the standard. Related standards, for context
+    only: ISO/IEC 42005:2025 (AI system impact assessment), ISO/IEC 42006:2025 (requirements for bodies that
+    audit and certify AI management systems), ISO/IEC 23894:2023 (guidance on AI risk management), and
+    ISO/IEC 22989:2022 (AI concepts and terminology).
+  change_notes:
+    - No amendment, corrigendum, or revision of ISO/IEC 42001:2023 was found as at 2026-12-18. The IEC webstore lists edition 1.0 as published with nothing under development.
+    - Secondary sources report a European adoption, EN ISO/IEC 42001:2026, with text identical to the 2023 edition, and a matching change of designation for national adoptions such as the British one. This was not confirmed on a publisher's site in this session.
+    - Secondary sources report that implementation guidance, ISO/IEC 42003, was still an early-stage work item in October 2026 and was not published.
+    - "Verification: clause and sub-clause numbers and titles for clauses 4 to 10 were checked against the standard's own table of contents (primary). Annex A control identifiers and titles were checked against two independent public summaries (secondary), because the ISO Online Browsing Platform could not be fetched."
+requirements:
+  - id: "iso-42001:4.1"
+    ref: "Clause 4.1"
+    section: "4 Context of the organization"
+    title: "Understanding the organization and its context"
+    summary: "Identify the internal and external factors, and the organisation's own roles in relation to AI, that shape the management system."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:4.2"
+    ref: "Clause 4.2"
+    section: "4 Context of the organization"
+    title: "Understanding the needs and expectations of interested parties"
+    summary: "Identify who has a stake in the organisation's AI and which of their requirements, including legal ones, the management system will address."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:4.3"
+    ref: "Clause 4.3"
+    section: "4 Context of the organization"
+    title: "Determining the scope of the AI management system"
+    summary: "Set and document the boundaries of the AI management system: which activities, units, and AI systems it covers."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:4.4"
+    ref: "Clause 4.4"
+    section: "4 Context of the organization"
+    title: "AI management system"
+    summary: "Establish, run, maintain, and keep improving an AI management system and the processes that make it up."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:5.1"
+    ref: "Clause 5.1"
+    section: "5 Leadership"
+    title: "Leadership and commitment"
+    summary: "Top management shows visible ownership of the AI management system, aligns it with strategy, and makes sure it is resourced and effective."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:5.2"
+    ref: "Clause 5.2"
+    section: "5 Leadership"
+    title: "AI policy"
+    summary: "Top management sets an AI policy that fits the organisation's purpose, frames its AI objectives, and commits to meeting requirements and improving."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:5.3"
+    ref: "Clause 5.3"
+    section: "5 Leadership"
+    title: "Roles, responsibilities and authorities"
+    summary: "Top management assigns and communicates who is responsible, and who has authority, for the AI management system and for reporting on it."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:6.1.1"
+    ref: "Clause 6.1.1"
+    section: "6 Planning"
+    title: "General (actions to address risks and opportunities)"
+    summary: "Plan how risks and opportunities for the management system will be handled, including the criteria used to judge whether an AI risk is acceptable."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:6.1.2"
+    ref: "Clause 6.1.2"
+    section: "6 Planning"
+    title: "AI risk assessment"
+    summary: "Define and apply a repeatable process to identify, analyse, and evaluate AI risks against the organisation's risk criteria."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:6.1.3"
+    ref: "Clause 6.1.3"
+    section: "6 Planning"
+    title: "AI risk treatment"
+    summary: "Choose how to treat assessed AI risks, check the chosen controls against Annex A, justify inclusions and exclusions, and have residual risk accepted."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:6.1.4"
+    ref: "Clause 6.1.4"
+    section: "6 Planning"
+    title: "AI system impact assessment"
+    summary: "Define a process to assess what AI systems could mean for individuals, groups, and society, and feed the results into risk assessment."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:6.2"
+    ref: "Clause 6.2"
+    section: "6 Planning"
+    title: "AI objectives and planning to achieve them"
+    summary: "Set measurable AI objectives at relevant functions and levels, and plan the actions, resources, owners, and timing needed to reach them."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:6.3"
+    ref: "Clause 6.3"
+    section: "6 Planning"
+    title: "Planning of changes"
+    summary: "Make changes to the AI management system in a planned way rather than ad hoc."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:7.1"
+    ref: "Clause 7.1"
+    section: "7 Support"
+    title: "Resources"
+    summary: "Determine and provide the resources the AI management system needs."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:7.2"
+    ref: "Clause 7.2"
+    section: "7 Support"
+    title: "Competence"
+    summary: "Make sure people whose work affects AI performance are competent, close any gaps, and keep evidence of competence."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:7.3"
+    ref: "Clause 7.3"
+    section: "7 Support"
+    title: "Awareness"
+    summary: "Make sure people working for the organisation know the AI policy, their part in making it work, and what follows from not conforming."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:7.4"
+    ref: "Clause 7.4"
+    section: "7 Support"
+    title: "Communication"
+    summary: "Decide what will be communicated about the AI management system, when, to whom, and how, both internally and externally."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:7.5"
+    ref: "Clause 7.5"
+    section: "7 Support"
+    title: "Documented information"
+    summary: "Create, update, and control the documents and records the management system relies on."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:8.1"
+    ref: "Clause 8.1"
+    section: "8 Operation"
+    title: "Operational planning and control"
+    summary: "Plan, run, and control the processes needed to meet requirements, including control of planned changes and of externally provided processes."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:8.2"
+    ref: "Clause 8.2"
+    section: "8 Operation"
+    title: "AI risk assessment"
+    summary: "Carry out AI risk assessments at planned intervals and when significant change is proposed or happens, and keep the results."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:8.3"
+    ref: "Clause 8.3"
+    section: "8 Operation"
+    title: "AI risk treatment"
+    summary: "Implement the AI risk treatment plan, check that it works, and keep the results."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:8.4"
+    ref: "Clause 8.4"
+    section: "8 Operation"
+    title: "AI system impact assessment"
+    summary: "Carry out AI system impact assessments at planned intervals and when significant change is proposed or happens, and keep the results."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:9.1"
+    ref: "Clause 9.1"
+    section: "9 Performance evaluation"
+    title: "Monitoring, measurement, analysis and evaluation"
+    summary: "Decide what to monitor and measure, how and when, and evaluate the performance and effectiveness of the AI management system."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:9.2"
+    ref: "Clause 9.2"
+    section: "9 Performance evaluation"
+    title: "Internal audit"
+    summary: "Run a planned internal audit programme to check that the AI management system conforms to requirements and is effectively implemented."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:9.3"
+    ref: "Clause 9.3"
+    section: "9 Performance evaluation"
+    title: "Management review"
+    summary: "Top management reviews the AI management system at planned intervals, using defined inputs, and decides on changes and improvements."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:10.1"
+    ref: "Clause 10.1"
+    section: "10 Improvement"
+    title: "Continual improvement"
+    summary: "Keep improving the suitability, adequacy, and effectiveness of the AI management system."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:10.2"
+    ref: "Clause 10.2"
+    section: "10 Improvement"
+    title: "Nonconformity and corrective action"
+    summary: "When something does not conform, react, find the cause, take corrective action, check it worked, and keep a record."
+    source_url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+    verification: primary
+  - id: "iso-42001:A.2.2"
+    ref: "Annex A, A.2.2"
+    section: "A.2 Policies related to AI"
+    title: "AI policy"
+    summary: "Have a documented policy for how the organisation develops or uses AI systems."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.2.3"
+    ref: "Annex A, A.2.3"
+    section: "A.2 Policies related to AI"
+    title: "Alignment with other organizational policies"
+    summary: "Work out where other policies, such as security, privacy, and quality, affect or are affected by AI objectives, and keep them consistent."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.2.4"
+    ref: "Annex A, A.2.4"
+    section: "A.2 Policies related to AI"
+    title: "Review of the AI policy"
+    summary: "Review the AI policy at planned intervals, or when needed, so that it stays suitable and effective."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.3.2"
+    ref: "Annex A, A.3.2"
+    section: "A.3 Internal organization"
+    title: "AI roles and responsibilities"
+    summary: "Define and allocate roles and responsibilities for AI according to the organisation's needs."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.3.3"
+    ref: "Annex A, A.3.3"
+    section: "A.3 Internal organization"
+    title: "Reporting of concerns"
+    summary: "Provide a way for people to raise concerns about the organisation's role in an AI system at any point in its life cycle."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.4.2"
+    ref: "Annex A, A.4.2"
+    section: "A.4 Resources for AI systems"
+    title: "Resource documentation"
+    summary: "Identify and record the resources needed at each life cycle stage of an AI system and for other AI activities."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.4.3"
+    ref: "Annex A, A.4.3"
+    section: "A.4 Resources for AI systems"
+    title: "Data resources"
+    summary: "Record information about the data resources an AI system uses."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.4.4"
+    ref: "Annex A, A.4.4"
+    section: "A.4 Resources for AI systems"
+    title: "Tooling resources"
+    summary: "Record information about the tools used for an AI system, such as algorithms, models, and development tooling."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.4.5"
+    ref: "Annex A, A.4.5"
+    section: "A.4 Resources for AI systems"
+    title: "System and computing resources"
+    summary: "Record information about the hardware, platforms, and computing capacity an AI system relies on."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.4.6"
+    ref: "Annex A, A.4.6"
+    section: "A.4 Resources for AI systems"
+    title: "Human resources"
+    summary: "Record information about the people, and their skills, involved in building, deploying, running, changing, and retiring an AI system."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.5.2"
+    ref: "Annex A, A.5.2"
+    section: "A.5 Assessing impacts of AI systems"
+    title: "AI system impact assessment process"
+    summary: "Have a process for assessing what an AI system could mean for individuals, groups, and society across its life cycle."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.5.3"
+    ref: "Annex A, A.5.3"
+    section: "A.5 Assessing impacts of AI systems"
+    title: "Documentation of AI system impact assessments"
+    summary: "Record the results of AI system impact assessments and keep them for a defined period."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.5.4"
+    ref: "Annex A, A.5.4"
+    section: "A.5 Assessing impacts of AI systems"
+    title: "Assessing AI system impact on individuals or groups of individuals"
+    summary: "Assess and record how an AI system could affect individuals or groups throughout its life cycle."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.5.5"
+    ref: "Annex A, A.5.5"
+    section: "A.5 Assessing impacts of AI systems"
+    title: "Assessing societal impacts of AI systems"
+    summary: "Assess and record the wider effects an AI system could have on society throughout its life cycle."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.6.1.2"
+    ref: "Annex A, A.6.1.2"
+    section: "A.6 AI system life cycle"
+    title: "Objectives for responsible development of AI system"
+    summary: "Set and record objectives that guide responsible AI development, and build measures to meet them into the development life cycle."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.6.1.3"
+    ref: "Annex A, A.6.1.3"
+    section: "A.6 AI system life cycle"
+    title: "Processes for responsible AI system design and development"
+    summary: "Define and record the specific processes to follow when designing and developing AI systems responsibly."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.6.2.2"
+    ref: "Annex A, A.6.2.2"
+    section: "A.6 AI system life cycle"
+    title: "AI system requirements and specification"
+    summary: "Specify and record the requirements for a new AI system or for a significant change to an existing one."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.6.2.3"
+    ref: "Annex A, A.6.2.3"
+    section: "A.6 AI system life cycle"
+    title: "Documentation of AI system design and development"
+    summary: "Record the design and development of the AI system in line with its objectives, requirements, and specification."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.6.2.4"
+    ref: "Annex A, A.6.2.4"
+    section: "A.6 AI system life cycle"
+    title: "AI system verification and validation"
+    summary: "Define and record how the AI system will be verified and validated, and the criteria for when those measures apply."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.6.2.5"
+    ref: "Annex A, A.6.2.5"
+    section: "A.6 AI system life cycle"
+    title: "AI system deployment"
+    summary: "Have a deployment plan and make sure the relevant requirements are met before the AI system goes live."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.6.2.6"
+    ref: "Annex A, A.6.2.6"
+    section: "A.6 AI system life cycle"
+    title: "AI system operation and monitoring"
+    summary: "Define and record what ongoing operation needs, including monitoring, repairs, updates, and support."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.6.2.7"
+    ref: "Annex A, A.6.2.7"
+    section: "A.6 AI system life cycle"
+    title: "AI system technical documentation"
+    summary: "Decide what technical documentation each kind of interested party needs and provide it in a suitable form."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.6.2.8"
+    ref: "Annex A, A.6.2.8"
+    section: "A.6 AI system life cycle"
+    title: "AI system recording of event logs"
+    summary: "Decide at which life cycle stages event logging is switched on, and at least keep logs while the AI system is in use."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.7.2"
+    ref: "Annex A, A.7.2"
+    section: "A.7 Data for AI systems"
+    title: "Data for development and enhancement of AI system"
+    summary: "Define, record, and apply data management processes for developing AI systems."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.7.3"
+    ref: "Annex A, A.7.3"
+    section: "A.7 Data for AI systems"
+    title: "Acquisition of data"
+    summary: "Decide and record how data used in AI systems is acquired and selected."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.7.4"
+    ref: "Annex A, A.7.4"
+    section: "A.7 Data for AI systems"
+    title: "Quality of data for AI systems"
+    summary: "Define data quality requirements and make sure the data used to build and run the AI system meets them."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.7.5"
+    ref: "Annex A, A.7.5"
+    section: "A.7 Data for AI systems"
+    title: "Data provenance"
+    summary: "Define and record a process for tracking where data comes from across the life cycles of the data and the AI system."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.7.6"
+    ref: "Annex A, A.7.6"
+    section: "A.7 Data for AI systems"
+    title: "Data preparation"
+    summary: "Define and record the criteria for choosing data preparation steps and the preparation methods used."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.8.2"
+    ref: "Annex A, A.8.2"
+    section: "A.8 Information for interested parties"
+    title: "System documentation and information for users"
+    summary: "Decide what information users of the AI system need and give it to them."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.8.3"
+    ref: "Annex A, A.8.3"
+    section: "A.8 Information for interested parties"
+    title: "External reporting"
+    summary: "Give interested parties a way to report adverse effects of the AI system."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.8.4"
+    ref: "Annex A, A.8.4"
+    section: "A.8 Information for interested parties"
+    title: "Communication of incidents"
+    summary: "Decide and record a plan for telling users of the AI system about incidents."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.8.5"
+    ref: "Annex A, A.8.5"
+    section: "A.8 Information for interested parties"
+    title: "Information for interested parties"
+    summary: "Decide and record the organisation's obligations to report information about the AI system to interested parties."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.9.2"
+    ref: "Annex A, A.9.2"
+    section: "A.9 Use of AI systems"
+    title: "Processes for responsible use of AI systems"
+    summary: "Define and record the processes for using AI systems responsibly."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.9.3"
+    ref: "Annex A, A.9.3"
+    section: "A.9 Use of AI systems"
+    title: "Objectives for responsible use of AI system"
+    summary: "Set and record objectives that guide the responsible use of AI systems."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.9.4"
+    ref: "Annex A, A.9.4"
+    section: "A.9 Use of AI systems"
+    title: "Intended use of the AI system"
+    summary: "Make sure the AI system is used as intended and in line with its accompanying documentation."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.10.2"
+    ref: "Annex A, A.10.2"
+    section: "A.10 Third-party and customer relationships"
+    title: "Allocating responsibilities"
+    summary: "Make sure responsibilities across the AI system life cycle are split clearly between the organisation, partners, suppliers, customers, and third parties."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.10.3"
+    ref: "Annex A, A.10.3"
+    section: "A.10 Third-party and customer relationships"
+    title: "Suppliers"
+    summary: "Have a process to make sure that services, products, and materials from suppliers fit the organisation's approach to responsible AI."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary
+  - id: "iso-42001:A.10.4"
+    ref: "Annex A, A.10.4"
+    section: "A.10 Third-party and customer relationships"
+    title: "Customers"
+    summary: "Make sure the organisation's approach to responsible AI takes account of what its customers expect and need."
+    source_url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
+    verification: secondary

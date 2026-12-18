@@ -1,0 +1,156 @@
+schema_version: "1.0.0"
+framework_id: imda-mgf-genai
+mappings:
+  - requirement_id: imda-mgf-genai:acc-1
+    control_id: CC-TPA-02
+    relationship: partial
+    rationale: Both allocate responsibilities between an organisation and its AI suppliers, but the framework proposes industry-wide shared responsibility models based on level of control and does not address contract terms such as audit rights.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:acc-1
+    control_id: CC-SEC-04
+    relationship: narrower
+    rationale: The only supply chain measure stated is that deployers should download open models from reputable platforms to avoid tampered models, which is one case of the vetting the control requires.
+    confidence: high
+  - requirement_id: imda-mgf-genai:acc-1
+    control_id: CC-GOV-02
+    relationship: related
+    rationale: The requirement concerns who is responsible across separate organisations in the development chain, while the control defines roles and owners inside one organisation.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:acc-2
+    control_id: CC-TPA-02
+    relationship: related
+    rationale: Indemnities and insurance are ways of allocating liability between providers and users, but the framework raises them as ecosystem and legal policy options and not as contract terms an organisation must agree.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:data-1
+    control_id: CC-DATA-03
+    relationship: related
+    rationale: The topic is lawful use of personal data and privacy-enhancing techniques, but the ask is for policymakers to clarify how the law applies and not for an organisation to implement privacy controls.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:data-2
+    control_id: CC-DATA-05
+    relationship: related
+    rationale: The framework discusses copyright in training data as an unresolved policy question for stakeholder dialogue and does not ask organisations to confirm usage rights or manage infringement risk.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:data-3
+    control_id: CC-DATA-01
+    relationship: narrower
+    rationale: The requirement calls for quality control, accurate annotation, and cleaning of training datasets by developers, which is a subset of the control's coverage of data for training, tuning, testing, grounding, and operation.
+    confidence: high
+  - requirement_id: imda-mgf-genai:data-3
+    control_id: CC-DATA-04
+    relationship: related
+    rationale: Debiasing is named only as an example of data cleaning, and the text does not call for examining datasets against the affected population.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:tdd-1
+    control_id: CC-ROB-04
+    relationship: partial
+    rationale: Input and output filters and retrieval-augmented generation are named as ways to reduce harmful or inaccurate output, as in the control, but the framework adds model-level alignment techniques and does not ask for guardrail effectiveness to be measured.
+    confidence: high
+  - requirement_id: imda-mgf-genai:tdd-1
+    control_id: CC-RISK-01
+    relationship: narrower
+    rationale: The text states that considering the use-case context and conducting a risk assessment is a crucial safety step, without the documentation, residual risk, or refresh elements of the control.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:tdd-2
+    control_id: CC-TPA-05
+    relationship: equivalent
+    rationale: Both ask providers of models and applications to give downstream users information on data, evaluation results, safety measures, risks and limitations, and intended use so that they can use the model responsibly.
+    confidence: high
+  - requirement_id: imda-mgf-genai:tdd-2
+    control_id: CC-TRAN-04
+    relationship: partial
+    rationale: The disclosure areas overlap with the content of system documentation (data, performance, limitations, and purpose), but the requirement is about standardised outward disclosure and not tier-scaled internal documentation for each system.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:tdd-4
+    control_id: CC-ROB-01
+    relationship: partial
+    rationale: Benchmarking of performance and safety and domain-specific evaluations overlap with evaluation against defined metrics, but the framework focuses on industry-wide standardised safety tests and sets no organisation-level acceptance thresholds.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:tdd-4
+    control_id: CC-ROB-06
+    relationship: partial
+    rationale: Red teaming is named as one of the two main evaluation approaches, but the framework describes current practice and its shortcomings and does not specify structured testing both before and after deployment.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:inc-1
+    control_id: CC-INC-01
+    relationship: partial
+    rationale: Channels to receive, assess, and patch reported safety vulnerabilities overlap with detection and handling of near misses, but the requirement adds public disclosure practice and lacks classification, escalation, and investigation steps.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:inc-1
+    control_id: CC-MON-01
+    relationship: narrower
+    rationale: The text asks for ongoing monitoring to detect malfunctions before end-users notice them, which is one element of the control's monitoring against metrics, thresholds, drift, and feedback.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:inc-2
+    control_id: CC-INC-02
+    relationship: equivalent
+    rationale: Both call for serious AI incidents to be notified to authorities and the public where warranted, with a defined severity threshold, although the framework leaves timelines to local regimes.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:inc-2
+    control_id: CC-INC-01
+    relationship: partial
+    rationale: The framework asks for internal processes to report incidents for timely notification and remediation, which overlaps with the control but does not spell out classification, escalation, investigation, or near-miss handling.
+    confidence: high
+  - requirement_id: imda-mgf-genai:inc-2
+    control_id: CC-INC-03
+    relationship: narrower
+    rationale: The dimension states that incident reporting supports continuous improvement of AI systems through insights, remediation, and patching, which covers the incident-driven part of the control only.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:test-1
+    control_id: CC-ROB-03
+    relationship: partial
+    rationale: Both seek challenge by a party independent of development, but the framework means external third-party testers and auditors and does not tie the review to a pre-deployment gate or to tier.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:test-1
+    control_id: CC-GOV-08
+    relationship: related
+    rationale: External audit is discussed as a trust mechanism for models and applications, not as assurance over the design and operation of an organisation's AI governance framework.
+    confidence: low
+  - requirement_id: imda-mgf-genai:sec-1
+    control_id: CC-SEC-01
+    relationship: partial
+    rationale: Designing security into each lifecycle phase and using threat knowledge bases for risk assessment and threat modelling overlap with the control, which adds integration into enterprise technology and cyber risk management.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:sec-2
+    control_id: CC-SEC-02
+    relationship: narrower
+    rationale: Input moderation that detects unsafe prompts is one defence against prompt-based attacks, while the control also covers poisoning, evasion, and model extraction.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:sec-2
+    control_id: CC-SEC-05
+    relationship: narrower
+    rationale: Input filters correspond to the input validation part of the control, and the requirement says nothing on output handling or resource limits.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:prov-1
+    control_id: CC-TRAN-05
+    relationship: partial
+    rationale: Both centre on watermarking and provenance metadata to flag AI-generated or modified content, but the framework presents these as solutions the ecosystem needs to mature and does not place a labelling duty on each organisation.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:prov-2
+    control_id: CC-TRAN-05
+    relationship: related
+    rationale: Publisher support, standard edit labels, and consumer awareness are enabling conditions for content labelling and are not actions the control asks of a deploying organisation.
+    confidence: medium
+  - requirement_id: imda-mgf-genai:pub-1
+    control_id: CC-HUM-05
+    relationship: related
+    rationale: Public digital literacy on safe chatbot use shares the theme of guiding users, but it is a government and community initiative and not training for the users of an organisation's own AI systems.
+    confidence: low
+  - requirement_id: imda-mgf-genai:pub-3
+    control_id: CC-GOV-05
+    relationship: partial
+    rationale: Dedicated employee training for organisations adopting generative AI overlaps with role-based AI competence, but the aim is job transition and productivity, and governance or control skills are not covered.
+    confidence: medium
+unmapped:
+  - requirement_id: imda-mgf-genai:data-4
+    reason: Ecosystem and government action to build shared reference and representative datasets, with no control expected of an individual deploying organisation.
+  - requirement_id: imda-mgf-genai:tdd-3
+    reason: Addressed to policymakers, who would set model risk thresholds and oversight for advanced models. No canonical control covers disclosure to government outside incident reporting.
+  - requirement_id: imda-mgf-genai:test-2
+    reason: Concerns the development of testing standards and tester accreditation by industry bodies, standards organisations, and governments.
+  - requirement_id: imda-mgf-genai:rnd-1
+    reason: Research policy and international cooperation among AI safety institutes, with no organisational control content.
+  - requirement_id: imda-mgf-genai:pub-2
+    reason: Addressed to governments on public sector AI adoption and data sharing between agencies.
+  - requirement_id: imda-mgf-genai:pub-4
+    reason: Environmental sustainability and carbon footprint tracking have no corresponding control in the canonical library. Reported to the maintainer as a gap.

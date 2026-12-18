@@ -1,12 +1,13 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, basename } from "node:path";
 import { parse } from "yaml";
-import type { ControlsFile, FrameworkFile, MappingsFile } from "../lib/types";
+import type { ControlsFile, FrameworkFile, MappingsFile, RiskTaxonomyFile } from "../lib/types";
 
 export interface RawData {
   controls: ControlsFile;
   frameworks: { file: string; data: FrameworkFile }[];
   mappings: { file: string; data: MappingsFile }[];
+  riskTaxonomies: { file: string; data: RiskTaxonomyFile }[];
 }
 
 export function argValue(flag: string, fallback: string): string {
@@ -37,6 +38,10 @@ export function loadRaw(dataDir: string): RawData {
     ),
     frameworks: listYaml(join(dataDir, "frameworks")).map((file) => ({ file, data: readYaml<FrameworkFile>(file) })),
     mappings: listYaml(join(dataDir, "mappings")).map((file) => ({ file, data: readYaml<MappingsFile>(file) })),
+    riskTaxonomies: listYaml(join(dataDir, "risk-taxonomies")).map((file) => ({
+      file,
+      data: readYaml<RiskTaxonomyFile>(file),
+    })),
   };
 }
 
@@ -44,6 +49,7 @@ export const stem = (file: string) => basename(file, ".yaml");
 
 // Display order for frameworks. Unknown ids sort after these, alphabetically.
 export const FRAMEWORK_ORDER = [
+  "mas-mindforge",
   "mas-feat",
   "mas-veritas",
   "mas-airg",

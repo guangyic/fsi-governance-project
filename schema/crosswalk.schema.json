@@ -5,32 +5,196 @@
   "description": "Shape of /dist/crosswalk.json: all controls, frameworks, requirements, and mappings in one denormalised file.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "data_as_of", "domains", "controls", "frameworks", "requirements", "mappings", "unmapped"],
+  "required": [
+    "schema_version",
+    "data_as_of",
+    "domains",
+    "controls",
+    "frameworks",
+    "requirements",
+    "mappings",
+    "unmapped",
+    "lifecycle_stages",
+    "requirement_links",
+    "risk_taxonomies"
+  ],
   "properties": {
-    "schema_version": { "type": "string" },
-    "data_as_of": { "type": "string", "format": "date", "description": "Latest retrieved_on date across all frameworks." },
-    "domains": { "type": "array", "items": { "type": "object" } },
-    "controls": { "type": "array", "items": { "type": "object", "required": ["id", "domain", "title", "summary", "risk_tier_applicability", "evidence_examples"] } },
-    "frameworks": { "type": "array", "items": { "type": "object", "required": ["id", "name", "short_name", "version", "status", "source_url", "retrieved_on", "requirement_count"] } },
-    "requirements": { "type": "array", "items": { "type": "object", "required": ["id", "framework_id", "ref", "title", "summary", "source_url", "verification"] } },
+    "schema_version": {
+      "type": "string"
+    },
+    "data_as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "Latest retrieved_on date across all frameworks."
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "domain",
+          "title",
+          "summary",
+          "risk_tier_applicability",
+          "evidence_examples"
+        ]
+      }
+    },
+    "frameworks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "short_name",
+          "version",
+          "status",
+          "source_url",
+          "retrieved_on",
+          "requirement_count"
+        ]
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "framework_id",
+          "ref",
+          "title",
+          "summary",
+          "source_url",
+          "verification"
+        ]
+      }
+    },
     "mappings": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["framework_id", "requirement_id", "control_id", "relationship", "rationale", "confidence", "review_status", "source_url"],
+        "required": [
+          "framework_id",
+          "requirement_id",
+          "control_id",
+          "relationship",
+          "rationale",
+          "confidence",
+          "review_status",
+          "source_url",
+          "mapping_origin"
+        ],
         "properties": {
-          "framework_id": { "type": "string" },
-          "requirement_id": { "type": "string" },
-          "control_id": { "type": "string" },
-          "relationship": { "enum": ["equivalent", "partial", "broader", "narrower", "related"] },
-          "rationale": { "type": "string" },
-          "confidence": { "enum": ["high", "medium", "low"] },
-          "review_status": { "enum": ["unreviewed", "agreed", "disputed"] },
-          "source_url": { "type": "string" }
+          "framework_id": {
+            "type": "string"
+          },
+          "requirement_id": {
+            "type": "string"
+          },
+          "control_id": {
+            "type": "string"
+          },
+          "relationship": {
+            "enum": [
+              "equivalent",
+              "partial",
+              "broader",
+              "narrower",
+              "related"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "review_status": {
+            "enum": [
+              "unreviewed",
+              "agreed",
+              "disputed"
+            ]
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "mapping_origin": {
+            "enum": [
+              "official",
+              "analyst"
+            ]
+          }
         }
       }
     },
-    "unmapped": { "type": "array", "items": { "type": "object", "required": ["framework_id", "requirement_id", "reason"] } }
+    "unmapped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "framework_id",
+          "requirement_id",
+          "reason"
+        ]
+      }
+    },
+    "lifecycle_stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "name"
+        ]
+      }
+    },
+    "requirement_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "framework_id",
+          "requirement_id",
+          "target_framework_id",
+          "target_ref",
+          "target_requirement_ids",
+          "mapping_origin",
+          "review_status",
+          "source_url"
+        ]
+      }
+    },
+    "risk_taxonomies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "framework_id",
+          "version",
+          "source_url",
+          "retrieved_on",
+          "dimensions",
+          "risks"
+        ]
+      }
+    }
   }
 }

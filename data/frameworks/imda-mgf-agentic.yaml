@@ -1,0 +1,330 @@
+# IMDA: Model AI Governance Framework for Agentic AI, version 1.5.
+# Summaries are our own paraphrases of the publisher's text. Refs use the document's section numbers,
+# with the sub-heading in brackets where a section holds several distinct recommendations.
+schema_version: "1.0.0"
+framework:
+  id: imda-mgf-agentic
+  name: Model AI Governance Framework for Agentic AI
+  short_name: IMDA MGF Agentic
+  publisher: Infocomm Media Development Authority (IMDA)
+  jurisdiction: Singapore
+  version: "1.5"
+  status: final
+  status_note: >-
+    Version 1.5 was published on 20 May 2026 and updated on 5 June 2026. It replaces version 1.0, launched
+    on 22 January 2026. IMDA calls the framework a living document and keeps an open call for feedback and
+    case studies, which may feed a later version, so it is a published voluntary framework under continuing
+    revision and not a consultation draft. No version later than 1.5 was found on the retrieval date.
+  nature: voluntary-framework
+  published_on: "2026-05-20"
+  source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  additional_sources:
+    - title: IMDA factsheet, Updated Model AI Governance Framework for Agentic AI (20 May 2026)
+      url: https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2026/updated-model-ai-governance-framework-for-agentic-ai
+      kind: primary
+    - title: IMDA press release, Singapore Launches New Model AI Governance Framework for Agentic AI (22 January 2026)
+      url: https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/new-model-ai-governance-framework-for-agentic-ai
+      kind: primary
+    - title: MDDI press release on the launch at the World Economic Forum (22 January 2026)
+      url: https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/
+      kind: primary
+  retrieved_on: "2026-12-18"
+  content_policy: paraphrase
+  fsi_lens: false
+  description: >-
+    A voluntary framework for organisations that deploy AI agents, whether built in-house or sourced from
+    third parties. It sets out four dimensions: assess and bound the risks upfront, make humans meaningfully
+    accountable, implement technical controls and processes, and enable end-user responsibility. It builds
+    on the 2020 Model AI Governance Framework (2nd edition) and includes industry case studies.
+  change_notes:
+    - "Version 1.0 was launched on 22 January 2026 at the World Economic Forum in Davos as a living document with an open call for feedback and case studies."
+    - "Version 1.5 was published on 20 May 2026 (updated 5 June 2026) and states that it incorporates feedback from more than 60 companies. This dataset uses version 1.5."
+    - "Changes in version 1.5 include a new section on systemic and multi-agent risks, added risk factors (system complexity and use of third-party solutions), a refined value chain that separates platform providers from system providers, more practices against automation bias, an overview of control types, change management recommendations, material on loss of tradecraft and business continuity, and new case studies."
+    - "The feedback call remains open in Annex B of version 1.5, so further versions are possible. IMDA has also said it is developing separate guidelines on testing agentic AI applications."
+  timeline:
+    - date: "2026-01-22"
+      event: Version 1.0 launched at the World Economic Forum, Davos
+      source_url: https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/new-model-ai-governance-framework-for-agentic-ai
+      verification: primary
+    - date: "2026-05-20"
+      event: Version 1.5 published
+      source_url: https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2026/updated-model-ai-governance-framework-for-agentic-ai
+      verification: primary
+    - date: "2026-06-05"
+      event: Version 1.5 updated, as stated on the document cover
+      source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+      verification: primary
+requirements:
+  - id: imda-mgf-agentic:2.1.1-suitability
+    ref: "2.1.1"
+    section: 2.1 Assess and bound the risks upfront
+    title: Determine suitable use cases for agent deployment
+    summary: >-
+      Before building or deploying an agent, weigh risk against benefit using agent-specific factors.
+      Impact factors include the domain's tolerance for error, access to sensitive data and external
+      systems, the scope of actions, and their reversibility. Likelihood factors include autonomy, task
+      complexity, exposure to external systems, third-party provision, and system complexity. Some use
+      cases are better served by deterministic workflows.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=15
+    verification: primary
+  - id: imda-mgf-agentic:2.1.1-threat-modelling
+    ref: "2.1.1 (threat modelling)"
+    section: 2.1 Assess and bound the risks upfront
+    title: Use threat modelling to strengthen the risk assessment
+    summary: >-
+      Threat modelling should be used to identify the specific ways an attacker could compromise an agentic
+      system, such as memory poisoning, tool misuse, and privilege compromise, and to trace how untrusted
+      data can move through its workflows. The threat model should be updated regularly.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=17
+    verification: primary
+  - id: imda-mgf-agentic:2.1.2-limits-access
+    ref: "2.1.2 (Agent limits: access to tools and systems)"
+    section: 2.1 Assess and bound the risks upfront
+    title: Limit each agent's access to tools and systems on a least-privilege basis
+    summary: >-
+      Define least-privilege policies so that each agent has only the minimum tools and data access its
+      task needs, and structure agents around functional boundaries. Limits should preferably be
+      deterministic and enforced by design, such as access controls, with extra monitoring or human review
+      where limits are less reliable.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=19
+    verification: primary
+  - id: imda-mgf-agentic:2.1.2-limits-autonomy
+    ref: "2.1.2 (Agent limits: autonomy)"
+    section: 2.1 Assess and bound the risks upfront
+    title: Constrain agent autonomy with defined procedures
+    summary: >-
+      For process-driven tasks, define standard operating procedures that the agent is constrained to
+      follow, instead of leaving it free to decide every step of the workflow.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=19
+    verification: primary
+  - id: imda-mgf-agentic:2.1.2-limits-impact
+    ref: "2.1.2 (Agent limits: area of impact)"
+    section: 2.1 Assess and bound the risks upfront
+    title: Limit the agent's area of impact and be able to take it offline
+    summary: >-
+      Design mechanisms and procedures to take agents offline and to limit the scope of harm when they
+      malfunction, for example by running agents in self-contained environments with limited network and
+      data access, especially for high-risk tasks such as code execution.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=19
+    verification: primary
+  - id: imda-mgf-agentic:2.1.2-identity
+    ref: "2.1.2 (Agent identity: identification)"
+    section: 2.1 Assess and bound the risks upfront
+    title: Give each agent a unique, accountable, and centrally managed identity
+    summary: >-
+      Each agent should have its own verifiable identity that is tied to a supervising agent, human user,
+      or department for accountability, that records the capacity in which the agent acts, and that is
+      issued and tracked by a central system so that agents can be catalogued and unused identities
+      removed.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=23
+    verification: primary
+  - id: imda-mgf-agentic:2.1.2-authorisation
+    ref: "2.1.2 (Agent identity: authorisation)"
+    section: 2.1 Assess and bound the risks upfront
+    title: Scope agent authorisations and bound them by the authorising human's permissions
+    summary: >-
+      Agent authorisations should be scoped, bound to a time or session, non-transferable, and
+      least-privilege by default, with explicit escalation paths for elevated permissions. A human user
+      should not be able to grant an agent more than the human is authorised to do, and delegations of
+      authority should be recorded.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=24
+    verification: primary
+  - id: imda-mgf-agentic:2.1.2-residual-risk
+    ref: "2.1.2 (Evaluating the residual risks)"
+    section: 2.1 Assess and bound the risks upfront
+    title: Evaluate and accept residual risk
+    summary: >-
+      After use-case selection and limits have been applied, the organisation should evaluate the risk
+      that remains and decide whether it is tolerable and can be accepted.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=24
+    verification: primary
+  - id: imda-mgf-agentic:2.2.1-internal-roles
+    ref: "2.2.1 (Within the organisation)"
+    section: 2.2 Make humans meaningfully accountable
+    title: Allocate responsibilities across internal teams over the agent lifecycle
+    summary: >-
+      Allocate responsibilities for agents across teams. In the illustration given, key decision makers set
+      goals, permitted use cases, and the governance approach, product teams design, test, and monitor,
+      cybersecurity teams set baseline guardrails and run red teaming and threat modelling, and users use
+      agents responsibly and report issues.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=26
+    verification: primary
+  - id: imda-mgf-agentic:2.2.1-adaptive-governance
+    ref: "2.2.1 (Developing internal capabilities for adaptive governance)"
+    section: 2.2 Make humans meaningfully accountable
+    title: Build internal capability for adaptive governance
+    summary: >-
+      All teams involved in agentic AI should build the capability to understand the technology and its
+      limitations, so that the organisation can adapt its governance approach quickly as agent
+      capabilities and evaluation methods change.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=28
+    verification: primary
+  - id: imda-mgf-agentic:2.2.1-external-contracts
+    ref: "2.2.1 (Outside the organisation: distribution of obligations)"
+    section: 2.2 Make humans meaningfully accountable
+    title: Clarify obligations with external parties in contracts
+    summary: >-
+      When working with model developers, agentic AI providers, or hosts of external tools, clarify how
+      obligations are distributed in contracts or terms, including security arrangements, performance
+      guarantees, and data protection. Where gaps remain, reassess whether the deployment meets the
+      organisation's risk tolerance.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=28
+    verification: primary
+  - id: imda-mgf-agentic:2.2.1-third-party-opacity
+    ref: "2.2.1 (Outside the organisation: third-party opacity)"
+    section: 2.2 Make humans meaningfully accountable
+    title: Address the opacity of third-party agents
+    summary: >-
+      For agents provided by external parties, require disclosures on capabilities and data handling, and
+      request and evaluate security and control features such as scoped credentials, per-agent identity,
+      and logging of tool calls. Where these are lacking, consider alternatives or narrow the use case.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=28
+    verification: primary
+  - id: imda-mgf-agentic:2.2.2-approval-checkpoints
+    ref: "2.2.2 (checkpoints requiring human approval)"
+    section: 2.2 Make humans meaningfully accountable
+    title: Define checkpoints and action boundaries that require human approval
+    summary: >-
+      Define the points at which human approval is required before an agent acts, especially for
+      high-stakes actions, irreversible actions, atypical behaviour, and thresholds set by users. Approval
+      requests should be short, contextual, and clear about risk, and the form of human input should suit
+      the action.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=29
+    verification: primary
+  - id: imda-mgf-agentic:2.2.2-oversight-effectiveness
+    ref: "2.2.2 (continued effectiveness of human oversight)"
+    section: 2.2 Make humans meaningfully accountable
+    title: Keep human oversight effective against automation bias and alert fatigue
+    summary: >-
+      Audit the effectiveness of human oversight regularly, for example by tracking override rates and
+      response times and by spotting reviewers whose decisions deviate from the norm. Train overseers on
+      common failure modes and agent limitations, and make sure they have the domain expertise to evaluate
+      agent actions.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=30
+    verification: primary
+  - id: imda-mgf-agentic:2.2.2-automated-monitoring
+    ref: "2.2.2 (automated real-time monitoring)"
+    section: 2.2 Make humans meaningfully accountable
+    title: Complement human oversight with automated real-time monitoring
+    summary: >-
+      Use automated monitoring to escalate unexpected or anomalous agent behaviour, for example alerts on
+      logged events, anomaly detection on agent trajectories, and agents that monitor other agents. Deny
+      actions by default when the approval route fails or no approval policy exists.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=30
+    verification: primary
+  - id: imda-mgf-agentic:2.3.1-control-selection
+    ref: "2.3.1 (selecting suitable controls)"
+    section: 2.3 Implement technical controls and processes
+    title: Prefer structural, system-level controls and add runtime controls
+    summary: >-
+      When selecting controls, prefer deterministic safeguards enforced at system level over prompt-layer
+      instructions, especially for higher-risk actions, and use model-based safeguards where risks are hard
+      to define by rule. Add runtime controls that intervene during execution, such as rate limits on tool
+      use and validation of inputs before they are acted on.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=33
+    verification: primary
+  - id: imda-mgf-agentic:2.3.1-component-controls
+    ref: "2.3.1 (sample controls: planning, tools, and protocols)"
+    section: 2.3 Implement technical controls and processes
+    title: Apply controls to agent planning, tools, and protocols
+    summary: >-
+      Illustrative controls include having the agent check its plan against instructions and seek
+      clarification, logging the plan and reasoning for the user to verify, strict input formats and
+      least-privilege access for tools, no unnecessary write access to sensitive data, standard protocols,
+      an allow-list of trusted tool servers, and sandboxed code execution.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=34
+    verification: primary
+    notes: The source presents these as sample controls and points to other Singapore government guidance for fuller lists.
+  - id: imda-mgf-agentic:2.3.1-multi-agent-controls
+    ref: "2.3.1 (sample controls: multi-agent interactions)"
+    section: 2.3 Implement technical controls and processes
+    title: Control interactions between agents
+    summary: >-
+      For multi-agent systems, require agents to communicate through structured schemas, such as typed
+      function calls, to reduce the passing of unintended instructions, and limit shared memory access
+      between agents.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=34
+    verification: primary
+  - id: imda-mgf-agentic:2.3.2-testing
+    ref: "2.3.2"
+    section: 2.3 Implement technical controls and processes
+    title: Test agents for safety and security before deployment
+    summary: >-
+      Adapt testing for agents by covering task execution, policy compliance, tool calling, and robustness
+      to errors and edge cases. Test whole workflows and not only final outputs, test agents individually
+      and as a multi-agent system, use realistic environments, repeat tests across varied datasets, and
+      find ways to evaluate results at scale.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=38
+    verification: primary
+  - id: imda-mgf-agentic:2.3.3-gradual-rollout
+    ref: "2.3.3 (Gradual deployment of agents)"
+    section: 2.3 Implement technical controls and processes
+    title: Roll out agents gradually
+    summary: >-
+      Introduce agents into production in stages to control risk exposure, for example by starting with
+      trained users, with more secure tools and protocols, and with lower-risk internal systems.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=42
+    verification: primary
+  - id: imda-mgf-agentic:2.3.3-monitoring
+    ref: "2.3.3 (Continuous testing and monitoring: alerts and interventions)"
+    section: 2.3 Implement technical controls and processes
+    title: Continuously monitor and test agents after deployment
+    summary: >-
+      Monitor agents in production with defined alert thresholds, anomaly detection, and a defined
+      intervention for each alert type, scaled to risk. Interventions range from scheduled human review to
+      halting the agent, with termination and fallback for severe malfunction or compromise. Feed insights
+      back into evaluation, and keep testing after deployment to catch drift.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=43
+    verification: primary
+  - id: imda-mgf-agentic:2.3.3-logging
+    ref: "2.3.3 (Continuous testing and monitoring: logging)"
+    section: 2.3 Implement technical controls and processes
+    title: Log and trace agent behaviour with complete audit trails
+    summary: >-
+      Log and trace each step of agent workflows and agent-to-agent interactions, with priority on
+      high-risk activities, across the user interaction, tool invocation, and model reasoning layers.
+      Integrate with observability tooling, and keep logs immutable so that failed or problematic
+      trajectories are preserved for analysis and compliance.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=43
+    verification: primary
+  - id: imda-mgf-agentic:2.3.3-change-management
+    ref: "2.3.3 (Robust change management)"
+    section: 2.3 Implement technical controls and processes
+    title: Apply change management to agentic systems
+    summary: >-
+      Define the technical, environmental, performance, and regulatory triggers that start a change review,
+      and scale the review to risk, from light review for minor prompt changes to full governance review
+      for model updates or changes in autonomy.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=45
+    verification: primary
+  - id: imda-mgf-agentic:2.4.2-user-transparency
+    ref: "2.4.2"
+    section: 2.4 Enable end-user responsibility
+    title: Be transparent with users who interact with agents
+    summary: >-
+      Tell users at the point of interaction that they are dealing with an agent, and inform them of their
+      own responsibilities, the range of actions and decisions the agent may take, how their data is
+      collected and used (with consent where needed), and the human contact points to whom they can
+      escalate a malfunction or a decision they are unhappy with.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=46
+    verification: primary
+  - id: imda-mgf-agentic:2.4.3-user-training
+    ref: "2.4.3 (education and training)"
+    section: 2.4 Enable end-user responsibility
+    title: Educate and train users who integrate agents into their work
+    summary: >-
+      Train users who work with agents on suitable and restricted use cases, how to instruct agents, the
+      agents' range of actions, and common failure modes, with refreshers and a way to report overrides and
+      wrong actions so that processes improve.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=47
+    verification: primary
+  - id: imda-mgf-agentic:2.4.3-tradecraft
+    ref: "2.4.3 (tradecraft and business continuity)"
+    section: 2.4 Enable end-user responsibility
+    title: Preserve tradecraft and foundational skills
+    summary: >-
+      As agents take over entry-level tasks, staff may lose basic operational knowledge, which becomes a
+      business continuity risk when agents malfunction or are unavailable. Identify the core capabilities
+      of each job and provide enough training and work exposure for people to retain them.
+    source_url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf#page=47
+    verification: primary
