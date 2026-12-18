@@ -45,7 +45,7 @@ framework:
     compliance teams, and for validation by external auditors.
   change_notes:
     - The framework for traditional AI was first released in 2022. The 2025 update added generative AI processes, and each process is now labelled as applying to traditional AI, generative AI, or both.
-    - The document contains 11 principles, 86 numbered outcomes, and 112 processes. To keep the crosswalk usable, requirements here are groups of related outcomes within a principle. The groupings and titles are ours, and each ref lists the outcome numbers it covers.
+    - The document contains 11 principles, 88 numbered outcomes, and 112 processes. To keep the crosswalk usable, requirements here are groups of related outcomes within a principle. The groupings and titles are ours, and each ref lists the outcome numbers it covers.
     - Related tools and programmes are not mapped. These include the AI Verify Toolkit, Project Moonshot for generative AI testing, the Global AI Assurance Sandbox (which followed the 2025 Global AI Assurance Pilot), and the AI Tester Accreditation Programme.
     - The Foundation publishes its own crosswalks from this framework to NIST AI RMF, the NIST Generative AI Profile, ISO/IEC 42001:2023, the Hiroshima Process Code of Conduct, and a CAICT standard. The mappings in this project were drafted independently of those.
   timeline:

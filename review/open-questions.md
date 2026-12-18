@@ -43,5 +43,4 @@ Controls with little or no MindForge coverage, although the reviewer found handb
 - **NIST AI RMF:** a draft successor (SI RMF 2.0) was released on 9 December 2026, with comments due 8 February 2027. Some subcategories are reworded in the draft. Mappings stay on version 1.0 and will need revisiting if 2.0 is finalised.
 - **HKMA:** the HKMA document repository still labels the 2019 High-level Principles as current, although the guidance of 15 October 2026 says it supersedes them. A discussion paper is open for responses until 1 February 2027.
 - **IMDA agentic AI framework:** version 1.5 still invites feedback, so a later version is possible.
-- **AI Verify:** the reviewer counted 88 numbered outcomes in the testing framework, against 86 stated in the framework file's change notes.
 - **EU AI Act:** per-article deep links could not be loaded on EUR-Lex itself and were checked against the same text on the Publications Office site.
