@@ -1894,7 +1894,7 @@
       "description": "A voluntary testing framework for assessing an AI system against 11 internationally recognised AI governance principles: transparency, explainability, repeatability and reproducibility, safety, security, robustness, fairness, data governance, accountability, human agency and oversight, and inclusive growth with societal and environmental well-being. Each principle has outcomes, processes that achieve them, and the evidence that validates each process. Most checks are process checks, with technical tests for explainability, safety, robustness, and fairness. It is designed for self-assessment by system owners and compliance teams, and for validation by external auditors.",
       "change_notes": [
         "The framework for traditional AI was first released in 2022. The 2025 update added generative AI processes, and each process is now labelled as applying to traditional AI, generative AI, or both.",
-        "The document contains 11 principles, 86 numbered outcomes, and 112 processes. To keep the crosswalk usable, requirements here are groups of related outcomes within a principle. The groupings and titles are ours, and each ref lists the outcome numbers it covers.",
+        "The document contains 11 principles, 88 numbered outcomes, and 112 processes. To keep the crosswalk usable, requirements here are groups of related outcomes within a principle. The groupings and titles are ours, and each ref lists the outcome numbers it covers.",
         "Related tools and programmes are not mapped. These include the AI Verify Toolkit, Project Moonshot for generative AI testing, the Global AI Assurance Sandbox (which followed the 2025 Global AI Assurance Pilot), and the AI Tester Accreditation Programme.",
         "The Foundation publishes its own crosswalks from this framework to NIST AI RMF, the NIST Generative AI Profile, ISO/IEC 42001:2023, the Hiroshima Process Code of Conduct, and a CAICT standard. The mappings in this project were drafted independently of those."
       ],
@@ -2442,7 +2442,7 @@
       "ref": "C2 P1",
       "section": "2. AI Risk Management / 2.1 Ensure Effective AI-Related Policies, Procedures, and Standards",
       "title": "AI principles, definitions, and AI identification",
-      "summary": "Lay the conceptual foundations: set the institution's AI principles, adopt one definition of AI and related governance concepts, set up an AI identification framework with rules, controls, responsibilities, and documentation, and review all of these periodically.",
+      "summary": "Lay the conceptual foundations: set the institution's AI principles, adopt one definition of AI and related governance concepts, and set up an AI identification framework. The framework covers standards for applying the definition, controls that limit unidentified 'shadow AI' (including identification of AI in third-party products and services), clear responsibilities with a designated final authority or forum to settle differences, and documentation. Review all of these periodically.",
       "source_url": "https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf",
       "verification": "primary",
       "notes": "Practice 1 of Consideration 2 (child of mas-mindforge:C2).",

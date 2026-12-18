@@ -143,7 +143,7 @@ requirements:
     ref: "C2 P1"
     section: "2. AI Risk Management / 2.1 Ensure Effective AI-Related Policies, Procedures, and Standards"
     title: "AI principles, definitions, and AI identification"
-    summary: "Lay the conceptual foundations: set the institution's AI principles, adopt one definition of AI and related governance concepts, set up an AI identification framework with rules, controls, responsibilities, and documentation, and review all of these periodically."
+    summary: "Lay the conceptual foundations: set the institution's AI principles, adopt one definition of AI and related governance concepts, and set up an AI identification framework. The framework covers standards for applying the definition, controls that limit unidentified 'shadow AI' (including identification of AI in third-party products and services), clear responsibilities with a designated final authority or forum to settle differences, and documentation. Review all of these periodically."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 2 (child of mas-mindforge:C2)."
