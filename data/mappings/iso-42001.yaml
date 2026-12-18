@@ -1,0 +1,504 @@
+# Mappings from ISO/IEC 42001:2023 to the canonical control library.
+# Confidence is capped at medium: the standard is paywalled, so no mapping rests on control text checked in a primary source.
+schema_version: "1.0.0"
+framework_id: iso-42001
+mappings:
+  - requirement_id: "iso-42001:4.2"
+    control_id: CC-GOV-07
+    relationship: partial
+    rationale: "The clause captures legal and stakeholder obligations at organisation level, while the control screens each use case against laws and tracks obligations to closure."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:5.1"
+    control_id: CC-GOV-01
+    relationship: partial
+    rationale: "Both place accountability for AI with top management, but the clause is about commitment to the management system and does not itself call for board reporting on the AI portfolio."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:5.2"
+    control_id: CC-GOV-03
+    relationship: partial
+    rationale: "The clause requires a top-level AI policy, while the control also expects a definition of AI, supporting standards, and per use-case processes that the clause does not specify."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:5.3"
+    control_id: CC-GOV-02
+    relationship: partial
+    rationale: "Both require assigned AI responsibilities and authorities, but the clause concerns management system roles and does not require a named owner for every AI use case."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:6.1.1"
+    control_id: CC-GOV-04
+    relationship: partial
+    rationale: "Risk acceptance criteria resemble a stated risk appetite, but the clause does not call for tolerances or key risk indicators, and this reading rests on recall of the clause body."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:6.1.2"
+    control_id: CC-RISK-01
+    relationship: partial
+    rationale: "Both require AI risks to be identified, analysed, and documented, but the clause defines an organisation-wide process and does not specify inherent and residual views per use case."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:6.1.3"
+    control_id: CC-RISK-04
+    relationship: partial
+    rationale: "Both select treatments and require acceptance of residual risk, but the clause adds a statement of applicability against Annex A and does not tie treatment to a use-case tier."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:6.1.4"
+    control_id: CC-RISK-02
+    relationship: equivalent
+    rationale: "Both call for a documented assessment of the consequences of an AI system for individuals, groups, and society, in its context of use."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:6.2"
+    control_id: CC-GOV-04
+    relationship: related
+    rationale: "Measurable AI objectives sit alongside risk appetite and indicators as management targets, but the clause does not itself call for a risk appetite statement."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:7.1"
+    control_id: CC-GOV-09
+    relationship: partial
+    rationale: "Both require needed resources to be identified and provided, but the clause targets the management system while the control targets the tooling, compute, and platforms for AI work."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:7.2"
+    control_id: CC-GOV-05
+    relationship: partial
+    rationale: "Both require role-appropriate competence, but the clause adds retained evidence and omits the control's culture of raising AI concerns."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:7.3"
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: "Awareness of the AI policy and of personal contribution is one element of the control's wider training, competence, and culture expectations."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:8.1"
+    control_id: CC-MON-03
+    relationship: partial
+    rationale: "The clause requires planned changes to be controlled and unintended ones reviewed, at the level of operational processes, without the control's testing and approval steps for model changes."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:8.2"
+    control_id: CC-RISK-01
+    relationship: partial
+    rationale: "The clause covers performing and refreshing risk assessments on a schedule and on change, which matches the control's refresh element but not its per use-case content."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:8.3"
+    control_id: CC-RISK-04
+    relationship: partial
+    rationale: "Both require treatments to be put in place, but the clause adds verification of effectiveness and is silent on proportionality to a risk tier."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:8.4"
+    control_id: CC-RISK-02
+    relationship: narrower
+    rationale: "The clause covers only the performance, timing, and record of impact assessments, which is the execution part of the control."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:9.1"
+    control_id: CC-MON-01
+    relationship: related
+    rationale: "The clause measures the performance of the management system rather than the drift and performance of individual deployed AI systems."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:9.1"
+    control_id: CC-GOV-04
+    relationship: partial
+    rationale: "Measurement and evaluation of management system performance overlaps with tracking indicators, but the clause does not call for risk appetite or escalation on breach."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:9.2"
+    control_id: CC-GOV-08
+    relationship: equivalent
+    rationale: "Both require objective, independent assessment of whether the AI governance arrangements are properly designed and working, with results reported to management."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:9.3"
+    control_id: CC-GOV-01
+    relationship: partial
+    rationale: "Periodic top management review supplies the regular reporting element of the control, but covers the management system rather than the AI portfolio and its material risks."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:10.1"
+    control_id: CC-INC-03
+    relationship: partial
+    rationale: "Both require ongoing improvement of the governance framework, but the clause does not name incidents, monitoring, or audits as the triggers."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:10.2"
+    control_id: CC-INC-03
+    relationship: partial
+    rationale: "Both require root causes to be addressed through corrective action, but the clause is triggered by nonconformity with the management system rather than by AI incidents generally."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:10.2"
+    control_id: CC-INC-01
+    relationship: related
+    rationale: "Nonconformity handling follows a similar react, investigate, and resolve pattern, but the clause does not define an AI incident process."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.2.2"
+    control_id: CC-GOV-03
+    relationship: partial
+    rationale: "Both require a documented AI policy, while the canonical control additionally expects a definition of AI, supporting standards, and a set review cycle."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:A.2.3"
+    control_id: CC-GOV-03
+    relationship: narrower
+    rationale: "Consistency between the AI policy and neighbouring policies is one specific aspect of maintaining approved AI policies and standards."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:A.2.4"
+    control_id: CC-GOV-03
+    relationship: narrower
+    rationale: "The Annex A control addresses only the periodic review element that the canonical control includes as policies being reviewed on a set cycle."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.3.2"
+    control_id: CC-GOV-02
+    relationship: partial
+    rationale: "Both require AI roles and responsibilities to be defined and allocated, but the Annex A control does not prescribe lines of defence, a named owner per use case, or escalation paths."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:A.3.3"
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: "A channel for raising concerns is the speak-up element of the canonical control, which also covers competence and training."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.3.3"
+    control_id: CC-GOV-02
+    relationship: related
+    rationale: "A concern-reporting process is a form of escalation path, but the Annex A control does not define the wider operating model."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.4.2"
+    control_id: CC-GOV-09
+    relationship: partial
+    rationale: "Both require AI resources to be identified, but the Annex A control is about documenting them while the canonical control is about providing and maintaining them."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.4.2"
+    control_id: CC-INV-01
+    relationship: related
+    rationale: "Recording the components and assets behind an AI system overlaps with inventory fields such as models, data, and dependencies, without requiring a use-case inventory."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.4.3"
+    control_id: CC-DATA-02
+    relationship: partial
+    rationale: "Documenting the data behind an AI system supports traceability of datasets, but the Annex A control is a resource record rather than a full lineage of acquisition and transformation."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.4.3"
+    control_id: CC-GOV-09
+    relationship: narrower
+    rationale: "Data is one of the resource types that the canonical control expects to be identified."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:A.4.4"
+    control_id: CC-GOV-09
+    relationship: narrower
+    rationale: "Tooling is one of the resource types named in the canonical control, and the Annex A control covers only its documentation."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.4.5"
+    control_id: CC-GOV-09
+    relationship: narrower
+    rationale: "Compute and platforms are among the resource types named in the canonical control, and the Annex A control covers only their documentation."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.4.6"
+    control_id: CC-GOV-09
+    relationship: narrower
+    rationale: "People are one of the resource types the canonical control expects to be identified and provided."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.4.6"
+    control_id: CC-GOV-05
+    relationship: related
+    rationale: "Recording the competences involved in an AI system touches on skills, but the Annex A control does not itself require training or competence building."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.5.2"
+    control_id: CC-RISK-02
+    relationship: partial
+    rationale: "Both require impact assessment for individuals and society, but the Annex A control establishes the process and leaves the timing before deployment to the organisation."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.5.3"
+    control_id: CC-RISK-02
+    relationship: narrower
+    rationale: "The Annex A control covers only the documentation and retention element of the canonical impact assessment control."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.5.4"
+    control_id: CC-RISK-02
+    relationship: narrower
+    rationale: "The Annex A control covers the individual and group dimension of the canonical control, with societal impact handled separately in A.5.5."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.5.4"
+    control_id: CC-FAIR-01
+    relationship: related
+    rationale: "Considering which groups could be affected informs fairness objectives, but the Annex A control does not require fairness definitions or trade-offs."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.5.5"
+    control_id: CC-RISK-02
+    relationship: narrower
+    rationale: "The Annex A control covers the societal dimension of the canonical control, with individuals and groups handled separately in A.5.4."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.1.2"
+    control_id: CC-GOV-03
+    relationship: partial
+    rationale: "Responsible development objectives overlap with the principles the canonical control expects to be defined, but they apply to development work rather than to organisation-wide policy."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.1.3"
+    control_id: CC-GOV-03
+    relationship: narrower
+    rationale: "Defined development processes are one part of the canonical control's requirement for processes each AI use case must follow, limited here to design and development."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.2.2"
+    control_id: CC-ROB-01
+    relationship: related
+    rationale: "Documented requirements are the basis for acceptance criteria, but the Annex A control does not itself call for evaluation against metrics."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.2.2"
+    control_id: CC-TRAN-04
+    relationship: partial
+    rationale: "A requirements specification contributes to system documentation of purpose and design, but does not cover performance, limitations, or user information."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.2.3"
+    control_id: CC-TRAN-04
+    relationship: partial
+    rationale: "Both require documentation of an AI system's design, but the Annex A control is limited to the build record and does not cover information for deployers and users."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:A.6.2.3"
+    control_id: CC-ROB-05
+    relationship: related
+    rationale: "A design and development record supports reproducibility, but the Annex A control does not require versioning or rollback."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.2.4"
+    control_id: CC-ROB-01
+    relationship: partial
+    rationale: "Both require planned testing against defined criteria before use, but the Annex A control leaves metrics and thresholds open and also covers verification of build correctness."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.2.4"
+    control_id: CC-ROB-03
+    relationship: related
+    rationale: "Verification and validation is the activity an independent reviewer would challenge, but the Annex A control does not require independence from development."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.2.5"
+    control_id: CC-RISK-05
+    relationship: partial
+    rationale: "Both require conditions to be met before go-live, but the Annex A control does not specify an approving authority scaled to tier."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.2.6"
+    control_id: CC-MON-01
+    relationship: partial
+    rationale: "Both require monitoring of deployed AI, but the Annex A control also covers support and maintenance and does not prescribe metrics, thresholds, or drift."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.2.6"
+    control_id: CC-MON-03
+    relationship: related
+    rationale: "Updates and repairs in operation are changes to the system, but the Annex A control does not set out a change approval process."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.2.7"
+    control_id: CC-TRAN-04
+    relationship: partial
+    rationale: "Both require technical documentation to reach those who need it, but the Annex A control lets the organisation decide the content and does not scale it to tier."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.6.2.8"
+    control_id: CC-MON-02
+    relationship: partial
+    rationale: "Both require event logging for AI in use, but the Annex A control does not specify retention or that logs must allow outcomes to be traced and audited."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:A.7.2"
+    control_id: CC-DATA-01
+    relationship: partial
+    rationale: "Both require governed data for AI, but the Annex A control is about having data management processes for development and does not itself set quality checks."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.7.3"
+    control_id: CC-DATA-02
+    relationship: partial
+    rationale: "Recording how data was acquired covers the origin and acquisition part of lineage, but not transformation or labelling."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:A.7.3"
+    control_id: CC-DATA-05
+    relationship: related
+    rationale: "Acquisition records are where usage rights would be noted, but the Annex A control does not itself require rights or licences to be confirmed."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.7.4"
+    control_id: CC-DATA-01
+    relationship: equivalent
+    rationale: "Both require data for AI to be checked against defined quality requirements suited to the intended purpose."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.7.4"
+    control_id: CC-DATA-04
+    relationship: related
+    rationale: "Data quality work commonly considers bias in datasets, but the Annex A control does not expressly require representativeness checks."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.7.5"
+    control_id: CC-DATA-02
+    relationship: equivalent
+    rationale: "Both require the origin and history of data used for AI to be recorded so that datasets can be traced."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.7.6"
+    control_id: CC-DATA-01
+    relationship: narrower
+    rationale: "Controlled data preparation is one step in making data fit for purpose, which the canonical control covers more widely."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.7.6"
+    control_id: CC-DATA-02
+    relationship: related
+    rationale: "Recorded preparation methods contribute to the transformation history in data lineage, but the Annex A control is not a lineage requirement."
+    confidence: low
+    review_status: disputed
+  - requirement_id: "iso-42001:A.8.2"
+    control_id: CC-TRAN-04
+    relationship: partial
+    rationale: "The Annex A control covers the user information half of the canonical control, without the internal system documentation scaled to tier."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:A.8.2"
+    control_id: CC-HUM-05
+    relationship: related
+    rationale: "Information for users underpins proper use, but the Annex A control does not require users to be trained or made responsible for checking outputs."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.8.3"
+    control_id: CC-HUM-03
+    relationship: partial
+    rationale: "Both provide an accessible channel for affected people to raise problems, but the Annex A control does not extend to enquiries, corrections, or review of a decision."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.8.3"
+    control_id: CC-MON-01
+    relationship: related
+    rationale: "Reports of adverse effects are a feedback source for monitoring, but the Annex A control does not require metrics or alerting."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.8.4"
+    control_id: CC-INC-02
+    relationship: partial
+    rationale: "Both cover communicating incidents to affected parties, but the Annex A control is a plan aimed at users and does not address regulator reporting or timelines."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.8.4"
+    control_id: CC-INC-01
+    relationship: related
+    rationale: "An incident communication plan presupposes incident handling, but the Annex A control does not define detection, classification, or investigation."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.8.5"
+    control_id: CC-GOV-07
+    relationship: partial
+    rationale: "Identifying reporting obligations to parties such as authorities is one slice of compliance screening, limited here to information duties."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.8.5"
+    control_id: CC-TRAN-04
+    relationship: related
+    rationale: "Information owed to interested parties draws on system documentation, but the Annex A control concerns the obligations rather than the documentation itself."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.9.2"
+    control_id: CC-GOV-03
+    relationship: narrower
+    rationale: "Defined processes for AI use are one part of the canonical control's requirement for processes each AI use case must follow, limited here to the use of AI."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.9.2"
+    control_id: CC-GOV-06
+    relationship: partial
+    rationale: "Processes for responsible use can set which uses are acceptable, but the Annex A control does not expressly require permitted and prohibited lists or checks on adherence."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.9.3"
+    control_id: CC-GOV-03
+    relationship: partial
+    rationale: "Responsible use objectives overlap with the principles the canonical control expects to be defined, but they apply to AI use rather than to organisation-wide policy."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.9.4"
+    control_id: CC-GOV-06
+    relationship: partial
+    rationale: "Both keep AI use within approved boundaries, but the Annex A control is framed around each system's intended use rather than an organisation-wide list of permitted and prohibited uses."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.9.4"
+    control_id: CC-MON-01
+    relationship: related
+    rationale: "Keeping use within intended purpose typically relies on monitoring in operation, but the Annex A control does not require performance metrics."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.10.2"
+    control_id: CC-TPA-02
+    relationship: partial
+    rationale: "Both require responsibilities to be allocated among the organisation and its counterparties, but the Annex A control does not require this to be done by contract or list specific terms."
+    confidence: medium
+    review_status: disputed
+  - requirement_id: "iso-42001:A.10.3"
+    control_id: CC-TPA-01
+    relationship: partial
+    rationale: "Both require supplier AI to be checked against the organisation's expectations, but the Annex A control does not set pre-onboarding due diligence scaled to materiality."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.10.3"
+    control_id: CC-TPA-03
+    relationship: partial
+    rationale: "A supplier process implies continuing oversight, but the Annex A control does not expressly cover model updates or change notification."
+    confidence: low
+    review_status: agreed
+  - requirement_id: "iso-42001:A.10.4"
+    control_id: CC-TPA-05
+    relationship: partial
+    rationale: "Both face downstream recipients of AI, but the Annex A control is about considering customer needs generally, while the canonical control specifies documentation and usage conditions."
+    confidence: medium
+    review_status: agreed
+  - requirement_id: "iso-42001:A.10.4"
+    control_id: CC-TPA-02
+    relationship: related
+    rationale: "Customer expectations often become agreed terms, but the Annex A control does not itself require contractual allocation."
+    confidence: low
+    review_status: agreed
+unmapped:
+  - requirement_id: "iso-42001:4.1"
+    reason: "Context-setting clause for the management system; the control library has no control for organisational context analysis."
+  - requirement_id: "iso-42001:4.3"
+    reason: "Scope statement for the management system and certification boundary; no canonical control covers scoping."
+  - requirement_id: "iso-42001:4.4"
+    reason: "Umbrella clause that calls for the management system as a whole; its substance is carried by the other clauses mapped here."
+  - requirement_id: "iso-42001:6.3"
+    reason: "Concerns changes to the management system itself, not changes to AI models or use cases, so CC-MON-03 does not fit."
+  - requirement_id: "iso-42001:7.4"
+    reason: "Covers planning of management system communications in general; no canonical control addresses this, and it is not a disclosure-of-AI-use duty."
+  - requirement_id: "iso-42001:7.5"
+    reason: "Document control for the management system; the control library has no generic records management control, and CC-TRAN-04 is about AI system documentation."

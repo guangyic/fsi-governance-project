@@ -1,0 +1,229 @@
+framework_id: imda-mgf-2e
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "imda-mgf-2e:3.5-3.7(1)"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.5-3.7(1)"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.5-3.7(1)"
+    control_id: CC-GOV-09
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.7(1)(c)(iv)"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.7(1)(c)(iv)"
+    control_id: CC-HUM-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.7(2)(a)"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.7(2)(a)"
+    control_id: CC-GOV-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The paragraphs only place AI risk within the organisation's existing risk management framework, which is one element of the control, and the rationale names nothing the framework adds beyond the control. A requirement that covers a subset of the control is narrower, which is how the drafter treated the same requirement against CC-DATA-01."
+  - requirement_id: "imda-mgf-2e:3.7(2)(a)"
+    control_id: CC-DATA-01
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: high
+    reason: "Paragraph 3.7(2)(b)(i) says in terms that training datasets should be adequate for the intended purpose, which is an explicit primary-source basis for a narrower link to the control's fitness for purpose element. The same relationship from 3.23(d-e) is rated high."
+  - requirement_id: "imda-mgf-2e:3.7(2)(b)(ii)"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.7(2)(b)(ii)"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.7(2)(b)(iii-v)"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.7(2)(b)(iii-v)"
+    control_id: CC-GOV-08
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.9-3.13"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.9-3.13"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.9-3.13"
+    control_id: CC-MON-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.14-3.17"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.14-3.17"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.18"
+    control_id: CC-HUM-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.23(a)"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.23(b)"
+    control_id: CC-DATA-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale says the paragraph covers quality factors for model development data only, and every factor it lists falls inside the control's quality, relevance, and fitness checks. Meeting the control would meet the requirement but not the reverse, which is narrower and not partial."
+  - requirement_id: "imda-mgf-2e:3.23(c)"
+    control_id: CC-DATA-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.23(d-e)"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.23(d-e)"
+    control_id: CC-FAIR-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.23(d-e)"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.25"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.26-3.29"
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.26-3.29"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.26-3.29"
+    control_id: CC-TRAN-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.30"
+    control_id: CC-ROB-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Repeatability assessments, counterfactual testing, and exception handling do not call for versioning of models, data, code, or configurations, which is what the control's summary requires. The rationale shows only a shared aim of consistent results, so the requirement does not itself call for the control."
+  - requirement_id: "imda-mgf-2e:3.30"
+    control_id: CC-FAIR-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.30"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.31-3.33"
+    control_id: CC-ROB-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Paragraph 3.32 calls for scenario-based testing of foreseeable erroneous input and offers adversarial testing only as a risk-based option, while testing for changing conditions and graceful failure sits in paragraph 3.35, which is mapped to this control as narrower. Meeting paragraphs 3.31 to 3.33 alone would not meet the control's stress, changing conditions, and fail-safe elements."
+  - requirement_id: "imda-mgf-2e:3.31-3.33"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.34-3.35"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.34-3.35"
+    control_id: CC-ROB-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.34-3.35"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.36-3.38"
+    control_id: CC-MON-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Paragraph 3.37 lists the audit trail, input recorder, and retention as practices organisations may consider, and paragraphs 3.25 and 3.38 present traceability as a resource-intensive measure for the features an organisation selects. A requirement that is optional and limited to a chosen subset is not equivalent, because meeting it would not necessarily meet the control, while meeting the control would meet it."
+  - requirement_id: "imda-mgf-2e:3.36-3.38"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.39-3.40"
+    control_id: CC-ROB-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.39-3.40"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.39-3.40"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.41-3.44"
+    control_id: CC-GOV-08
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.41-3.44"
+    control_id: CC-DATA-02
+    verdict: disputed
+    issue: both
+    proposed_relationship: partial
+    proposed_confidence: medium
+    reason: "Paragraph 3.43 says organisations can consider keeping the record, paragraph 3.42 limits auditability to a risk-based subset of features, and labelling is not named, so the requirement does not fully cover the control. The record also extends to storage and security, so each side has elements the other lacks, and reading optional guidance as full coverage is interpretation."
+  - requirement_id: "imda-mgf-2e:3.41-3.44"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.46-3.47"
+    control_id: CC-TRAN-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: broader
+    reason: "Beyond telling people that AI is used, the paragraphs ask for disclosure of the steps taken to mitigate risk, the role and extent of AI in decisions, how a decision may affect the individual, and whether it is reversible, none of which the control contains. Meeting the control would not meet the requirement, so the two are not equivalent, and the comparable AI Verify outcomes 1.1 and 1.7 are mapped as broader."
+  - requirement_id: "imda-mgf-2e:3.48"
+    control_id: CC-TRAN-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.49-3.51"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.49-3.51"
+    control_id: CC-TRAN-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.49-3.51"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.52-3.54"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.52-3.54"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.55-3.56"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.57-3.58"
+    control_id: CC-SEC-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.57-3.58"
+    control_id: CC-GOV-06
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.59-3.61"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.59-3.61"
+    control_id: CC-TPA-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The control places a duty on providers to give information to downstream deployers, while these paragraphs ask the deploying organisation to obtain information from its provider, as the rationale itself says. The requirement does not call for the control, and its deployer-side content is already mapped to CC-TPA-01."
+  - requirement_id: "imda-mgf-2e:3.59-3.61"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.62"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-2e:3.62"
+    control_id: CC-GOV-08
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Paragraph 3.62 asks organisations to evaluate their own practices against evolving standards, with no independent assessor and no tracking of findings. The drafter mapped paragraph 3.7(2)(b)(v), a closer review of governance effectiveness, to this control as related for exactly that reason, so the two should carry the same type."
+missing:
+  - requirement_id: "imda-mgf-2e:3.5-3.7(1)"
+    control_id: CC-GOV-05
+    proposed_relationship: narrower
+    proposed_confidence: high
+    reason: "Paragraph 3.7(1)(b) says people and departments with AI governance functions should be properly trained and aware of their roles. That is the competence of governance roles which the mapping from 3.7(1)(c)(iv) notes is not covered there."
+  - requirement_id: "imda-mgf-2e:3.7(2)(a)"
+    control_id: CC-RISK-02
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "Paragraph 3.7(1)(c)(i), which this requirement covers, asks organisations to assess adverse impact on individuals, including who is most vulnerable, the scale of the impact, and feedback from those affected. That is an impact assessment for individuals, without the control's societal scope or timing."
+other_findings:
+  - "Pattern across this file: partial is often assigned where the rationale names only what the framework lacks against the control (for example 3.25 to CC-RISK-04, 3.26-3.29 to CC-TRAN-04, and 3.31-3.33 to CC-ROB-06), while narrower is assigned in like cases elsewhere (3.7(1)(c)(iv) to CC-GOV-05, 3.7(2)(b)(ii) to CC-GOV-01). Only the clearest cases are disputed above. The maintainer may wish to state whether a grouped requirement is judged as a whole or on the part that addresses the control, because the narrower test only works on the second reading."
+  - "Requirement 3.23(c): the summary says organisations check that the data represents the population concerned. Paragraph 3.23(c) defines selection bias by reference to representativeness, but the mitigations it names are varied data sources and dataset completeness, and it asks for awareness and mitigation, not an examination. The equivalent mapping to CC-DATA-04 leans on that summary wording."
+  - "Requirement 3.23(d-e): the source says the model could also be checked on different demographic groups where applicable. The summary states this as an unconditional practice, and the high-confidence narrower mapping to CC-FAIR-03 should be read with that in mind."
+  - "Mapping 3.41-3.44 to CC-GOV-08: agreed as related, but paragraph 3.41 concerns evaluation of an individual AI system's algorithms, data, and design by internal or external auditors, which sits closer to CC-ROB-03 (independent validation and review) than to assurance of the governance framework. The maintainer may prefer to point the related link there."
+  - "Four related links at low confidence rest on a single sub-point each (3.9-3.13 to CC-MON-05, 3.30 to CC-MON-01, 3.39-3.40 to CC-TPA-01, and 3.59-3.61 to CC-TPA-02). The guide says not to pad with weak related links, so these are candidates for pruning. Paragraph 3.40(d) to CC-TPA-01 is also typed differently from the comparable AI Verify Outcome 3.12 mapping, which is narrower."
+  - "Paragraph 3.7(1)(c)(iii), on reviewing communication channels and stakeholder interactions, is not covered by any requirement ref, although items (i), (ii), and (iv) of the same list are."

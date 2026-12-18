@@ -1,0 +1,280 @@
+# IMDA and AI Verify Foundation: Model AI Governance Framework for Generative AI.
+# Summaries are our own paraphrases of the publisher's text. Refs name the dimension and its sub-heading,
+# because the source has no numbered paragraphs.
+schema_version: "1.0.0"
+framework:
+  id: imda-mgf-genai
+  name: Model AI Governance Framework for Generative AI
+  short_name: IMDA MGF GenAI
+  publisher: Infocomm Media Development Authority (IMDA) and AI Verify Foundation
+  jurisdiction: Singapore
+  version: "Final, 30 May 2024"
+  status: final
+  status_note: >-
+    Finalised and released on 30 May 2024 after a proposed framework was issued for international views on
+    16 January 2024. The document carries no version number. The publisher describes it as a first step,
+    with implementation guidelines and resources to follow under each dimension. No later edition was found
+    on the publisher's site on the retrieval date.
+  nature: voluntary-framework
+  published_on: "2024-05-30"
+  source_url: https://aiverifyfoundation.sg/resources/mgf-gen-ai/
+  additional_sources:
+    - title: Model AI Governance Framework for Generative AI, full text PDF (file dated 19 June 2024)
+      url: https://aiverifyfoundation.sg/wp-content/uploads/2026/06/Model-AI-Governance-Framework-for-Generative-AI-19-June-2024.pdf
+      kind: primary
+    - title: IMDA factsheet, 30 May 2024 (launch of the finalised framework alongside the Digital FOSS AI governance playbook)
+      url: https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2024/gen-ai-and-digital-foss-ai-governance-playbook
+      kind: primary
+    - title: IMDA press release on the January 2024 proposed framework
+      url: https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2024/public-consult-model-ai-governance-framework-genai
+      kind: primary
+    - title: IMDA one-page annex listing the nine dimensions of the proposed framework
+      url: https://www.imda.gov.sg/assets/88802b93-a04e-4a03-818b-3788226ad584.pdf
+      kind: primary
+  retrieved_on: "2026-12-18"
+  content_policy: paraphrase
+  fsi_lens: false
+  description: >-
+    A voluntary framework that sets out nine dimensions for a trusted generative AI ecosystem. It is written
+    for policymakers, industry, and the research community together, so several dimensions describe
+    ecosystem or policy action and not controls for a single organisation. It extends the 2020 Model AI
+    Governance Framework (2nd edition) for traditional AI and does not replace it.
+  change_notes:
+    - "A proposed framework was released for international views on 16 January 2024. The finalised framework was released on 30 May 2024."
+    - "The PDF now hosted by the AI Verify Foundation is a file dated 19 June 2024 (an earlier link to a file dated 6 June 2024 no longer resolves). The publisher still gives 30 May 2024 as the release date, and no separate change log was found, so these are treated as re-uploads of the same final text."
+    - "It builds on the Model AI Governance Framework, 2nd edition (2020), which remains current for traditional AI. The Model AI Governance Framework for Agentic AI (2026) is a separate companion document."
+  timeline:
+    - date: "2024-01-16"
+      event: Proposed framework released for international views
+      source_url: https://aiverifyfoundation.sg/resources/mgf-gen-ai/
+      verification: primary
+    - date: "2024-05-30"
+      event: Finalised framework released
+      source_url: https://aiverifyfoundation.sg/resources/mgf-gen-ai/
+      verification: primary
+requirements:
+  - id: imda-mgf-genai:acc-1
+    ref: "Dimension 1, Accountability: Ex ante, allocation upfront"
+    section: 1. Accountability
+    title: Allocate responsibility upfront along the generative AI development chain
+    summary: >-
+      Responsibility should be allocated in advance among model developers, application deployers, and cloud
+      service providers according to the level of control each has, drawing on the shared responsibility
+      models used in cloud computing and taking account of model type (closed, open-source, or open-weights).
+      Deployers that use open models should download them from reputable platforms to reduce the risk of
+      tampered models.
+    verification: primary
+  - id: imda-mgf-genai:acc-2
+    ref: "Dimension 1, Accountability: Ex post, safety nets"
+    section: 1. Accountability
+    title: Safety nets for redress when issues arise
+    summary: >-
+      Because shared responsibility models cannot cover every scenario, the framework suggests further
+      measures to protect end-users, such as indemnities and insurance offered by developers, more flexible
+      legal frameworks for emerging risks, and possibly no-fault insurance for residual cases.
+    verification: primary
+    notes: Largely addressed to policymakers and model developers as an ecosystem measure.
+  - id: imda-mgf-genai:data-1
+    ref: "Dimension 2, Data: Trusted use of personal data"
+    section: 2. Data
+    title: Clarity on how personal data law applies to generative AI
+    summary: >-
+      Policymakers should explain how existing personal data laws apply to generative AI, for example on
+      consent and exceptions, and give guidance on good practice. Privacy-enhancing technologies are
+      highlighted as a way to use data in model development while protecting confidentiality and privacy.
+    verification: primary
+    notes: Addressed mainly to policymakers and regulators.
+  - id: imda-mgf-genai:data-2
+    ref: "Dimension 2, Data: Balancing copyright with data accessibility"
+    section: 2. Data
+    title: Balanced approaches to copyright material in training data
+    summary: >-
+      The use of copyright material in training datasets raises questions of consent, remuneration, and
+      licensing that legal frameworks have not yet settled. Policymakers should foster open dialogue among
+      stakeholders so that solutions are balanced and reflect market realities.
+    verification: primary
+    notes: Addressed mainly to policymakers.
+  - id: imda-mgf-genai:data-3
+    ref: "Dimension 2, Data: Facilitating access to quality data (organisational measures)"
+    section: 2. Data
+    title: Data quality control and data governance by AI developers
+    summary: >-
+      As an organisational hygiene measure, AI developers should apply data quality controls and general
+      data governance good practice, including consistent and accurate annotation of training datasets and
+      the use of data analysis tools for cleaning, such as debiasing and removing inappropriate content.
+    verification: primary
+  - id: imda-mgf-genai:data-4
+    ref: "Dimension 2, Data: Facilitating access to quality data (trusted datasets)"
+    section: 2. Data
+    title: Expand the pool of trusted and representative datasets
+    summary: >-
+      A concerted global effort is suggested to expand trusted reference datasets for model development,
+      benchmarking, and evaluation. Governments could work with local communities to curate representative
+      datasets for their own context, such as low-resource languages.
+    verification: primary
+    notes: Ecosystem and government action.
+  - id: imda-mgf-genai:tdd-1
+    ref: "Dimension 3, Trusted Development and Deployment: Development, baseline safety practices"
+    section: 3. Trusted Development and Deployment
+    title: Baseline safety practices in development
+    summary: >-
+      Model developers and application deployers should apply safety practices across the development
+      lifecycle. Examples given are fine-tuning methods that align outputs with human preferences, a risk
+      assessment that considers the context of the use case, input and output filters to reduce harmful
+      output, and techniques such as retrieval-augmented generation to reduce hallucination.
+    verification: primary
+  - id: imda-mgf-genai:tdd-2
+    ref: "Dimension 3, Trusted Development and Deployment: Disclosure, food labels"
+    section: 3. Trusted Development and Deployment
+    title: Standardised disclosure to downstream users
+    summary: >-
+      Developers and deployers should give downstream users "food label" style transparency so they can
+      make informed decisions. Suggested areas are data used, training infrastructure, evaluation results,
+      mitigations and safety measures, risks and limitations, intended use, and user data protection. The
+      level of detail can be balanced against protection of proprietary information.
+    verification: primary
+  - id: imda-mgf-genai:tdd-3
+    ref: "Dimension 3, Trusted Development and Deployment: Disclosure (transparency to government)"
+    section: 3. Trusted Development and Deployment
+    title: Greater transparency to government for potentially high-risk models
+    summary: >-
+      Models that pose potentially high risks, such as advanced models with national security or societal
+      implications, will need greater transparency to government. Policymakers can define the model risk
+      thresholds above which additional oversight applies.
+    verification: primary
+    notes: Addressed to policymakers and developers of advanced models.
+  - id: imda-mgf-genai:tdd-4
+    ref: "Dimension 3, Trusted Development and Deployment: Evaluation"
+    section: 3. Trusted Development and Deployment
+    title: Safety evaluation through benchmarking and red teaming
+    summary: >-
+      Generative AI is evaluated today mainly through benchmarking and red teaming, and the framework calls
+      for a more comprehensive and systematic approach, including a baseline set of safety tests. A starting
+      set of evaluations for large language models covers robustness, factuality, propensity to bias,
+      toxicity generation, and data governance. Sectors and deployers may need further domain-specific
+      evaluations.
+    verification: primary
+  - id: imda-mgf-genai:inc-1
+    ref: "Dimension 4, Incident Reporting: Vulnerability reporting"
+    section: 4. Incident Reporting
+    title: Vulnerability reporting channels and proactive monitoring
+    summary: >-
+      Borrowing from software security practice, AI developers can open reporting channels for safety
+      vulnerabilities found in their systems, with a time window to assess, patch, and publish. This should
+      be complemented by ongoing monitoring to detect malfunctions before end-users notice them.
+    verification: primary
+  - id: imda-mgf-genai:inc-2
+    ref: "Dimension 4, Incident Reporting: Incident reporting"
+    section: 4. Incident Reporting
+    title: Incident reporting processes and proportionate notification
+    summary: >-
+      Organisations need internal processes to report incidents for timely notification and remediation.
+      Depending on impact and the extent of AI involvement, this could include notifying the public and
+      governments. Reporting should be proportionate, with a defined threshold for severe incidents, and
+      aligned with existing reporting regimes. Insights from incidents support continuous improvement.
+    verification: primary
+  - id: imda-mgf-genai:test-1
+    ref: "Dimension 5, Testing and Assurance: third-party testing"
+    section: 5. Testing and Assurance
+    title: Third-party testing and assurance to complement internal testing
+    summary: >-
+      Independent third-party testing and external audit are presented as a complement to internal testing
+      that gives transparency and builds trust with end-users. Robustness and fairness testing are
+      suggested as a starting baseline for scope.
+    verification: primary
+  - id: imda-mgf-genai:test-2
+    ref: "Dimension 5, Testing and Assurance: How to test, and who to test"
+    section: 5. Testing and Assurance
+    title: Common testing standards and accreditation of testers
+    summary: >-
+      The framework calls for common benchmarks, methodologies, and tooling, later codified through
+      standards bodies, and for a pool of qualified independent testers, eventually supported by an
+      accreditation mechanism.
+    verification: primary
+    notes: Ecosystem development by industry bodies, standards organisations, and governments.
+  - id: imda-mgf-genai:sec-1
+    ref: "Dimension 6, Security: Adapt security-by-design"
+    section: 6. Security
+    title: Adapt security-by-design for generative AI
+    summary: >-
+      Security should be designed into every phase of the system development lifecycle, with refinements
+      for generative AI features such as natural language input and probabilistic behaviour. Threat
+      knowledge bases, for example MITRE ATLAS, can support risk assessment and threat modelling.
+    verification: primary
+  - id: imda-mgf-genai:sec-2
+    ref: "Dimension 6, Security: Develop new security safeguards"
+    section: 6. Security
+    title: New security safeguards such as input filters and forensics tools
+    summary: >-
+      New safeguards need to be developed for generative AI. Examples are input moderation tools that
+      detect unsafe prompts and are tailored to domain risks, and digital forensics tools able to find
+      malicious code hidden in a model.
+    verification: primary
+  - id: imda-mgf-genai:prov-1
+    ref: "Dimension 7, Content Provenance: technical solutions"
+    section: 7. Content Provenance
+    title: Watermarking and cryptographic provenance for AI-generated content
+    summary: >-
+      Technical solutions such as digital watermarking and cryptographic provenance are needed to flag
+      content created or modified by AI. The framework notes their limits, including the lack of
+      interoperable standards and the ease with which provenance information can be removed.
+    verification: primary
+  - id: imda-mgf-genai:prov-2
+    ref: "Dimension 7, Content Provenance: Design"
+    section: 7. Content Provenance
+    title: Work with publishers, standardise labels, and raise end-user awareness
+    summary: >-
+      Provenance policies should be practical. This means working with publishers and platforms to embed
+      and display watermarks and provenance details, standardising the types of edits to be labelled,
+      securing implementations against abuse, and helping end-users understand and verify provenance
+      information.
+    verification: primary
+    notes: Mostly ecosystem coordination across content creators, publishers, solution providers, and policymakers.
+  - id: imda-mgf-genai:rnd-1
+    ref: "Dimension 8, Safety and Alignment R&D"
+    section: 8. Safety and Alignment R&D
+    title: Accelerate safety and alignment research through global cooperation
+    summary: >-
+      Research on model alignment, evaluation of trained models, and interpretability should be mapped,
+      prioritised, and accelerated, with cooperation among AI safety research institutes so that the
+      ability to align and control models keeps pace with their capabilities.
+    verification: primary
+    notes: Addressed to governments, research institutes, and AI companies.
+  - id: imda-mgf-genai:pub-1
+    ref: "Dimension 9, AI for Public Good: Democratising access to technology"
+    section: 9. AI for Public Good
+    title: Human-centric design and digital literacy for safe use
+    summary: >-
+      Generative AI products should be designed in a human-centric way, and governments can partner
+      companies and communities on digital literacy so that end-users use chatbots safely, avoid treating
+      AI as human, and can identify deepfakes. Support for adoption by small and medium enterprises is also
+      encouraged.
+    verification: primary
+  - id: imda-mgf-genai:pub-2
+    ref: "Dimension 9, AI for Public Good: Public service delivery"
+    section: 9. AI for Public Good
+    title: Public sector AI adoption
+    summary: >-
+      Governments should coordinate resources to support public sector adoption of AI, including
+      responsible data sharing between agencies and access to compute, with AI developers helping to
+      identify use cases.
+    verification: primary
+    notes: Addressed to governments.
+  - id: imda-mgf-genai:pub-3
+    ref: "Dimension 9, AI for Public Good: Workforce"
+    section: 9. AI for Public Good
+    title: Workforce upskilling and employee training
+    summary: >-
+      Industry, governments, and educational institutions should redesign jobs and provide upskilling.
+      Organisations that adopt enterprise generative AI can develop dedicated training programmes so that
+      employees can manage changes to their jobs.
+    verification: primary
+  - id: imda-mgf-genai:pub-4
+    ref: "Dimension 9, AI for Public Good: Sustainability"
+    section: 9. AI for Public Good
+    title: Sustainable development of generative AI
+    summary: >-
+      The energy and water needs of generative AI affect sustainability goals. The carbon footprint of
+      training and inference should be tracked and measured, and stakeholders should work on
+      energy-efficient compute and data centre practices.
+    verification: primary

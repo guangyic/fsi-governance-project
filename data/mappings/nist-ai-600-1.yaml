@@ -1,0 +1,217 @@
+# Mappings from the 12 NIST AI 600-1 risks to canonical controls. Risks are not controls, so read relationship types with care.
+schema_version: 1.0.0
+framework_id: nist-ai-600-1
+mappings:
+  - requirement_id: nist-ai-600-1:risk-2.1
+    control_id: CC-ROB-06
+    relationship: related
+    rationale: The profile's actions for this risk rely heavily on red teaming and structured evaluation, but the risk entry concerns a misuse outcome and is not itself a testing requirement.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.1
+    control_id: CC-ROB-04
+    relationship: related
+    rationale: Preventing outputs that give weapons uplift is one purpose of output safeguards, but the risk does not prescribe guardrails and the control is not specific to this harm.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.2
+    control_id: CC-ROB-04
+    relationship: narrower
+    rationale: Inaccurate and fabricated output is one of the output types the control's guardrails target, and the profile's actions on verification and output monitoring sit within that control.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.2
+    control_id: CC-ROB-01
+    relationship: related
+    rationale: Measuring factual accuracy before release is part of performance evaluation, but the risk does not itself require metrics and thresholds.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.2
+    control_id: CC-HUM-05
+    relationship: related
+    rationale: The risk arises when users trust false output, which user guidance on checking outputs addresses, but the profile does not frame it as a user training requirement.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.3
+    control_id: CC-ROB-04
+    relationship: narrower
+    rationale: Harmful output is one of the categories the control's guardrails reduce, and the profile's moderation and filtering actions for this risk fall within it.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.3
+    control_id: CC-ROB-06
+    relationship: related
+    rationale: The risk highlights jailbreaking, which adversarial testing probes, but the risk entry does not itself require red teaming.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.3
+    control_id: CC-GOV-06
+    relationship: related
+    rationale: The profile suggests acceptable use policies that address illegal and harmful uses, which is the same topic as permitted and prohibited uses, though aimed at users of a generative AI service.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.4
+    control_id: CC-DATA-03
+    relationship: partial
+    rationale: The profile's actions for this risk address lawful and transparent use of personal data in generative AI, overlapping the control, but they also cover memorisation and inference harms that the control does not name.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.4
+    control_id: CC-DATA-06
+    relationship: related
+    rationale: Leakage of sensitive data through prompts and outputs is a concern of the control, but the risk entry does not prescribe classification, access, or retention measures.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.4
+    control_id: CC-SEC-02
+    relationship: related
+    rationale: Extraction of memorised training data is an attack the control defends against, but the profile treats it here as a privacy harm and does not call for specific technical defences.
+    confidence: low
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.6
+    control_id: CC-FAIR-03
+    relationship: partial
+    rationale: The profile's fairness assessments and subgroup performance measures for this risk overlap the control, but the risk also covers homogenisation and model collapse, and sets no thresholds.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.6
+    control_id: CC-DATA-04
+    relationship: partial
+    rationale: The profile's actions on unrepresentative or overly synthetic training data overlap the control's dataset checks, but the risk reaches beyond data to model behaviour.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.6
+    control_id: CC-FAIR-04
+    relationship: related
+    rationale: Ongoing monitoring for biased output is suggested in the profile and matches the control's theme, but the risk entry does not require mitigation or periodic fairness review.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.7
+    control_id: CC-HUM-02
+    relationship: partial
+    rationale: Automation bias and over-reliance are named in both, but the risk also covers aversion and emotional entanglement, and it does not require reviewers to have authority, time, and competence.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.7
+    control_id: CC-HUM-05
+    relationship: partial
+    rationale: The profile's user training and literacy actions for this risk overlap the control's guidance on proper use and limitations, but the risk is wider than user guidance.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.7
+    control_id: CC-HUM-01
+    relationship: related
+    rationale: Defined human-AI roles are a suggested action for this risk, which informs oversight design, but the risk does not require a risk-proportionate level of human involvement.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.7
+    control_id: CC-TRAN-01
+    relationship: related
+    rationale: Telling people that they are dealing with AI reduces the deception concern in this risk, but disclosure is one suggested action and not the substance of the risk.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.8
+    control_id: CC-TRAN-05
+    relationship: partial
+    rationale: Content provenance, watermarking, and detection of synthetic content are the profile's main actions for this risk and match the control, but the risk also covers confabulated misinformation and societal effects.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.8
+    control_id: CC-ROB-04
+    relationship: related
+    rationale: Guardrails against inaccurate output reduce unintentional misinformation, but the risk entry is about the wider information environment and does not prescribe them.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.9
+    control_id: CC-SEC-02
+    relationship: partial
+    rationale: Prompt injection and data poisoning are named in both, but the risk also covers AI-enabled offensive capability and does not itself require technical defences.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.9
+    control_id: CC-SEC-01
+    relationship: partial
+    rationale: The profile asks for generative AI attack points to be identified and for existing cyber practices to adapt, which overlaps the control, but the risk entry is a threat description and sets no assessment process.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.9
+    control_id: CC-SEC-03
+    relationship: related
+    rationale: Confidentiality and integrity of code, training data, and weights are named in the risk, which the control protects, but the risk does not specify access control or secure configuration.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.9
+    control_id: CC-ROB-06
+    relationship: related
+    rationale: Red teaming is among the suggested actions tagged to this risk, but the risk is not itself an adversarial testing requirement.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.10
+    control_id: CC-DATA-05
+    relationship: narrower
+    rationale: The risk covers intellectual property infringement in generative AI training data and outputs, a specific case of the control's wider management of rights to data, models, and generated content.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.10
+    control_id: CC-DATA-02
+    relationship: related
+    rationale: Training data provenance reviews are suggested for this risk and rest on recorded lineage, but the risk does not require provenance records.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.10
+    control_id: CC-TPA-02
+    relationship: related
+    rationale: The profile suggests contract terms on content ownership and usage rights with third parties, which is context for the control, but the risk does not require contractual allocation.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.11
+    control_id: CC-ROB-04
+    relationship: narrower
+    rationale: Blocking obscene and abusive output is one application of the control's guardrails against harmful generative output.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.11
+    control_id: CC-DATA-01
+    relationship: related
+    rationale: The profile suggests assessing training data for such material, which touches data governance, but the control concerns quality and fitness for purpose and not illegal content.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.11
+    control_id: CC-GOV-06
+    relationship: related
+    rationale: Acceptable use policies that prohibit illegal content are suggested for this risk and share the control's topic, though they are aimed at users of a generative AI service.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.12
+    control_id: CC-TPA-01
+    relationship: partial
+    rationale: The profile's supplier risk assessment and vetting actions for this risk overlap the control's due diligence, but the risk also covers open components and attribution of faults.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.12
+    control_id: CC-SEC-04
+    relationship: partial
+    rationale: Unvetted datasets, models, and libraries are the subject of both, but the risk stresses transparency and accountability, while the control focuses on integrity and vulnerabilities.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: nist-ai-600-1:risk-2.12
+    control_id: CC-TPA-02
+    relationship: related
+    rationale: Contracts and service level agreements are suggested actions for this risk, but the risk entry does not itself require responsibilities to be allocated.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.12
+    control_id: CC-TPA-03
+    relationship: related
+    rationale: Ongoing monitoring of third-party performance is suggested for this risk, but the risk entry does not require it or address change notification.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: nist-ai-600-1:risk-2.12
+    control_id: CC-TPA-05
+    relationship: related
+    rationale: Reduced transparency for downstream users is the harm that provider documentation addresses, but the risk is written from the acquirer's side.
+    confidence: medium
+    review_status: agreed
+unmapped:
+  - requirement_id: nist-ai-600-1:risk-2.5
+    reason: The canonical control library has no control for environmental impact or sustainability of AI.

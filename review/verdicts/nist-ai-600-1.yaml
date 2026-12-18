@@ -1,0 +1,160 @@
+framework_id: nist-ai-600-1
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "nist-ai-600-1:risk-2.1"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.1"
+    control_id: CC-ROB-04
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.2"
+    control_id: CC-ROB-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.2 describes a phenomenon and prescribes nothing, so there is no obligation that meeting the control could satisfy and the narrower test cannot be met. The suggested actions tagged to confabulation are mainly evaluation, source verification, and monitoring (for example MS-2.5-003 and MS-4.2-002), not guardrails, and this risk's links to CC-ROB-01 and CC-HUM-05 are rated related on the ground that the risk requires nothing."
+  - requirement_id: "nist-ai-600-1:risk-2.2"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.2"
+    control_id: CC-HUM-05
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.3"
+    control_id: CC-ROB-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.3 observes that many systems restrict outputs, but it does not call for guardrails, so this is a risk description mapped as if it were an obligation. The suggested actions tagged to this risk extend to terms of use, identification of foreseeable illegal uses, and testing, so meeting the control would not meet them, and the same reasoning gives related for the CBRN risk against this control."
+  - requirement_id: "nist-ai-600-1:risk-2.3"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.3"
+    control_id: CC-GOV-06
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.4"
+    control_id: CC-DATA-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.4 describes privacy harms and sets no obligation on lawful use, minimisation, or privacy measures. The overlap rests on optional suggested actions in Section 3, a basis that is rated related elsewhere in this file, for example risk 2.12 against CC-TPA-02 and CC-TPA-03."
+  - requirement_id: "nist-ai-600-1:risk-2.4"
+    control_id: CC-DATA-06
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.4"
+    control_id: CC-SEC-02
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.6"
+    control_id: CC-FAIR-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.6 describes bias and homogenisation harms and does not call for bias testing. The overlap rests on optional suggested actions, such as those listed under MEASURE 2.11, and the same kind of basis is rated related for CC-FAIR-04 on this risk."
+  - requirement_id: "nist-ai-600-1:risk-2.6"
+    control_id: CC-DATA-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.6 says that bias may stem from training data and that over-reliance on synthetic data can cause model collapse, which is description and not a call for dataset checks. The overlap rests on optional suggested actions, which this file treats as related in other rows."
+  - requirement_id: "nist-ai-600-1:risk-2.6"
+    control_id: CC-FAIR-04
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.7"
+    control_id: CC-HUM-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The rationale rests on automation bias being named in both, which is a risk matched to the control that mitigates it, and it concedes that the risk requires none of the control's elements. That is the definition of related, not partial."
+  - requirement_id: "nist-ai-600-1:risk-2.7"
+    control_id: CC-HUM-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.7 describes interaction risks and does not call for user training or guidance. The overlap rests on optional suggested actions, the same basis that is rated related for CC-HUM-01 and CC-TRAN-01 on this risk."
+  - requirement_id: "nist-ai-600-1:risk-2.7"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.7"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.8"
+    control_id: CC-TRAN-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.8 describes misinformation, disinformation, and deepfakes and does not mention labelling, watermarking, or provenance. The overlap comes only from optional suggested actions in Section 3, so although this is the closest topical match in the file, the cited requirement still does not itself call for the control."
+  - requirement_id: "nist-ai-600-1:risk-2.8"
+    control_id: CC-ROB-04
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.9"
+    control_id: CC-SEC-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The rationale states that the risk does not itself require technical defences, which is the definition of related. Section 2.9 names prompt injection and data poisoning as threats, not as defences to be implemented."
+  - requirement_id: "nist-ai-600-1:risk-2.9"
+    control_id: CC-SEC-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.9 says conventional cyber practices may need to adapt, which is an observation and not a call for a security risk assessment, and the rationale concedes that the entry sets no assessment process. A threat description that shares the control's subject matter is related."
+  - requirement_id: "nist-ai-600-1:risk-2.9"
+    control_id: CC-SEC-03
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.9"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.10"
+    control_id: CC-DATA-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.10 describes unsettled copyright and likeness questions and sets nothing that meeting the control could satisfy, so the narrower test cannot be met. The control mitigates this risk, which is a risk-to-control link and not a subset relationship between two obligations."
+  - requirement_id: "nist-ai-600-1:risk-2.10"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.10"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.11"
+    control_id: CC-ROB-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.11 describes harms from generated abusive content and does not call for output filtering, so this is a risk description mapped as if it were an obligation. Its tagged suggested actions also cover risk tiering, terms of use, and assessment of training data, which the control does not, so meeting the control would not meet them."
+  - requirement_id: "nist-ai-600-1:risk-2.11"
+    control_id: CC-DATA-01
+    verdict: disputed
+    issue: remove
+    reason: "The rationale itself says the control concerns quality and fitness for purpose and not illegal content, so the link is only to the general topic of training data. The guide says not to pad with weak related links."
+  - requirement_id: "nist-ai-600-1:risk-2.11"
+    control_id: CC-GOV-06
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.12"
+    control_id: CC-TPA-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Section 2.12 describes components that may be improperly obtained or poorly vetted and does not itself call for due diligence. The overlap rests on optional suggested actions, the same basis on which this risk's links to CC-TPA-02 and CC-TPA-03 are rated related."
+  - requirement_id: "nist-ai-600-1:risk-2.12"
+    control_id: CC-SEC-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The rationale rests on unvetted components being the subject of both, which is a shared topic between a risk and the control that mitigates it. Section 2.12 does not call for integrity or vulnerability checks, so the link is related."
+  - requirement_id: "nist-ai-600-1:risk-2.12"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.12"
+    control_id: CC-TPA-03
+    verdict: agreed
+  - requirement_id: "nist-ai-600-1:risk-2.12"
+    control_id: CC-TPA-05
+    verdict: agreed
+other_findings:
+  - "Systematic issue behind 14 of the 15 disputes: I read Sections 2 and 3 of NIST AI 600-1 (PDF from nvlpubs.nist.gov, fetched for this review). Each cited requirement, Section 2.1 to 2.12, is a description of a risk followed by a list of trustworthy AI characteristics, and none sets an obligation. The suggested actions sit in Section 3, are organised by AI RMF subcategory and not by risk, are each tagged to several risks, and are stated to be optional and dependent on the AI actor. Under the guide, a requirement that does not itself call for the control can only be related, and the narrower test cannot be met at all, because the actions tagged to any one risk (from about a dozen to several dozen, by a rough count) spread across many AI RMF subcategories and controls."
+  - "The drafted file applies two tests to the same kind of evidence. Twenty-one rows are rated related on the ground that the risk entry does not itself require the control, including rows where the rationale says the profile's actions rely heavily on the control (risk 2.1 to CC-ROB-06, and risk 2.12 to CC-TPA-02 and CC-TPA-03). Ten rows are rated partial and four narrower on the strength of suggested actions or of a shared risk name. I resolved the inconsistency towards related. If the maintainer decides that tagged suggested actions do count as part of each requirement, then the action-based related rows need the same upgrade to partial, and the four narrower rows should still become partial."
+  - "Modelling suggestion: the 12 risks have the same shape as the MindForge risk taxonomy in data/risk-taxonomies/mindforge.yaml, where risks link to the controls that mitigate them without a coverage claim. Moving the 600-1 risks to that structure, or modelling the suggested actions as requirements under their AI RMF subcategory, would remove the ambiguity. As drafted, every non-related row would count a risk description as framework coverage."
+  - "Each requirement summary blends the Section 2 risk description with our own synthesis of the Section 3 actions tagged to that risk, but ref cites Section 2 only. The summary should separate the two, or the ref should cite both, so that a reader does not take the listed actions as text of the cited section."
+  - "The framework change note says mappings are mostly related, partial, or narrower. That note should be updated once the disputes are adjudicated."
+  - "Status check: the NIST publication record still shows NIST AI 600-1 as published on 26 July 2024, with the record updated on 8 April 2026 and no withdrawal or revision notice. The status note is not stale. The change note that the status of Executive Order 14110 was not checked is still open and should be closed before publication, since the order is the stated basis for the profile."
+  - "Risk 2.5 (environmental impacts) is reasonably unmapped, consistent with MEASURE 2.12 in the AI RMF file. No clear missing mappings were found."

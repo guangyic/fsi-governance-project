@@ -1,0 +1,41 @@
+# Synthetic framework used only for tests and frontend development.
+schema_version: "1.0.0"
+framework:
+  id: demo-beta
+  name: Demo Beta Standard (synthetic)
+  short_name: Demo Beta
+  publisher: Example Standards Body
+  jurisdiction: International
+  version: "2024"
+  status: consultation
+  status_note: Synthetic consultation draft.
+  nature: standard
+  source_url: https://example.com/beta
+  retrieved_on: "2026-12-17"
+  content_policy: ids-and-titles-only
+  fsi_lens: false
+requirements:
+  - id: demo-beta:A.1
+    ref: A.1
+    section: Annex A
+    title: AI policy
+    summary: Our one-line summary of an AI policy control.
+    verification: primary
+  - id: demo-beta:A.2
+    ref: A.2
+    section: Annex A
+    title: System inventory
+    summary: Our one-line summary of an inventory control.
+    verification: primary
+  - id: demo-beta:A.3
+    ref: A.3
+    section: Annex A
+    title: Agent permissions
+    summary: Our one-line summary of an agent permission control.
+    verification: unverified
+  - id: demo-beta:A.4
+    ref: A.4
+    section: Annex A
+    title: Incident handling
+    summary: Our one-line summary of an incident control.
+    verification: primary

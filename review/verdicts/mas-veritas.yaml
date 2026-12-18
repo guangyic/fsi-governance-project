@@ -1,0 +1,151 @@
+framework_id: mas-veritas
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "mas-veritas:G1-G2"
+    control_id: CC-INV-02
+    verdict: agreed
+  - requirement_id: "mas-veritas:G1-G2"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "mas-veritas:G3_G8"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "mas-veritas:G4"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "mas-veritas:G5-G7"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "mas-veritas:G5-G7"
+    control_id: CC-GOV-07
+    verdict: agreed
+  - requirement_id: "mas-veritas:G9-G10"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "mas-veritas:G9-G10"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "mas-veritas:G9-G10"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "mas-veritas:G9-G10"
+    control_id: CC-DATA-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "G9 asks for the data's representativeness to be documented, which is part of what the control calls for (examining datasets for gaps and under-representation, and documenting issues). The same question's quality profile is typed narrower to CC-DATA-01, so related is inconsistent."
+  - requirement_id: "mas-veritas:G11"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "mas-veritas:G11"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "mas-veritas:G12"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "mas-veritas:G13"
+    control_id: CC-MON-05
+    verdict: agreed
+  - requirement_id: "mas-veritas:F0"
+    control_id: CC-FAIR-01
+    verdict: agreed
+  - requirement_id: "mas-veritas:F0"
+    control_id: CC-FAIR-02
+    verdict: agreed
+  - requirement_id: "mas-veritas:F0"
+    control_id: CC-FAIR-03
+    verdict: agreed
+  - requirement_id: "mas-veritas:F1-F2"
+    control_id: CC-FAIR-01
+    verdict: agreed
+  - requirement_id: "mas-veritas:F1-F2"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "mas-veritas:F3"
+    control_id: CC-FAIR-01
+    verdict: agreed
+  - requirement_id: "mas-veritas:F3"
+    control_id: CC-FAIR-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Fixing the fairness metrics is one element of the control, and the rationale names only what F3 lacks (the measurement itself). With nothing on the F3 side that the control lacks, the definitions give narrower."
+  - requirement_id: "mas-veritas:F4-F5"
+    control_id: CC-DATA-04
+    verdict: agreed
+  - requirement_id: "mas-veritas:F4-F5"
+    control_id: CC-FAIR-04
+    verdict: agreed
+  - requirement_id: "mas-veritas:F6-F8"
+    control_id: CC-FAIR-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The rationale itself names an element the control has and the checklist lacks (approval) and elements the checklist adds (a link to ethical objectives, and justification against measured performance and fairness). Meeting F6 to F8 would not meet the control, so this is partial, not equivalent."
+  - requirement_id: "mas-veritas:F9-F11"
+    control_id: CC-FAIR-03
+    verdict: agreed
+  - requirement_id: "mas-veritas:F9-F11"
+    control_id: CC-FAIR-01
+    verdict: agreed
+  - requirement_id: "mas-veritas:F12"
+    control_id: CC-FAIR-04
+    verdict: agreed
+  - requirement_id: "mas-veritas:F12"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "mas-veritas:EA1-EA3"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "mas-veritas:EA4"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "mas-veritas:EA5-EA6"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "mas-veritas:EA7"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "mas-veritas:EA8"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "mas-veritas:EA8"
+    control_id: CC-INC-03
+    verdict: agreed
+  - requirement_id: "mas-veritas:T-EXT"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "mas-veritas:T-EXT"
+    control_id: CC-TRAN-03
+    verdict: agreed
+  - requirement_id: "mas-veritas:T-INT"
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - requirement_id: "mas-veritas:T-INT"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "mas-veritas:T-METHOD"
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - requirement_id: "mas-veritas:T12-T13"
+    control_id: CC-ROB-03
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "T12 names 'first and second line control teams', with model validation only 'where relevant', so independence from development, the defining feature of the control, is not explicit in the text. mas-feat P3 is typed related to this control for lacking it, so narrower here rests on interpretation."
+  - requirement_id: "mas-veritas:T12-T13"
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - requirement_id: "mas-veritas:T14-T17"
+    control_id: CC-TRAN-03
+    verdict: agreed
+  - requirement_id: "mas-veritas:T14-T17"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "mas-veritas:T14-T17"
+    control_id: CC-TRAN-01
+    verdict: agreed
+other_findings:
+  - "Source check: the checklist questions in Document 3, Appendix A and the fairness questions in Document 3A were compared with the PDFs fetched from mas.gov.sg for this review. The requirement summaries are accurate, and the numbering discrepancy recorded in change_notes is real: Appendix A prints the F9 to F11 text under F6 to F8, while Document 3A gives F6 to F8 as the personal attribute questions."
+  - "fsi_lens is false, although the methodology is written for financial institutions and published by an MAS-led consortium, and mas-feat is true. Worth confirming this is intended."
+  - "Consistency: T14-T17 to CC-TRAN-01 (updating terms and conditions as a form of disclosure) is typed partial, while mas-feat P12 to CC-TRAN-01 (disclosure through general communication) is typed narrower on very similar reasoning. Left as agreed because a terms update is not strictly a subset of the control, but the two should be settled together."

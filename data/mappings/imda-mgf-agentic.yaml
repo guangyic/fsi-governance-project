@@ -1,0 +1,291 @@
+schema_version: "1.0.0"
+framework_id: imda-mgf-agentic
+mappings:
+  - requirement_id: imda-mgf-agentic:2.1.1-suitability
+    control_id: CC-RISK-01
+    relationship: narrower
+    rationale: The requirement is a likelihood and impact assessment of a use case in its context, limited to agent-specific risk factors, so it is a specific case of the control's use-case risk assessment.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.1-suitability
+    control_id: CC-AGT-01
+    relationship: partial
+    rationale: Deciding which use cases are suitable for agents at all overlaps with defining what may be delegated according to risk, but the task and action limits themselves are set in the framework's next section.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.1-suitability
+    control_id: CC-RISK-03
+    relationship: related
+    rationale: The listed risk factors could feed a tiering method, and a case study shows tiering, but the text does not ask for a tier to be assigned or approved by a control function.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.1-threat-modelling
+    control_id: CC-SEC-01
+    relationship: narrower
+    rationale: Regularly updated threat modelling of agentic systems is one method within the control's lifecycle security risk assessment, and the text does not cover integration with wider cyber risk management.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.2-limits-access
+    control_id: CC-AGT-02
+    relationship: equivalent
+    rationale: Both require agents to have only the minimum tools and data access their task needs, enforced through technical access controls, although the framework places regular review of permissions under identity management.
+    confidence: high
+    review_status: disputed
+  - requirement_id: imda-mgf-agentic:2.1.2-limits-autonomy
+    control_id: CC-AGT-01
+    relationship: narrower
+    rationale: Constraining an agent to defined procedures is one way of bounding its delegated scope, and the requirement does not address actions that must never be delegated.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.2-limits-impact
+    control_id: CC-AGT-06
+    relationship: partial
+    rationale: Both call for the means to take agents offline and contain their effects, but the requirement adds sandboxed environments and does not mention timeouts or reversing actions already taken.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.2-limits-impact
+    control_id: CC-HUM-04
+    relationship: narrower
+    rationale: Mechanisms and procedures to take a malfunctioning agent offline are an agent-specific stop mechanism, without the override, pause, or mechanism-testing elements of the control.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.2-identity
+    control_id: CC-AGT-03
+    relationship: equivalent
+    rationale: Both require a unique identity for each agent, tied to an accountable human or function, with its permissions recorded and tracked.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.2-identity
+    control_id: CC-INV-01
+    relationship: related
+    rationale: A central catalogue of agent identities to prevent agent sprawl resembles an inventory, but it records identities and permissions and not use cases with purpose, materiality, and review status.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.2-authorisation
+    control_id: CC-AGT-02
+    relationship: partial
+    rationale: Least-privilege authorisation is common to both, while the requirement adds session-bound, non-transferable grants and a ceiling at the delegating human's own permissions, and the control adds regular review.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.2-authorisation
+    control_id: CC-AGT-03
+    relationship: related
+    rationale: Recording delegations of authority supports tracing an agent's limits back to a human, but the requirement is about the scope of permissions and not about assigning identity or an accountable owner.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.1.2-residual-risk
+    control_id: CC-RISK-04
+    relationship: narrower
+    rationale: The requirement covers the last step of the control, deciding whether residual risk is tolerable and can be accepted, without the proportionate selection of treatments by tier.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.1-internal-roles
+    control_id: CC-GOV-02
+    relationship: partial
+    rationale: Both define AI roles across teams, but the framework illustrates roles for leaders, product, cybersecurity, and users, and does not require a named owner per use case or cover independent control functions and audit.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.1-internal-roles
+    control_id: CC-GOV-06
+    relationship: partial
+    rationale: Key decision makers are expected to define the permitted use cases for agents and limits on data access, which overlaps with the control, but checking that staff keep within those boundaries is not covered.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: imda-mgf-agentic:2.2.1-internal-roles
+    control_id: CC-GOV-01
+    relationship: related
+    rationale: Board members and senior executives are named as setting goals and the governance approach for agents, but the text does not establish their accountability for AI risk or regular reporting to them.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.1-adaptive-governance
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: Building team understanding of agentic technology so governance can adapt is the competence element of the control applied to agents, without the wider training, awareness, and speak-up culture elements.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.1-external-contracts
+    control_id: CC-TPA-02
+    relationship: narrower
+    rationale: Clarifying obligations with external agent providers in contracts, with the organisation keeping its own accountability, is the control applied to agentic suppliers and names fewer contract matters.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.1-third-party-opacity
+    control_id: CC-TPA-01
+    relationship: partial
+    rationale: Requiring disclosures and evaluating a provider's security and control features is due diligence on transparency and fitness, but it is not framed as a pre-onboarding assessment scaled to materiality and it adds agent-specific technical checks.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.1-third-party-opacity
+    control_id: CC-TPA-05
+    relationship: related
+    rationale: The requirement has deployers demand information on capabilities and data handling, which is the receiving side of the provider duty in the control and does not itself place a duty on providers.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.2-approval-checkpoints
+    control_id: CC-AGT-04
+    relationship: broader
+    rationale: The requirement covers human approval before high-stakes and irreversible actions, as the control does, and adds checkpoints for atypical behaviour, user-defined thresholds, and guidance on how approval requests are presented.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.2-approval-checkpoints
+    control_id: CC-HUM-01
+    relationship: narrower
+    rationale: Choosing where human approval sits in an agent workflow according to risk is a specific case of deliberately designing the level of human involvement for a use case.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.2-oversight-effectiveness
+    control_id: CC-HUM-02
+    relationship: partial
+    rationale: Both aim at competent overseers and protection against automation bias and fatigue, but the requirement adds measurable audits such as override rates and does not address the time and authority reviewers need.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.2-automated-monitoring
+    control_id: CC-AGT-08
+    relationship: narrower
+    rationale: Automated real-time alerts and anomaly detection on agent behaviour match the monitoring half of the control and leave out pre-deployment testing and phased rollout.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.2.2-automated-monitoring
+    control_id: CC-AGT-04
+    relationship: related
+    rationale: Denying actions by default when approvers are unreachable or no approval policy exists reinforces human approval checkpoints, but it is a fail-safe rule and not itself a requirement for approval.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.1-control-selection
+    control_id: CC-SEC-05
+    relationship: partial
+    rationale: Runtime input validation and rate limits on tool use correspond to validating inputs and bounding resource consumption, but the requirement is mainly a principle for choosing control types and does not cover output sanitisation.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.1-control-selection
+    control_id: CC-AGT-02
+    relationship: narrower
+    rationale: The example of blocking tools at the tool layer, in preference to prompt instructions, is the technical enforcement element of least-privilege access and not the definition of what access is needed.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.1-component-controls
+    control_id: CC-AGT-02
+    relationship: partial
+    rationale: The tool controls apply least privilege and restrict write access to sensitive data, as the control does, while also covering planning checks and protocol choices and omitting regular review of access.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.1-component-controls
+    control_id: CC-SEC-04
+    relationship: narrower
+    rationale: Allow-listing trusted tool servers is one supply chain measure for external plugins, without the wider vetting of models, datasets, and libraries or tracking after adoption.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.1-component-controls
+    control_id: CC-AGT-05
+    relationship: narrower
+    rationale: Logging the agent's plan and reasoning for the user to verify covers part of the traceability control, which also requires tool calls and results to be logged for reconstruction.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.1-multi-agent-controls
+    control_id: CC-AGT-07
+    relationship: narrower
+    rationale: Structured communication schemas and limited shared memory are two specific safeguards for agent-to-agent interaction, while the control also covers connected systems and screening of inbound content.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.2-testing
+    control_id: CC-AGT-08
+    relationship: narrower
+    rationale: The requirement covers pre-deployment testing of task execution, tool use, and policy adherence in realistic environments, which is the testing half of the control, with monitoring and phased rollout handled in other sections.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.2-testing
+    control_id: CC-ROB-02
+    relationship: narrower
+    rationale: Testing agents' responses to errors, edge cases, and minor perturbations, with repeated runs for stability, is robustness testing applied to agents, without explicit fail-safe testing.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.2-testing
+    control_id: CC-AGT-07
+    relationship: related
+    rationale: Testing at multi-agent system level for emergent behaviour and the effect of a compromised agent informs multi-agent safeguards but is a test activity and not a control on interactions.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.3-gradual-rollout
+    control_id: CC-AGT-08
+    relationship: narrower
+    rationale: Staged rollout by users, tools, and systems is the phased rollout element of the control only.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.3-monitoring
+    control_id: CC-AGT-08
+    relationship: narrower
+    rationale: Continuous production monitoring with alert thresholds, anomaly detection, and post-deployment testing is the monitoring half of the control.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.3-monitoring
+    control_id: CC-MON-01
+    relationship: narrower
+    rationale: The requirement applies ongoing monitoring against thresholds, with alerts acted on, to agents specifically, and treats drift only briefly.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.3-monitoring
+    control_id: CC-AGT-06
+    relationship: partial
+    rationale: Halting agent execution pending human review, and termination with fallback after severe malfunction, overlap with interruption and shutdown, but reversal of actions is not addressed and the requirement is mainly about monitoring.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.3-logging
+    control_id: CC-AGT-05
+    relationship: equivalent
+    rationale: Both require each step of an agent's workflow, including reasoning, tool invocations, and agent-to-agent interactions, to be logged so that failures and actions can be traced.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.3-logging
+    control_id: CC-MON-02
+    relationship: narrower
+    rationale: Immutable audit trails of agent activity kept for analysis and compliance are an agent-specific case of logging and retention for traceability.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.3-change-management
+    control_id: CC-MON-03
+    relationship: narrower
+    rationale: Defined triggers for change review and risk-scaled review depth apply the control to agentic systems, without spelling out the testing and recording of each change.
+    confidence: high
+    review_status: disputed
+  - requirement_id: imda-mgf-agentic:2.4.2-user-transparency
+    control_id: CC-TRAN-01
+    relationship: partial
+    rationale: Declaring agent interaction upfront at the point of interaction matches disclosure of AI use, while the requirement adds information on agent capabilities and user duties and does not cover people subject to AI decisions without interacting.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.4.2-user-transparency
+    control_id: CC-HUM-03
+    relationship: partial
+    rationale: Giving users human contact points to raise malfunctions or decisions they are dissatisfied with overlaps with enquiry and review channels, but the text does not require that requests are reviewed or acted on.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.4.2-user-transparency
+    control_id: CC-DATA-03
+    relationship: narrower
+    rationale: Being clear on how agents collect, store, and use user data, with explicit consent where necessary, is the notice and consent part of lawful personal data use.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.4.3-user-training
+    control_id: CC-HUM-05
+    relationship: equivalent
+    rationale: Both require users to be trained on proper use, limitations and failure modes, and their own oversight role, with the framework applying this to agents and adding refreshers and feedback loops.
+    confidence: high
+    review_status: disputed
+  - requirement_id: imda-mgf-agentic:2.4.3-user-training
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: Training for staff who use agents is one part of the control's role-based competence, which also covers those who govern, build, and review AI.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.4.3-tradecraft
+    control_id: CC-GOV-05
+    relationship: partial
+    rationale: Both rely on training to maintain staff competence, but the requirement is about retaining non-AI operational skills that agents may erode, and the control is about competence to govern, build, and use AI.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.4.3-tradecraft
+    control_id: CC-MON-05
+    relationship: related
+    rationale: The stated concern is continuity when agents fail or are unavailable, but the action asked for is skills retention and not contingency or fallback arrangements.
+    confidence: medium
+    review_status: agreed

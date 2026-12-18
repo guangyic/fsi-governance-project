@@ -1,0 +1,474 @@
+# EU AI Act, Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744.
+# Summaries are our own paraphrases. Checked against the Official Journal texts on 2026-12-18.
+schema_version: "1.0.0"
+framework:
+  id: eu-ai-act
+  name: "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)"
+  short_name: EU AI Act
+  publisher: European Parliament and Council of the European Union
+  jurisdiction: European Union
+  version: "Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI), position at 18 December 2026"
+  status: final
+  status_note: >-
+    In force since 1 August 2024 and applying in stages. Regulation (EU) 2026/1744 (the Digital Omnibus on AI),
+    published on 24 July 2026 and in force from 27 July 2026, amended the Act before the high-risk rules began to
+    apply. At 18 December 2026 the following apply: the general provisions and prohibitions (since 2 February 2025),
+    the general-purpose AI model, governance, and penalty provisions (since 2 August 2025), the general application
+    date of 2 August 2026, which brought in the Article 50 transparency duties, and the two added prohibitions on
+    non-consensual intimate imagery and child sexual abuse material (since 2 December 2026). The high-risk regime in
+    Chapter III, Sections 1 to 3 (Articles 6 to 27) does not yet apply: it starts on 2 December 2027 for Annex III
+    systems, which include credit scoring and life and health insurance pricing, and on 2 August 2028 for Annex I
+    product-related systems. Provisions outside those sections that attach to high-risk systems, such as Articles 43,
+    49, 72, 73, and 86, were not individually postponed, but on our reading they have little practical effect until
+    the classification rules apply. All dates were confirmed against the Official Journal texts and the European
+    Commission's AI Act page. EUR-Lex pages could not be fetched by script on the retrieval date, so the same
+    Official Journal texts were read through the Publications Office endpoints listed under additional sources. A
+    consolidated EUR-Lex version was not checked. This is a summary, not legal advice.
+  nature: regulation
+  published_on: "2024-07-12"
+  effective_on: "2024-08-01"
+  source_url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+  additional_sources:
+    - title: "Regulation (EU) 2026/1744 (Digital Omnibus on AI), Official Journal L series, 24 July 2026"
+      url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+      kind: primary
+    - title: "Regulation (EU) 2024/1689, Official Journal text served by the Publications Office of the European Union"
+      url: https://publications.europa.eu/resource/celex/32024R1689
+      kind: primary
+    - title: "Regulation (EU) 2026/1744, Official Journal text served by the Publications Office of the European Union"
+      url: https://publications.europa.eu/resource/celex/32026R1744
+      kind: primary
+    - title: "European Commission, AI Act policy page with application timeline"
+      url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+      kind: primary
+    - title: "Orrick, EU AI Act Update: Digital Omnibus Finalizes 8 Compliance Changes (July 2026)"
+      url: https://www.orrick.com/en/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes
+      kind: secondary
+  retrieved_on: "2026-12-18"
+  content_policy: paraphrase
+  fsi_lens: false
+  description: >-
+    The European Union's horizontal, risk-based regulation of AI. It bans a short list of practices, imposes detailed
+    requirements on high-risk AI systems and on the providers and deployers of those systems, sets transparency duties
+    for certain systems, and regulates providers of general-purpose AI models. It reaches firms outside the Union
+    whose systems are placed on the Union market or whose outputs are used there. For financial institutions the
+    central entries are the Annex III use cases for creditworthiness assessment and credit scoring of natural persons,
+    and for risk assessment and pricing in life and health insurance. Requirements here are at article level and
+    favour the obligations most relevant to a financial institution acting as provider or deployer.
+  change_notes:
+    - "Amended by Regulation (EU) 2026/1744 of 8 July 2026 (Digital Omnibus on AI), published 24 July 2026, in force 27 July 2026. The amending regulation also amends Regulations (EU) 2018/1139 and (EU) 2023/1230."
+    - "High-risk timeline moved: Chapter III, Sections 1 to 3 now apply from 2 December 2027 for Annex III systems (previously 2 August 2026) and from 2 August 2028 for Annex I systems (previously 2 August 2027)."
+    - "Article 4 (AI literacy) was replaced. It remains an obligation on providers and deployers, but now asks for measures to support the development of AI literacy rather than to ensure a sufficient level, and states that no specific level need be guaranteed for any individual."
+    - "Two prohibitions were added to Article 5(1), points (ba) and (bb), covering AI systems that generate non-consensual intimate or sexually explicit imagery of identifiable persons and child sexual abuse material. They apply from 2 December 2026."
+    - "A new Article 4a replaces the former Article 10(5) and widens the conditional basis for processing special categories of personal data for bias detection and correction to other AI systems, models, and deployers."
+    - "Article 49(2) registration of systems assessed as not high-risk under Article 6(3) was kept, with fewer data fields required (Annex VIII, Section B, points 7 and 9 deleted)."
+    - "Simplifications for SMEs were extended to small mid-cap enterprises (SMCs), including simplified technical documentation, proportionate quality management, and capped fines."
+    - "Article 25 now requires the initial provider to give a new provider documentation, known limitations, and technical access, and Article 27 lets a fundamental rights impact assessment cross-refer to a data protection impact assessment."
+    - "The AI Office gained exclusive competence over AI systems built on a general-purpose AI model by the same provider, with exceptions that include financial institution systems under Article 74(6), and over systems integrated into very large online platforms and search engines."
+    - "Article 111(4) gives providers of generative AI systems placed on the market before 2 August 2026 until 2 December 2026 to meet the Article 50(2) marking duty. The deadline for national regulatory sandboxes moved to 2 August 2027."
+    - "The task hint of Regulation (EU) 2026/1744, in force 27 July 2026, was confirmed against the Official Journal."
+  timeline:
+    - date: "2024-07-12"
+      event: Regulation (EU) 2024/1689 published in the Official Journal.
+      source_url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+      verification: primary
+    - date: "2024-08-01"
+      event: Entry into force, twenty days after publication (Article 113).
+      source_url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+      verification: primary
+    - date: "2025-02-02"
+      event: "Chapters I and II apply: general provisions, AI literacy (Article 4), and the original prohibited practices (Article 5)."
+      source_url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+      verification: primary
+    - date: "2025-08-02"
+      event: "General-purpose AI model obligations (Chapter V), notified body rules, governance (Chapter VII), penalties (Chapter XII, except Article 101), and Article 78 apply."
+      source_url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+      verification: primary
+    - date: "2026-07-24"
+      event: Amending Regulation (EU) 2026/1744 (Digital Omnibus on AI) published in the Official Journal.
+      source_url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+      verification: primary
+    - date: "2026-07-27"
+      event: Regulation (EU) 2026/1744 enters into force, on the third day after publication.
+      source_url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+      verification: primary
+    - date: "2026-08-02"
+      event: "General date of application. Provisions not otherwise dated apply, including the Article 50 transparency obligations and fines for general-purpose AI model providers (Article 101). The high-risk rules in Chapter III, Sections 1 to 3 are excluded by the 2026 amendment."
+      source_url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+      verification: primary
+    - date: "2026-12-02"
+      event: "The added prohibitions in Article 5(1), points (ba) and (bb), on non-consensual intimate imagery and child sexual abuse material apply. Generative AI systems placed on the market before 2 August 2026 must meet the Article 50(2) marking duty by this date (Article 111(4))."
+      source_url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+      verification: primary
+    - date: "2027-08-02"
+      event: "General-purpose AI models placed on the market before 2 August 2025 must comply (Article 111(3)). National AI regulatory sandboxes must be operational (Article 57(1) as amended)."
+      source_url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+      verification: primary
+    - date: "2027-12-02"
+      event: "Chapter III, Sections 1 to 3 (Articles 6 to 27) apply to high-risk AI systems under Article 6(2) and Annex III, including credit scoring and life and health insurance pricing. Originally 2 August 2026."
+      source_url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+      verification: primary
+    - date: "2028-08-02"
+      event: "Chapter III, Sections 1 to 3 apply to high-risk AI systems under Article 6(1) and Annex I (product-related systems). Originally 2 August 2027."
+      source_url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+      verification: primary
+    - date: "2030-08-02"
+      event: "Providers and deployers of high-risk AI systems intended for use by public authorities, placed on the market before the high-risk rules applied, must comply (Article 111(2))."
+      source_url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+      verification: primary
+    - date: "2030-12-31"
+      event: "AI systems that are components of the large-scale Union IT systems listed in Annex X must be brought into compliance (Article 111(1))."
+      source_url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+      verification: primary
+requirements:
+  - id: eu-ai-act:art-2
+    ref: Art. 2
+    section: "Chapter I: General provisions"
+    title: Scope, including extraterritorial reach
+    summary: >-
+      The Act applies to providers that place AI systems or general-purpose AI models on the Union market, whether or
+      not they are established in the Union, to deployers located in the Union, and to providers and deployers in
+      third countries where the output of the AI system is used in the Union. It also sets exclusions, for example
+      for military use, pure research, and personal non-professional use.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_2"
+    verification: primary
+    notes: "The reason a Singapore financial institution may be in scope. Paragraphs 2 and 7 were amended and paragraph 13 was added by Regulation (EU) 2026/1744."
+  - id: eu-ai-act:art-4
+    ref: Art. 4
+    section: "Chapter I: General provisions"
+    title: AI literacy
+    summary: >-
+      Providers and deployers must take measures to support the development of AI literacy among their staff and
+      others who operate or use AI systems on their behalf, taking account of those people's knowledge, experience,
+      and training, the context of use, and the people the systems are used on. As amended in 2026, the duty does not
+      require a guarantee of any specific literacy level for an individual.
+    source_url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+    verification: primary
+    notes: "Applies since 2 February 2025. Text replaced by Regulation (EU) 2026/1744 from 27 July 2026; the original wording asked firms to ensure a sufficient level of AI literacy to their best extent."
+  - id: eu-ai-act:art-4a
+    ref: Art. 4a
+    section: "Chapter I: General provisions"
+    title: Processing special categories of personal data for bias detection and correction
+    summary: >-
+      Providers of high-risk AI systems may exceptionally process special categories of personal data where strictly
+      necessary to detect and correct bias, subject to conditions: no effective alternative such as synthetic or
+      anonymised data, limits on re-use, pseudonymisation and security measures, strict access control, no onward
+      transfer, deletion once the bias is corrected, and a documented justification. Other providers and deployers may
+      do the same under the same safeguards. The article creates no duty to carry out bias detection.
+    source_url: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+    verification: primary
+    notes: "Inserted by Regulation (EU) 2026/1744. Replaces and widens the former Article 10(5)."
+  - id: eu-ai-act:art-5
+    ref: Art. 5
+    section: "Chapter II: Prohibited AI practices"
+    title: Prohibited AI practices
+    summary: >-
+      Bans the placing on the market, putting into service, or use of AI for a closed list of practices, including
+      harmful manipulation, exploitation of vulnerabilities, social scoring, predicting criminality from profiling
+      alone, untargeted scraping of facial images, emotion recognition in workplaces and education, biometric
+      categorisation by sensitive traits, and most real-time remote biometric identification for law enforcement. The
+      2026 amendment adds systems that generate non-consensual intimate imagery or child sexual abuse material.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_5"
+    verification: primary
+    notes: "Original prohibitions apply since 2 February 2025. Points (ba) and (bb), added by Regulation (EU) 2026/1744, apply from 2 December 2026. Breaches attract the highest tier of fines."
+  - id: eu-ai-act:art-6
+    ref: Art. 6
+    section: "Chapter III, Section 1: Classification of AI systems as high-risk"
+    title: Classification rules for high-risk AI systems
+    summary: >-
+      An AI system is high-risk if it is a safety component of, or is itself, a product under the Annex I legislation
+      that needs third-party conformity assessment, or if it falls within an Annex III use case. An Annex III system
+      can be treated as not high-risk where it poses no significant risk, for example because it performs only a
+      narrow procedural or preparatory task, but never where it profiles natural persons. A provider relying on that
+      derogation must document its assessment and register the system.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_6"
+    verification: primary
+    notes: "Applies from 2 December 2027 (Annex III) and 2 August 2028 (Annex I). Regulation (EU) 2026/1744 added paragraphs 1a to 1c clarifying what counts as a safety component."
+  - id: eu-ai-act:annex-III-5
+    ref: Annex III, point 5(b) and 5(c)
+    section: "Chapter III, Section 1: Classification of AI systems as high-risk"
+    title: High-risk use cases in financial services
+    summary: >-
+      Annex III lists as high-risk AI systems intended to evaluate the creditworthiness of natural persons or to
+      establish their credit score, other than systems used to detect financial fraud, and AI systems intended for
+      risk assessment and pricing in relation to natural persons for life and health insurance.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#anx_III"
+    verification: primary
+    notes: "Other Annex III entries can also catch a financial institution, for example employment and worker management systems (point 4) and certain biometric systems (point 1)."
+  - id: eu-ai-act:art-9
+    ref: Art. 9
+    section: "Chapter III, Section 2: Requirements for high-risk AI systems"
+    title: Risk management system
+    summary: >-
+      A documented risk management system must run as a continuous, iterative process across the whole lifecycle of a
+      high-risk AI system. It covers identifying and evaluating known and reasonably foreseeable risks to health,
+      safety, and fundamental rights, including under foreseeable misuse, adopting targeted measures so that residual
+      risk is judged acceptable, and testing the system against metrics and thresholds defined in advance. Providers
+      already subject to Union risk management rules may fold this into their existing processes.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_9"
+    verification: primary
+  - id: eu-ai-act:art-10
+    ref: Art. 10
+    section: "Chapter III, Section 2: Requirements for high-risk AI systems"
+    title: Data and data governance
+    summary: >-
+      Training, validation, and testing data sets for high-risk AI systems must be subject to data governance
+      practices covering design choices, data origin and collection, preparation steps such as labelling and cleaning,
+      assumptions, examination for possible biases, measures to detect and mitigate those biases, and identification
+      of data gaps. Data sets must be relevant, sufficiently representative, and, as far as possible, free of errors
+      and complete for the intended purpose and setting.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_10"
+    verification: primary
+    notes: "Paragraph 5 on special categories of personal data was deleted by Regulation (EU) 2026/1744 and moved to Article 4a."
+  - id: eu-ai-act:art-11
+    ref: Art. 11
+    section: "Chapter III, Section 2: Requirements for high-risk AI systems"
+    title: Technical documentation
+    summary: >-
+      Technical documentation for a high-risk AI system must be drawn up before it is placed on the market or put
+      into service, kept up to date, and contain at least the Annex IV elements, so that authorities and notified
+      bodies can assess compliance. SMEs and, since the 2026 amendment, small mid-cap enterprises may use a simplified
+      form.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_11"
+    verification: primary
+  - id: eu-ai-act:art-12
+    ref: Art. 12
+    section: "Chapter III, Section 2: Requirements for high-risk AI systems"
+    title: Record-keeping (automatic logging)
+    summary: >-
+      High-risk AI systems must technically allow the automatic recording of events over their lifetime, giving a
+      level of traceability suited to the intended purpose. Logs should help identify situations where the system may
+      present a risk or be substantially modified, and support post-market monitoring and the deployer's monitoring of
+      operation.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_12"
+    verification: primary
+  - id: eu-ai-act:art-13
+    ref: Art. 13
+    section: "Chapter III, Section 2: Requirements for high-risk AI systems"
+    title: Transparency and provision of information to deployers
+    summary: >-
+      High-risk AI systems must be transparent enough for deployers to interpret and use their output appropriately,
+      and must come with instructions for use. The instructions cover the provider's identity, intended purpose,
+      accuracy, robustness, and cybersecurity levels, known risks and limitations, performance for specific groups,
+      input data specifications, human oversight measures, maintenance needs, and how to collect and interpret logs.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_13"
+    verification: primary
+  - id: eu-ai-act:art-14
+    ref: Art. 14
+    section: "Chapter III, Section 2: Requirements for high-risk AI systems"
+    title: Human oversight
+    summary: >-
+      High-risk AI systems must be designed so that natural persons can oversee them effectively while in use, with
+      measures commensurate with the risks, level of autonomy, and context. The people assigned must be enabled to
+      understand the system's capacities and limits, stay alert to automation bias, interpret output correctly,
+      decide not to use or to override the output, and intervene or halt the system through a stop function.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_14"
+    verification: primary
+  - id: eu-ai-act:art-15
+    ref: Art. 15
+    section: "Chapter III, Section 2: Requirements for high-risk AI systems"
+    title: Accuracy, robustness, and cybersecurity
+    summary: >-
+      High-risk AI systems must achieve appropriate levels of accuracy, robustness, and cybersecurity and perform
+      consistently throughout their lifecycle. Accuracy levels and metrics must be declared in the instructions for
+      use. Systems must be resilient to errors, faults, and inconsistencies, manage feedback loops in systems that
+      keep learning, and resist attacks such as data poisoning, model poisoning, adversarial examples, and
+      confidentiality attacks.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_15"
+    verification: primary
+    notes: "Under Article 42(3), added in 2026, systems meeting the relevant Cyber Resilience Act conditions are deemed to meet the cybersecurity requirements."
+  - id: eu-ai-act:art-16
+    ref: Art. 16
+    section: "Chapter III, Section 3: Obligations of providers, deployers, and other parties"
+    title: Obligations of providers of high-risk AI systems
+    summary: >-
+      Lists what providers of high-risk AI systems must do: meet the Section 2 requirements, identify themselves on
+      the system, run a quality management system, keep documentation and logs, complete conformity assessment, draw
+      up the EU declaration of conformity, affix the CE marking, register the system, take corrective action,
+      demonstrate conformity to authorities on request, and meet accessibility requirements.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_16"
+    verification: primary
+  - id: eu-ai-act:art-17
+    ref: Art. 17
+    section: "Chapter III, Section 3: Obligations of providers, deployers, and other parties"
+    title: Quality management system
+    summary: >-
+      Providers of high-risk AI systems must run a documented quality management system of written policies and
+      procedures. It covers a regulatory compliance strategy, design and development controls, testing and validation,
+      data management, risk management, post-market monitoring, incident reporting, record-keeping, resource
+      management, and an accountability framework for management and staff. Financial institutions under Union
+      financial services governance rules are largely deemed to comply through those rules.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17"
+    verification: primary
+    notes: "The financial institution carve-out in paragraph 4 does not extend to risk management, post-market monitoring, and serious incident reporting (points (g), (h), and (i))."
+  - id: eu-ai-act:art-19
+    ref: Art. 19
+    section: "Chapter III, Section 3: Obligations of providers, deployers, and other parties"
+    title: Retention of automatically generated logs by providers
+    summary: >-
+      Providers must keep the logs their high-risk AI systems generate automatically, where those logs are under
+      their control, for a period suited to the intended purpose and for at least six months unless other law
+      provides otherwise. Financial institutions keep them as part of the documentation required under financial
+      services law.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_19"
+    verification: primary
+  - id: eu-ai-act:art-20
+    ref: Art. 20
+    section: "Chapter III, Section 3: Obligations of providers, deployers, and other parties"
+    title: Corrective actions and duty of information
+    summary: >-
+      A provider that considers a high-risk AI system it has supplied not to conform must immediately correct,
+      withdraw, disable, or recall it and inform distributors, deployers, and others in the chain. Where the system
+      presents a risk, the provider must investigate the cause and inform the market surveillance authorities.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_20"
+    verification: primary
+  - id: eu-ai-act:art-25
+    ref: Art. 25
+    section: "Chapter III, Section 3: Obligations of providers, deployers, and other parties"
+    title: Responsibilities along the AI value chain
+    summary: >-
+      A deployer, distributor, importer, or other party becomes the provider of a high-risk AI system, with provider
+      obligations, if it puts its own name on the system, substantially modifies it, or changes the intended purpose
+      of a system so that it becomes high-risk. The initial provider must then cooperate and hand over needed
+      documentation and technical access. Providers and their third-party suppliers of models, tools, and components
+      must agree in writing the information and assistance needed for compliance.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_25"
+    verification: primary
+    notes: "Paragraphs 2 and 4 were amended by Regulation (EU) 2026/1744, which also made breaches of them subject to fines under Article 99(4)."
+  - id: eu-ai-act:art-26
+    ref: Art. 26
+    section: "Chapter III, Section 3: Obligations of providers, deployers, and other parties"
+    title: Obligations of deployers of high-risk AI systems
+    summary: >-
+      Deployers must use high-risk AI systems in line with the instructions for use, assign human oversight to
+      people with the competence, training, authority, and support needed, keep input data they control relevant and
+      representative, monitor operation and tell the provider and authorities about risks and serious incidents, keep
+      logs for at least six months, inform workers before workplace use, and tell natural persons when an Annex III
+      system is used in decisions about them. Financial institutions meet the monitoring duty through their
+      financial services governance rules.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26"
+    verification: primary
+  - id: eu-ai-act:art-27
+    ref: Art. 27
+    section: "Chapter III, Section 3: Obligations of providers, deployers, and other parties"
+    title: Fundamental rights impact assessment
+    summary: >-
+      Before first use, public bodies, private providers of public services, and deployers of the credit scoring and
+      life and health insurance systems in Annex III must assess the impact on fundamental rights. The assessment
+      describes the process and period of use, the people likely to be affected, the specific risks of harm, the human
+      oversight measures, and the response if risks materialise, including governance and complaint mechanisms. It is
+      updated when circumstances change and notified to the market surveillance authority.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_27"
+    verification: primary
+    notes: "As amended in 2026, the assessment may cross-refer to or include parts of a data protection impact assessment."
+  - id: eu-ai-act:art-43
+    ref: Art. 43
+    section: "Chapter III, Section 5: Standards, conformity assessment, certificates, registration"
+    title: Conformity assessment
+    summary: >-
+      Before a high-risk AI system is placed on the market or put into service, the provider must complete a
+      conformity assessment. For Annex III points 2 to 8, which include the financial services use cases, this is an
+      internal control procedure without a notified body. Certain biometric systems, and product-related systems under
+      Annex I, may need third-party assessment. A substantially modified system must be assessed again.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_43"
+    verification: primary
+    notes: "Paragraph 3 on Annex I products was replaced by Regulation (EU) 2026/1744."
+  - id: eu-ai-act:art-49
+    ref: Art. 49
+    section: "Chapter III, Section 5: Standards, conformity assessment, certificates, registration"
+    title: Registration in the EU database
+    summary: >-
+      Before placing an Annex III high-risk AI system on the market or putting it into service, the provider must
+      register itself and the system in the EU database. Providers that conclude an Annex III system is not high-risk
+      under Article 6(3) must also register it. Deployers that are public authorities register their use. Critical
+      infrastructure systems are registered nationally.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_49"
+    verification: primary
+    notes: "Article 49 itself was not amended in 2026. The information required for Article 49(2) registrations was reduced by deleting points 7 and 9 of Annex VIII, Section B."
+  - id: eu-ai-act:art-50
+    ref: Art. 50
+    section: "Chapter IV: Transparency obligations for certain AI systems"
+    title: Transparency obligations for providers and deployers of certain AI systems
+    summary: >-
+      Providers must design AI systems that interact directly with people so that those people know they are dealing
+      with AI, unless that is obvious, and must mark synthetic audio, image, video, and text output as artificially
+      generated in a machine-readable, detectable way. Deployers must tell people exposed to emotion recognition or
+      biometric categorisation, and must disclose deep fakes and AI-generated text published on matters of public
+      interest. Information is given clearly by the first interaction or exposure.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_50"
+    verification: primary
+    notes: "Applies from 2 August 2026. Systems already on the market before that date have until 2 December 2026 to meet the paragraph 2 marking duty (Article 111(4))."
+  - id: eu-ai-act:art-53
+    ref: Art. 53
+    section: "Chapter V: General-purpose AI models"
+    title: Obligations for providers of general-purpose AI models
+    summary: >-
+      Providers of general-purpose AI models must keep technical documentation of the model, including training,
+      testing, and evaluation results, and give downstream AI system providers the information they need to understand
+      the model's capabilities and limitations and meet their own obligations. They must also have a policy to comply
+      with Union copyright law and publish a summary of the content used for training. Some duties do not apply to
+      open-source models without systemic risk.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_53"
+    verification: primary
+    notes: "Applies since 2 August 2025. Models placed on the market before that date must comply by 2 August 2027."
+  - id: eu-ai-act:art-55
+    ref: Art. 55
+    section: "Chapter V: General-purpose AI models"
+    title: Obligations for providers of general-purpose AI models with systemic risk
+    summary: >-
+      Providers of general-purpose AI models with systemic risk must also evaluate the model with state-of-the-art
+      protocols, including documented adversarial testing, assess and mitigate systemic risks at Union level, track
+      and report serious incidents and corrective measures to the AI Office without undue delay, and ensure adequate
+      cybersecurity for the model and its physical infrastructure.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_55"
+    verification: primary
+    notes: "Applies since 2 August 2025. Chiefly relevant to a financial institution as a customer of such model providers."
+  - id: eu-ai-act:art-72
+    ref: Art. 72
+    section: "Chapter IX: Post-market monitoring, information sharing, and market surveillance"
+    title: Post-market monitoring by providers
+    summary: >-
+      Providers of high-risk AI systems must run a documented post-market monitoring system, proportionate to the
+      technology and risks, that actively collects and analyses data on performance throughout the system's lifetime,
+      including data from deployers, to check continuing compliance. It is based on a monitoring plan that forms part
+      of the technical documentation. Financial institutions may integrate it into their existing governance
+      arrangements for Annex III point 5 systems.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_72"
+    verification: primary
+    notes: "As amended in 2026, the Commission is to adopt guidance and a template for the plan by 2 September 2027, in place of an implementing act."
+  - id: eu-ai-act:art-73
+    ref: Art. 73
+    section: "Chapter IX: Post-market monitoring, information sharing, and market surveillance"
+    title: Reporting of serious incidents
+    summary: >-
+      Providers of high-risk AI systems must report serious incidents to the market surveillance authority of the
+      Member State where the incident occurred, promptly once a causal link is established or reasonably likely and
+      within 15 days of becoming aware, shortened to two days for widespread or critical infrastructure incidents and
+      ten days for a death. The provider must then investigate, assess the risk, and take corrective action.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_73"
+    verification: primary
+    notes: "Where a provider already has equivalent reporting duties under other Union law, reporting is limited to fundamental rights incidents (paragraph 9)."
+  - id: eu-ai-act:art-86
+    ref: Art. 86
+    section: "Chapter IX: Post-market monitoring, information sharing, and market surveillance"
+    title: Right to explanation of individual decision-making
+    summary: >-
+      A person subject to a decision that a deployer takes on the basis of output from an Annex III high-risk AI
+      system, and that has legal or similarly significant effects they consider adverse to their health, safety, or
+      fundamental rights, may obtain from the deployer a clear and meaningful explanation of the role of the AI system
+      in the decision procedure and the main elements of the decision. The right applies only where Union law does not
+      already provide it.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_86"
+    verification: primary
+  - id: eu-ai-act:art-99
+    ref: Art. 99
+    section: "Chapter XII: Penalties"
+    title: Penalties
+    summary: >-
+      Member States set penalties within ceilings: up to EUR 35 million or 7 per cent of worldwide annual turnover for
+      prohibited practices, and up to EUR 15 million or 3 per cent for breaches of most operator obligations, including
+      those of providers and deployers. Lower ceilings apply to SMEs and, since the 2026 amendment, to small mid-cap
+      enterprises.
+    source_url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_99"
+    verification: primary
+    notes: "Included for context. It carries no control content."

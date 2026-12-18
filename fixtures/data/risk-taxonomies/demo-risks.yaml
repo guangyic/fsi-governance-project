@@ -1,0 +1,64 @@
+# Synthetic risk taxonomy used only for tests and frontend development.
+schema_version: "1.1.0"
+taxonomy:
+  id: demo-risks
+  name: Demo Alpha risk taxonomy (synthetic)
+  framework_id: demo-alpha
+  version: "1.0"
+  source_url: https://example.com/alpha/risks
+  retrieved_on: "2026-12-18"
+  notes:
+    - Synthetic taxonomy for testing.
+  discrepancies:
+    - topic: Number of top risks
+      detail: The synthetic summary lists one top risk and the synthetic detailed document lists two.
+      sources:
+        - title: Synthetic summary
+          statement: Lists one top risk.
+        - title: Synthetic detailed document
+          statement: Tags two risks as top risks.
+dimensions:
+  - id: fairness
+    name: Fairness and bias
+    summary: Risks of unfair outcomes.
+  - id: security
+    name: Cyber and data security
+risks:
+  - id: DEMO-FAIR-01
+    dimension: fairness
+    title: Biased data inputs
+    summary: Training data that under-represents some groups leads to skewed outcomes.
+    lifecycle_stages: [data, build-review]
+    abs_top_risk: true
+    verification: primary
+    mitigating_controls:
+      - control_id: CC-DATA-04
+        rationale: Representativeness checks find and address under-represented groups in datasets.
+        confidence: high
+      - control_id: CC-FAIR-03
+        rationale: Bias testing detects skewed outcomes before deployment.
+        confidence: medium
+        review_status: disputed
+  - id: DEMO-FAIR-02
+    dimension: fairness
+    title: Adverse impact on groups
+    summary: Outcomes that systematically disadvantage a group of customers.
+    lifecycle_stages: [context-design, monitoring-change]
+    abs_top_risk: true
+    abs_top_risk_note: Tagged in the synthetic detailed document but missing from the synthetic summary.
+    verification: primary
+    mitigating_controls:
+      - control_id: CC-FAIR-04
+        rationale: Ongoing fairness review catches disadvantage that appears after deployment.
+        confidence: medium
+  - id: DEMO-SEC-01
+    dimension: security
+    title: Prompt injection
+    summary: Crafted inputs cause a model to ignore its instructions.
+    lifecycle_stages: [build-review, deployment, monitoring-change]
+    abs_top_risk: false
+    verification: secondary
+    mitigating_controls:
+      - control_id: CC-SEC-02
+        rationale: Technical defences against AI-specific attacks include prompt injection controls.
+        confidence: high

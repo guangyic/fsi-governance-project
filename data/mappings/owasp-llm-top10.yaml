@@ -1,0 +1,195 @@
+schema_version: "1.0.0"
+framework_id: owasp-llm-top10
+mappings:
+  - requirement_id: owasp-llm-top10:LLM01
+    control_id: CC-SEC-02
+    relationship: narrower
+    rationale: The entry's layered technical defences address prompt injection, which is one of the several attack classes the control requires protection against.
+    confidence: high
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM01
+    control_id: CC-SEC-05
+    relationship: partial
+    rationale: Validating responses against a strict schema and filtering every input modality overlap with input and output handling, but the entry does not cover resource limits and adds privilege and approval measures.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM01
+    control_id: CC-AGT-04
+    relationship: partial
+    rationale: The entry recommends explicit human confirmation before privileged, irreversible, or externally visible actions as one defence among many, without the control's defined checkpoints for agents generally.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM01
+    control_id: CC-ROB-06
+    relationship: narrower
+    rationale: The entry asks for testing against adaptive attackers who know the deployed defence, which is adversarial testing confined to the prompt injection threat.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM02
+    control_id: CC-DATA-06
+    relationship: partial
+    rationale: Classification, authorisation before retrieval, log scrubbing, and erasure across prompts, embeddings, and logs match the control's leakage focus, while the entry adds inference-time side channels and lacks a retention policy element.
+    confidence: high
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM02
+    control_id: CC-DATA-03
+    relationship: partial
+    rationale: Scrubbing personal data at ingest, minimising context sent to providers, differential privacy, and verifiable erasure overlap with data minimisation and privacy-preserving measures, but the entry does not address lawful basis.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM02
+    control_id: CC-SEC-03
+    relationship: partial
+    rationale: Keeping secrets out of system prompts and protecting weights and vector stores overlap with protecting AI assets from exposing confidential information, although the entry centres on data disclosure, not asset configuration.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM02
+    control_id: CC-ROB-06
+    relationship: narrower
+    rationale: The entry's most advanced tier recommends disclosure red teaming as a release gate, which is adversarial testing limited to extraction, inference, and inversion attacks.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM03
+    control_id: CC-AGT-02
+    relationship: partial
+    rationale: Minimising tools, tool functions, and tool permissions, and running tools in the user's context, are least privilege measures, but the entry has no regular access review and adds approval and monitoring measures.
+    confidence: high
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM03
+    control_id: CC-AGT-04
+    relationship: partial
+    rationale: The entry recommends human approval before high-impact actions, matching the control's core, but it treats approval as one optional mitigation and does not address hard-to-reverse actions or defined checkpoints.
+    confidence: high
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM03
+    control_id: CC-AGT-01
+    relationship: partial
+    rationale: Avoiding open-ended tools and trimming functionality bound what an agent can do, but the entry works at the tool level and does not call for a risk-based statement of delegated tasks or non-delegable actions.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM03
+    control_id: CC-AGT-08
+    relationship: partial
+    rationale: Logging and monitoring tool activity with invocation thresholds and circuit breakers overlaps with agent monitoring, but the entry does not cover pre-deployment agent testing or phased rollout.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM04
+    control_id: CC-SEC-04
+    relationship: equivalent
+    rationale: Vetting suppliers and sources, scanning components, verifying provenance by signing and hashes, and keeping a signed inventory of models and datasets cover the same vet-before-use and track-afterwards scope.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: owasp-llm-top10:LLM04
+    control_id: CC-TPA-01
+    relationship: partial
+    rationale: Reviewing suppliers' terms and privacy policies and evaluating third-party models at selection overlap with due diligence, but only from a security angle and without scaling depth to materiality.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM04
+    control_id: CC-DATA-02
+    relationship: related
+    rationale: Bills of materials for models and datasets record component origin for integrity purposes, which informs data lineage without asking for acquisition, transformation, and labelling records.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM05
+    control_id: CC-SEC-02
+    relationship: narrower
+    rationale: The entry's defences target data and model poisoning, which is one of the attack classes the control names alongside prompt injection, evasion, and extraction.
+    confidence: high
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM05
+    control_id: CC-DATA-02
+    relationship: partial
+    rationale: Lineage tracking with bills of materials and data version control supports traceable datasets, but the purpose is tamper detection and rollback, and the entry adds signing and anomaly detection.
+    confidence: high
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM05
+    control_id: CC-DATA-01
+    relationship: partial
+    rationale: Strict validation of incoming data and curated fine-tuning datasets overlap with data quality checks, but the entry tests for manipulation, not for relevance or fitness for the intended purpose.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM05
+    control_id: CC-ROB-06
+    relationship: narrower
+    rationale: The entry recommends continuous red teaming with adversarial and trigger-based prompts to find hidden backdoors, a specific case of adversarial testing.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM06
+    control_id: CC-SEC-05
+    relationship: narrower
+    rationale: Rate limits, input size checks, spending caps, and queue limits address the control's element on bounding resource consumption, without its wider validation and sanitisation of inputs and outputs.
+    confidence: high
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM06
+    control_id: CC-SEC-02
+    relationship: narrower
+    rationale: The entry treats model cloning through high-volume querying as an outcome of unbounded consumption, so its limits defend against the model extraction attack the control names.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM06
+    control_id: CC-AGT-06
+    relationship: partial
+    rationale: Agent circuit breakers with step, recursion, time, and cost ceilings give automatic interruption of runaway agents, but the entry does not cover reversing or containing actions already taken.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM07
+    control_id: CC-ROB-04
+    relationship: partial
+    rationale: Grounding claims in authoritative sources and using groundedness and consistency checks match the control's guardrails for inaccurate or fabricated output, while harmful or off-topic content filtering is outside the entry.
+    confidence: high
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM07
+    control_id: CC-HUM-02
+    relationship: partial
+    rationale: The entry names overreliance as a key factor and recommends calibrating human trust by separating verified facts from assumptions, which overlaps with guarding against automation bias but not with reviewer authority or competence.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: owasp-llm-top10:LLM07
+    control_id: CC-AGT-04
+    relationship: partial
+    rationale: Separating generation from execution and adding approval workflows for high-impact actions overlap with human approval checkpoints, though the entry also accepts automated system checks in place of a person.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM08
+    control_id: CC-SEC-03
+    relationship: narrower
+    rationale: Keeping credentials and security logic out of system prompts and other hidden context is a specific case of protecting AI assets and preventing them from exposing confidential information.
+    confidence: high
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM08
+    control_id: CC-SEC-02
+    relationship: related
+    rationale: Hidden context is usually extracted through prompt injection, and the entry's advice to enforce controls deterministically outside the model informs attack defences without itself being one.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM09
+    control_id: CC-DATA-06
+    relationship: narrower
+    rationale: Tenant scoping inside the index query, encryption of embeddings, and bounded deletion when sources are removed apply the control's access, retention, and leakage elements to vector stores only.
+    confidence: high
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM09
+    control_id: CC-DATA-02
+    relationship: narrower
+    rationale: The entry asks for provenance on every embedding, including source, ingestion time, trust tier, and pipeline version, which is lineage recording limited to the retrieval corpus.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM09
+    control_id: CC-SEC-02
+    relationship: narrower
+    rationale: Content normalisation, trust-tier segregation, and anomaly detection defend against retrieval poisoning and embedding inversion, a subset of the AI-specific attacks the control covers.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM09
+    control_id: CC-MON-02
+    relationship: narrower
+    rationale: Immutable logs of retrieval scope, queries, returned items, and similarity scores provide traceability for the retrieval step only, not for all AI inputs, outputs, and decisions.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM10
+    control_id: CC-SEC-05
+    relationship: narrower
+    rationale: Validating, sanitising, and encoding model output before it reaches browsers, databases, or backend functions is the output half of the control, with input handling and consumption limits left to other entries.
+    confidence: high
+    review_status: agreed

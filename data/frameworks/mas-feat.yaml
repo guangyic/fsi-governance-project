@@ -1,0 +1,169 @@
+schema_version: "1.0.0"
+framework:
+  id: mas-feat
+  name: Principles to Promote Fairness, Ethics, Accountability and Transparency (FEAT) in the Use of Artificial Intelligence and Data Analytics in Singapore's Financial Sector
+  short_name: MAS FEAT
+  publisher: Monetary Authority of Singapore (MAS)
+  jurisdiction: Singapore
+  version: "2018 (paragraph 1.4 updated 7 February 2019)"
+  status: final
+  status_note: >-
+    Final and still current. FEAT is a set of 14 non-binding principles, co-created with industry, that firms are
+    asked to consider when governing AI and data analytics (AIDA). The document says it is not prescriptive and
+    does not replace firms' existing governance frameworks (paras 2.1 and 2.2). It has not been superseded: the
+    MAS Guidelines on Artificial Intelligence Risk Management, issued on 7 October 2026, state in para 1.2 that
+    the FEAT principles continue to apply, and cite FEAT as a reference point for fair outcomes.
+  nature: supervisory-guidance
+  published_on: "2018-11-12"
+  source_url: https://www.mas.gov.sg/publications/monographs-or-information-paper/2018/feat
+  additional_sources:
+    - title: FEAT Principles document (PDF, updated 7 February 2019)
+      url: https://www.mas.gov.sg/-/media/mas/news-and-publications/monographs-and-information-papers/feat-principles-updated-7-feb-19.pdf
+      kind: primary
+    - title: MAS Guidelines on Artificial Intelligence Risk Management, 7 October 2026 (para 1.2 and footnote 35 refer to FEAT)
+      url: https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/bd/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions/guidelines-on-artificial-intelligence-risk-management.pdf
+      kind: primary
+    - title: MAS Veritas Initiative page (assessment methodologies for FEAT)
+      url: https://www.mas.gov.sg/schemes-and-initiatives/Veritas
+      kind: primary
+    - title: MAS Project MindForge page (AI Risk Management Handbooks)
+      url: https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge
+      kind: primary
+    - title: MAS media release, 20 March 2026, on the MindForge AI Risk Management Toolkit
+      url: https://www.mas.gov.sg/news/media-releases/2026/mas-partners-industry-to-develop-ai-risk-management-toolkit-for-the-financial-sector
+      kind: primary
+  retrieved_on: "2026-12-18"
+  content_policy: paraphrase
+  fsi_lens: true
+  description: >-
+    Fourteen principles for firms that use AI and data analytics in decisions about financial products and
+    services, grouped under Fairness (1 to 4), Ethics (5 and 6), Accountability (7 to 11), and Transparency
+    (12 to 14). Firms may calibrate how they apply every principle to the materiality of the AIDA-driven decision
+    (para 2.3), and the principles apply to simple analytics as well as complex AI.
+  change_notes:
+    - Published on 12 November 2018. Paragraph 1.4 was updated on 7 February 2019 to refer to the PDPC Model AI Governance Framework. The 14 principles themselves have not been amended.
+    - Not superseded. The MAS Guidelines on Artificial Intelligence Risk Management (issued 7 October 2026, effective 7 October 2027) say they complement existing MAS guidance and that the FEAT principles continue to apply (para 1.2).
+    - The Veritas Initiative (2019 to 2023) published assessment methodologies and an open-source toolkit that operationalise FEAT. See the mas-veritas framework in this dataset.
+    - Project MindForge published an AI Risk Management Executive Handbook (cover date November 2025), and an Operationalisation Handbook and implementation examples (cover date January 2026, announced by MAS on 20 March 2026). These are industry companion guides aligned to the Guidelines on AI Risk Management. Neither the MindForge page nor the media release says that they replace FEAT.
+    - FEAT uses the term AIDA (artificial intelligence and data analytics), defined broadly as technologies that assist or replace human decision-making, so its scope is wider than most later definitions of AI.
+    - Para 2.3 lists indicative materiality considerations (for example extent of use, model complexity, degree of automation, severity of impact, and recourse options). It is not a numbered principle, so it is not a separate requirement here.
+  timeline:
+    - date: "2018-11-12"
+      event: FEAT Principles published by MAS
+      source_url: https://www.mas.gov.sg/publications/monographs-or-information-paper/2018/feat
+      verification: primary
+    - date: "2019-02-07"
+      event: Paragraph 1.4 updated to refer to the PDPC Model AI Governance Framework
+      source_url: https://www.mas.gov.sg/publications/monographs-or-information-paper/2018/feat
+      verification: primary
+    - date: "2026-10-07"
+      event: MAS issues the Guidelines on Artificial Intelligence Risk Management, which state that FEAT continues to apply
+      source_url: https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/bd/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions/guidelines-on-artificial-intelligence-risk-management.pdf
+      verification: primary
+requirements:
+  - id: mas-feat:P1
+    ref: Principle 1
+    section: Fairness (Justifiability)
+    title: No unjustified systematic disadvantage
+    summary: AIDA-driven decisions should not systematically disadvantage individuals or groups unless the firm can justify the difference in treatment.
+    source_url: &pdf https://www.mas.gov.sg/-/media/mas/news-and-publications/monographs-and-information-papers/feat-principles-updated-7-feb-19.pdf
+    verification: primary
+    notes: Section 5 of the source. FEAT accepts that differential treatment is part of normal business and focuses on whether it is justified.
+  - id: mas-feat:P2
+    ref: Principle 2
+    section: Fairness (Justifiability)
+    title: Justified use of personal attributes
+    summary: Where personal attributes are used as input factors for AIDA-driven decisions, the firm should be able to justify that use.
+    source_url: *pdf
+    verification: primary
+    notes: Illustrations in paras 5.4 and 5.5 describe justifying each factor to internal approving authorities. The principle does not mention proxies.
+  - id: mas-feat:P3
+    ref: Principle 3
+    section: Fairness (Accuracy and Bias)
+    title: Regular review and validation of data and models
+    summary: Data and models behind AIDA-driven decisions should be reviewed and validated regularly for accuracy and relevance, and to minimise unintentional bias.
+    source_url: *pdf
+    verification: primary
+    notes: Illustrations in paras 5.6 and 5.7 scale validation frequency to materiality and complexity, and add event-based review triggers.
+  - id: mas-feat:P4
+    ref: Principle 4
+    section: Fairness (Accuracy and Bias)
+    title: Regular review of decisions against design intent
+    summary: AIDA-driven decisions should be reviewed regularly so that the firm can confirm its models behave as designed and intended.
+    source_url: *pdf
+    verification: primary
+  - id: mas-feat:P5
+    ref: Principle 5
+    section: Ethics
+    title: Alignment with the firm's ethical standards
+    summary: The firm's use of AIDA should be consistent with its own ethical standards, values, and codes of conduct.
+    source_url: *pdf
+    verification: primary
+    notes: An illustration in para 6.3 describes an organisation-wide ethical review board as one possible mechanism.
+  - id: mas-feat:P6
+    ref: Principle 6
+    section: Ethics
+    title: Same ethical bar as human decisions
+    summary: Decisions driven by AIDA should be held to ethical standards at least as high as those applied to decisions made by people.
+    source_url: *pdf
+    verification: primary
+  - id: mas-feat:P7
+    ref: Principle 7
+    section: Accountability (Internal)
+    title: Approval by an appropriate internal authority
+    summary: The use of AIDA in decision-making should be approved by an appropriate internal authority.
+    source_url: *pdf
+    verification: primary
+    notes: Para 7.1 also calls for clear responsibility for and ownership of AIDA-driven decisions. Illustrations scale the approving level to materiality and complexity.
+  - id: mas-feat:P8
+    ref: Principle 8
+    section: Accountability (Internal)
+    title: Accountability for in-house and external models
+    summary: A firm that uses AIDA remains accountable for its models whether they were developed internally or sourced from outside.
+    source_url: *pdf
+    verification: primary
+  - id: mas-feat:P9
+    ref: Principle 9
+    section: Accountability (Internal)
+    title: Management and board awareness
+    summary: Firms should proactively make senior management and the board aware of how the firm uses AIDA.
+    source_url: *pdf
+    verification: primary
+    notes: An illustration in para 7.6 describes periodic board updates that give a central view of material AIDA-driven decisions.
+  - id: mas-feat:P10
+    ref: Principle 10
+    section: Accountability (External)
+    title: Channels for enquiry, appeal, and review
+    summary: People and firms affected by AIDA-driven decisions should have channels to ask about those decisions, appeal them, and request a review.
+    source_url: *pdf
+    verification: primary
+  - id: mas-feat:P11
+    ref: Principle 11
+    section: Accountability (External)
+    title: Supplementary data considered on review
+    summary: When an AIDA-driven decision is reviewed, verified and relevant additional data supplied by the data subject should be taken into account.
+    source_url: *pdf
+    verification: primary
+  - id: mas-feat:P12
+    ref: Principle 12
+    section: Transparency
+    title: Proactive disclosure of AIDA use
+    summary: To build public confidence, firms should proactively tell data subjects that AIDA is used, as part of their general communication.
+    source_url: *pdf
+    verification: primary
+    notes: Paras 8.1 and 8.4 allow the level of transparency to vary with materiality and with the risk of model manipulation, for example in fraud detection.
+  - id: mas-feat:P13
+    ref: Principle 13
+    section: Transparency
+    title: Explanations of data used and its effect, on request
+    summary: On request, data subjects should receive a clear explanation of what data was used in an AIDA-driven decision about them and how that data affected the decision.
+    source_url: *pdf
+    verification: primary
+    notes: Para 8.2 says clear explanations need not expose intellectual property or source code.
+  - id: mas-feat:P14
+    ref: Principle 14
+    section: Transparency
+    title: Explanations of consequences, on request
+    summary: On request, data subjects should receive a clear explanation of the consequences that AIDA-driven decisions may have for them.
+    source_url: *pdf
+    verification: primary

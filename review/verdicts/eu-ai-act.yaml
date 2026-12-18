@@ -1,0 +1,273 @@
+framework_id: eu-ai-act
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "eu-ai-act:art-4"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-4"
+    control_id: CC-HUM-05
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-4a"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-4a"
+    control_id: CC-DATA-06
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-4a"
+    control_id: CC-FAIR-03
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-5"
+    control_id: CC-GOV-06
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-5"
+    control_id: CC-GOV-07
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-6"
+    control_id: CC-GOV-07
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-6"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "eu-ai-act:annex-III-5"
+    control_id: CC-GOV-07
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Annex III point 5 is a list entry that defines a category and imposes no duty of its own. The duty to classify and to document a not-high-risk assessment sits in Article 6, which is already mapped as narrower. A definition does not itself call for the control, so this is context only, in line with Article 2 being left unmapped as a scope provision."
+  - requirement_id: "eu-ai-act:art-9"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-9"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-9"
+    control_id: CC-ROB-01
+    verdict: disputed
+    issue: both
+    proposed_relationship: narrower
+    proposed_confidence: high
+    reason: "Article 9(8) requires testing before market placement against prior defined metrics and probabilistic thresholds suited to the intended purpose, and 9(6) says testing must ensure consistent performance for the intended purpose, which contradicts the rationale's claim that the aim is only to choose risk measures. The rationale names nothing in this limb that the control lacks, so the only real difference is the high-risk scope, which the file's own convention treats as narrower. The text is explicit, so high."
+  - requirement_id: "eu-ai-act:art-10"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-10"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-10"
+    control_id: CC-DATA-04
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-10"
+    control_id: CC-FAIR-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale names only what the control adds (ongoing review after deployment). Article 10(2)(g) covers mitigation of identified data bias during development of high-risk systems, which is a subset of the control's mitigation element. Meeting the control meets this limb and not the reverse, so partial is not made out."
+  - requirement_id: "eu-ai-act:art-11"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-12"
+    control_id: CC-MON-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Article 12 covers only the automatic logging capability of high-risk systems and has no element the control lacks. The rationale lists only what the article omits (retention and audit use). Articles 19 and 26, which each cover only the retention element, are mapped as narrower, so the same type should apply to the capability element."
+  - requirement_id: "eu-ai-act:art-13"
+    control_id: CC-TPA-05
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-13"
+    control_id: CC-TRAN-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale says the instructions for use deliver one half of the control. A requirement that covers a subset of the control, for high-risk systems only, with nothing the control lacks, is narrower by definition. The same limb of the same article is mapped as narrower to CC-TPA-05."
+  - requirement_id: "eu-ai-act:art-13"
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-14"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-14"
+    control_id: CC-HUM-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Article 14(4)(a) to (c) covers the information and automation bias elements of the control for high-risk systems. The rationale names only what the control adds (competence, authority, and time). A subset of the control plus the high-risk scope limit is narrower under the file's convention, as applied to the other two Article 14 mappings."
+  - requirement_id: "eu-ai-act:art-14"
+    control_id: CC-HUM-04
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-15"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-15"
+    control_id: CC-ROB-02
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-15"
+    control_id: CC-SEC-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale itself says the article matches the control for high-risk systems, and Article 15(5) qualifies the measures with the words where appropriate. Meeting the article for high-risk systems does not meet a control that applies to all AI, so the equivalence test fails. The file's stated convention requires narrower here, as used for Articles 10, 13, and 14."
+  - requirement_id: "eu-ai-act:art-16"
+    control_id: CC-GOV-07
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Article 16 is a signpost list of provider obligations, and each obligation is mapped under the article it cites. As the rationale concedes, it requires no screening, and it does not require obligations to be tracked either. It is the content the control would track, not a call for the control, so it should not count as coverage."
+  - requirement_id: "eu-ai-act:art-16"
+    control_id: CC-RISK-05
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-17"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-17"
+    control_id: CC-GOV-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Article 17(1)(m) requires an accountability framework that sets out the responsibilities of management and staff, which is the role definition element of the control for providers of high-risk systems. The rationale lists only what the control adds (a named owner per use case and escalation paths), so the article is a subset of the control."
+  - requirement_id: "eu-ai-act:art-17"
+    control_id: CC-MON-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Article 17(1)(a) only requires procedures for managing modifications to exist. The rationale names nothing the article has and the control lacks. Meeting the control's assess, test, approve, and record steps would meet this limb, and not the reverse."
+  - requirement_id: "eu-ai-act:art-17"
+    control_id: CC-GOV-09
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-19"
+    control_id: CC-MON-02
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-20"
+    control_id: CC-INC-03
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-20"
+    control_id: CC-INC-02
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-25"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-25"
+    control_id: CC-GOV-07
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-25"
+    control_id: CC-TPA-05
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-25"
+    control_id: CC-MON-03
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-26"
+    control_id: CC-HUM-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Article 26(2) requires oversight to be assigned to people with competence, training, authority, and support, all of which sit inside the control. The rationale names only what the control adds (safeguards against automation bias and fatigue). With the high-risk scope limit, this is narrower under the file's convention."
+  - requirement_id: "eu-ai-act:art-26"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-26"
+    control_id: CC-MON-02
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-26"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-26"
+    control_id: CC-HUM-05
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-26"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-26"
+    control_id: CC-INC-02
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-27"
+    control_id: CC-RISK-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The scope limit is not the only difference. Article 27(3) adds notification of the results to the market surveillance authority, and Article 27(1)(e) and (f) prescribe content on human oversight and complaint mechanisms, none of which the control requires. The control in turn covers society, safety, and wellbeing for all use cases. Meeting the control would not meet the article, so the narrower test fails."
+  - requirement_id: "eu-ai-act:art-27"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-43"
+    control_id: CC-RISK-05
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-43"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-43"
+    control_id: CC-MON-03
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-49"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-50"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-50"
+    control_id: CC-TRAN-05
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "Equivalence depends on reading the control's wording, labelled or made detectable where appropriate, as matching Article 50(2), which requires machine-readable marking and detectability together, sets effectiveness and robustness conditions, and has specific exemptions. That is a reasonable reading that needs interpretation, which is the definition of medium."
+  - requirement_id: "eu-ai-act:art-53"
+    control_id: CC-TPA-05
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-53"
+    control_id: CC-DATA-05
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-53"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-53"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-55"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-55"
+    control_id: CC-INC-02
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-55"
+    control_id: CC-SEC-03
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-55"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-72"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-73"
+    control_id: CC-INC-02
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-73"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "eu-ai-act:art-86"
+    control_id: CC-TRAN-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale cites only what the control adds (the data used) and the limit to Annex III systems, which the file's own convention treats as narrower. If the maintainer regards the explanation of the AI system's role in the decision procedure as an element the control lacks, partial can stand, but the rationale should then say so."
+  - requirement_id: "eu-ai-act:art-86"
+    control_id: CC-TRAN-02
+    verdict: agreed
+missing:
+  - requirement_id: "eu-ai-act:art-9"
+    control_id: CC-RISK-02
+    proposed_relationship: partial
+    proposed_confidence: medium
+    reason: "Article 9(2)(a) and 9(9) require the identification and analysis of risks to health, safety, and fundamental rights, including for minors and other vulnerable groups, which is an assessment of impact on individuals made before market placement and kept under review. It is limited to high-risk systems and to risks that design can mitigate, and it omits societal impact, so partial."
+  - requirement_id: "eu-ai-act:art-55"
+    control_id: CC-ROB-01
+    proposed_relationship: partial
+    proposed_confidence: medium
+    reason: "Article 55(1)(a) leads with model evaluation under standardised, state-of-the-art protocols, and only its adversarial testing component is mapped. Model-level evaluation overlaps evaluation against documented metrics before release, without thresholds tied to an intended use."
+other_findings:
+  - "Reading rule used in this review. Each article was compared with a control on the limb of the article that addresses that control. The file is not consistent on this point. Some rationales follow the same rule (Article 26 to CC-MON-02, Article 19 to CC-MON-02), while others justify partial by citing other limbs of the same article (Article 9 to CC-RISK-01 says it adds treatment and testing, which are mapped separately). The maintainer should fix one rule, because under a whole-article reading no multi-limb article could be narrower or equivalent to anything."
+  - "Test of the high-risk convention in the file header. The direction is right. A duty that binds only high-risk systems is a specific case of a control that covers all AI, so narrower and not broader. It was applied as stated in ten mappings (Article 10 to CC-DATA-01 and CC-DATA-04, Article 13 to CC-TPA-05, Article 14 to CC-HUM-01 and CC-HUM-04, Article 19 and Article 26 to CC-MON-02, Article 26 to CC-TRAN-01 and CC-DATA-01, and Article 27 to CC-RISK-02). It was not applied where it should have been in ten: Article 15 to CC-SEC-02 was drafted as equivalent, and Article 9 to CC-ROB-01, Article 10 to CC-FAIR-04, Article 12 to CC-MON-02, Article 13 to CC-TRAN-04, Article 14 and Article 26 to CC-HUM-02, Article 17 to CC-GOV-02 and CC-MON-03, and Article 86 to CC-TRAN-03 were drafted as partial with rationales that name only what the control adds. It is wrong in one case where it was applied: Article 27 adds a notification duty, so the scope limit is not the only difference."
+  - "Partial is often justified only by what the control has and the article lacks, which is the definition of narrower. Besides the mappings disputed for that reason, three were agreed because the article does have an element the control lacks, but the rationale should name it: Article 9 to CC-RISK-04 (the order of measures in Article 9(5), design first, then mitigation, then information), Article 25 to CC-TPA-05 (technical access and cooperation, and the rationale's phrase about one hand-over situation reads as narrower), and Article 73 to CC-INC-01 (cooperation with authorities and the bar on altering the system before informing them)."
+  - "Five requirements map to CC-GOV-07 (Article 5, Article 6, Annex III point 5, Article 16, and Article 25). Two of the five are disputed as related. If all five stand as coverage, the explorer will overstate how much of the Act the screening control satisfies."
+  - "Consistency with ISO/IEC 42001. A.9.4 (use the system as intended and in line with its documentation) is mapped to CC-GOV-06 as partial. Article 26(1) is the same kind of requirement and is mapped to CC-HUM-05 only. The maintainer may want both requirements mapped to the same control or controls."
+  - "Article 4a summary. The sentence that says the article creates no duty to carry out bias detection is taken from paragraph 2, which says that paragraph creates no such obligation. For providers of high-risk systems the duty exists under Article 10(2)(f) and (g). The related mapping to CC-FAIR-03 is still right, but the summary should say paragraph, not article."
+  - "Facts checked against the Official Journal texts of Regulation (EU) 2024/1689 and Regulation (EU) 2026/1744 on the review date, with no error found: the replaced Article 4, the new Article 4a and the deletion of Article 10(5), Article 5(1) points (ba) and (bb) applying from 2 December 2026, the Article 113 dates of 2 December 2027 and 2 August 2028, Article 111(4), the amended Article 25(2) and (4), Article 27(4), Article 43(3), Article 72(3), and the new Article 42(3). EUR-Lex returned HTTP 202 with an empty body. The Publications Office address in the framework file returns 404 for a text/html request and metadata only for a plain request. It serves the text when the request sends the headers Accept: application/xhtml+xml and Accept-Language: eng, which is worth recording next to the URL."
+  - "The brief gives the review date as 2026-12-19. The session clock read 18 December 2026, 17:16 UTC, which is 19 December in Singapore, so the brief's date was used."

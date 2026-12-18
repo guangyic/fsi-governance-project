@@ -1,0 +1,111 @@
+# NIST AI 600-1, Generative AI Profile. One requirement per risk; summaries are our own paraphrases.
+schema_version: 1.0.0
+framework:
+  id: nist-ai-600-1
+  name: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
+  short_name: NIST GenAI Profile
+  publisher: National Institute of Standards and Technology (NIST)
+  jurisdiction: United States
+  version: NIST AI 600-1 (July 2024)
+  status: final
+  status_note: Published 26 July 2024 and still listed by NIST as a current publication on 2026-12-18, with no revision or withdrawal notice. It is a profile of AI RMF 1.0. NIST released a draft successor to the parent framework (SI RMF 2.0) on 9 December 2026 and says companion resources will be revised after that framework is final.
+  nature: voluntary-framework
+  published_on: '2024-07-26'
+  source_url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+  additional_sources:
+  - title: NIST publication record for AI 600-1
+    url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+    kind: primary
+  - title: AI 600-1 DOI
+    url: https://doi.org/10.6028/NIST.AI.600-1
+    kind: primary
+  - title: NIST AI Risk Management Framework landing page (status of the parent framework)
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    kind: primary
+  retrieved_on: '2026-12-18'
+  content_policy: paraphrase
+  fsi_lens: false
+  description: A cross-sector companion profile to the NIST AI RMF 1.0 for generative AI. It describes 12 risks that are new to or made worse by generative AI, then lists more than 200 suggested actions organised by AI RMF subcategory and tagged to those risks. Requirements here are the 12 risks; each summary paraphrases the risk and the kind of actions attached to it.
+  change_notes:
+  - No revision or withdrawal of NIST AI 600-1 was found on 2026-12-18. The NIST publication record was last updated on 8 April 2026 and still carries the July 2024 document.
+  - The profile was written pursuant to US Executive Order 14110, and its front matter still refers to that order. The later status of the order was not checked for this file.
+  - The parent framework has a draft successor, SI RMF 2.0 (NIST SP 2400-101 ipd, 9 December 2026). NIST says companion resources will be revised after a final version, so this profile may change or be renamed.
+  - Requirements in this file are risks, not controls. Mappings are therefore mostly related, partial, or narrower, and none is rated above medium confidence.
+  timeline:
+  - date: '2024-07-26'
+    event: NIST AI 600-1 published
+    source_url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+    verification: primary
+requirements:
+- id: nist-ai-600-1:risk-2.1
+  ref: Section 2.1
+  section: Risks unique to or exacerbated by generative AI
+  title: CBRN information or capabilities
+  summary: Risk that generative AI lowers the barrier for malicious actors to obtain or synthesise information that helps design, produce, or use chemical, biological, radiological, or nuclear weapons. Suggested actions centre on pre-deployment test plans and release thresholds, red teaming, and post-deployment monitoring for this kind of misuse.
+  verification: primary
+- id: nist-ai-600-1:risk-2.2
+  ref: Section 2.2
+  section: Risks unique to or exacerbated by generative AI
+  title: Confabulation
+  summary: Risk that generative AI confidently produces false, inconsistent, or fabricated content, including invented citations or reasoning, which users then rely on. Suggested actions include reviewing and verifying generated content and sources, measuring accuracy in context, monitoring outputs after deployment, and warning users about limits.
+  verification: primary
+- id: nist-ai-600-1:risk-2.3
+  ref: Section 2.3
+  section: Risks unique to or exacerbated by generative AI
+  title: Dangerous, violent, or hateful content
+  summary: Risk that generative AI produces content that incites or glorifies violence, encourages self-harm or illegal acts, or is hateful or denigrating, including through jailbreaks that get round output restrictions. Suggested actions include acceptable use policies, content moderation and filtering, red teaming, and feedback and incident channels.
+  verification: primary
+- id: nist-ai-600-1:risk-2.4
+  ref: Section 2.4
+  section: Risks unique to or exacerbated by generative AI
+  title: Data privacy
+  summary: Risk that generative AI erodes privacy through training on personal data without transparency or consent, memorisation and leakage of sensitive data, and inference of personal information from disparate sources. Suggested actions include privacy and data provenance reviews of training data, tests for leakage, and policies on personal data in prompts and outputs.
+  verification: primary
+- id: nist-ai-600-1:risk-2.5
+  ref: Section 2.5
+  section: Risks unique to or exacerbated by generative AI
+  title: Environmental impacts
+  summary: Risk that training, maintaining, and running generative AI consumes large amounts of energy and other resources, with a significant carbon and environmental footprint and no agreed way to estimate it. Suggested actions include measuring or estimating environmental impact and weighing it in design and deployment decisions.
+  verification: primary
+- id: nist-ai-600-1:risk-2.6
+  ref: Section 2.6
+  section: Risks unique to or exacerbated by generative AI
+  title: Harmful bias and homogenisation
+  summary: Risk that generative AI amplifies harmful bias, performs unevenly across groups or languages, and produces overly uniform outputs, with flaws in foundation models flowing to downstream systems and synthetic training data contributing to model collapse. Suggested actions include fairness assessments across subgroups, review of training data representativeness, and ongoing bias monitoring.
+  verification: primary
+- id: nist-ai-600-1:risk-2.7
+  ref: Section 2.7
+  section: Risks unique to or exacerbated by generative AI
+  title: Human-AI configuration
+  summary: Risk from how people and generative AI systems are set up to interact, including over-reliance and automation bias, unwarranted aversion to AI, anthropomorphising, and emotional entanglement. Suggested actions include defining human-AI roles and oversight, acceptable use policies, user training and AI literacy, disclosure of AI involvement, and feedback mechanisms.
+  verification: primary
+- id: nist-ai-600-1:risk-2.8
+  ref: Section 2.8
+  section: Risks unique to or exacerbated by generative AI
+  title: Information integrity
+  summary: Risk that generative AI makes it easier to produce and spread misinformation and deliberate disinformation at scale, including deepfakes and impersonation, eroding trust in genuine information. Suggested actions focus on content provenance, such as watermarking, metadata, and detection of synthetic content, together with fact-checking and incident tracking.
+  verification: primary
+- id: nist-ai-600-1:risk-2.9
+  ref: Section 2.9
+  section: Risks unique to or exacerbated by generative AI
+  title: Information security
+  summary: Risk that generative AI lowers barriers to offensive cyber activity and also widens the attack surface, through prompt injection, data poisoning, and threats to the confidentiality and integrity of code, training data, and model weights. Suggested actions include security assessments, red teaming, access controls, vulnerability and incident handling, and adapting existing cyber practices.
+  verification: primary
+- id: nist-ai-600-1:risk-2.10
+  ref: Section 2.10
+  section: Risks unique to or exacerbated by generative AI
+  title: Intellectual property
+  summary: Risk that generative AI infringes copyright or other rights, for example through training on protected works, reproducing memorised training data, or imitating a person's identity, likeness, or voice without permission. Suggested actions include policies and reviews for intellectual property in training data and outputs, and provenance and licensing checks with third parties.
+  verification: primary
+- id: nist-ai-600-1:risk-2.11
+  ref: Section 2.11
+  section: Risks unique to or exacerbated by generative AI
+  title: Obscene, degrading, or abusive content
+  summary: Risk that generative AI eases the creation of and access to illegal or abusive sexual content, including non-consensual intimate imagery and child sexual abuse material, and that training data may contain such material. Suggested actions include acceptable use policies, screening of training data, output filtering, and reporting and response processes.
+  verification: primary
+- id: nist-ai-600-1:risk-2.12
+  ref: Section 2.12
+  section: Risks unique to or exacerbated by generative AI
+  title: Value chain and component integration
+  summary: Risk that third-party components such as datasets, pre-trained models, and libraries are improperly obtained or poorly vetted, reducing transparency and accountability downstream and making faults hard to attribute. Suggested actions include supplier risk assessment, contracts and service levels, inventories of third parties, provenance checks, and ongoing monitoring of third-party performance.
+  verification: primary

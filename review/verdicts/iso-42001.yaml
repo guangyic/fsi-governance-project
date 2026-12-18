@@ -1,0 +1,293 @@
+framework_id: iso-42001
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "iso-42001:4.2"
+    control_id: CC-GOV-07
+    verdict: agreed
+  - requirement_id: "iso-42001:5.1"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "iso-42001:5.2"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "iso-42001:5.3"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "iso-42001:6.1.1"
+    control_id: CC-GOV-04
+    verdict: agreed
+  - requirement_id: "iso-42001:6.1.2"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "iso-42001:6.1.3"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "iso-42001:6.1.4"
+    control_id: CC-RISK-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The clause asks for a process to be defined and its results fed into risk assessment. It does not set the control's timing, before deployment and on change. A.5.2, whose summary is almost identical, is mapped as partial for exactly that reason, so equivalent here is inconsistent, and meeting the clause would not by itself meet the control."
+  - requirement_id: "iso-42001:6.2"
+    control_id: CC-GOV-04
+    verdict: agreed
+  - requirement_id: "iso-42001:7.1"
+    control_id: CC-GOV-09
+    verdict: agreed
+  - requirement_id: "iso-42001:7.2"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "iso-42001:7.3"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "iso-42001:8.1"
+    control_id: CC-MON-03
+    verdict: agreed
+  - requirement_id: "iso-42001:8.2"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "iso-42001:8.3"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "iso-42001:8.4"
+    control_id: CC-RISK-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The clause requires assessments at planned intervals, which the control does not, and it does not require assessment before deployment, which the control does. Each has an element the other lacks. Clause 8.2 has the same structure and is mapped as partial to CC-RISK-01, so the same type should apply."
+  - requirement_id: "iso-42001:9.1"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "iso-42001:9.1"
+    control_id: CC-GOV-04
+    verdict: agreed
+  - requirement_id: "iso-42001:9.2"
+    control_id: CC-GOV-08
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "Meeting the clause would not meet the control, because tracking findings to closure is not in the clause summary and sits with clause 10.2. A single independent assessment under the control would not meet the clause's planned audit programme either. The rationale's points on independence and reporting to management come from the clause body, which is not in the title or summary and was not checked."
+  - requirement_id: "iso-42001:9.3"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "iso-42001:10.1"
+    control_id: CC-INC-03
+    verdict: agreed
+  - requirement_id: "iso-42001:10.2"
+    control_id: CC-INC-03
+    verdict: agreed
+  - requirement_id: "iso-42001:10.2"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.2.2"
+    control_id: CC-GOV-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale says the canonical control additionally expects a definition of AI, supporting standards, and a review cycle, and names nothing that A.2.2 has and the control lacks. That is the definition of narrower, as already applied to A.2.4 and A.9.2."
+  - requirement_id: "iso-42001:A.2.3"
+    control_id: CC-GOV-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The control summary has no element on consistency with other organisational policies, so meeting the control would not meet A.2.3 and the narrower test fails. The two overlap on maintaining the AI policy set, and each has an element the other lacks."
+  - requirement_id: "iso-42001:A.2.4"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "iso-42001:A.3.2"
+    control_id: CC-GOV-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "A.3.2 asks only that AI roles and responsibilities be defined and allocated, which the control fully covers. The rationale lists only what the control adds (lines of defence, a named owner per use case, and escalation paths). Meeting the control meets A.3.2, and not the reverse."
+  - requirement_id: "iso-42001:A.3.3"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "iso-42001:A.3.3"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "iso-42001:A.4.2"
+    control_id: CC-GOV-09
+    verdict: agreed
+  - requirement_id: "iso-42001:A.4.2"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.4.3"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "iso-42001:A.4.3"
+    control_id: CC-GOV-09
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The control summary lists people, tooling, compute, and platforms. Data is not among them, so the rationale's premise is wrong and meeting the control would not meet A.4.3. The data record is already mapped to CC-DATA-02, so this link is context only."
+  - requirement_id: "iso-42001:A.4.4"
+    control_id: CC-GOV-09
+    verdict: agreed
+  - requirement_id: "iso-42001:A.4.5"
+    control_id: CC-GOV-09
+    verdict: agreed
+  - requirement_id: "iso-42001:A.4.6"
+    control_id: CC-GOV-09
+    verdict: agreed
+  - requirement_id: "iso-42001:A.4.6"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "iso-42001:A.5.2"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "iso-42001:A.5.3"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "iso-42001:A.5.4"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "iso-42001:A.5.4"
+    control_id: CC-FAIR-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.5.5"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.1.2"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.1.3"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.2.2"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.2.2"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.2.3"
+    control_id: CC-TRAN-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale says A.6.2.3 is limited to the build record, which is the design documentation element of the control, and names nothing that the control lacks. A requirement that covers one part of the control is narrower."
+  - requirement_id: "iso-42001:A.6.2.3"
+    control_id: CC-ROB-05
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.2.4"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.2.4"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.2.5"
+    control_id: CC-RISK-05
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.2.6"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.2.6"
+    control_id: CC-MON-03
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.2.7"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "iso-42001:A.6.2.8"
+    control_id: CC-MON-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "A.6.2.8 covers switching on event logs and keeping them while the system is in use, both of which sit inside the control. The rationale lists only what the control adds (a retention rule and traceability for audit), so the requirement is a subset of the control."
+  - requirement_id: "iso-42001:A.7.2"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.7.3"
+    control_id: CC-DATA-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale says A.7.3 covers the origin and acquisition part of lineage and not transformation or labelling, which describes a subset of the control. A.7.6 is mapped as narrower to CC-DATA-01 on the same reasoning."
+  - requirement_id: "iso-42001:A.7.3"
+    control_id: CC-DATA-05
+    verdict: agreed
+  - requirement_id: "iso-42001:A.7.4"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.7.4"
+    control_id: CC-DATA-04
+    verdict: agreed
+  - requirement_id: "iso-42001:A.7.5"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "iso-42001:A.7.6"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.7.6"
+    control_id: CC-DATA-02
+    verdict: disputed
+    issue: both
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The control expressly includes recording the transformation and labelling of data, and a record of the preparation methods used is that record. A.7.6 therefore calls for one element of the control, in the same way that A.7.3 covers the acquisition element. Related understates this, and the summary supports it directly enough for medium."
+  - requirement_id: "iso-42001:A.8.2"
+    control_id: CC-TRAN-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale says A.8.2 covers the user information half of the control and names nothing that the control lacks. A requirement that covers one half of the control is a subset, which is narrower."
+  - requirement_id: "iso-42001:A.8.2"
+    control_id: CC-HUM-05
+    verdict: agreed
+  - requirement_id: "iso-42001:A.8.3"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "iso-42001:A.8.3"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.8.4"
+    control_id: CC-INC-02
+    verdict: agreed
+  - requirement_id: "iso-42001:A.8.4"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.8.5"
+    control_id: CC-GOV-07
+    verdict: agreed
+  - requirement_id: "iso-42001:A.8.5"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "iso-42001:A.9.2"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "iso-42001:A.9.2"
+    control_id: CC-GOV-06
+    verdict: agreed
+  - requirement_id: "iso-42001:A.9.3"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "iso-42001:A.9.4"
+    control_id: CC-GOV-06
+    verdict: agreed
+  - requirement_id: "iso-42001:A.9.4"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.10.2"
+    control_id: CC-TPA-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "A.10.2 asks for responsibilities to be allocated among the organisation and its counterparties. The control asks for the same thing, done through agreements with specified terms. Meeting the control meets A.10.2, and the rationale names only what the control adds, so this is narrower."
+  - requirement_id: "iso-42001:A.10.3"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "iso-42001:A.10.3"
+    control_id: CC-TPA-03
+    verdict: agreed
+  - requirement_id: "iso-42001:A.10.4"
+    control_id: CC-TPA-05
+    verdict: agreed
+  - requirement_id: "iso-42001:A.10.4"
+    control_id: CC-TPA-02
+    verdict: agreed
+other_findings:
+  - "Reviewed from identifiers, titles, and the one-line summaries only, as the brief requires. No copy of the standard was consulted, so every verdict depends on the summaries being accurate."
+  - "The verification flag on clauses 4 to 10 is primary, but the source is a table of contents, which confirms identifiers and titles only. The summaries describe clause bodies from general understanding (for example the statement of applicability in 6.1.3 and retained evidence in 7.2), and some rationales rely on body detail that is not even in the summary (9.2 on independent, objective audit and reporting to management, and 8.1 on reviewing unintended changes). The medium cap on confidence is right, but the framework file should say that primary covers the identifier and title only, or mark the summaries as unverified."
+  - "Partial is often justified only by what the canonical control has and the requirement lacks, which is the definition of narrower. Seven mappings are disputed on that ground (A.2.2, A.3.2, A.6.2.3, A.6.2.8, A.7.3, A.8.2, and A.10.2). Mappings where the requirement sits at management system level and the control at use-case level (for example 5.3, 6.1.2, 7.1, and 9.3) were agreed as partial, because the two differ in kind and each has elements the other lacks."
+  - "Parallel requirements received different types. 6.1.4 is equivalent to CC-RISK-02 while A.5.2 is partial. 8.2 is partial to CC-RISK-01 while 8.4 is narrower to CC-RISK-02. A.7.3 is partial to CC-DATA-02 while A.7.6 is related. A.4.4 to A.4.6 are narrower to CC-GOV-09 because they cover only documentation, while A.4.2 is partial for the same reason (A.4.2 was agreed as partial only because it also covers data resources, which the control does not list)."
+  - "Clause 6.3 is left unmapped because it concerns changes to the management system and not to AI models, yet clause 8.1 is mapped to CC-MON-03 as partial, at low confidence, on its control of planned changes to operational processes. The mapping was agreed because the summary can be read either way, but the maintainer should check that the two decisions are consistent."
+  - "Clause 9.2 with clause 10.2 together come close to CC-GOV-08 (independent assessment, with findings tracked to closure). Neither is equivalent alone. Clause 10.2 is not mapped to CC-GOV-08."

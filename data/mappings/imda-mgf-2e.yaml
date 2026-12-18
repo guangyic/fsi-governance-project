@@ -1,0 +1,357 @@
+schema_version: "1.0.0"
+framework_id: imda-mgf-2e
+mappings:
+  - requirement_id: imda-mgf-2e:3.5-3.7(1)
+    control_id: CC-GOV-02
+    relationship: partial
+    rationale: Both call for allocated roles and responsibilities across the AI lifecycle, but the framework does not ask for a named owner per use case or escalation paths, and it adds a coordinating body.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.5-3.7(1)
+    control_id: CC-GOV-01
+    relationship: partial
+    rationale: The framework calls the sponsorship and participation of the board and top management crucial, but it does not set out their accountability for AI risk or regular portfolio reporting to them.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.5-3.7(1)
+    control_id: CC-GOV-09
+    relationship: narrower
+    rationale: The text asks only that people with AI governance functions receive the resources and guidance they need, which is one part of the control's wider people, tooling, and compute scope.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.7(1)(c)(iv)
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: The paragraph covers role-based training for staff who work with or alongside AI models, but not the wider culture of raising AI concerns or competence for governance and review roles.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.7(1)(c)(iv)
+    control_id: CC-HUM-05
+    relationship: partial
+    rationale: Both expect users to understand an AI system's limitations, but the framework focuses on staff awareness and escalation to experts, not on users' responsibility for checking outputs.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.7(2)(a)
+    control_id: CC-RISK-01
+    relationship: partial
+    rationale: The framework asks organisations to assess and manage the risks of deploying the selected model, but it does not specify inherent and residual assessment or refresh on change.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.7(2)(a)
+    control_id: CC-GOV-04
+    relationship: partial
+    rationale: Both place AI risk inside the enterprise risk management structure, but the framework does not call for a stated risk appetite, tolerances, or key risk indicators.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: imda-mgf-2e:3.7(2)(a)
+    control_id: CC-DATA-01
+    relationship: narrower
+    rationale: The paragraph singles out the adequacy of training datasets for the intended purpose, which is one element of the control's wider data quality scope.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: imda-mgf-2e:3.7(2)(b)(ii)
+    control_id: CC-MON-01
+    relationship: partial
+    rationale: Both require deployed AI to be monitored with issues acted on, but the framework stresses reporting to management and does not ask for defined metrics, thresholds, or drift checks here.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.7(2)(b)(ii)
+    control_id: CC-GOV-01
+    relationship: narrower
+    rationale: Keeping the appropriate level of management aware of AI performance and issues matches the reporting element of the control, without its accountability and tone-setting elements.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.7(2)(b)(iii-v)
+    control_id: CC-GOV-03
+    relationship: partial
+    rationale: Both require governance arrangements to be reviewed on a cycle, but the framework reviews structures and measures, not a written policy set, and adds event-driven review and knowledge transfer.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.7(2)(b)(iii-v)
+    control_id: CC-GOV-08
+    relationship: related
+    rationale: The framework asks for periodic review of the effectiveness of governance measures but does not require that the review be independent, so it does not itself call for assurance.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.9-3.13
+    control_id: CC-RISK-01
+    relationship: partial
+    rationale: Both call for documented, continually refreshed identification and mitigation of use-case risks, and the framework adds weighing against commercial objectives and corporate values while omitting inherent and residual views.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.9-3.13
+    control_id: CC-RISK-02
+    relationship: partial
+    rationale: The risk impact assessment covers risks to individuals and group-level effects and is periodically reviewed, but the framework does not frame it around rights or wellbeing or fix it to a pre-deployment point.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.9-3.13
+    control_id: CC-MON-05
+    relationship: related
+    rationale: Paragraph 3.13 mentions keeping a response plan in case mitigation fails, which touches contingency planning without calling for fallback or continuity arrangements.
+    confidence: low
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.14-3.17
+    control_id: CC-HUM-01
+    relationship: equivalent
+    rationale: The framework is the source of the in, over, and out of the loop taxonomy and asks for the level to be chosen by probability and severity of harm, which is the control's scope and intent.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.14-3.17
+    control_id: CC-RISK-03
+    relationship: related
+    rationale: The probability and severity matrix resembles a tiering method, but it is offered to set the level of human involvement and not to assign or approve a risk tier.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.18
+    control_id: CC-HUM-04
+    relationship: narrower
+    rationale: The paragraph calls for human takeover or safe shutdown only for safety-critical systems and says nothing on testing the mechanism, so it covers a specific case of the control.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.23(a)
+    control_id: CC-DATA-02
+    relationship: equivalent
+    rationale: Both ask for a record of where data originated and how it was collected, curated, and transformed so that datasets can be traced and errors attributed to their source.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.23(b)
+    control_id: CC-DATA-01
+    relationship: partial
+    rationale: The framework lists the quality factors to understand and address, such as accuracy, completeness, and relevance, but covers model development data only and not the governance of data used to ground or operate AI.
+    confidence: high
+    review_status: disputed
+  - requirement_id: imda-mgf-2e:3.23(c)
+    control_id: CC-DATA-04
+    relationship: equivalent
+    rationale: Both ask organisations to examine datasets for selection and measurement bias and for under-representation of the affected population, and to mitigate what they find.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.23(d-e)
+    control_id: CC-ROB-01
+    relationship: narrower
+    rationale: Using separate training, testing, and validation datasets addresses the suitable test data element of the control, without defined metrics or acceptance thresholds.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.23(d-e)
+    control_id: CC-FAIR-03
+    relationship: narrower
+    rationale: The paragraph asks for the model to be tested on different demographic groups for systematic bias, but does not mention metrics, methods, or thresholds.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.23(d-e)
+    control_id: CC-DATA-01
+    relationship: narrower
+    rationale: Periodic review and updating of datasets for accuracy, quality, currency, and relevance is one ongoing element of the control's data quality checks.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.25
+    control_id: CC-RISK-04
+    relationship: partial
+    rationale: Both scale measures to impact on a risk basis, but the framework scopes this to algorithm and model transparency measures per feature and does not address residual risk acceptance.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.26-3.29
+    control_id: CC-TRAN-02
+    relationship: equivalent
+    rationale: Both expect the organisation to explain how the model produces outputs to a practicable degree, using supplementary explanation tools and recognising where explanation is limited or inappropriate.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.26-3.29
+    control_id: CC-TRAN-04
+    relationship: partial
+    rationale: Paragraph 3.27 asks for documentation of model training, selection, design choices, and expected behaviour, which overlaps the control but omits performance, limitations, and scaling by tier.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.26-3.29
+    control_id: CC-TRAN-03
+    relationship: related
+    rationale: Paragraph 3.28 suggests counterfactual and comparison explanations for individuals, but the duty to provide explanations sits in the framework's separate policy for explanation.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.30
+    control_id: CC-ROB-05
+    relationship: partial
+    rationale: Both aim at consistent, repeatable results, but the framework asks for repeatability assessments and exception handling, while the control centres on versioning of models, data, and code.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: imda-mgf-2e:3.30
+    control_id: CC-FAIR-03
+    relationship: narrower
+    rationale: Counterfactual fairness testing is named as a helpful practice, which is one specific method within the control's wider bias testing scope.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.30
+    control_id: CC-MON-01
+    relationship: related
+    rationale: Accounting for changes over time so that models trained on time-sensitive data stay relevant touches drift monitoring without calling for a monitoring process.
+    confidence: low
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.31-3.33
+    control_id: CC-ROB-02
+    relationship: equivalent
+    rationale: Both ask for testing of behaviour under erroneous and unexpected input, and the framework's definition of robustness matches the control's scope.
+    confidence: high
+    review_status: disputed
+  - requirement_id: imda-mgf-2e:3.31-3.33
+    control_id: CC-ROB-06
+    relationship: partial
+    rationale: The framework suggests risk-based adversarial testing with developers before deployment, but frames it as robustness to unexpected inputs, not structured red teaming for safety and security or post-deployment probing.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.34-3.35
+    control_id: CC-MON-01
+    relationship: partial
+    rationale: Paragraph 3.35 advises active monitoring, review, and tuning once deployed, but does not specify metrics, thresholds, or alerts.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.34-3.35
+    control_id: CC-ROB-02
+    relationship: narrower
+    rationale: Testing that reflects the production environment and checks that the system generalises and fails gracefully is one part of the control's stress and fail-safe testing.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.34-3.35
+    control_id: CC-MON-04
+    relationship: partial
+    rationale: A policy and process for regular model tuning overlaps with periodic review, but the framework refreshes the model without requiring revalidation or a tier-based frequency.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.36-3.38
+    control_id: CC-MON-02
+    relationship: equivalent
+    rationale: Both require decisions, inputs, and key events to be recorded in an audit trail and retained so that outcomes can be investigated.
+    confidence: high
+    review_status: disputed
+  - requirement_id: imda-mgf-2e:3.36-3.38
+    control_id: CC-DATA-02
+    relationship: partial
+    rationale: Traceability in model training covers documentation of data gathering and labelling, which overlaps data lineage, while also covering algorithms and decisions that the control does not.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.39-3.40
+    control_id: CC-ROB-05
+    relationship: partial
+    rationale: Replication files and verification methods serve the same reproducibility aim as versioning, but the framework adds external reproduction and does not mention rollback or version control.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.39-3.40
+    control_id: CC-ROB-03
+    relationship: related
+    rationale: The framework defines reproducibility by reference to an independent verification team, but it does not call for independent pre-deployment challenge of design, data, and controls.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.39-3.40
+    control_id: CC-TPA-01
+    relationship: related
+    rationale: Checking with an off-the-shelf provider whether results are reproducible is a single due diligence question, not a third-party assessment.
+    confidence: low
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.41-3.44
+    control_id: CC-GOV-08
+    relationship: related
+    rationale: Auditability is about an AI system's readiness for internal or external audit of its algorithms, data, and design, not about independent assurance of the governance framework itself.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.41-3.44
+    control_id: CC-DATA-02
+    relationship: broader
+    rationale: The comprehensive record of data provenance, procurement, pre-processing, and lineage fully covers the control and also extends to storage, security, and qualitative data issues.
+    confidence: high
+    review_status: disputed
+  - requirement_id: imda-mgf-2e:3.41-3.44
+    control_id: CC-TRAN-04
+    relationship: partial
+    rationale: A central process log that demonstrates responsible design and justifiable outcomes overlaps system documentation, but it is aimed at auditors and omits user-facing information.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.46-3.47
+    control_id: CC-TRAN-01
+    relationship: equivalent
+    rationale: Both ask organisations to tell people when AI is used in products, services, and decisions about them, with the chatbot disclosure given as the framework's own example.
+    confidence: high
+    review_status: disputed
+  - requirement_id: imda-mgf-2e:3.48
+    control_id: CC-TRAN-03
+    relationship: partial
+    rationale: Both cover explanations of a specific decision and its consequences on request, but the framework asks for a policy on what to explain and when, and does not specify explaining what data was used.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.49-3.51
+    control_id: CC-TRAN-01
+    relationship: partial
+    rationale: Making consumers aware that a product is AI-enabled overlaps disclosure, while the paragraphs also cover expected behaviour, preference settings, and audience analysis that the control lacks.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.49-3.51
+    control_id: CC-TRAN-03
+    relationship: partial
+    rationale: Paragraph 3.51(d) asks for information on why an AI-augmented decision was made for affected consumers, without specifying data used or that it be given on request.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.49-3.51
+    control_id: CC-HUM-03
+    relationship: narrower
+    rationale: Paragraph 3.51(d) asks for a channel to contest certain categories of AI-augmented decisions, which is one of the several channels the control covers.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.52-3.54
+    control_id: CC-HUM-03
+    relationship: equivalent
+    rationale: The feedback channel, correction of personal data, and human review of material AI decisions match the control's enquiry, correction, and review channels.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.52-3.54
+    control_id: CC-HUM-01
+    relationship: related
+    rationale: Paragraph 3.54(b) says fully autonomous decisions with material effect should be open to human review, which informs oversight design without setting the level of human involvement.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.55-3.56
+    control_id: CC-TRAN-01
+    relationship: partial
+    rationale: Clear, readable communication and telling individuals that their responses train the system support timely and clear disclosure, while user interface testing falls outside the control.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.57-3.58
+    control_id: CC-SEC-02
+    relationship: related
+    rationale: Acceptable use policies aim to deter users from manipulating a model that learns from their input, which is a policy measure against poisoning and not a technical control.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.57-3.58
+    control_id: CC-GOV-06
+    relationship: related
+    rationale: Both set boundaries on use, but the framework's policy binds external users of an AI-powered service, while the control governs which AI uses and tools the organisation's own staff may adopt.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.59-3.61
+    control_id: CC-TPA-01
+    relationship: partial
+    rationale: Both ask the deployer to obtain information from the provider on data, training, and bias safeguards, but the framework does not frame this as a pre-onboarding risk assessment scaled to materiality.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.59-3.61
+    control_id: CC-TPA-05
+    relationship: partial
+    rationale: The information listed in paragraph 3.60 is what the control expects providers to supply, but the framework addresses the deployer asking for it and not a provider's duty to give it.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: imda-mgf-2e:3.59-3.61
+    control_id: CC-TPA-02
+    relationship: related
+    rationale: Paragraph 3.59 mentions a back-to-back arrangement for information and provider support, which touches contractual allocation without covering audit rights, incident duties, or liability.
+    confidence: low
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.62
+    control_id: CC-GOV-03
+    relationship: partial
+    rationale: Evaluating governance practices against evolving AI standards overlaps the periodic review of policies and standards, while the framework adds sharing the outcome with stakeholders.
+    confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.62
+    control_id: CC-GOV-08
+    relationship: partial
+    rationale: Both involve assessing the governance framework against a benchmark, but the framework does not require the evaluation to be independent or findings to be tracked to closure.
+    confidence: medium
+    review_status: disputed

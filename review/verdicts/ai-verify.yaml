@@ -1,0 +1,352 @@
+framework_id: ai-verify
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "ai-verify:1.1_1.7"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "ai-verify:1.1_1.7"
+    control_id: CC-TRAN-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: equivalent
+    reason: "The two differences the rationale gives are not differences from the control, which is itself limited to where appropriate and accepts labelling as an alternative to detectable provenance. Process 1.1.3 asks for labels or disclaimers so that users understand content origin, and its evidence names labelling and watermarks, which is the control's scope and intent."
+  - requirement_id: "ai-verify:1.1_1.7"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "ai-verify:1.1_1.7"
+    control_id: CC-TRAN-03
+    verdict: agreed
+  - requirement_id: "ai-verify:1.2-1.4"
+    control_id: CC-HUM-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Outcome 1.2 gives end users information on purpose and intended use, which is the guidance element of the control, and the rationale names nothing the outcome adds beyond it. A requirement that covers one element of the control is narrower and not partial."
+  - requirement_id: "ai-verify:1.2-1.4"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "ai-verify:1.5-1.6"
+    control_id: CC-INC-02
+    verdict: agreed
+  - requirement_id: "ai-verify:1.5-1.6"
+    control_id: CC-HUM-03
+    verdict: agreed
+  - requirement_id: "ai-verify:1.5-1.6"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "ai-verify:2.1-2.2"
+    control_id: CC-TRAN-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: broader
+    reason: "The rationale attributes to the control a duty to document the rationale and trade-offs of a less explainable approach, but the control's summary has no such element, and it has nothing matching Outcome 2.2's preference for explainable or interpretable models. The requirement covers the control's use of explainability methods and goes beyond it, so meeting the control would not meet the requirement."
+  - requirement_id: "ai-verify:3.1-3.4"
+    control_id: CC-ROB-05
+    verdict: agreed
+  - requirement_id: "ai-verify:3.1-3.4"
+    control_id: CC-MON-02
+    verdict: agreed
+  - requirement_id: "ai-verify:3.1-3.4"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "ai-verify:3.5-3.12"
+    control_id: CC-ROB-05
+    verdict: agreed
+  - requirement_id: "ai-verify:3.5-3.12"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "ai-verify:3.5-3.12"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "ai-verify:4.1_4.8-4.10"
+    control_id: CC-ROB-04
+    verdict: agreed
+  - requirement_id: "ai-verify:4.1_4.8-4.10"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "ai-verify:4.1_4.8-4.10"
+    control_id: CC-TRAN-05
+    verdict: agreed
+  - requirement_id: "ai-verify:4.2-4.4_4.7"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "ai-verify:4.2-4.4_4.7"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "ai-verify:4.2-4.4_4.7"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "ai-verify:4.2-4.4_4.7"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "ai-verify:4.5-4.6"
+    control_id: CC-MON-05
+    verdict: agreed
+  - requirement_id: "ai-verify:4.5-4.6"
+    control_id: CC-ROB-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The control is a testing control, and the rationale itself says these outcomes concern design and deployment strategy and not testing. Designing fallback behaviour shares the fail-safe topic but does not call for robustness or fail-safe testing, and the design content is already mapped to CC-MON-05."
+  - requirement_id: "ai-verify:4.5-4.6"
+    control_id: CC-TPA-03
+    verdict: agreed
+  - requirement_id: "ai-verify:4.5-4.6"
+    control_id: CC-MON-03
+    verdict: agreed
+  - requirement_id: "ai-verify:5.1-5.2"
+    control_id: CC-SEC-01
+    verdict: agreed
+  - requirement_id: "ai-verify:5.1-5.2"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "ai-verify:5.3-5.7"
+    control_id: CC-SEC-04
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "Process 5.3.1 only asks organisations to consider evaluating supply chain components, for example by code checking or against vulnerability databases, while the control requires vetting for integrity and vulnerabilities before use. Equivalence therefore rests on reading an optional step as required, which is interpretation and not an explicit textual basis."
+  - requirement_id: "ai-verify:5.3-5.7"
+    control_id: CC-SEC-03
+    verdict: agreed
+  - requirement_id: "ai-verify:5.3-5.7"
+    control_id: CC-DATA-06
+    verdict: agreed
+  - requirement_id: "ai-verify:5.9-5.12"
+    control_id: CC-RISK-05
+    verdict: agreed
+  - requirement_id: "ai-verify:5.9-5.12"
+    control_id: CC-MON-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Outcome 5.10 logs inputs only, and the rationale says it does not cover outputs or decisions. Input logging is a subset of the control, so meeting the control would meet it but not the reverse."
+  - requirement_id: "ai-verify:5.9-5.12"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "ai-verify:5.9-5.12"
+    control_id: CC-MON-03
+    verdict: agreed
+  - requirement_id: "ai-verify:5.9-5.12"
+    control_id: CC-SEC-05
+    verdict: agreed
+  - requirement_id: "ai-verify:5.8_5.13-5.14"
+    control_id: CC-INC-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Outcome 5.8 asks for incident response, escalation, and remediation plans, and the rationale describes it as scoped to security and lacking classification and near-miss handling. That is a subset of the control with nothing added, which is narrower and not partial."
+  - requirement_id: "ai-verify:5.8_5.13-5.14"
+    control_id: CC-MON-06
+    verdict: agreed
+  - requirement_id: "ai-verify:5.8_5.13-5.14"
+    control_id: CC-HUM-03
+    verdict: disputed
+    issue: remove
+    reason: "A vulnerability disclosure process lets users report security findings and gives no recourse to people affected by AI decisions, as the rationale accepts. The guide says not to pad with weak related links, and this low-confidence link shares only the idea of a feedback route with the control."
+  - requirement_id: "ai-verify:6.1-6.3_6.7"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "ai-verify:6.1-6.3_6.7"
+    control_id: CC-ROB-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Process 6.1.1 tests performance under added noise or perturbed prompts, which the rationale describes as stability under unusual inputs without stress conditions or safe failure. That is one part of the control with nothing added, so the type should be narrower, in line with the proposal for the comparable robustness testing in the IMDA Model Framework."
+  - requirement_id: "ai-verify:6.1-6.3_6.7"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "ai-verify:6.1-6.3_6.7"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "ai-verify:6.1-6.3_6.7"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "ai-verify:6.4-6.6"
+    control_id: CC-SEC-02
+    verdict: agreed
+  - requirement_id: "ai-verify:6.4-6.6"
+    control_id: CC-MON-03
+    verdict: agreed
+  - requirement_id: "ai-verify:6.4-6.6"
+    control_id: CC-SEC-05
+    verdict: agreed
+  - requirement_id: "ai-verify:7.1-7.3_7.5"
+    control_id: CC-FAIR-03
+    verdict: agreed
+  - requirement_id: "ai-verify:7.1-7.3_7.5"
+    control_id: CC-FAIR-01
+    verdict: agreed
+  - requirement_id: "ai-verify:7.1-7.3_7.5"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "ai-verify:7.6-7.7"
+    control_id: CC-FAIR-01
+    verdict: agreed
+  - requirement_id: "ai-verify:7.6-7.7"
+    control_id: CC-FAIR-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Outcome 7.6 defines sensitive features and groups in order to measure fairness, and does not address whether those attributes or their proxies are used as model inputs. The rationale confirms it asks for no justification or approval of such use, so it does not call for the control."
+  - requirement_id: "ai-verify:7.4_7.9-7.10"
+    control_id: CC-FAIR-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The outcomes require monitoring of fairness metrics and flagging of threshold violations so that practitioners can act, but they do not themselves require that identified bias be mitigated, which is the first half of the control. Mitigation sits in Outcome 7.11, mapped separately as narrower, so this grouping covers only the ongoing review element."
+  - requirement_id: "ai-verify:7.8_7.11"
+    control_id: CC-DATA-04
+    verdict: agreed
+  - requirement_id: "ai-verify:7.8_7.11"
+    control_id: CC-FAIR-04
+    verdict: agreed
+  - requirement_id: "ai-verify:8.1-8.2"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "ai-verify:8.1-8.2"
+    control_id: CC-DATA-02
+    verdict: agreed
+  - requirement_id: "ai-verify:8.3-8.5"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "ai-verify:8.3-8.5"
+    control_id: CC-DATA-05
+    verdict: agreed
+  - requirement_id: "ai-verify:8.3-8.5"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "ai-verify:9.1"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "ai-verify:9.1"
+    control_id: CC-GOV-06
+    verdict: agreed
+  - requirement_id: "ai-verify:9.1"
+    control_id: CC-HUM-03
+    verdict: disputed
+    issue: both
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "Process 9.1.1 lists implementing mechanisms for recourse as a step of the policy, so the requirement does call for the control in general terms and related understates it. It is a less specific case of the control, and the text is explicit though brief, which supports narrower at medium confidence."
+  - requirement_id: "ai-verify:9.2_9.10-9.12"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "ai-verify:9.2_9.10-9.12"
+    control_id: CC-GOV-09
+    verdict: agreed
+  - requirement_id: "ai-verify:9.2_9.10-9.12"
+    control_id: CC-RISK-02
+    verdict: agreed
+  - requirement_id: "ai-verify:9.2_9.10-9.12"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "ai-verify:9.2_9.10-9.12"
+    control_id: CC-INV-02
+    verdict: agreed
+  - requirement_id: "ai-verify:9.3_9.7_9.9"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "ai-verify:9.3_9.7_9.9"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "ai-verify:9.3_9.7_9.9"
+    control_id: CC-TPA-03
+    verdict: agreed
+  - requirement_id: "ai-verify:9.4"
+    control_id: CC-MON-06
+    verdict: agreed
+  - requirement_id: "ai-verify:9.5"
+    control_id: CC-GOV-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "Outcome 9.5 does not ask for a named accountable owner for every use case or for escalation paths, and it adds a cross-functional committee. The drafter mapped the near-identical paragraphs 3.5 to 3.7(1) of the IMDA Model Framework to this control as partial for exactly those reasons."
+  - requirement_id: "ai-verify:9.5"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "ai-verify:9.5"
+    control_id: CC-GOV-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Process 9.5.3 trains staff on their duties and the organisation's risk management practices, and the rationale names only what it lacks against the control. The other training outcomes mapped to this control (5.1, 8.4, and paragraph 3.7(1)(c)(iv) of the IMDA Model Framework) are all narrower."
+  - requirement_id: "ai-verify:9.5"
+    control_id: CC-INC-03
+    verdict: agreed
+  - requirement_id: "ai-verify:9.5"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "ai-verify:9.6_9.8"
+    control_id: CC-SEC-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale says Outcome 9.6 covers the access control element of the control and not its other elements, and names nothing the outcome adds. That describes a subset of the control, which is narrower."
+  - requirement_id: "ai-verify:9.6_9.8"
+    control_id: CC-MON-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Process 9.8.1 asks for a deployment audit trail and logging of inputs and outputs tied to the originating model, all of which sit inside the control, and the only difference given is the absence of retention. With nothing added beyond the control, the type should be narrower."
+  - requirement_id: "ai-verify:9.6_9.8"
+    control_id: CC-ROB-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Process 9.8.1 lists version control of code, models, and data, which sits wholly inside the control, and the rationale names only what it lacks. The same versioning content in Outcome 3.1 is mapped as equivalent, so partial is inconsistent, and narrower fits a list that omits the reproduction and rollback purpose."
+  - requirement_id: "ai-verify:10.1_10.4-10.5"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "ai-verify:10.1_10.4-10.5"
+    control_id: CC-RISK-05
+    verdict: agreed
+  - requirement_id: "ai-verify:10.1_10.4-10.5"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "ai-verify:10.2"
+    control_id: CC-HUM-02
+    verdict: agreed
+  - requirement_id: "ai-verify:10.2"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "ai-verify:10.3_10.6"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "ai-verify:10.3_10.6"
+    control_id: CC-HUM-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "Process 10.3.2 asks organisations to consider flagging uncertain cases for human review and to monitor overrides, and the rationale says it only presumes an override path. It does not call for an intervention, pause, or stop mechanism, so it informs the control without requiring it."
+  - requirement_id: "ai-verify:10.3_10.6"
+    control_id: CC-HUM-02
+    verdict: agreed
+  - requirement_id: "ai-verify:11.1-11.2"
+    control_id: CC-RISK-02
+    verdict: agreed
+missing:
+  - requirement_id: "ai-verify:1.2-1.4"
+    control_id: CC-TRAN-04
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "Outcome 1.2 gives end users information on the purpose, intended use, and intended response of the AI system, with model and data cards as evidence. That is the user information element of the control, stated almost in the control's own terms."
+  - requirement_id: "ai-verify:4.5-4.6"
+    control_id: CC-TPA-04
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "Process 4.5.2 calls for contingency processes for failures of third-party data or AI systems and for over-reliance on them, which is the contingency element of the control. No AI Verify requirement is currently mapped to this control."
+  - requirement_id: "ai-verify:9.2_9.10-9.12"
+    control_id: CC-GOV-07
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "Outcome 9.2 requires the laws, norms, and expectations specific to the deployment context to be understood and documented, which is the identification step of legal and regulatory screening. No AI Verify requirement is currently mapped to this control."
+other_findings:
+  - "The framework file's change_notes say the document has 86 numbered outcomes. The PDF at the additional source URL has 88 outcome numbers (7, 2, 12, 10, 14, 7, 11, 5, 12, 6, and 2 across the 11 principles) and 112 processes. Three pairs of outcomes share identical wording in the source (1.3 and 1.4, 3.7 and 3.8, and 7.6 and 7.7), which may explain the miscount. Every outcome number is covered by a requirement grouping."
+  - "Pattern across this file: partial is often assigned where the rationale names only what the outcome lacks against the control, while narrower is assigned in like cases elsewhere (5.1-5.2 to CC-GOV-05, 5.8_5.13-5.14 to CC-MON-06). The clearest cases are disputed above. Others with the same one-sided rationale that were left as agreed are 5.9-5.12 and 6.4-6.6 to CC-MON-03, 6.4-6.6 to CC-SEC-02, and 9.2_9.10-9.12 to CC-GOV-09. The maintainer may wish to state whether a grouped requirement is judged as a whole or on the part that addresses the control."
+  - "Several summaries state optional steps as firm practices. Process 10.3.2 says to consider designing the system to flag uncertain cases for human review, and its override monitoring refers to generative AI decisions. Process 5.3.1 says to consider evaluating supply chain components. Outcome 1.1 and Processes 1.1.3, 7.6.1, 7.7.1, and 7.11.1 are qualified by where possible or where feasible."
+  - "The source labels each process as applying to traditional AI, generative AI, or both, and the mappings do not carry this. For example, Processes 2.1.1, 7.1.1, 7.3.1, 7.5.1, 7.6.1, and 7.7.1 are traditional AI only, so the mappings from 7.6-7.7 to CC-FAIR-01 and CC-FAIR-02 do not reach generative AI, and Processes 1.1.3, 4.1.1, 4.8.1, 4.9.1, 4.9.2, and 7.2.1 are generative AI only."
+  - "Mapping 9.2_9.10-9.12 to CC-RISK-02: agreed as partial, but the rationale says the outcomes support but do not amount to an impact assessment, which describes related. Process 9.11.1 does call for an impact assessment of AI against non-AI alternatives and Process 9.10.1 for feedback on unanticipated impacts, so the rationale should be reworded to match the type."
+  - "Mapping 4.2-4.4_4.7 to CC-RISK-04: agreed as partial, but the rationale says treatment is not tied to a tier. Process 4.2.1 asks for the application of governance and controls to be justified by the materiality assessment, so the rationale understates the overlap."
+  - "Mapping 10.3_10.6 to CC-HUM-02: agreed as related at low confidence, but monitoring and evaluating human overrides is one of the control's own evidence examples. If the mapping to CC-HUM-04 is changed to related as proposed, Process 10.3.2 would be better represented by a narrower link here."
+  - "Model cards recur as the documentation vehicle in Processes 1.2.1, 4.3.1, 6.3.1, and 10.2.1, but CC-TRAN-04 is mapped only from 1.1_1.7 and 10.2. One missing link is proposed above for 1.2-1.4. The same reasoning could apply to 4.2-4.4_4.7."

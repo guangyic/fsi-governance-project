@@ -1,0 +1,110 @@
+framework_id: imda-mgf-genai
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "imda-mgf-genai:acc-1"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:acc-1"
+    control_id: CC-SEC-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:acc-1"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:acc-2"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:data-1"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:data-2"
+    control_id: CC-DATA-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:data-3"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:data-3"
+    control_id: CC-DATA-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:tdd-1"
+    control_id: CC-ROB-04
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "Filters and retrieval-augmented generation appear only as examples of practices that industry is starting to coalesce around, and the text leaves developers and deployers to decide what to use, so treating them as an expected control needs interpretation. The same requirement's risk assessment mapping rests on firmer wording and is rated medium."
+  - requirement_id: "imda-mgf-genai:tdd-1"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:tdd-2"
+    control_id: CC-TPA-05
+    verdict: disputed
+    issue: both
+    proposed_relationship: partial
+    proposed_confidence: medium
+    reason: "The disclosure areas are a list that 'may include' items, the level of detail can be reduced to protect proprietary information, and the concrete step proposed is an industry-agreed baseline, so meeting the dimension would not assure the documentation a deployer needs. It also covers items the control lacks, such as training infrastructure and a standardised format, so neither fully meets the other."
+  - requirement_id: "imda-mgf-genai:tdd-2"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:tdd-4"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:tdd-4"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:inc-1"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:inc-1"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:inc-2"
+    control_id: CC-INC-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The text says notification 'could include' the public and governments depending on impact, and treats severity thresholds and alignment with reporting regimes as matters still to be defined, so it is conditional and sets no timelines. It also adds reporting to information-sharing bodies, which the control lacks, so the equivalence test fails in both directions."
+  - requirement_id: "imda-mgf-genai:inc-2"
+    control_id: CC-INC-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:inc-2"
+    control_id: CC-INC-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:test-1"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:test-1"
+    control_id: CC-GOV-08
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:sec-1"
+    control_id: CC-SEC-01
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:sec-2"
+    control_id: CC-SEC-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The text says new tools 'have to be developed' and lists input filters as one that may be built. That is a call for ecosystem tool development, not for an organisation to deploy defences, so the requirement does not itself call for the control."
+  - requirement_id: "imda-mgf-genai:sec-2"
+    control_id: CC-SEC-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "This rests on the same passage as the CC-SEC-02 mapping. Input moderation is named as a tool to be developed, not as an input validation practice asked of organisations, so the requirement does not itself call for the control."
+  - requirement_id: "imda-mgf-genai:prov-1"
+    control_id: CC-TRAN-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The rationale states that the framework places no labelling duty on each organisation and presents watermarking and provenance as solutions the ecosystem needs. A requirement that does not itself call for the control is related by definition, and the sibling mapping from prov-2 is typed related on the same ground."
+  - requirement_id: "imda-mgf-genai:prov-2"
+    control_id: CC-TRAN-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:pub-1"
+    control_id: CC-HUM-05
+    verdict: agreed
+  - requirement_id: "imda-mgf-genai:pub-3"
+    control_id: CC-GOV-05
+    verdict: agreed
+other_findings:
+  - "Source check: I read the full PDF (file dated 19 June 2024) on 2026-12-19 (Singapore time). The summaries are faithful. On the point I was asked to test, the drafter has already kept most policymaker and ecosystem content out of coverage (six requirements unmapped and eight mappings related). The overstatements I found are in the disputes above: three ecosystem-level passages typed narrower or partial (sec-2 twice, and prov-1), one conditional passage typed equivalent (inc-2), one optional disclosure list typed equivalent at high confidence (tdd-2), and one set of examples rated high confidence (tdd-1)."
+  - "Close calls I agreed: tdd-4 to CC-ROB-01 and CC-ROB-06, and test-1 to CC-ROB-03. The evaluation and testing sections mostly describe current practice and call for industry standardisation. I accepted partial at medium because the section opening says developers and deployers need to implement safety best practices around evaluation, and the executive summary says it is valuable for companies to adopt third-party testing. If the maintainer reads those sections as ecosystem-only, all three should be related."
+  - "The test-1 requirement summary says third-party testing is 'presented as a complement'. Adding the executive summary's statement that it is valuable for companies to adopt third-party testing would make the organisation-level basis for the CC-ROB-03 mapping visible."

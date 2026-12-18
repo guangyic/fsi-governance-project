@@ -1,0 +1,1121 @@
+framework_id: mas-mindforge
+reviewed_on: "2026-12-19"
+verdicts:
+  - requirement_id: "mas-mindforge:C1"
+    control_id: CC-GOV-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "Broader requires the requirement to cover the control in full, but the control's named accountable owner for every use case is not in C1 or its Practices. The rationale for C1-P2 says that element comes from C7 P1 instead, so C1 adds board and effectiveness elements and lacks one the control has."
+  - requirement_id: "mas-mindforge:C1"
+    control_id: CC-GOV-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C1-P1"
+    control_id: CC-GOV-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: partial
+    reason: "The Practice applies 'as required' and adds board endorsement of governance documents and AI skills, which the control lacks, while the control's tone setting and regular reporting on the AI portfolio and its material risks are not stated beyond keeping the board informed. Meeting one would not meet the other, and mas-airg 3.4 is typed partial to this control."
+  - requirement_id: "mas-mindforge:C1-P2"
+    control_id: CC-GOV-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale names only what the Practice lacks (the named use case owner). Clear roles for operational governance functions are one element of the control with nothing added, which is the test for narrower."
+  - requirement_id: "mas-mindforge:C1-P3"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C1-P4"
+    control_id: CC-INC-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C1-P4"
+    control_id: CC-GOV-08
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C2"
+    control_id: CC-GOV-03
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "The Consideration's own statement does not mention AI principles or approval, which come from C2 P1 and C1 P1. Equivalence therefore rests on reading the Practices into the parent, which the C1 to CC-GOV-01 mapping declines to do, and that interpretation rules out high."
+  - requirement_id: "mas-mindforge:C2-P1"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C2-P1"
+    control_id: CC-INV-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: broader
+    reason: "The rationale is wrong about the source. The handbook text for this Practice names a final authority or forum to apply the definition and settle differences, measures to limit 'shadow AI', and AI embedded in third-party products, so it covers every element of the control and adds AI principles."
+  - requirement_id: "mas-mindforge:C2-P2"
+    control_id: CC-GOV-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C3"
+    control_id: CC-GOV-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C3-P1"
+    control_id: CC-GOV-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C3-P2"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C3-P3"
+    control_id: CC-GOV-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C3-P3"
+    control_id: CC-INC-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Recording AI incidents, issues, and risk events by severity and checking response practices is a subset of the incident process, and the rationale names only what is missing. The same Practice is typed narrower to CC-GOV-04 on that pattern, and mas-airg 3.5(e)-(f) is narrower to this control."
+  - requirement_id: "mas-mindforge:C3-P4"
+    control_id: CC-GOV-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4"
+    control_id: CC-TPA-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4-P1"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4-P1"
+    control_id: CC-TPA-05
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4-P2"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4-P2"
+    control_id: CC-TPA-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale names only detail the Practice lacks (provider updates and terms). Continuous monitoring and reassessment of third-party AI after procurement is the core of the control with nothing added, so narrower fits."
+  - requirement_id: "mas-mindforge:C4-P3"
+    control_id: CC-TPA-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4-P3"
+    control_id: CC-INV-02
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4-P4"
+    control_id: CC-TPA-02
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4-P5"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5-P1"
+    control_id: CC-RISK-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Defining tiers and criteria is one element of the control, and the only difference named is the control function approval that the Practice lacks. Nothing in the Practice goes beyond the control, so it is a subset."
+  - requirement_id: "mas-mindforge:C5-P2"
+    control_id: CC-RISK-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The rationale names only what is left out (the residual basis). C5 P3, the mirror Practice that covers only the residual basis, is typed narrower to the same control, and the same test applies here."
+  - requirement_id: "mas-mindforge:C5-P2"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5-P3"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5-P3"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5-P4"
+    control_id: CC-RISK-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The Practice builds a control library and assigns controls by AI type, risk, and tier, but says nothing about bringing residual risk within appetite or accepting it, which the control requires and which this file places under C5 P3. Meeting the Practice would not meet the control, so equivalent fails."
+  - requirement_id: "mas-mindforge:C5-P5"
+    control_id: CC-ROB-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The Practice defines the method for the review and lets the reviewer's autonomy vary with materiality, so it neither carries out the challenge nor requires independence from development in every case. Carrying out the review is C12 P2, which is already typed equivalent, so this Practice is the design subset of the control."
+  - requirement_id: "mas-mindforge:C5-P6"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C6"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C6-P1"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C6-P2"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C7"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C7"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C7"
+    control_id: CC-GOV-07
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C7-P1"
+    control_id: CC-GOV-02
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C7-P1"
+    control_id: CC-GOV-07
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Assessing the legal and regulatory requirements of a use case is the screening element of the control, and the rationale names only what is missing (classification and tracking to closure). With nothing added on this topic, narrower fits."
+  - requirement_id: "mas-mindforge:C7-P2"
+    control_id: CC-RISK-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C7-P3"
+    control_id: CC-INV-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C7-P4"
+    control_id: CC-HUM-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C8"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C8"
+    control_id: CC-DATA-05
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C8-P1"
+    control_id: CC-DATA-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C8-P2"
+    control_id: CC-DATA-05
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C9"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C9"
+    control_id: CC-DATA-06
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C9-P1"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C9-P1"
+    control_id: CC-DATA-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Assessing representativeness and balance and documenting the result is part of what the control asks, and the rationale names only what the Practice leaves out (bias treatment). That is a subset, not an overlap with extra elements on both sides."
+  - requirement_id: "mas-mindforge:C9-P2"
+    control_id: CC-FAIR-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The control covers proxies and requires approval, and the Practice covers neither: the rationale itself says 'documented' where the control says 'approved'. mas-feat P2 is typed narrower to this control for the same two gaps."
+  - requirement_id: "mas-mindforge:C9-P3"
+    control_id: CC-DATA-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The Practice is limited to what is feasible and, in the handbook text, to data the institution has access to and owns, and it does not cover labelling. A qualified subset of the control's record keeping is narrower, not equivalent."
+  - requirement_id: "mas-mindforge:C9-P4"
+    control_id: CC-DATA-06
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C9-P5"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C9-P6"
+    control_id: CC-DATA-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C9-P6"
+    control_id: CC-FAIR-04
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Mitigating bias in training and test datasets is one case of the control's bias mitigation, and the rationale names only what is absent (ongoing fairness review after deployment). Nothing on the Practice side goes beyond the control."
+  - requirement_id: "mas-mindforge:C10"
+    control_id: CC-TPA-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C10"
+    control_id: CC-ROB-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Testing third-party AI for fitness in the institution's context is evaluation before deployment without the control's documented metrics and thresholds. The rationale names nothing that C10 adds on this topic, so it is a subset."
+  - requirement_id: "mas-mindforge:C11"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11-P1"
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11-P1"
+    control_id: CC-FAIR-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11-P2"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11-P2"
+    control_id: CC-ROB-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11-P3"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11-P4"
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11-P4"
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11-P5"
+    control_id: CC-ROB-05
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11-P5"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C12"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C12"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C12-P1"
+    control_id: CC-ROB-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C12-P1"
+    control_id: CC-ROB-06
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C12-P2"
+    control_id: CC-ROB-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C13"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C13"
+    control_id: CC-MON-05
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C13-P1"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C13-P1"
+    control_id: CC-MON-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Contingency measures such as rollback or a kill switch are the control's contingency arrangements without the testing element, which the handbook raises only as something institutions 'can consider'. mas-airg 5.3 and 5.11(c)-(e) are typed narrower to this control on the same gap."
+  - requirement_id: "mas-mindforge:C13-P2"
+    control_id: CC-RISK-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C13-P3"
+    control_id: CC-HUM-05
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C13-P4"
+    control_id: CC-RISK-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "On this control's topic the Practice asks only that relevant approvals are obtained before production, which is the gate without its tier scaling or its confirmation that assessments are complete. mas-feat P7 is typed narrower to this control on the same footing."
+  - requirement_id: "mas-mindforge:C13-P4"
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14-P1"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14-P1"
+    control_id: CC-INC-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Handling issues through the use case's incident and problem plan is a subset of the incident process, and the rationale names only what is not described. mas-airg 3.5(e)-(f) is typed narrower to this control for the same pattern."
+  - requirement_id: "mas-mindforge:C14-P2"
+    control_id: CC-MON-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14-P2"
+    control_id: CC-DATA-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14-P3"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14-P3"
+    control_id: CC-RISK-01
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14-P4"
+    control_id: CC-MON-04
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14-P5"
+    control_id: CC-HUM-02
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14-P6"
+    control_id: CC-HUM-03
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "The Practice applies 'where applicable', the handbook frames the channels as something institutions 'may provide', and submitting corrected information is not covered. A conditional requirement that lacks a named element of the control cannot be equivalent, and mas-feat P10 is typed narrower to this control."
+  - requirement_id: "mas-mindforge:C14-P7"
+    control_id: CC-SEC-02
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Detecting and blocking prompt injection and manipulation in use is one of the attack classes the control lists, limited to generative and agentic AI, and the rationale names only what is not covered. That is a specific case of the control."
+  - requirement_id: "mas-mindforge:C14-P7"
+    control_id: CC-SEC-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Risk-based input and output filtering for generative and agentic AI is a subset of the control's validation and sanitisation, and the rationale names only the missing resource limits. mas-airg 5.16 is typed narrower to this control."
+  - requirement_id: "mas-mindforge:C15"
+    control_id: CC-MON-03
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C15"
+    control_id: CC-ROB-05
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: related
+    reason: "The rationale says version control is suggested 'as a means and not a requirement', which is the definition of related, and the handbook says only that it 'can be used'. If the basis is instead the traceability of changes that the Consideration does call for, the type would be narrower, so partial fits neither reading."
+  - requirement_id: "mas-mindforge:C16"
+    control_id: CC-GOV-05
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "Broader needs full coverage of the control, including a culture that encourages raising AI concerns, but the handbook's culture Practice is about conduct, responsible use, and over-reliance and does not mention speaking up. C16-P3 to this control is rated medium for that reason, and the parent claim rests on the same reading."
+  - requirement_id: "mas-mindforge:C16-P1"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C16-P2"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C16-P3"
+    control_id: CC-GOV-05
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C16-P3"
+    control_id: CC-GOV-06
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Conduct rules that limit staff to approved AI tools and intended purposes, and that prohibit some uses, are part of the control's statement of permitted and prohibited uses. The rationale names only what is missing, so the Practice is a subset."
+  - requirement_id: "mas-mindforge:C17"
+    control_id: CC-GOV-09
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Fit-for-purpose infrastructure is one of the resources the control lists, and the rationale names only what C17 lacks (people and tooling). mas-airg 6.3, the same kind of requirement, is typed narrower to this control."
+  - requirement_id: "mas-mindforge:C17"
+    control_id: CC-SEC-01
+    verdict: disputed
+    issue: relationship
+    proposed_relationship: narrower
+    reason: "Continuing to apply existing security and technology governance to AI environments is the control's integration element without the AI-specific threat assessment. The rationale names nothing that C17 adds, so it is a subset."
+missing:
+  - requirement_id: "mas-mindforge:C7-P1"
+    control_id: CC-FAIR-01
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The handbook text for this Practice asks who could be systematically disadvantaged by the use case and suggests outlining fairness objectives and metrics, which is the core of the control. It is also the basis for MindForge's own link from C7 to FEAT Principle 1, which no analyst mapping reflects."
+  - requirement_id: "mas-mindforge:C7-P1"
+    control_id: CC-RISK-02
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The preliminary assessment identifies stakeholders at risk and documents potential harms and benefits to them at the design stage. That is an impact assessment for individuals and groups in a lighter form, and no MindForge mapping reaches this control."
+  - requirement_id: "mas-mindforge:C7-P2"
+    control_id: CC-RISK-01
+    proposed_relationship: narrower
+    proposed_confidence: high
+    reason: "The handbook says the product of this assessment is the identification of the discrete AI risks of the use case as well as a tier, and that it is revisited when scope or risk profile changes. C5 P2, which defines the same assessment at framework level, is mapped to this control, but the Practice that performs it is not."
+  - requirement_id: "mas-mindforge:C9-P4"
+    control_id: CC-SEC-03
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The handbook extends access management beyond data to pipelines, configuration files, and model versions, which is the access control element of this control. mas-airg 5.23(d) is mapped to it on the same kind of text."
+  - requirement_id: "mas-mindforge:C9-P5"
+    control_id: CC-DATA-06
+    proposed_relationship: partial
+    proposed_confidence: medium
+    reason: "Ownership of derived data such as feature marts and vector indexes is established so that access, security, sanitisation, and destruction are managed. Those are this control's subject, and the existing mapping to CC-DATA-01 covers only the quality aspect."
+  - requirement_id: "mas-mindforge:C11-P4"
+    control_id: CC-TRAN-03
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The handbook text covers customer-facing explanations of the data a system used and how it affected the outcome, where the institution chooses to give them, and sharing policies on explanation, appeal, and recourse. That is this control in optional form, and the Practice is mapped only to CC-TRAN-01 and CC-TRAN-02."
+  - requirement_id: "mas-mindforge:C12-P1"
+    control_id: CC-FAIR-03
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The handbook singles out fairness as particularly important in self-checks, including defining protected attributes or proxies and testing for unfair treatment along them before deployment. No MindForge mapping reaches the fairness testing control."
+  - requirement_id: "mas-mindforge:C12-P1"
+    control_id: CC-ROB-04
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The Practice statement includes testing the effectiveness of guardrails before deployment, which is the measurement element of this control. The C11-P2 rationale says effectiveness is not measured there, and no other mapping picks it up."
+  - requirement_id: "mas-mindforge:C12-P2"
+    control_id: CC-RISK-05
+    proposed_relationship: partial
+    proposed_confidence: medium
+    reason: "The handbook says review findings go to the relevant approval body so that key issues are dealt with before the use case is approved for deployment. mas-airg 5.18-5.21 is mapped to this control (partial, medium) on equivalent text."
+  - requirement_id: "mas-mindforge:C13-P1"
+    control_id: CC-HUM-04
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The safeguards named are rollback to a stable version and a kill switch to deactivate the use case, with staff given authority to execute them and testing raised as an option. That is the intervention and stop control, which no MindForge mapping reaches."
+  - requirement_id: "mas-mindforge:C13-P4"
+    control_id: CC-SEC-01
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The Practice statement requires appropriate security practices to be applied before production, and the handbook describes this as applying existing technology and security deployment practices to AI. C17 is mapped to this control on the same idea."
+  - requirement_id: "mas-mindforge:C13-P4"
+    control_id: CC-MON-02
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The handbook asks that logging is in place before go-live and that key information on the use case is retained so that it stays auditable and traceable. No MindForge mapping reaches the logging and traceability control."
+  - requirement_id: "mas-mindforge:C14-P1"
+    control_id: CC-MON-02
+    proposed_relationship: narrower
+    proposed_confidence: medium
+    reason: "The handbook says monitoring results, incidents, and escalations should be logged, and that AI inputs and outputs may also be logged, for root cause analysis and auditability. That is the operating half of the logging control."
+link_verdicts:
+  - requirement_id: "mas-mindforge:C1"
+    target_framework_id: mas-feat
+    target_ref: "P7"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C1"
+    target_framework_id: mas-feat
+    target_ref: "P9"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C2"
+    target_framework_id: mas-feat
+    target_ref: "P1 to P14"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C3"
+    target_framework_id: mas-feat
+    target_ref: "P6"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4"
+    target_framework_id: mas-feat
+    target_ref: "P8"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5"
+    target_framework_id: mas-feat
+    target_ref: "P3"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5"
+    target_framework_id: mas-feat
+    target_ref: "P4"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5"
+    target_framework_id: mas-feat
+    target_ref: "P5"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C7"
+    target_framework_id: mas-feat
+    target_ref: "P1"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C7"
+    target_framework_id: mas-feat
+    target_ref: "P5"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C8"
+    target_framework_id: mas-feat
+    target_ref: "P2"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C10"
+    target_framework_id: mas-feat
+    target_ref: "P12"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C10"
+    target_framework_id: mas-feat
+    target_ref: "P13"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C10"
+    target_framework_id: mas-feat
+    target_ref: "P14"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C12"
+    target_framework_id: mas-feat
+    target_ref: "P3"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14"
+    target_framework_id: mas-feat
+    target_ref: "P3"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14"
+    target_framework_id: mas-feat
+    target_ref: "P10"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14"
+    target_framework_id: mas-feat
+    target_ref: "P11"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C1"
+    target_framework_id: mas-airg
+    target_ref: "Section 3, AI Oversight"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C2"
+    target_framework_id: mas-airg
+    target_ref: "Section 3, AI Oversight"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C2"
+    target_framework_id: mas-airg
+    target_ref: "Section 4, Key AI Risk Management Systems, Policies and Procedures"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C3"
+    target_framework_id: mas-airg
+    target_ref: "Section 3, AI Oversight"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C3"
+    target_framework_id: mas-airg
+    target_ref: "Section 4, Key AI Risk Management Systems, Policies and Procedures"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C4"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5"
+    target_framework_id: mas-airg
+    target_ref: "Section 4, Key AI Risk Management Systems, Policies and Procedures"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C5"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C6"
+    target_framework_id: mas-airg
+    target_ref: "Section 4, Key AI Risk Management Systems, Policies and Procedures"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C7"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C8"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C9"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C10"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C11"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C12"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C13"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C14"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C15"
+    target_framework_id: mas-airg
+    target_ref: "Section 5, AI Life Cycle Controls"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C16"
+    target_framework_id: mas-airg
+    target_ref: "Section 6, AI Capability & Capacity"
+    verdict: agreed
+  - requirement_id: "mas-mindforge:C17"
+    target_framework_id: mas-airg
+    target_ref: "Section 6, AI Capability & Capacity"
+    verdict: agreed
+contradictions:
+  - requirement_id: "mas-mindforge:C3"
+    official: "Appendix D links Consideration 3 to FEAT Principle 6 (AI-driven decisions held to at least the same ethical standards as human decisions) and, in the guidelines column, to the oversight section and the key systems, policies, and procedures section (Sections 3 and 4 of the final Guidelines)."
+    analyst: "No canonical control is shared between C3 or its Practices (CC-GOV-04, CC-INC-01, and CC-RISK-04 as related) and mas-feat:P6, whose only mapping is to CC-GOV-03. On the Guidelines side C3 shares controls with Section 3 (mas-airg:3.1-3.2 through CC-GOV-04, and mas-airg:3.5(e)-(f) through CC-INC-01), but with Section 4 the only common control is CC-RISK-04, where C3-P2 is typed related."
+    reason: "This is a real gap between the two sources: the official link says C3 carries an ethical standard and part of the Section 4 systems, and the analyst mappings read C3 purely as enterprise risk framework, appetite, and indicators. The analyst reading matches the C3 text, so the question for the maintainer is whether the official link is high level only, or whether a C3 mapping to CC-GOV-03 or a note on the link is needed."
+  - requirement_id: "mas-mindforge:C5"
+    official: "Appendix D links Consideration 5 to FEAT Principles 3, 4, and 5."
+    analyst: "Principles 3 and 4 are reflected through CC-MON-04 (C5-P6 equivalent, and mas-feat:P3 and P4 partial). Principle 5 is not: mas-feat:P5 maps only to CC-GOV-03, and nothing under C5 (CC-RISK-01, CC-RISK-03, CC-RISK-04, CC-ROB-03, and CC-MON-04) touches it."
+    reason: "A partial contradiction on one of three principles. Principle 5 is about AI use being consistent with the firm's ethical standards and values, and the canonical library has no use-case-level values check, so both mas-feat:P5 and any C5 element that would carry it land elsewhere. The analyst side needs attention, possibly as a control library gap and not a mapping error."
+  - requirement_id: "mas-mindforge:C7"
+    official: "Appendix D links Consideration 7 to FEAT Principles 1 and 5."
+    analyst: "The analyst mappings share no control with either principle. mas-feat:P1 maps to CC-FAIR-01 and mas-feat:P5 to CC-GOV-03, while C7 and its Practices map to CC-RISK-01, CC-RISK-03, CC-GOV-07, CC-GOV-02, CC-INV-01, and CC-HUM-01. The only FEAT overlap they imply is Principle 7, through CC-GOV-02 (C7-P1 and mas-feat:P7), which MindForge does not state."
+    reason: "Real, and the analyst side needs attention. The handbook text for C7 P1 asks who could be systematically disadvantaged and whether the use case fits the firm's values, which is the wording of Principles 1 and 5, so the missing C7-P1 to CC-FAIR-01 mapping proposed above would close the Principle 1 half. The Principle 7 overlap is incidental: it comes from use case ownership inside a broad roles control."
+  - requirement_id: "mas-mindforge:C8"
+    official: "Appendix D links Consideration 8 to FEAT Principle 2 (justified use of personal attributes)."
+    analyst: "No shared control. C8 and its Practices map to CC-DATA-03 and CC-DATA-05, and mas-feat:P2 maps only to CC-FAIR-02."
+    reason: "Real. The analyst mappings read C8 as privacy law and data rights and place the justification of personal attributes under C9 P2, where the handbook's Practice of that name sits. Either a C8 mapping to CC-FAIR-02 is missing, or the official row is better matched by C9 (see the C9 entry). The maintainer should decide which, and the official link should not be altered."
+  - requirement_id: "mas-mindforge:C9"
+    official: "Appendix D states that Consideration 9 does not correspond directly to an existing FEAT Principle."
+    analyst: "C9-P2 is mapped to CC-FAIR-02 as equivalent with high confidence, and mas-feat:P2 is mapped to the same control as narrower with high confidence, so the analyst data implies a strong overlap between C9 and Principle 2. Weaker overlaps with Principles 3 and 4 follow from CC-DATA-01 and CC-FAIR-04."
+    reason: "Real, and not an artefact of a broad control: CC-FAIR-02 exists for exactly this obligation, and the handbook's own text for C9 P2 says its approach follows FEAT terminology. The analyst mapping looks right on substance, so the tension is inside the source, which credits Principle 2 to C8. The overlaps with Principles 3 and 4 are incidental, through general data quality and bias controls."
+  - requirement_id: "mas-mindforge:C10"
+    official: "Appendix D links Consideration 10 to FEAT Principles 12, 13, and 14 (the transparency principles)."
+    analyst: "No shared control. C10 maps to CC-TPA-01 and CC-ROB-01, while mas-feat:P12, P13, and P14 map to CC-TRAN-01 and CC-TRAN-03, with CC-TRAN-02 as related."
+    reason: "Real. C10 is use case due diligence when onboarding third-party AI, and neither its statement nor its Practice text calls for disclosure or explanations to data subjects, so the analyst mappings are faithful to the text and cannot reflect the official link. The maintainer should note that the transparency content sits under C11 P4 (see the C11 entry)."
+  - requirement_id: "mas-mindforge:C11"
+    official: "Appendix D states that Consideration 11 does not correspond directly to an existing FEAT Principle."
+    analyst: "C11-P4 is mapped to CC-TRAN-01 (partial, high), the control that mas-feat:P12 maps to as narrower, and C11-P1 and C11-P4 are mapped to CC-TRAN-02, to which mas-feat:P13 is related. The handbook text for C11 P4 also covers customer explanations of the data used and its effect, and recourse policies, which is the ground of Principles 13 and 14."
+    reason: "Real. The overlap comes from the disclosure control, not a broad governance control, and the C11 P1 approach in the handbook expressly invokes FEAT. The analyst mappings look right on substance, so the official statement of no direct principle sits oddly beside the Practice text, and the maintainer may want a note on C11 pointing to this."
+  - requirement_id: "mas-mindforge:C12"
+    official: "Appendix D links Consideration 12 to FEAT Principle 3 (regular review and validation of data and models for accuracy, relevance, and bias)."
+    analyst: "The only common control is CC-ROB-03, where C12 is partial and C12-P2 equivalent but mas-feat:P3 is typed related, so there is no shared control that counts as coverage. mas-feat:P3 otherwise maps to CC-MON-04, CC-FAIR-04, and CC-DATA-01, none of which C12 reaches."
+    reason: "Real but narrow. The official link reads Principle 3's validation element as the pre-deployment review in C12, and the analyst side discounts that element on the FEAT side by typing P3 to CC-ROB-03 as related. The maintainer should look at mas-feat:P3 to CC-ROB-03 and at the missing C12-P1 to CC-FAIR-03 mapping proposed above, which would carry the bias element."
+  - requirement_id: "mas-mindforge:C13"
+    official: "Appendix D states that Consideration 13 does not correspond directly to an existing FEAT Principle."
+    analyst: "C13-P4 is mapped to CC-RISK-05 (partial, high) for approvals before production, and mas-feat:P7 is mapped to the same control as narrower with high confidence, so the analyst data implies an overlap with Principle 7. An overlap with Principle 4 through CC-MON-01 is also implied."
+    reason: "The Principle 7 overlap is real on substance but small: Principle 7 asks for approval of AI use by an appropriate internal authority, and C13 P4 asks for relevant approvals before deployment, through a specific gate control. MindForge places Principle 7 under C1 as a governance matter, so this is a difference of level, and the official side is defensible. The Principle 4 overlap is incidental, because C13 only plans the monitoring that C14 performs."
+risk_taxonomy_id: mindforge
+risk_verdicts:
+  - risk_id: MF-FAIR-01
+    control_id: CC-DATA-04
+    verdict: agreed
+  - risk_id: MF-FAIR-01
+    control_id: CC-FAIR-03
+    verdict: agreed
+  - risk_id: MF-FAIR-01
+    control_id: CC-DATA-01
+    verdict: agreed
+  - risk_id: MF-FAIR-02
+    control_id: CC-FAIR-04
+    verdict: agreed
+  - risk_id: MF-FAIR-02
+    control_id: CC-RISK-02
+    verdict: agreed
+  - risk_id: MF-FAIR-02
+    control_id: CC-FAIR-01
+    verdict: agreed
+  - risk_id: MF-FAIR-02
+    control_id: CC-HUM-03
+    verdict: agreed
+  - risk_id: MF-ETH-01
+    control_id: CC-GOV-03
+    verdict: agreed
+  - risk_id: MF-ETH-01
+    control_id: CC-GOV-06
+    verdict: agreed
+  - risk_id: MF-ETH-01
+    control_id: CC-RISK-02
+    verdict: agreed
+  - risk_id: MF-ETH-02
+    control_id: CC-RISK-02
+    verdict: agreed
+  - risk_id: MF-ETH-02
+    control_id: CC-GOV-09
+    verdict: agreed
+  - risk_id: MF-ETH-03
+    control_id: CC-RISK-02
+    verdict: agreed
+  - risk_id: MF-ETH-03
+    control_id: CC-ROB-04
+    verdict: agreed
+  - risk_id: MF-ETH-03
+    control_id: CC-TRAN-01
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: low
+    reason: "The source defines dark patterns as generated content that tricks or nudges users into actions they do not fully understand. A user who knows the counterpart is AI can still be nudged, so disclosure of AI use bears on this risk only loosely."
+  - risk_id: MF-ETH-04
+    control_id: CC-ROB-04
+    verdict: agreed
+  - risk_id: MF-ETH-04
+    control_id: CC-SEC-05
+    verdict: agreed
+  - risk_id: MF-ETH-04
+    control_id: CC-ROB-06
+    verdict: agreed
+  - risk_id: MF-ETH-04
+    control_id: CC-MON-01
+    verdict: agreed
+  - risk_id: MF-ACC-01
+    control_id: CC-GOV-05
+    verdict: agreed
+  - risk_id: MF-ACC-01
+    control_id: CC-HUM-05
+    verdict: agreed
+  - risk_id: MF-ACC-01
+    control_id: CC-HUM-02
+    verdict: agreed
+  - risk_id: MF-ACC-02
+    control_id: CC-TPA-02
+    verdict: agreed
+  - risk_id: MF-ACC-02
+    control_id: CC-TPA-01
+    verdict: agreed
+  - risk_id: MF-ACC-02
+    control_id: CC-TPA-03
+    verdict: agreed
+  - risk_id: MF-ACC-02
+    control_id: CC-TPA-05
+    verdict: agreed
+  - risk_id: MF-ACC-03
+    control_id: CC-GOV-02
+    verdict: agreed
+  - risk_id: MF-ACC-03
+    control_id: CC-GOV-03
+    verdict: agreed
+  - risk_id: MF-ACC-03
+    control_id: CC-INV-01
+    verdict: agreed
+  - risk_id: MF-ACC-03
+    control_id: CC-MON-02
+    verdict: agreed
+  - risk_id: MF-ACC-04
+    control_id: CC-HUM-01
+    verdict: agreed
+  - risk_id: MF-ACC-04
+    control_id: CC-HUM-02
+    verdict: agreed
+  - risk_id: MF-ACC-04
+    control_id: CC-HUM-04
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: high
+    reason: "The risk definition is about people lacking the chance to correct or intervene when the system fails, and the control is the means to intervene, override, pause, or stop. The match is on the face of both texts, so medium is too cautious."
+  - risk_id: MF-ACC-05
+    control_id: CC-HUM-03
+    verdict: agreed
+  - risk_id: MF-ACC-05
+    control_id: CC-INC-03
+    verdict: agreed
+  - risk_id: MF-ACC-05
+    control_id: CC-GOV-02
+    verdict: agreed
+  - risk_id: MF-TRAN-01
+    control_id: CC-ROB-01
+    verdict: agreed
+  - risk_id: MF-TRAN-01
+    control_id: CC-MON-01
+    verdict: agreed
+  - risk_id: MF-TRAN-01
+    control_id: CC-HUM-02
+    verdict: agreed
+  - risk_id: MF-TRAN-02
+    control_id: CC-DATA-02
+    verdict: agreed
+  - risk_id: MF-TRAN-02
+    control_id: CC-DATA-05
+    verdict: agreed
+  - risk_id: MF-TRAN-02
+    control_id: CC-TPA-05
+    verdict: agreed
+  - risk_id: MF-TRAN-02
+    control_id: CC-TPA-01
+    verdict: agreed
+  - risk_id: MF-TRAN-03
+    control_id: CC-TRAN-02
+    verdict: agreed
+  - risk_id: MF-TRAN-03
+    control_id: CC-TRAN-04
+    verdict: agreed
+  - risk_id: MF-TRAN-03
+    control_id: CC-TRAN-03
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: low
+    reason: "The rationale says explanations to individuals depend on the ability to explain outcomes, so this control relies on the capability the risk is about and does not supply it. At most it limits the effect on customers, which is an indirect link."
+  - risk_id: MF-TRAN-04
+    control_id: CC-TRAN-01
+    verdict: agreed
+  - risk_id: MF-TRAN-04
+    control_id: CC-TRAN-05
+    verdict: agreed
+  - risk_id: MF-TRAN-04
+    control_id: CC-HUM-05
+    verdict: agreed
+  - risk_id: MF-LEG-01
+    control_id: CC-GOV-07
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "Screening identifies a data location rule but does not keep hosting and processing inside the jurisdiction, and the control summary does not mention location. The risk is being unable to comply, which the provider, contract, and data handling controls address, so high overstates what screening does."
+  - risk_id: MF-LEG-01
+    control_id: CC-TPA-01
+    verdict: agreed
+  - risk_id: MF-LEG-01
+    control_id: CC-TPA-02
+    verdict: agreed
+  - risk_id: MF-LEG-01
+    control_id: CC-DATA-06
+    verdict: agreed
+  - risk_id: MF-LEG-02
+    control_id: CC-DATA-05
+    verdict: agreed
+  - risk_id: MF-LEG-02
+    control_id: CC-DATA-02
+    verdict: agreed
+  - risk_id: MF-LEG-02
+    control_id: CC-TPA-02
+    verdict: agreed
+  - risk_id: MF-LEG-03
+    control_id: CC-DATA-06
+    verdict: agreed
+  - risk_id: MF-LEG-03
+    control_id: CC-GOV-06
+    verdict: agreed
+  - risk_id: MF-LEG-03
+    control_id: CC-SEC-03
+    verdict: agreed
+  - risk_id: MF-LEG-04
+    control_id: CC-GOV-07
+    verdict: agreed
+  - risk_id: MF-LEG-04
+    control_id: CC-RISK-05
+    verdict: agreed
+  - risk_id: MF-LEG-04
+    control_id: CC-GOV-03
+    verdict: agreed
+  - risk_id: MF-LEG-04
+    control_id: CC-MON-04
+    verdict: agreed
+  - risk_id: MF-LEG-05
+    control_id: CC-DATA-05
+    verdict: agreed
+  - risk_id: MF-LEG-05
+    control_id: CC-ROB-04
+    verdict: agreed
+  - risk_id: MF-LEG-05
+    control_id: CC-TPA-02
+    verdict: agreed
+  - risk_id: MF-LEG-06
+    control_id: CC-DATA-05
+    verdict: agreed
+  - risk_id: MF-LEG-06
+    control_id: CC-GOV-07
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: low
+    reason: "The control screens use cases against legal obligations and regulatory categories and tracks obligations to closure. Whether generated content can be protected by copyright or trade marks is a question of rights, not an obligation to comply with, so the link is by analogy."
+  - risk_id: MF-LEG-07
+    control_id: CC-DATA-03
+    verdict: agreed
+  - risk_id: MF-LEG-07
+    control_id: CC-DATA-06
+    verdict: agreed
+  - risk_id: MF-LEG-07
+    control_id: CC-FAIR-02
+    verdict: agreed
+  - risk_id: MF-LEG-08
+    control_id: CC-DATA-06
+    verdict: agreed
+  - risk_id: MF-LEG-08
+    control_id: CC-DATA-03
+    verdict: agreed
+  - risk_id: MF-LEG-08
+    control_id: CC-MON-06
+    verdict: agreed
+  - risk_id: MF-ROB-01
+    control_id: CC-ROB-04
+    verdict: agreed
+  - risk_id: MF-ROB-01
+    control_id: CC-ROB-01
+    verdict: agreed
+  - risk_id: MF-ROB-01
+    control_id: CC-HUM-02
+    verdict: agreed
+  - risk_id: MF-ROB-01
+    control_id: CC-HUM-05
+    verdict: agreed
+  - risk_id: MF-ROB-02
+    control_id: CC-HUM-05
+    verdict: agreed
+  - risk_id: MF-ROB-02
+    control_id: CC-ROB-04
+    verdict: agreed
+  - risk_id: MF-ROB-02
+    control_id: CC-HUM-02
+    verdict: agreed
+  - risk_id: MF-ROB-02
+    control_id: CC-TRAN-02
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: low
+    reason: "The control is about the organisation's ability to explain how outputs are produced and its grasp of the limits of those explanations. The rationale relies instead on telling users the limits of what the system knows, which is the user information element of CC-TRAN-04, so the link to this control is indirect."
+  - risk_id: MF-ROB-03
+    control_id: CC-DATA-01
+    verdict: agreed
+  - risk_id: MF-ROB-03
+    control_id: CC-DATA-04
+    verdict: agreed
+  - risk_id: MF-ROB-03
+    control_id: CC-ROB-01
+    verdict: agreed
+  - risk_id: MF-ROB-04
+    control_id: CC-MON-01
+    verdict: agreed
+  - risk_id: MF-ROB-04
+    control_id: CC-MON-04
+    verdict: agreed
+  - risk_id: MF-ROB-04
+    control_id: CC-TPA-03
+    verdict: agreed
+  - risk_id: MF-ROB-04
+    control_id: CC-MON-02
+    verdict: agreed
+  - risk_id: MF-ROB-05
+    control_id: CC-DATA-01
+    verdict: agreed
+  - risk_id: MF-ROB-05
+    control_id: CC-DATA-02
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: low
+    reason: "Lineage records show that synthetic or transformed data was used but do nothing to improve noisy or low-quality data. The control informs the quality check under CC-DATA-01 and does not itself reduce the risk."
+  - risk_id: MF-ROB-06
+    control_id: CC-MON-01
+    verdict: agreed
+  - risk_id: MF-ROB-06
+    control_id: CC-MON-04
+    verdict: agreed
+  - risk_id: MF-ROB-06
+    control_id: CC-MON-03
+    verdict: agreed
+  - risk_id: MF-ROB-07
+    control_id: CC-ROB-01
+    verdict: agreed
+  - risk_id: MF-ROB-07
+    control_id: CC-ROB-03
+    verdict: agreed
+  - risk_id: MF-ROB-07
+    control_id: CC-MON-01
+    verdict: agreed
+  - risk_id: MF-ROB-08
+    control_id: CC-MON-01
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "The control monitors performance, drift, and emerging risks against metrics, and its summary does not cover watching how the system is used. Detecting unexpected usage patterns is a reading of 'emerging risks', and the same reading is rated medium for MF-SEC-01."
+  - risk_id: MF-ROB-08
+    control_id: CC-ROB-02
+    verdict: agreed
+  - risk_id: MF-ROB-08
+    control_id: CC-GOV-06
+    verdict: agreed
+  - risk_id: MF-ROB-08
+    control_id: CC-SEC-05
+    verdict: agreed
+  - risk_id: MF-ROB-09
+    control_id: CC-MON-05
+    verdict: agreed
+  - risk_id: MF-ROB-09
+    control_id: CC-TPA-04
+    verdict: agreed
+  - risk_id: MF-ROB-09
+    control_id: CC-GOV-09
+    verdict: agreed
+  - risk_id: MF-ROB-10
+    control_id: CC-GOV-09
+    verdict: agreed
+  - risk_id: MF-ROB-10
+    control_id: CC-SEC-01
+    verdict: agreed
+  - risk_id: MF-ROB-11
+    control_id: CC-ROB-05
+    verdict: disputed
+    issue: confidence
+    proposed_confidence: medium
+    reason: "The source defines this risk as the same parameters and inputs giving different outputs and attributes it to AI being non-deterministic. Versioning fixes which artefacts were used but does not make a stochastic model repeat an output, so the control supports traceability more than it removes the risk."
+  - risk_id: MF-ROB-11
+    control_id: CC-MON-02
+    verdict: agreed
+  - risk_id: MF-SEC-01
+    control_id: CC-GOV-06
+    verdict: agreed
+  - risk_id: MF-SEC-01
+    control_id: CC-HUM-05
+    verdict: agreed
+  - risk_id: MF-SEC-01
+    control_id: CC-ROB-04
+    verdict: agreed
+  - risk_id: MF-SEC-01
+    control_id: CC-MON-01
+    verdict: agreed
+  - risk_id: MF-SEC-02
+    control_id: CC-SEC-02
+    verdict: agreed
+  - risk_id: MF-SEC-02
+    control_id: CC-SEC-04
+    verdict: agreed
+  - risk_id: MF-SEC-02
+    control_id: CC-DATA-02
+    verdict: agreed
+  - risk_id: MF-SEC-02
+    control_id: CC-SEC-01
+    verdict: agreed
+  - risk_id: MF-SEC-03
+    control_id: CC-SEC-02
+    verdict: agreed
+  - risk_id: MF-SEC-03
+    control_id: CC-SEC-03
+    verdict: agreed
+  - risk_id: MF-SEC-03
+    control_id: CC-ROB-06
+    verdict: agreed
+  - risk_id: MF-SEC-04
+    control_id: CC-SEC-02
+    verdict: agreed
+  - risk_id: MF-SEC-04
+    control_id: CC-SEC-05
+    verdict: agreed
+  - risk_id: MF-SEC-04
+    control_id: CC-ROB-06
+    verdict: agreed
+  - risk_id: MF-SEC-05
+    control_id: CC-DATA-03
+    verdict: agreed
+  - risk_id: MF-SEC-05
+    control_id: CC-DATA-06
+    verdict: agreed
+  - risk_id: MF-SEC-05
+    control_id: CC-SEC-05
+    verdict: agreed
+  - risk_id: MF-SEC-06
+    control_id: CC-DATA-06
+    verdict: agreed
+  - risk_id: MF-SEC-06
+    control_id: CC-SEC-03
+    verdict: agreed
+  - risk_id: MF-SEC-06
+    control_id: CC-SEC-05
+    verdict: agreed
+  - risk_id: MF-SEC-07
+    control_id: CC-SEC-02
+    verdict: agreed
+  - risk_id: MF-SEC-07
+    control_id: CC-SEC-05
+    verdict: agreed
+  - risk_id: MF-SEC-07
+    control_id: CC-ROB-06
+    verdict: agreed
+other_findings:
+  - "Appendix D fidelity check: pass. I read the table 'Mapping Frameworks to the AI Risk Management Handbook' (printed pages 142 to 144 of the Operationalisation Handbook) from the PDF pages and from extracted text. It prints 18 Consideration to FEAT principle rows and 20 Consideration to guideline section rows, and the 38 requirement_links match them one for one. No printed row is missing and none was added. The seven Considerations that the table says have no direct FEAT principle (C6, C9, C11, C13, C15, C16, and C17) carry no FEAT link, and each note reproduces the printed label without reinterpreting it."
+  - "Consultation to final numbering: pass. The consultation paper of November 2025 numbers its sections 1 Introduction, 2 AI Oversight, 3 Key AI Risk Management Systems, Policies and Procedures, 4 AI Life Cycle Controls, and 5 AI Capability & Capacity. The final Guidelines of 7 October 2026 insert a new Section 2 (Application of the Guidelines) and keep the other titles, so the cited sections become 3, 4, 5, and 6, which agrees with data/frameworks/mas-airg.yaml. Every mas-airg link uses the final number in target_ref and keeps the consultation number only in its note, and each link's target_requirement_ids is exactly the set of mas-airg entries in that final section (9, 4, 32, and 2 ids). No link presents consultation numbering as final."
+  - "Source access during review: mas.gov.sg returned an HTML maintenance page for both the final Guidelines and the consultation paper when I tried to fetch them again, so the numbering check used the drafter's downloaded copies of the two PDFs (read as untrusted data) together with mas-airg.yaml. The MindForge handbooks were read from the drafter's downloads as instructed. A maintainer who wants an independent fetch of the two Guidelines PDFs should repeat it when the site is back."
+  - "C2 link to FEAT P1 to P14: recording the row as one link with target_ref 'P1 to P14' and a note is a fair import of the printed cell, which says only that C2 is foundational to implementing all 14 Principles. It is a different kind of statement from the rows that name principles, though, and target_requirement_ids lists all 14, so the framework page and requirement_links.csv will show C2 as an official incoming link on every FEAT principle with the same badge as a named link. I suggest a flag on this link (for example a general or foundational marker) so the UI can show it once at framework level and not on each principle."
+  - "Section-level mas-airg links are expanded in the same way: each of C4, C5, and C7 to C15 lists all 32 Section 5 entries as target_requirement_ids. The note disclaims a paragraph-level claim, but the per-requirement display and the CSV export will still show, for example, C10 (third-party due diligence) as officially linked to the paragraph on retirement. The import is faithful, but the presentation risks reading as more precise than the source, which calls its guideline mapping high level and wrote it against the consultation text, before paragraphs were changed or added in the final version."
+  - "Minor naming point: data/frameworks/mas-airg.yaml names Section 6 'AI Capability and Capacity', while MAS prints 'AI Capability & Capacity' in the final Guidelines and the links' target_ref uses the ampersand. One form should be used throughout."
+  - "Possible row misalignment in the source table (a hypothesis, not a finding of fact): in two places Appendix D credits a FEAT principle to the Consideration immediately before the one whose Practice text matches it. Principle 2 (personal attributes) is on C8, while the Practice 'justify the use of personal attributes' is C9 P2, and Principles 12 to 14 (transparency) are on C10, while disclosure and explanations are C11 P4. The import correctly follows the printed table. A note on these links, or a query to MAS, would help users who see the contradictions listed above."
+  - "Risk taxonomy against Appendix B: pass. The table (printed pages 131 to 138) has 41 risks, with 2, 4, 5, 4, 8, 11, and 7 per dimension in the order used in the data file, and every lifecycle stage tag, secondary dimension note, and 'applies to AI and non-AI' note I checked matches. I found no risk missing, duplicated, or placed in the wrong dimension."
+  - "ABS top-risk count: the recorded discrepancy is accurate. Eleven rows of the Appendix B table carry the ABS Top Risk tag (MF-FAIR-01, MF-FAIR-02, MF-ETH-04, MF-ACC-01, MF-ACC-03, MF-ACC-04, MF-ACC-05, MF-ROB-01, MF-ROB-02, MF-ROB-07, and MF-ROB-08). Subsection 1.1 of both handbooks and the Appendix B introduction say ten, and the list of ten omits 'Adverse or inappropriate impact to individuals and groups' (MF-FAIR-02). The data follows the table and flags the affected risk, which I think is the right treatment."
+  - "Mitigating controls that look missing from the taxonomy: MF-FAIR-02 lacks CC-FAIR-03 (bias testing of outputs before deployment); MF-LEG-03 lacks CC-DATA-05, although the source definition names licence terms; MF-SEC-03 lacks CC-SEC-04, although the source defines the risk as coming from a party with access to the foundation model; MF-SEC-07 lacks CC-DATA-03 (privacy-preserving measures); MF-ROB-02 lacks CC-TRAN-04 (user information on limitations), which is what the CC-TRAN-02 rationale describes; MF-ROB-11 lacks CC-ROB-02 (testing for stable behaviour across repeated runs); and MF-ACC-03 lacks CC-RISK-05 (the approval gate that enforces governance)."
+  - "No agentic control (CC-AGT-01 to CC-AGT-08) appears as a mitigation for any risk, and none is the target of any MindForge mapping, although the handbook applies its Practices and taxonomy to agentic AI in several places (for example C14 P7 and the explainability text under C11 P1). MF-ACC-04 to CC-AGT-04 and MF-SEC-04 to CC-AGT-07 are the most obvious candidates. CC-RISK-01, CC-RISK-03, CC-RISK-04, and CC-INC-01 are also unused in the taxonomy, which may be deliberate because they are general process controls."
+  - "MF-ETH-02 (environmental sustainability): both links are rated low and the risk note says so, which I agreed. The handbook's text for C17 names environmental sustainability among the risks that infrastructure management addresses, which gives the CC-GOV-09 link a textual footing the rationale could cite."
+  - "Convention used for relationship types: like the other MAS files, this file mostly types a mapping by the part of the requirement that addresses the control, not by the whole requirement, and I judged it that way. On that reading a mapping is narrower when the relevant part is a subset of the control and the rationale names only what the requirement lacks, and most of my relationship disputes are of that kind. Read literally against the whole requirement, several drafted narrower mappings would instead be partial (for example C3-P3 to CC-GOV-04, C7-P1 to CC-GOV-02, and C2-P1 to CC-GOV-03). The guide should state which reading applies."
+  - "Parent Considerations: I left the umbrella Considerations (C4, C5, C7, C8, C9, C11, C12, C13, and C14) as drafted where the detail sits in their Practices, apart from the disputes above. The same subset pattern appears in several of their partial mappings (C4 to CC-TPA-02 and CC-TPA-03, C5 to CC-RISK-01 and CC-RISK-04, C7 to CC-RISK-03 and CC-GOV-07, C11 to CC-RISK-04 and CC-ROB-01, C12 to CC-ROB-01 and CC-ROB-03, and C13 to CC-MON-01 and CC-MON-05), so if the maintainer accepts the narrower disputes at Practice level these should be settled the same way. The file is also inconsistent on whether a parent is judged on its own statement or on its Practices: C1 to CC-GOV-01 is partial because reporting 'is described only in the Practices', while C14 to CC-MON-01 is broader on the strength of its Practices."
+  - "Requirement summary: the C2-P1 summary omits two things the handbook text includes, the final authority or forum that applies the AI definition and settles differences, and controls to limit 'shadow AI'. Both matter for the CC-INV-02 mapping disputed above and should be added to the summary."
+  - "Rationale slips that do not change my verdict: C5-P2 to CC-RISK-03 names no difference on either side although it is typed partial; C9 to CC-DATA-06 says retention 'appears under C13 P4', but no C13-P4 mapping covers retention, and the handbook's retention text there concerns use case information and documentation more than data; and C16-P3 to CC-GOV-06 understates the source, which illustrates a table of approved tools by type of use."
+  - "Controls that no MindForge mapping reaches although the handbook text touches them: CC-RISK-02, CC-FAIR-03, CC-TRAN-03, CC-HUM-04, CC-SEC-03, and CC-MON-02. Each is covered by a proposed missing mapping above. Because MindForge is the first framework in the FSI lens, these gaps would show as uncovered controls in that view."
+  - "C14 and FEAT Principle 4: the analyst mappings imply an overlap (CC-MON-01 and CC-MON-04) that Appendix D does not list for C14, where it names Principles 3, 10, and 11. I did not treat this as a contradiction, because Appendix D places Principle 4 on C5, whose Practice 6 defines the periodic review that C14 P4 carries out, and Principle 3 already links C14 through the same controls."
+  - "Unmapped entry: I agree that C16-P4 (representative and interdisciplinary governance teams) has no canonical control. It is a candidate gap in the control library and not a mapping error."
