@@ -1,0 +1,28 @@
+schema_version: "1.0.0"
+framework_id: demo-beta
+mappings:
+  - requirement_id: demo-beta:A.1
+    control_id: CC-GOV-03
+    relationship: equivalent
+    rationale: Both require an approved AI policy that is reviewed periodically.
+    confidence: high
+  - requirement_id: demo-beta:A.2
+    control_id: CC-INV-01
+    relationship: narrower
+    rationale: The requirement inventories AI systems only, without use-case attributes.
+    confidence: medium
+  - requirement_id: demo-beta:A.3
+    control_id: CC-AGT-02
+    relationship: partial
+    rationale: Covers permissions for agents but not periodic access review.
+    confidence: low
+  - requirement_id: demo-beta:A.4
+    control_id: CC-INC-01
+    relationship: equivalent
+    rationale: Both require a defined process to handle AI incidents end to end.
+    confidence: high
+  - requirement_id: demo-beta:A.4
+    control_id: CC-GOV-01
+    relationship: related
+    rationale: Incident escalation reaches senior management but accountability is not addressed.
+    confidence: low

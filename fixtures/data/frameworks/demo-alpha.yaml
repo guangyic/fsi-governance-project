@@ -1,0 +1,47 @@
+# Synthetic framework used only for tests and frontend development.
+schema_version: "1.0.0"
+framework:
+  id: demo-alpha
+  name: Demo Alpha Framework (synthetic)
+  short_name: Demo Alpha
+  publisher: Example Authority
+  jurisdiction: Singapore
+  version: "1.0"
+  status: final
+  nature: supervisory-guidance
+  published_on: "2025-01-15"
+  source_url: https://example.com/alpha
+  retrieved_on: "2026-12-18"
+  content_policy: paraphrase
+  fsi_lens: true
+  description: A synthetic framework for testing.
+  change_notes:
+    - Replaces the synthetic 0.9 draft.
+  timeline:
+    - date: "2027-01-01"
+      event: Synthetic effective date
+requirements:
+  - id: demo-alpha:1.1
+    ref: "1.1"
+    section: Governance
+    title: Board oversight
+    summary: The board oversees AI risk and receives regular reporting.
+    verification: primary
+  - id: demo-alpha:1.2
+    ref: "1.2"
+    section: Governance
+    title: Inventory
+    summary: Firms keep an inventory of AI use cases and tier them by materiality.
+    verification: primary
+  - id: demo-alpha:2.1
+    ref: "2.1"
+    section: Lifecycle
+    title: Human oversight
+    summary: Firms design human oversight in proportion to risk.
+    verification: secondary
+  - id: demo-alpha:2.2
+    ref: "2.2"
+    section: Lifecycle
+    title: Scope statement
+    summary: A definitional section with no control content.
+    verification: primary

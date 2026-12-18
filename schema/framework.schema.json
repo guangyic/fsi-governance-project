@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guangyic/fsi-governance-project/schema/framework.schema.json",
+  "title": "Framework file",
+  "description": "One AI governance framework: its metadata, provenance, and the requirements that are mapped to canonical controls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "framework", "requirements"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "framework": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "short_name", "publisher", "jurisdiction", "version", "status", "nature", "source_url", "retrieved_on", "content_policy"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Must equal the file name without extension." },
+        "name": { "type": "string" },
+        "short_name": { "type": "string", "maxLength": 30 },
+        "publisher": { "type": "string" },
+        "jurisdiction": { "type": "string", "description": "For example Singapore, United States, European Union, International." },
+        "version": { "type": "string", "description": "Version or edition identifier as stated by the publisher." },
+        "status": { "enum": ["final", "consultation", "superseded"] },
+        "status_note": { "type": "string", "description": "Plain-language note on status, for example consultation history or a pending revision." },
+        "nature": { "enum": ["regulation", "supervisory-guidance", "voluntary-framework", "standard", "industry-guidance"] },
+        "published_on": { "type": "string", "format": "date" },
+        "effective_on": { "type": "string", "format": "date" },
+        "source_url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "additional_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "url"],
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+              "kind": { "enum": ["primary", "secondary"] }
+            }
+          }
+        },
+        "retrieved_on": { "type": "string", "format": "date", "description": "Date the source was last retrieved and checked." },
+        "content_policy": {
+          "enum": ["paraphrase", "ids-and-titles-only"],
+          "description": "paraphrase: our own summaries with links. ids-and-titles-only: paywalled source, we store only identifiers, short titles, and our own one-line summaries."
+        },
+        "fsi_lens": { "type": "boolean", "description": "True if the framework is part of the FSI lens preset." },
+        "description": { "type": "string" },
+        "change_notes": {
+          "type": "array",
+          "description": "Renames, supersessions, and version changes that a reader should know about.",
+          "items": { "type": "string" }
+        },
+        "timeline": {
+          "type": "array",
+          "description": "Key application or transition dates.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date", "event"],
+            "properties": {
+              "date": { "type": "string", "format": "date" },
+              "event": { "type": "string" },
+              "source_url": { "type": "string", "format": "uri", "pattern": "^https://" },
+              "verification": { "enum": ["primary", "secondary"] }
+            }
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ref", "title", "summary", "verification"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*:[A-Za-z0-9][A-Za-z0-9._()-]*$", "description": "<framework id>:<ref slug>. Globally unique." },
+          "ref": { "type": "string", "description": "Citation as used by the source, for example 'Art. 14', 'GOVERN 1.1', 'para 4.10 to 4.13'." },
+          "section": { "type": "string", "description": "Grouping within the framework, for example a function, chapter, or pillar." },
+          "title": { "type": "string", "maxLength": 140 },
+          "summary": { "type": "string", "minLength": 15, "maxLength": 600, "description": "Our own paraphrase. Never bulk source text." },
+          "source_url": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Deep link if one exists. Defaults to the framework source_url." },
+          "verification": {
+            "enum": ["primary", "secondary", "unverified"],
+            "description": "primary: checked against the publisher's own text. secondary: checked against reputable commentary only. unverified: drafted from recall and not yet checked."
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

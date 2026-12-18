@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guangyic/fsi-governance-project/schema/mappings.schema.json",
+  "title": "Mapping file",
+  "description": "Mappings from one framework's requirements to canonical controls. One entry per requirement and control pair.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "framework_id", "mappings"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "framework_id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "mappings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement_id", "control_id", "relationship", "rationale", "confidence"],
+        "properties": {
+          "requirement_id": { "type": "string" },
+          "control_id": { "type": "string", "pattern": "^CC-[A-Z]{3,4}-\\d{2}$" },
+          "relationship": {
+            "enum": ["equivalent", "partial", "broader", "narrower", "related"],
+            "description": "Read as 'the requirement is ... the canonical control'. equivalent: same scope and intent. broader: the requirement fully covers the control and goes beyond it. narrower: the requirement covers only a specific subset or case of the control. partial: scopes overlap, and each has elements the other lacks. related: same topic, but the requirement does not itself call for the control."
+          },
+          "rationale": { "type": "string", "minLength": 20, "maxLength": 400, "description": "One sentence explaining the relationship." },
+          "confidence": {
+            "enum": ["high", "medium", "low"],
+            "description": "high: explicit textual basis in a primary source. medium: reasonable reading that needs some interpretation, or based on secondary sources. low: analogy or inference, or the requirement text was not verified."
+          },
+          "source_url": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Optional override. Defaults to the requirement source, then the framework source." },
+          "review_status": {
+            "enum": ["unreviewed", "agreed", "disputed"],
+            "description": "Outcome of the independent review pass. Defaults to unreviewed. disputed entries are listed in /review/disputed.md and await adjudication by the maintainer."
+          }
+        }
+      }
+    },
+    "unmapped": {
+      "type": "array",
+      "description": "Requirements that deliberately map to no canonical control, with the reason.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement_id", "reason"],
+        "properties": {
+          "requirement_id": { "type": "string" },
+          "reason": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}

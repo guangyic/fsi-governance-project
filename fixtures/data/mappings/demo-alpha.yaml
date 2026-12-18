@@ -1,0 +1,33 @@
+schema_version: "1.0.0"
+framework_id: demo-alpha
+mappings:
+  - requirement_id: demo-alpha:1.1
+    control_id: CC-GOV-01
+    relationship: equivalent
+    rationale: Both call for board-level accountability and regular reporting on AI risk.
+    confidence: high
+    review_status: agreed
+  - requirement_id: demo-alpha:1.2
+    control_id: CC-INV-01
+    relationship: broader
+    rationale: The requirement covers the inventory and also asks for tiering in the same clause.
+    confidence: high
+  - requirement_id: demo-alpha:1.2
+    control_id: CC-RISK-03
+    relationship: partial
+    rationale: Tiering is required but the method and approval are not specified.
+    confidence: medium
+    review_status: disputed
+  - requirement_id: demo-alpha:2.1
+    control_id: CC-HUM-01
+    relationship: equivalent
+    rationale: Both ask for a deliberate oversight design scaled to risk.
+    confidence: medium
+  - requirement_id: demo-alpha:2.1
+    control_id: CC-HUM-02
+    relationship: related
+    rationale: Oversight effectiveness is implied by the topic but not called for.
+    confidence: low
+unmapped:
+  - requirement_id: demo-alpha:2.2
+    reason: Definitional section with no control content.

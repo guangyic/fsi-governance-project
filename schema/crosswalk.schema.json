@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guangyic/fsi-governance-project/schema/crosswalk.schema.json",
+  "title": "Generated crosswalk bundle",
+  "description": "Shape of /dist/crosswalk.json: all controls, frameworks, requirements, and mappings in one denormalised file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "data_as_of", "domains", "controls", "frameworks", "requirements", "mappings", "unmapped"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "data_as_of": { "type": "string", "format": "date", "description": "Latest retrieved_on date across all frameworks." },
+    "domains": { "type": "array", "items": { "type": "object" } },
+    "controls": { "type": "array", "items": { "type": "object", "required": ["id", "domain", "title", "summary", "risk_tier_applicability", "evidence_examples"] } },
+    "frameworks": { "type": "array", "items": { "type": "object", "required": ["id", "name", "short_name", "version", "status", "source_url", "retrieved_on", "requirement_count"] } },
+    "requirements": { "type": "array", "items": { "type": "object", "required": ["id", "framework_id", "ref", "title", "summary", "source_url", "verification"] } },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["framework_id", "requirement_id", "control_id", "relationship", "rationale", "confidence", "review_status", "source_url"],
+        "properties": {
+          "framework_id": { "type": "string" },
+          "requirement_id": { "type": "string" },
+          "control_id": { "type": "string" },
+          "relationship": { "enum": ["equivalent", "partial", "broader", "narrower", "related"] },
+          "rationale": { "type": "string" },
+          "confidence": { "enum": ["high", "medium", "low"] },
+          "review_status": { "enum": ["unreviewed", "agreed", "disputed"] },
+          "source_url": { "type": "string" }
+        }
+      }
+    },
+    "unmapped": { "type": "array", "items": { "type": "object", "required": ["framework_id", "requirement_id", "reason"] } }
+  }
+}
