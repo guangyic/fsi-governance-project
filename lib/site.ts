@@ -14,5 +14,5 @@ export const NAV_ITEMS = [
 export const LENS_PARAM = "lens";
 export const LENS_VALUE = "fsi";
 
-/** Optional link to the source repository, set at build time. Left out of the page when unset. */
-export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || "";
+/** Link to the source repository. Can be overridden at build time with NEXT_PUBLIC_REPO_URL. */
+export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || "https://github.com/guangyic/fsi-governance-project";

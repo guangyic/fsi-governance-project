@@ -183,7 +183,12 @@ export default function DownloadsPage() {
           Licence and attribution
         </h2>
         <div className="prose-block mt-3">
-          <p>Licence terms for the code and for the data are set out in the project repository. Check them before you reuse the data.</p>
+          <p>
+            The data is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): you may share and
+            adapt it, including commercially, provided that you give credit and indicate any changes. The source code
+            is under the MIT licence. The full terms are in the LICENSE and LICENSE-DATA files in the project
+            repository.
+          </p>
           <p>
             The framework documents themselves belong to their publishers. This dataset holds paraphrased summaries with
             links to the sources and, for paywalled standards, identifiers and short titles only.

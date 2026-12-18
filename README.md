@@ -216,4 +216,7 @@ _To be written._
 
 ## Licence
 
-Licence terms for the code and for the data are being finalised. See the repository for the current position.
+- **Code** (the explorer, scripts, and tests): MIT. See [`LICENSE`](LICENSE).
+- **Data** (everything under `data/`, `dist/`, `schema/`, `review/`, and `fixtures/`): Creative Commons Attribution 4.0 International (CC BY 4.0). See [`LICENSE-DATA`](LICENSE-DATA).
+
+The framework documents themselves belong to their publishers. This dataset holds only paraphrased summaries, identifiers, and short titles, with links to the sources.
