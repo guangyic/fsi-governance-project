@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useMemo, useSyncExternalStore } from "react";
+import { useId, useMemo, useState, useSyncExternalStore } from "react";
 import { CoverageBadge, CoverageIcon } from "@/components/Badges";
 import { StageFilter, selectedStages } from "@/components/Filters";
 import { LensToggle, lensIsOn, withQuery, type QueryState } from "@/components/query";
-import { disclosureClass, inputClass, labelClass, toolbarClass } from "@/components/ui";
+import { buttonClass, disclosureClass, inputClass, labelClass, toolbarClass } from "@/components/ui";
 import {
   COVERAGE_LABEL,
   anchorId,
@@ -66,6 +66,14 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
   );
   const visibleControlCount = groups.reduce((n, g) => n + g.controls.length, 0);
 
+  // In the list, a narrow screen starts with the domains closed so the page is a short index, not one long scroll.
+  // A reader's own choice for a domain wins over that default.
+  const [domainOpen, setDomainOpen] = useState<Record<string, boolean>>({});
+  const openByDefault = !isNarrow || groups.length === 1;
+  const isOpen = (id: string) => domainOpen[id] ?? openByDefault;
+  const allOpen = groups.every((g) => isOpen(g.domain.id));
+  const setAllOpen = (open: boolean) => setDomainOpen(Object.fromEntries(domains.map((d) => [d.id, open])));
+
   return (
     <div>
       <div className={toolbarClass}>
@@ -113,7 +121,7 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
           </div>
         </div>
         <div className="mt-4 border-t border-line pt-4">
-          <StageFilter query={query} stages={stages} />
+          <StageFilter query={query} stages={stages} fill />
         </div>
       </div>
 
@@ -267,13 +275,38 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
         ) : null}
 
         {view === "list" && visibleFrameworks.length > 0 ? (
-          <div className="space-y-8" data-testid="matrix-list">
+          <div data-testid="matrix-list">
+            {groups.length > 1 ? (
+              <div className="mb-3 flex justify-end">
+                <button
+                  type="button"
+                  className={buttonClass}
+                  aria-expanded={allOpen}
+                  data-testid="matrix-list-toggle-all"
+                  onClick={() => setAllOpen(!allOpen)}
+                >
+                  {allOpen ? "Collapse all domains" : "Expand all domains"}
+                </button>
+              </div>
+            ) : null}
+            <div className="divide-y divide-line rounded-lg border border-line">
             {groups.map((g) => (
-              <section key={g.domain.id} aria-labelledby={`list-${g.domain.id}`}>
-                <h3 id={`list-${g.domain.id}`} className="border-b border-line pb-2 text-lg font-semibold">
-                  {g.domain.name}
-                </h3>
-                <ul className="divide-y divide-line">
+              <details
+                key={g.domain.id}
+                open={isOpen(g.domain.id)}
+                onToggle={(e) => {
+                  const open = e.currentTarget.open;
+                  if (open !== isOpen(g.domain.id)) setDomainOpen((s) => ({ ...s, [g.domain.id]: open }));
+                }}
+                data-domain-id={g.domain.id}
+              >
+                <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 py-3 hover:bg-surface">
+                  <h3 id={`list-${g.domain.id}`} className="text-lg font-semibold">
+                    {g.domain.name}
+                  </h3>
+                  <span className="shrink-0 text-sm tabular-nums text-muted">{plural(g.controls.length, "control")}</span>
+                </summary>
+                <ul className="divide-y divide-line border-t border-line px-4" aria-labelledby={`list-${g.domain.id}`}>
                   {g.controls.map((c) => {
                     const cells = visibleFrameworks.map((f) => ({ f, cell: coverageFor(index, f.id, c.id) }));
                     const mapped = cells.filter((x) => x.cell.level !== "none");
@@ -301,8 +334,9 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
                     );
                   })}
                 </ul>
-              </section>
+              </details>
             ))}
+            </div>
           </div>
         ) : null}
       </section>
