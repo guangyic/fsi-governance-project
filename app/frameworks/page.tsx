@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import FrameworksList from "@/components/FrameworksList";
-import { PageHeader } from "@/components/ui";
+import { PageBody, PageHeader } from "@/components/ui";
 import { getCrosswalk } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -11,12 +11,14 @@ export const metadata: Metadata = {
 export default function FrameworksPage() {
   const { frameworks } = getCrosswalk();
   return (
-    <div>
+    <>
       <PageHeader
         title="Frameworks"
         intro="Pick a framework to see its requirements and the canonical controls each one maps to. Version, status, and source were checked against the publisher on the retrieval date shown."
       />
-      <FrameworksList frameworks={frameworks} />
-    </div>
+      <PageBody>
+        <FrameworksList frameworks={frameworks} />
+      </PageBody>
+    </>
   );
 }

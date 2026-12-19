@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader, cardClass } from "@/components/ui";
+import { PageBody, PageHeader, cardClass } from "@/components/ui";
 import { AUTHOR_NAME, REPO_URL, SITE_NAME } from "@/lib/site";
 import {
   CONTROLS_COLUMNS,
@@ -115,93 +115,95 @@ export default function DownloadsPage() {
   ];
 
   return (
-    <div>
+    <>
       <PageHeader
         title="Downloads"
         intro={`The full dataset behind this explorer, as of ${formatDate(cw.data_as_of)} (schema version ${cw.schema_version}).`}
       />
+      <PageBody>
 
-      <ul className="space-y-4" data-testid="download-list">
-        {files.map((f) => (
-          <li key={f.name} className={cardClass}>
-            <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-              <div className="max-w-2xl">
-                <h2 className="text-lg font-semibold">
-                  {f.title} <span className="font-mono text-sm font-normal text-muted">{f.name}</span>
-                </h2>
-                <p className="mt-1 text-sm">{f.description}</p>
+        <ul className="space-y-4" data-testid="download-list">
+          {files.map((f) => (
+            <li key={f.name} className={cardClass}>
+              <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+                <div className="max-w-2xl">
+                  <h2 className="text-lg font-semibold">
+                    {f.title} <span className="font-mono text-sm font-normal text-muted">{f.name}</span>
+                  </h2>
+                  <p className="mt-1 text-sm">{f.description}</p>
+                </div>
+                <a
+                  href={`/data/${f.name}`}
+                  download
+                  data-testid="download-link"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-md bg-accent px-3.5 py-2 text-sm font-semibold text-accent-ink hover:opacity-90"
+                >
+                  <span aria-hidden="true">↓</span> Download {f.name}
+                  {f.rows ? <span className="font-normal"> ({f.rows})</span> : null}
+                </a>
               </div>
-              <a
-                href={`/data/${f.name}`}
-                download
-                data-testid="download-link"
-                className="inline-flex min-h-10 items-center gap-2 rounded-md bg-accent px-3.5 py-2 text-sm font-semibold text-accent-ink hover:opacity-90"
-              >
-                <span aria-hidden="true">↓</span> Download {f.name}
-                {f.rows ? <span className="font-normal"> ({f.rows})</span> : null}
-              </a>
-            </div>
-            <p className="mt-3 text-sm font-medium">{f.columnsLabel}</p>
-            <ul className="mt-1.5 flex flex-wrap gap-1.5">
-              {f.columns.map((c) => (
-                <li key={c} className="rounded bg-surface px-1.5 py-0.5 font-mono text-xs">
-                  {c}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
+              <p className="mt-4 text-sm font-medium">{f.columnsLabel}</p>
+              <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                {f.columns.map((c) => (
+                  <li key={c} className="rounded bg-surface px-1.5 py-0.5 font-mono text-xs">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
 
-      <section aria-labelledby="bigquery-heading" className="mt-12 max-w-3xl">
-        <h2 id="bigquery-heading" className="text-2xl font-semibold tracking-tight">
-          Using the CSV files in BigQuery or Google Sheets
-        </h2>
-        <div className="prose-block mt-3">
-          <p>
-            The CSV files load into BigQuery or Google Sheets directly. Column names are in snake_case, each file has a
-            header row, and <span className="font-mono text-sm">mappings.csv</span> has exactly one row per mapping.
-            Fields that contain commas or line breaks are quoted in the standard way, and the files are UTF-8.
-          </p>
-          <p>
-            In BigQuery, create a table from each file with one header row to skip. Most of these files hold text in
-            every column, and BigQuery schema auto-detection cannot recognise a header row in such a file: it names the
-            columns string_field_0, string_field_1, and so on. For those files, enter the column names yourself as a
-            schema of STRING columns; the first line of each file lists them in order. An example query over the
-            mappings table:
-          </p>
-        </div>
-        <pre
-          tabIndex={0}
-          role="region"
-          aria-label="Example BigQuery SQL query"
-          className="mt-4 overflow-x-auto rounded-lg border border-line bg-surface p-4 font-mono text-sm leading-relaxed"
-          data-testid="sql-example"
-        >
-          <code>{SQL}</code>
-        </pre>
-      </section>
+        <section aria-labelledby="bigquery-heading" className="mt-12 max-w-3xl">
+          <h2 id="bigquery-heading" className="text-2xl font-semibold tracking-tight">
+            Using the CSV files in BigQuery or Google Sheets
+          </h2>
+          <div className="prose-block mt-3">
+            <p>
+              The CSV files load into BigQuery or Google Sheets directly. Column names are in snake_case, each file has a
+              header row, and <span className="font-mono text-sm">mappings.csv</span> has exactly one row per mapping.
+              Fields that contain commas or line breaks are quoted in the standard way, and the files are UTF-8.
+            </p>
+            <p>
+              In BigQuery, create a table from each file with one header row to skip. Most of these files hold text in
+              every column, and BigQuery schema auto-detection cannot recognise a header row in such a file: it names the
+              columns string_field_0, string_field_1, and so on. For those files, enter the column names yourself as a
+              schema of STRING columns; the first line of each file lists them in order. An example query over the
+              mappings table:
+            </p>
+          </div>
+          <pre
+            tabIndex={0}
+            role="region"
+            aria-label="Example BigQuery SQL query"
+            className="mt-4 overflow-x-auto rounded-lg border border-line bg-surface p-4 font-mono text-sm leading-relaxed"
+            data-testid="sql-example"
+          >
+            <code>{SQL}</code>
+          </pre>
+        </section>
 
-      <section aria-labelledby="licence-heading" className="mt-12 max-w-3xl">
-        <h2 id="licence-heading" className="text-2xl font-semibold tracking-tight">
-          Licence and attribution
-        </h2>
-        <div className="prose-block mt-3">
-          <p>
-            The data is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): you may share and
-            adapt it, including commercially, provided that you give credit and indicate any changes. The source code
-            is under the MIT licence. The full terms are in the LICENSE and LICENSE-DATA files in the project
-            repository.
-          </p>
-          <p>
-            Suggested credit: {AUTHOR_NAME}, {SITE_NAME}, {REPO_URL}, licensed under CC BY 4.0.
-          </p>
-          <p>
-            The framework documents themselves belong to their publishers. This dataset holds paraphrased summaries with
-            links to the sources and, for paywalled standards, identifiers, short titles, and our own one-line summaries only.
-          </p>
-        </div>
-      </section>
-    </div>
+        <section aria-labelledby="licence-heading" className="mt-12 max-w-3xl">
+          <h2 id="licence-heading" className="text-2xl font-semibold tracking-tight">
+            Licence and attribution
+          </h2>
+          <div className="prose-block mt-3">
+            <p>
+              The data is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): you may share and
+              adapt it, including commercially, provided that you give credit and indicate any changes. The source code
+              is under the MIT licence. The full terms are in the LICENSE and LICENSE-DATA files in the project
+              repository.
+            </p>
+            <p>
+              Suggested credit: {AUTHOR_NAME}, {SITE_NAME}, {REPO_URL}, licensed under CC BY 4.0.
+            </p>
+            <p>
+              The framework documents themselves belong to their publishers. This dataset holds paraphrased summaries with
+              links to the sources and, for paywalled standards, identifiers, short titles, and our own one-line summaries only.
+            </p>
+          </div>
+        </section>
+      </PageBody>
+    </>
   );
 }

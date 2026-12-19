@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import MatrixExplorer from "@/components/MatrixExplorer";
-import { PageHeader } from "@/components/ui";
+import { PageBody, PageHeader } from "@/components/ui";
 import { getCrosswalk } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -11,18 +11,20 @@ export const metadata: Metadata = {
 export default function MatrixPage() {
   const cw = getCrosswalk();
   return (
-    <div>
+    <>
       <PageHeader
         title="Coverage matrix"
         intro="Canonical controls against frameworks. Each cell shows the strongest mapping from that framework to the control."
       />
-      <MatrixExplorer
-        frameworks={cw.frameworks.map(({ id, name, short_name, fsi_lens }) => ({ id, name, short_name, fsi_lens }))}
-        domains={cw.domains}
-        controls={cw.controls.map(({ id, domain, title, lifecycle_stages }) => ({ id, domain, title, lifecycle_stages }))}
-        stages={cw.lifecycle_stages}
-        mappings={cw.mappings.map(({ framework_id, control_id, relationship }) => ({ framework_id, control_id, relationship }))}
-      />
-    </div>
+      <PageBody>
+        <MatrixExplorer
+          frameworks={cw.frameworks.map(({ id, name, short_name, fsi_lens }) => ({ id, name, short_name, fsi_lens }))}
+          domains={cw.domains}
+          controls={cw.controls.map(({ id, domain, title, lifecycle_stages }) => ({ id, domain, title, lifecycle_stages }))}
+          stages={cw.lifecycle_stages}
+          mappings={cw.mappings.map(({ framework_id, control_id, relationship }) => ({ framework_id, control_id, relationship }))}
+        />
+      </PageBody>
+    </>
   );
 }

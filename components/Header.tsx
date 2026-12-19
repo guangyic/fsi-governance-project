@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Logo, containerClass } from "@/components/ui";
 import { NAV_ITEMS, SITE_NAME } from "@/lib/site";
+
+/** Reference pages sit apart from the explorer tools in the navigation. */
+const REFERENCE = new Set<string>(["/downloads/", "/methodology/"]);
+const TOOLS = NAV_ITEMS.filter((item) => !REFERENCE.has(item.href));
+const REFERENCE_ITEMS = NAV_ITEMS.filter((item) => REFERENCE.has(item.href));
 
 export default function Header() {
   const pathname = usePathname() ?? "/";
@@ -23,21 +29,38 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const item = ({ href, label }: { href: string; label: string }) => {
+    const active = pathname === href || pathname.startsWith(href);
+    return (
+      <li key={href}>
+        <Link
+          href={href}
+          aria-current={active ? "page" : undefined}
+          onClick={() => setOpen(false)}
+          className={`relative flex min-h-11 items-center rounded-md px-3 text-sm font-medium lg:min-h-16 lg:rounded-none lg:px-2.5 xl:px-3 ${
+            active
+              ? "bg-raised text-ink lg:bg-transparent"
+              : "text-muted hover:bg-raised hover:text-ink lg:hover:bg-transparent"
+          }`}
+        >
+          {/* The bar marks the current section by shape as well as colour. */}
+          <span
+            aria-hidden="true"
+            className={`absolute bottom-2 left-0 top-2 w-[3px] rounded-full lg:bottom-0 lg:left-2.5 lg:right-2.5 lg:top-auto lg:h-[3px] lg:w-auto lg:rounded-none lg:rounded-t xl:left-3 xl:right-3 ${
+              active ? "bg-accent" : "bg-transparent"
+            }`}
+          />
+          {label}
+        </Link>
+      </li>
+    );
+  };
+
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 px-4 sm:px-6 lg:gap-x-6">
-        <Link href="/" className="flex min-h-14 items-center gap-2.5 py-2 font-semibold tracking-tight text-ink">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-accent" fill="currentColor">
-            <rect x="2" y="2" width="6" height="6" rx="1" />
-            <rect x="9" y="2" width="6" height="6" rx="1" opacity="0.55" />
-            <rect x="16" y="2" width="6" height="6" rx="1" />
-            <rect x="2" y="9" width="6" height="6" rx="1" opacity="0.55" />
-            <rect x="9" y="9" width="6" height="6" rx="1" />
-            <rect x="16" y="9" width="6" height="6" rx="1" opacity="0.3" />
-            <rect x="2" y="16" width="6" height="6" rx="1" />
-            <rect x="9" y="16" width="6" height="6" rx="1" opacity="0.3" />
-            <rect x="16" y="16" width="6" height="6" rx="1" opacity="0.55" />
-          </svg>
+    <header className="sticky top-0 z-40 border-b border-line bg-page/95 backdrop-blur supports-[backdrop-filter]:bg-page/85">
+      <div className={`${containerClass} flex flex-wrap items-center justify-between gap-x-6 lg:flex-nowrap`}>
+        <Link href="/" className="flex min-h-14 items-center gap-2.5 py-2 font-semibold tracking-tight text-ink lg:min-h-16">
+          <Logo />
           <span className="text-[15px] sm:text-base">{SITE_NAME}</span>
         </Link>
 
@@ -55,28 +78,16 @@ export default function Header() {
         </button>
 
         <nav aria-label="Primary" className="w-full lg:w-auto">
-          <ul
+          <div
             id="primary-nav-list"
-            className={`${open ? "flex" : "hidden"} flex-col gap-1 pb-3 lg:flex lg:flex-row lg:items-center lg:pb-0`}
+            className={`${open ? "flex" : "hidden"} flex-col gap-2 border-t border-line py-3 lg:flex lg:flex-row lg:items-center lg:gap-0 lg:border-0 lg:py-0`}
           >
-            {NAV_ITEMS.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                    className={`flex min-h-10 items-center rounded-md px-3 text-sm font-medium hover:bg-raised ${
-                      active ? "bg-raised text-ink underline decoration-2 underline-offset-8" : "text-muted hover:text-ink"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+            <ul className="flex flex-col gap-0.5 lg:flex-row lg:gap-0">{TOOLS.map(item)}</ul>
+            <span aria-hidden="true" className="hidden h-5 w-px bg-line lg:mx-2 lg:block xl:mx-3" />
+            <ul className="flex flex-col gap-0.5 border-t border-line pt-2 lg:flex-row lg:gap-0 lg:border-0 lg:pt-0">
+              {REFERENCE_ITEMS.map(item)}
+            </ul>
+          </div>
         </nav>
       </div>
     </header>

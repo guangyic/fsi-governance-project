@@ -5,7 +5,7 @@ import { useId, useMemo, useSyncExternalStore } from "react";
 import { CoverageBadge, CoverageIcon } from "@/components/Badges";
 import { StageFilter, selectedStages } from "@/components/Filters";
 import { LensToggle, lensIsOn, withQuery, type QueryState } from "@/components/query";
-import { inputClass } from "@/components/ui";
+import { disclosureClass, inputClass, labelClass, toolbarClass } from "@/components/ui";
 import {
   COVERAGE_LABEL,
   anchorId,
@@ -68,11 +68,10 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
 
   return (
     <div>
-      <div className="mb-6 space-y-4">
-        <LensToggle query={query} lensNames={fsiLensFrameworks(frameworks).map((f) => f.short_name)} />
-        <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
+      <div className={toolbarClass}>
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
           <div className="w-full sm:w-72">
-            <label htmlFor={domainSelectId} className="mb-1 block text-sm font-medium">
+            <label htmlFor={domainSelectId} className={labelClass}>
               Domain
             </label>
             <select
@@ -89,112 +88,72 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
               ))}
             </select>
           </div>
-          <div role="group" aria-label="Layout" className="flex">
-            {(["grid", "list"] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={view === v}
-                onClick={() => query.set({ view: v })}
-                className={`min-h-10 border border-line-strong px-3.5 text-sm font-medium first:rounded-l-md last:-ml-px last:rounded-r-md ${
-                  view === v ? "bg-accent text-accent-ink" : "bg-page text-ink hover:bg-surface"
-                }`}
-              >
-                {v === "grid" ? "Grid" : "List"}
-              </button>
-            ))}
+          <div role="group" aria-label="Layout">
+            <p className={labelClass} aria-hidden="true">
+              Layout
+            </p>
+            <div className="flex">
+              {(["grid", "list"] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={view === v}
+                  onClick={() => query.set({ view: v })}
+                  className={`min-h-10 border border-line-strong px-3.5 text-sm font-medium first:rounded-l-md last:-ml-px last:rounded-r-md ${
+                    view === v ? "bg-accent text-accent-ink" : "bg-page text-ink hover:bg-raised"
+                  }`}
+                >
+                  {v === "grid" ? "Grid" : "List"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="min-w-0 flex-1 basis-80">
+            <LensToggle query={query} lensNames={fsiLensFrameworks(frameworks).map((f) => f.short_name)} />
           </div>
         </div>
-        <StageFilter query={query} stages={stages} />
-        <p role="status" aria-live="polite" className="text-sm text-muted" data-testid="matrix-count">
-          Showing {plural(visibleControlCount, "control")} against {plural(visibleFrameworks.length, "framework")}.
-        </p>
+        <div className="mt-4 border-t border-line pt-4">
+          <StageFilter query={query} stages={stages} />
+        </div>
       </div>
 
-      <section aria-labelledby="legend-heading" className="mb-8">
-        <h2 id="legend-heading" className="text-lg font-semibold">
-          Legend
-        </h2>
-        <ul className="mt-2 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-          {LEVELS.map((level) => (
-            <li key={level} className="flex items-start gap-2">
-              <span className="w-28 shrink-0">
-                <CoverageBadge level={level} />
-              </span>
-              <span className="text-muted">{LEGEND[level]}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="summary-heading" className="mb-10">
-        <h2 id="summary-heading" className="text-2xl font-semibold tracking-tight">
-          Coverage by framework
-        </h2>
-        <p className="mb-3 mt-1 max-w-3xl text-sm text-muted">
-          Coverage is the share of the {plural(visibleControlCount, "control")} shown that the framework maps to in full
-          or in part. The weighted figure counts a partial mapping as half.{" "}
-          <Link href="/methodology/#coverage" className="link">
-            How coverage is computed
-          </Link>
-        </p>
-        <div className="relative overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-labelledby="summary-heading">
-          <table className="w-full text-left text-sm" data-testid="coverage-summary">
-            <caption className="sr-only">Coverage of the canonical controls shown, by framework</caption>
-            <thead className="bg-surface">
-              <tr>
-                <th scope="col" className="px-3 py-2 font-semibold">
-                  Framework
-                </th>
-                <th scope="col" className="px-3 py-2 text-right font-semibold">
-                  Controls covered
-                </th>
-                <th scope="col" className="px-3 py-2 text-right font-semibold">
-                  Coverage
-                </th>
-                <th scope="col" className="px-3 py-2 text-right font-semibold">
-                  Weighted
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {visibleFrameworks.map((f) => {
-                const c = frameworkCoverage(
-                  index,
-                  f.id,
-                  groups.flatMap((g) => g.controls),
-                );
-                return (
-                  <tr key={f.id} data-framework-id={f.id}>
-                    <th scope="row" className="px-3 py-2 font-medium">
-                      <Link href={`/frameworks/${f.id}/`} className="link">
-                        {f.short_name}
-                      </Link>
-                    </th>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      {c.covered} of {c.total}
-                    </td>
-                    <td className="px-3 py-2 text-right tabular-nums">
-                      <span className="inline-flex items-center justify-end gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="hidden h-2 w-20 overflow-hidden rounded-full border border-line-strong sm:block"
-                        >
-                          <span className="block h-full bg-accent" style={{ width: `${c.percent}%` }} />
-                        </span>
-                        {c.percent}%
-                      </span>
-                    </td>
-                    <td className="px-3 py-2 text-right tabular-nums">{c.weighted_percent}%</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <p role="status" aria-live="polite" className="text-sm font-medium" data-testid="matrix-count">
+            Showing {plural(visibleControlCount, "control")} against {plural(visibleFrameworks.length, "framework")}.
+          </p>
+          <a href="#summary-heading" className="link inline-block py-1 text-sm">
+            Coverage by framework
+          </a>
         </div>
-      </section>
+        <section aria-labelledby="legend-heading" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h2 id="legend-heading" className="text-sm font-semibold">
+            Legend
+          </h2>
+          <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+            {LEVELS.map((level) => (
+              <li key={level} className="flex items-center" title={LEGEND[level]}>
+                <CoverageBadge level={level} />
+              </li>
+            ))}
+          </ul>
+          <details className="w-full text-sm sm:w-auto">
+            <summary className={disclosureClass}>What the levels mean</summary>
+            <ul className="mt-2 space-y-1.5 rounded-md border border-line bg-page p-3 sm:max-w-xl">
+              {LEVELS.map((level) => (
+                <li key={level} className="flex items-start gap-2">
+                  <span className="w-28 shrink-0">
+                    <CoverageBadge level={level} />
+                  </span>
+                  <span className="text-muted">{LEGEND[level]}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
+      </div>
 
-      <section aria-labelledby="matrix-heading">
+      <section aria-labelledby="matrix-heading" className="mt-8">
         <h2 id="matrix-heading" className="text-2xl font-semibold tracking-tight">
           Controls by framework
         </h2>
@@ -272,8 +231,11 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
                         scope="row"
                         className="sticky left-0 z-10 border-b border-r border-line bg-page px-3 py-1.5 text-left font-normal"
                       >
-                        <Link href={`/controls/${c.id}/`} className="link block py-0.5">
-                          <span className="block font-mono text-xs">{c.id}</span>
+                        <Link
+                          href={`/controls/${c.id}/`}
+                          className="block py-0.5 text-ink decoration-1 underline-offset-[0.18em] hover:underline"
+                        >
+                          <span className="block font-mono text-xs text-accent">{c.id}</span>
                           <span className="line-clamp-2 text-[13px] leading-snug sm:line-clamp-none sm:text-sm">{c.title}</span>
                         </Link>
                       </th>
@@ -343,6 +305,73 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
             ))}
           </div>
         ) : null}
+      </section>
+
+      <section aria-labelledby="summary-heading" className="mt-12">
+        <h2 id="summary-heading" className="scroll-mt-4 text-2xl font-semibold tracking-tight">
+          Coverage by framework
+        </h2>
+        <p className="mb-3 mt-1 max-w-3xl text-sm text-muted">
+          Coverage is the share of the {plural(visibleControlCount, "control")} shown that the framework maps to in full
+          or in part. The weighted figure counts a partial mapping as half.{" "}
+          <Link href="/methodology/#coverage" className="link">
+            How coverage is computed
+          </Link>
+        </p>
+        <div className="relative overflow-x-auto rounded-lg border border-line lg:max-w-4xl" tabIndex={0} role="region" aria-labelledby="summary-heading">
+          <table className="w-full text-left text-sm" data-testid="coverage-summary">
+            <caption className="sr-only">Coverage of the canonical controls shown, by framework</caption>
+            <thead className="bg-surface">
+              <tr>
+                <th scope="col" className="px-3 py-2 font-semibold">
+                  Framework
+                </th>
+                <th scope="col" className="px-3 py-2 text-right font-semibold">
+                  Controls covered
+                </th>
+                <th scope="col" className="px-3 py-2 text-right font-semibold">
+                  Coverage
+                </th>
+                <th scope="col" className="px-3 py-2 text-right font-semibold">
+                  Weighted
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {visibleFrameworks.map((f) => {
+                const c = frameworkCoverage(
+                  index,
+                  f.id,
+                  groups.flatMap((g) => g.controls),
+                );
+                return (
+                  <tr key={f.id} data-framework-id={f.id}>
+                    <th scope="row" className="px-3 py-2 font-medium">
+                      <Link href={`/frameworks/${f.id}/`} className="link">
+                        {f.short_name}
+                      </Link>
+                    </th>
+                    <td className="px-3 py-2 text-right tabular-nums">
+                      {c.covered} of {c.total}
+                    </td>
+                    <td className="px-3 py-2 text-right tabular-nums">
+                      <span className="inline-flex items-center justify-end gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="hidden h-2 w-20 overflow-hidden rounded-full border border-line-strong sm:block"
+                        >
+                          <span className="block h-full bg-accent" style={{ width: `${c.percent}%` }} />
+                        </span>
+                        {c.percent}%
+                      </span>
+                    </td>
+                    <td className="px-3 py-2 text-right tabular-nums">{c.weighted_percent}%</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   );
