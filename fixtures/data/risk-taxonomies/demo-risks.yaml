@@ -1,5 +1,5 @@
 # Synthetic risk taxonomy used only for tests and frontend development.
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 taxonomy:
   id: demo-risks
   name: Demo Alpha risk taxonomy (synthetic)

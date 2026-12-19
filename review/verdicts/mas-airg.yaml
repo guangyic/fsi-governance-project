@@ -4,7 +4,7 @@ verdicts:
   - requirement_id: "mas-airg:1.3-1.4"
     control_id: CC-INV-02
     verdict: agreed
-  - requirement_id: "mas-airg:1.5-2.2"
+  - requirement_id: "mas-airg:1.5-1.6_2.1-2.2"
     control_id: CC-RISK-04
     verdict: agreed
   - requirement_id: "mas-airg:1.7"
@@ -109,13 +109,13 @@ verdicts:
   - requirement_id: "mas-airg:4.5-4.9"
     control_id: CC-AGT-03
     verdict: agreed
-  - requirement_id: "mas-airg:4.10-4.13"
+  - requirement_id: "mas-airg:4.10_4.12-4.13"
     control_id: CC-RISK-03
     verdict: agreed
-  - requirement_id: "mas-airg:4.10-4.13"
+  - requirement_id: "mas-airg:4.10_4.12-4.13"
     control_id: CC-RISK-04
     verdict: agreed
-  - requirement_id: "mas-airg:4.10-4.13"
+  - requirement_id: "mas-airg:4.10_4.12-4.13"
     control_id: CC-RISK-02
     verdict: disputed
     issue: relationship
@@ -142,10 +142,10 @@ verdicts:
     issue: relationship
     proposed_relationship: narrower
     reason: "Defined and tested activation protocols for AI that already has a kill switch are a specific case of the control's tested stop mechanism. The requirement adds nothing the control lacks, so its conditional scope makes it narrower, not partial."
-  - requirement_id: "mas-airg:5.4(a)-(c)"
+  - requirement_id: "mas-airg:5.4_5.4(a)_5.4(c)"
     control_id: CC-DATA-01
     verdict: agreed
-  - requirement_id: "mas-airg:5.4(a)-(c)"
+  - requirement_id: "mas-airg:5.4_5.4(a)_5.4(c)"
     control_id: CC-DATA-05
     verdict: agreed
   - requirement_id: "mas-airg:5.4(b)"
@@ -235,13 +235,13 @@ verdicts:
   - requirement_id: "mas-airg:5.11(b)"
     control_id: CC-SEC-04
     verdict: agreed
-  - requirement_id: "mas-airg:5.11(c)-(e)"
+  - requirement_id: "mas-airg:5.11(c)_5.11(e)"
     control_id: CC-TPA-04
     verdict: disputed
     issue: relationship
     proposed_relationship: narrower
     reason: "Para 5.11 frames these as areas to consider when deciding to onboard, each 'met to varying degrees', and asks whether contingency plans exist, particularly for high risk materiality use cases. It does not call for exit or substitution arrangements, so meeting it would not meet the control, and equivalent fails the test."
-  - requirement_id: "mas-airg:5.11(c)-(e)"
+  - requirement_id: "mas-airg:5.11(c)_5.11(e)"
     control_id: CC-MON-05
     verdict: agreed
   - requirement_id: "mas-airg:5.11(d)"
@@ -346,13 +346,13 @@ verdicts:
   - requirement_id: "mas-airg:5.23(b)"
     control_id: CC-MON-01
     verdict: agreed
-  - requirement_id: "mas-airg:5.23(c)-(e)"
+  - requirement_id: "mas-airg:5.23(c)_5.23(e)"
     control_id: CC-GOV-02
     verdict: agreed
-  - requirement_id: "mas-airg:5.23(c)-(e)"
+  - requirement_id: "mas-airg:5.23(c)_5.23(e)"
     control_id: CC-GOV-05
     verdict: agreed
-  - requirement_id: "mas-airg:5.23(c)-(e)"
+  - requirement_id: "mas-airg:5.23(c)_5.23(e)"
     control_id: CC-HUM-05
     verdict: agreed
   - requirement_id: "mas-airg:5.23(d)"

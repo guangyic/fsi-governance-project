@@ -115,6 +115,7 @@ const input = (): BuildInput => ({
             requirement_id: "one:2",
             target_framework_id: "two",
             target_ref: "Part B, general",
+            target_scope: "section",
             relationship: "related",
             rationale: "Same topic.",
             confidence: "low",
@@ -214,6 +215,7 @@ describe("buildCrosswalk: schema 1.1.0", () => {
         requirement_id: "one:1",
         target_framework_id: "two",
         target_ref: "A",
+        target_scope: "requirement", // the default when the source file gives none
         target_requirement_ids: ["two:A"],
         mapping_origin: "official",
         note: 'The source cites the draft numbering "Section 9".',
@@ -226,6 +228,7 @@ describe("buildCrosswalk: schema 1.1.0", () => {
         requirement_id: "one:2",
         target_framework_id: "two",
         target_ref: "Part B, general",
+        target_scope: "section",
         target_requirement_ids: [],
         relationship: "related",
         rationale: "Same topic.",
@@ -293,7 +296,7 @@ describe("buildOutputFiles: schema 1.1.0", () => {
     expect(rows[0]).toBe(REQUIREMENT_LINKS_COLUMNS.join(","));
     expect(rows).toHaveLength(1 + cw.requirement_links.length);
     expect(rows[1]).toBe(
-      'one,one:1,1,First,two,A,two:A,,,official,unreviewed,,"The source cites the draft numbering ""Section 9"".",Appendix Z,https://example.com/one,2026-02-02',
+      'one,one:1,1,First,two,A,requirement,two:A,,,official,unreviewed,,"The source cites the draft numbering ""Section 9"".",Appendix Z,https://example.com/one,2026-02-02',
     );
   });
   it("writes one row per risk", () => {

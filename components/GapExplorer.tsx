@@ -27,8 +27,8 @@ export interface GapProps {
 const ORDER: GapStatus[] = ["gap", "partly-covered", "covered", "not-assessed"];
 const EXPLAIN: Record<GapStatus, string> = {
   gap: "The baseline has no coverage of any control this requirement maps to.",
-  "partly-covered": "The baseline covers some of the controls, or covers them only in part.",
-  covered: "The baseline fully covers every control this requirement maps to.",
+  "partly-covered": "The baseline covers some of the controls, covers them only in part, or the requirement asks for more than the control does.",
+  covered: "The baseline fully covers every control this requirement maps to, and the requirement asks for no more than those controls.",
   "not-assessed": "The requirement is unmapped, or has related mappings only.",
 };
 

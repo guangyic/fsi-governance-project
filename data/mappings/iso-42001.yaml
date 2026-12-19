@@ -1,6 +1,6 @@
 # Mappings from ISO/IEC 42001:2023 to the canonical control library.
 # Confidence is capped at medium: the standard is paywalled, so no mapping rests on control text checked in a primary source.
-schema_version: "1.0.0"
+schema_version: "1.2.0"
 framework_id: iso-42001
 mappings:
   - requirement_id: "iso-42001:4.2"
@@ -47,10 +47,10 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:6.1.4"
     control_id: CC-RISK-02
-    relationship: equivalent
-    rationale: "Both call for a documented assessment of the consequences of an AI system for individuals, groups, and society, in its context of use."
+    relationship: partial
+    rationale: "The clause calls for a defined process to assess the consequences of an AI system for individuals, groups, and society, with results fed into risk assessment. It does not set the control's timing, before deployment and on change."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:6.2"
     control_id: CC-GOV-04
     relationship: related
@@ -95,10 +95,10 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:8.4"
     control_id: CC-RISK-02
-    relationship: narrower
-    rationale: "The clause covers only the performance, timing, and record of impact assessments, which is the execution part of the control."
+    relationship: partial
+    rationale: "The clause covers the performance and record of impact assessments at planned intervals, and does not require assessment before deployment."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:9.1"
     control_id: CC-MON-01
     relationship: related
@@ -113,10 +113,10 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:9.2"
     control_id: CC-GOV-08
-    relationship: equivalent
-    rationale: "Both require objective, independent assessment of whether the AI governance arrangements are properly designed and working, with results reported to management."
+    relationship: partial
+    rationale: "The clause requires internal audits of the management system at planned intervals. Tracking findings to closure sits with clause 10.2, and the control does not require an audit programme."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:9.3"
     control_id: CC-GOV-01
     relationship: partial
@@ -143,16 +143,16 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:A.2.2"
     control_id: CC-GOV-03
-    relationship: partial
+    relationship: narrower
     rationale: "Both require a documented AI policy, while the canonical control additionally expects a definition of AI, supporting standards, and a set review cycle."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:A.2.3"
     control_id: CC-GOV-03
-    relationship: narrower
-    rationale: "Consistency between the AI policy and neighbouring policies is one specific aspect of maintaining approved AI policies and standards."
+    relationship: partial
+    rationale: "Keeping the AI policy consistent with neighbouring policies overlaps maintaining approved AI policies and standards. The control has no element on consistency with other policies, and A.2.3 covers nothing else in the control."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:A.2.4"
     control_id: CC-GOV-03
     relationship: narrower
@@ -161,10 +161,10 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:A.3.2"
     control_id: CC-GOV-02
-    relationship: partial
+    relationship: narrower
     rationale: "Both require AI roles and responsibilities to be defined and allocated, but the Annex A control does not prescribe lines of defence, a named owner per use case, or escalation paths."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:A.3.3"
     control_id: CC-GOV-05
     relationship: narrower
@@ -197,10 +197,10 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:A.4.3"
     control_id: CC-GOV-09
-    relationship: narrower
-    rationale: "Data is one of the resource types that the canonical control expects to be identified."
+    relationship: related
+    rationale: "A.4.3 concerns the documentation of data resources, while the control's resources are people, tooling, compute, and platforms. The data record is mapped to CC-DATA-02."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:A.4.4"
     control_id: CC-GOV-09
     relationship: narrower
@@ -281,10 +281,10 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:A.6.2.3"
     control_id: CC-TRAN-04
-    relationship: partial
+    relationship: narrower
     rationale: "Both require documentation of an AI system's design, but the Annex A control is limited to the build record and does not cover information for deployers and users."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:A.6.2.3"
     control_id: CC-ROB-05
     relationship: related
@@ -329,10 +329,10 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:A.6.2.8"
     control_id: CC-MON-02
-    relationship: partial
+    relationship: narrower
     rationale: "Both require event logging for AI in use, but the Annex A control does not specify retention or that logs must allow outcomes to be traced and audited."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:A.7.2"
     control_id: CC-DATA-01
     relationship: partial
@@ -341,10 +341,10 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:A.7.3"
     control_id: CC-DATA-02
-    relationship: partial
+    relationship: narrower
     rationale: "Recording how data was acquired covers the origin and acquisition part of lineage, but not transformation or labelling."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:A.7.3"
     control_id: CC-DATA-05
     relationship: related
@@ -377,16 +377,16 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:A.7.6"
     control_id: CC-DATA-02
-    relationship: related
-    rationale: "Recorded preparation methods contribute to the transformation history in data lineage, but the Annex A control is not a lineage requirement."
-    confidence: low
-    review_status: disputed
+    relationship: narrower
+    rationale: "A record of the data preparation methods used is the transformation element of the control's lineage record."
+    confidence: medium
+    review_status: agreed
   - requirement_id: "iso-42001:A.8.2"
     control_id: CC-TRAN-04
-    relationship: partial
+    relationship: narrower
     rationale: "The Annex A control covers the user information half of the canonical control, without the internal system documentation scaled to tier."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:A.8.2"
     control_id: CC-HUM-05
     relationship: related
@@ -461,10 +461,10 @@ mappings:
     review_status: agreed
   - requirement_id: "iso-42001:A.10.2"
     control_id: CC-TPA-02
-    relationship: partial
+    relationship: narrower
     rationale: "Both require responsibilities to be allocated among the organisation and its counterparties, but the Annex A control does not require this to be done by contract or list specific terms."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: "iso-42001:A.10.3"
     control_id: CC-TPA-01
     relationship: partial

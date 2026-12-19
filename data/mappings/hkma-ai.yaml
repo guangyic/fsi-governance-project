@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.2.0"
 framework_id: hkma-ai
 mappings:
   - requirement_id: hkma-ai:art-1
@@ -57,10 +57,10 @@ mappings:
     review_status: agreed
   - requirement_id: hkma-ai:art-4
     control_id: CC-RISK-03
-    relationship: equivalent
-    rationale: "Both require a consistent framework that assigns materiality and risk to each use case and drives the level of scrutiny, though the principle speaks of control function challenge and not tier approval as such."
+    relationship: partial
+    rationale: "Both require a consistent framework that assigns materiality and risk to each use case and drives the level of scrutiny. The principle asks for challenge by control and audit functions and not approval of the tier, and adds regular refresh of the assessment."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:art-4
     control_id: CC-RISK-01
     relationship: partial
@@ -93,10 +93,10 @@ mappings:
     review_status: agreed
   - requirement_id: hkma-ai:art-4-testing
     control_id: CC-ROB-03
-    relationship: equivalent
-    rationale: "Independent validation is required for material or higher-risk use cases, which matches independent challenge scaled to tier, although lower-tier cases are left to general review."
+    relationship: narrower
+    rationale: "Independent validation is expected only for material or higher-risk use cases, while the control applies independent challenge to use cases generally, with depth scaled to tier."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:art-4-testing
     control_id: CC-ROB-06
     relationship: narrower
@@ -109,12 +109,26 @@ mappings:
     rationale: "End-to-end testing and review are required before material changes to AI systems, which covers the test step of change management but not approval and recording of all changes."
     confidence: medium
     review_status: agreed
+  - requirement_id: hkma-ai:art-4-testing
+    control_id: CC-RISK-04
+    relationship: narrower
+    rationale: Material findings from testing must be remediated or mitigated, and residual risk documented and accepted by the approving authority before deployment or continued use, which is the residual risk acceptance element of the control.
+    confidence: high
+    mapping_origin: analyst
+    review_status: agreed
+  - requirement_id: hkma-ai:art-4-testing
+    control_id: CC-FAIR-03
+    relationship: narrower
+    rationale: Pre-deployment testing against defined acceptance criteria is expected to cover fairness among the key metrics. The guidance does not name the metrics or groups to be tested.
+    confidence: medium
+    mapping_origin: analyst
+    review_status: agreed
   - requirement_id: hkma-ai:art-4-monitoring
     control_id: CC-MON-01
-    relationship: equivalent
-    rationale: "The monitoring plan must set indicators, escalation thresholds, response actions, and review frequency and watch for drift and emerging risks, matching the control apart from user feedback."
+    relationship: partial
+    rationale: "The monitoring plan must set indicators, escalation thresholds, response actions, and review frequency and watch for drift and emerging risks. It does not name user feedback, and it adds corroborating checks on AI that monitors AI."
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:art-4-monitoring
     control_id: CC-AGT-08
     relationship: partial
@@ -123,10 +137,10 @@ mappings:
     review_status: agreed
   - requirement_id: hkma-ai:art-4-response
     control_id: CC-MON-05
-    relationship: equivalent
-    rationale: "Both require fallback and recovery arrangements for AI failure, including third-party failure, although the guidance asks for credible, resourced arrangements and does not state that they be tested."
+    relationship: narrower
+    rationale: "The guidance asks for credible, resourced fallback and recovery arrangements for AI failure, including third-party failure, but does not state that they be tested."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:art-4-response
     control_id: CC-HUM-04
     relationship: partial
@@ -257,8 +271,8 @@ mappings:
     control_id: CC-TRAN-02
     relationship: equivalent
     rationale: "Both require the institution to understand and document how explainable each use case is and the limits of that explainability, in proportion to materiality and risk."
-    confidence: high
-    review_status: disputed
+    confidence: medium
+    review_status: agreed
   - requirement_id: hkma-ai:art-8
     control_id: CC-TRAN-04
     relationship: partial
@@ -275,26 +289,26 @@ mappings:
     control_id: CC-FAIR-04
     relationship: partial
     rationale: "Regular monitoring, benchmarking of outputs with customer consequences, and mitigating action on anomalies match ongoing fairness review, without the control's link to pre-defined mitigation of identified bias."
-    confidence: high
-    review_status: disputed
+    confidence: medium
+    review_status: agreed
   - requirement_id: hkma-ai:art-9
     control_id: CC-FAIR-03
-    relationship: partial
+    relationship: related
     rationale: "Decisions must not discriminate and outputs are assessed for reasonableness, for example by sample review, but no pre-deployment bias metrics or thresholds are specified here."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:art-9
     control_id: CC-HUM-03
-    relationship: equivalent
-    rationale: "Affected parties must be able to seek clarification, review, or re-assessment, with reviewers empowered to correct outcomes, which matches the control apart from feedback and corrected-information channels."
+    relationship: narrower
+    rationale: "Affected parties must be able to seek clarification, review, or re-assessment, with reviewers empowered to correct outcomes. Channels for feedback and for submitting corrected information are not covered."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:art-9
     control_id: CC-TRAN-01
-    relationship: equivalent
+    relationship: broader
     rationale: "Consumers must be clearly informed that a service uses AI before it is provided, with the added element of informing them of the relevant risks."
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:bdai-1
     control_id: CC-GOV-01
     relationship: narrower
@@ -327,10 +341,10 @@ mappings:
     review_status: agreed
   - requirement_id: hkma-ai:bdai-2
     control_id: CC-FAIR-01
-    relationship: partial
+    relationship: related
     rationale: "The circular sets outcome expectations of objective, consistent, ethical, and fair treatment, including financial inclusion, but does not ask institutions to define fairness objectives or trade-offs per use case."
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:bdai-2
     control_id: CC-GOV-07
     relationship: narrower
@@ -345,16 +359,16 @@ mappings:
     review_status: agreed
   - requirement_id: hkma-ai:bdai-3
     control_id: CC-TRAN-01
-    relationship: equivalent
+    relationship: broader
     rationale: "Customers must be told before service provision that the service is powered by BDAI, with the added element of disclosing the associated risks."
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:bdai-3
     control_id: CC-HUM-03
-    relationship: equivalent
-    rationale: "Both require a mechanism for customers to enquire about and request review of AI-driven decisions, with accessible and fair complaint handling and redress."
+    relationship: narrower
+    rationale: "The circular requires a mechanism for customers to enquire about and request review of AI-driven decisions, with accessible and fair complaint handling and redress. It gives no channel to submit corrected information."
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:bdai-3
     control_id: CC-TRAN-03
     relationship: narrower
@@ -423,10 +437,10 @@ mappings:
     review_status: agreed
   - requirement_id: hkma-ai:genai-3
     control_id: CC-TRAN-01
-    relationship: equivalent
-    rationale: "Both require clear disclosure to customers that generative AI is being used."
+    relationship: narrower
+    rationale: "The circular requires clear disclosure to customers that generative AI is being used, which applies the control to customer-facing generative AI only."
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: hkma-ai:genai-3
     control_id: CC-TRAN-04
     relationship: narrower
@@ -441,10 +455,10 @@ mappings:
     review_status: agreed
   - requirement_id: hkma-ai:genai-4
     control_id: CC-DATA-06
-    relationship: related
-    rationale: "The general duty to safeguard customer data in GenAI applications touches data security, but the circular names no access, retention, or leakage controls."
-    confidence: low
-    review_status: disputed
+    relationship: narrower
+    rationale: "The circular requires effective protection measures to safeguard customer data in generative AI applications, in general terms, without naming access, retention, or leakage controls."
+    confidence: medium
+    review_status: agreed
 unmapped:
   - requirement_id: hkma-ai:genai-proactive-use
     reason: An encouragement to explore beneficial uses of AI for consumer protection. It sets no governance or control expectation.

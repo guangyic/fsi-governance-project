@@ -138,13 +138,15 @@ export default function MethodologyPage() {
             listed as unmapped, with a reason.
           </li>
           <li>
-            <strong>An independent AI reviewer challenged the mappings.</strong> A separate AI reviewer that did not
+            <strong>Independent AI reviewers challenged the mappings.</strong> Separate AI reviewers that did not
             draft the mappings challenged the relationship type and the confidence level of each one.
           </li>
           <li>
             <strong>Disagreements are logged, not resolved silently.</strong> Every disagreement is recorded in{" "}
-            <span className="font-mono text-sm">review/disputed.md</span> in the repository for the human maintainer to
-            adjudicate. Until then, the mapping is flagged as disputed in this explorer.
+            <span className="font-mono text-sm">review/disputed.md</span> in the repository, together with the decision
+            taken on it and the reason. The maintainer delegated adjudication to a third AI agent that had neither
+            drafted nor reviewed any mapping. No human has yet checked those decisions one by one, and each can be
+            overturned. The rules they apply are in <span className="font-mono text-sm">docs/DECISIONS.md</span>.
           </li>
           <li>
             <strong>The dataset is validated automatically.</strong> A validation script checks every file against its
@@ -203,6 +205,30 @@ export default function MethodologyPage() {
             },
           ]}
         />
+        <p>Five rules govern how the tests are applied.</p>
+        <ul className="list-disc space-y-1 pl-6">
+          <li>
+            <strong>One topic at a time.</strong> A mapping is judged on the part of the requirement that addresses the
+            control's topic. What else the requirement asks is carried by its other mappings.
+          </li>
+          <li>
+            <strong>Parents and children.</strong> A parent requirement, such as a MindForge Consideration, is judged on
+            its own statement. Its Practices carry their own mappings.
+          </li>
+          <li>
+            <strong>Risk descriptions.</strong> A text that describes a risk and prescribes nothing is related to the
+            controls that mitigate it. This is why the NIST generative AI profile, modelled here as its 12 risks, has
+            related mappings only and shows no coverage.
+          </li>
+          <li>
+            <strong>Limited population.</strong> A requirement that matches a control but applies only to some systems
+            or firms, such as high-risk systems, is narrower.
+          </li>
+          <li>
+            <strong>Graded wording.</strong> An expectation that an institution should consider something is still a
+            call for it. A measure that is only mentioned as an option or an example is related.
+          </li>
+        </ul>
       </Section>
 
       <Section id="confidence" title="Confidence levels">
@@ -214,7 +240,7 @@ export default function MethodologyPage() {
               key: "high",
               cells: [
                 <ConfidenceBadge key="b" confidence="high" />,
-                "Explicit textual basis in a primary source that was checked.",
+                "Explicit textual basis in a primary source that was checked. Allowed only where the requirement itself was verified against the primary source.",
               ],
             },
             {
@@ -263,8 +289,9 @@ export default function MethodologyPage() {
           reference and the earlier citation is kept in a note. Earlier numbering is never presented as current.
         </p>
         <p>
-          An analyst mapping that contradicts an official one is not resolved in favour of either. It is logged as a
-          dispute in <span className="font-mono text-sm">review/disputed.md</span> for the maintainer to adjudicate.
+          An analyst mapping that contradicts an official one is not resolved in favour of either. Official links are
+          imported as printed, analyst mappings follow the text of each requirement, and the difference is logged in{" "}
+          <span className="font-mono text-sm">review/disputed.md</span> and left visible.
         </p>
         <p>You can filter by origin on each framework page and each control page.</p>
       </Section>
@@ -309,14 +336,14 @@ export default function MethodologyPage() {
               key: "agreed",
               cells: [
                 <ReviewBadge key="b" status="agreed" />,
-                "The independent reviewer agreed with the relationship type and the confidence level.",
+                "The independent reviewer agreed with the relationship type and the confidence level, or a dispute about the mapping was decided in adjudication and the result applied.",
               ],
             },
             {
               key: "disputed",
               cells: [
                 <ReviewBadge key="b" status="disputed" />,
-                "The independent reviewer disagreed. The dispute is logged for the maintainer and is still open.",
+                "The independent reviewer disagreed, and no decision has been recorded yet.",
               ],
             },
             {
@@ -325,7 +352,7 @@ export default function MethodologyPage() {
             },
           ]}
         />
-        <p>Disputed mappings still count in the coverage and gap figures, as drafted, until the maintainer decides. Official and analyst mappings count in the same way.</p>
+        <p>Disputed mappings still count in the coverage and gap figures, as drafted, until a decision is recorded. Official and analyst mappings count in the same way.</p>
       </Section>
 
       <Section id="coverage" title="How coverage is computed">
@@ -380,13 +407,13 @@ export default function MethodologyPage() {
           rows={[
             {
               key: "covered",
-              cells: [<GapBadge key="b" status="covered" />, "The baseline has full strength on all of those controls."],
+              cells: [<GapBadge key="b" status="covered" />, "The baseline has full strength on all of those controls, and the requirement is equivalent or narrower to each of them, so meeting the control would meet the requirement."],
             },
             {
               key: "partly",
               cells: [
                 <GapBadge key="b" status="partly-covered" />,
-                "The baseline has strength above 0 on at least one of those controls, but not full strength on all of them.",
+                "The baseline has strength above 0 on at least one of those controls, but the test for covered is not met. A requirement that is broader than a control, or only partly overlaps it, asks for something the control lacks, so it is never more than partly covered.",
               ],
             },
             {

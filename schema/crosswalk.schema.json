@@ -173,6 +173,7 @@
           "requirement_id",
           "target_framework_id",
           "target_ref",
+          "target_scope",
           "target_requirement_ids",
           "mapping_origin",
           "review_status",

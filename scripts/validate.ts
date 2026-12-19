@@ -11,14 +11,19 @@
  *     has a rationale, and resolves to an https source with a retrieval date.
  *  5. No duplicate requirement and control pairs.
  *  6. Every requirement is either mapped or listed under `unmapped` with a reason.
+ *     A framework with requirements but no mappings file fails this check.
  *  7. ids-and-titles-only frameworks keep summaries to one short line.
- *  8. No em dashes in data text.
- *  9. Lifecycle stage tags on controls and risks use declared stage ids.
- * 10. Requirement links point to an existing framework and, where given, existing requirements;
- *     official mappings and links carry a source locator or note of where they are published.
+ *  8. No em dashes, line breaks, or leading or trailing whitespace in data text
+ *     (line breaks would produce multi-line CSV cells).
+ *  9. Lifecycle stage ids are unique, and stage tags on controls and risks use declared ids.
+ * 10. Requirement links point to another, existing framework and, where given, existing
+ *     requirements, and are not duplicated. Official links say where they are published
+ *     (source_locator or source_url); official mappings carry a source_url.
  * 11. Risk taxonomies are schema-valid, risk ids are unique, dimensions are declared,
  *     and every mitigating control exists.
- * Warnings (do not fail the build): canonical controls with no mappings, frameworks without mappings.
+ * 12. A mapping can have high confidence only on a requirement marked verification: primary.
+ * 13. Every file declares the same schema_version as the control library.
+ * Warnings (do not fail the build): canonical controls with no mappings.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -51,6 +56,8 @@ function check(validate: ReturnType<typeof schema>, data: unknown, file: string)
 function noEmDash(value: unknown, where: string) {
   if (typeof value === "string") {
     if (value.includes("\u2014")) err(`${where}: contains an em dash`);
+    if (/[\r\n]/.test(value)) err(`${where}: contains a line break`);
+    else if (value !== value.trim()) err(`${where}: has leading or trailing whitespace`);
   } else if (Array.isArray(value)) value.forEach((v, i) => noEmDash(v, `${where}[${i}]`));
   else if (value && typeof value === "object")
     for (const [k, v] of Object.entries(value)) noEmDash(v, `${where}.${k}`);
@@ -61,8 +68,16 @@ const controlsFile = join(dataDir, "canonical-controls.yaml");
 
 // 1 and 2: controls
 const controlIds = new Set<string>();
-const stageIds = new Set<string>((raw.controls.lifecycle_stages ?? []).map((s) => s.id));
+const stageIds = new Set<string>();
+const schemaVersion = raw.controls.schema_version;
+const sameVersion = (v: string, file: string) => {
+  if (v !== schemaVersion) err(`${file}: schema_version ${v} differs from the control library's ${schemaVersion}`);
+};
 if (check(vControls, raw.controls, controlsFile)) {
+  for (const s of raw.controls.lifecycle_stages ?? []) {
+    if (stageIds.has(s.id)) err(`${controlsFile}: duplicate lifecycle stage id ${s.id}`);
+    stageIds.add(s.id);
+  }
   const domainIds = new Set<string>();
   for (const d of raw.controls.domains) {
     if (domainIds.has(d.id)) err(`${controlsFile}: duplicate domain id ${d.id}`);
@@ -86,6 +101,7 @@ const frameworks = new Map<string, (typeof raw.frameworks)[number]["data"]>();
 for (const { file, data } of raw.frameworks) {
   if (!check(vFramework, data, file)) continue;
   const fw = data.framework;
+  sameVersion(data.schema_version, file);
   if (fw.id !== stem(file)) err(`${file}: framework.id "${fw.id}" does not match the file name`);
   if (frameworks.has(fw.id)) err(`${file}: duplicate framework id ${fw.id}`);
   frameworks.set(fw.id, data);
@@ -107,6 +123,7 @@ const frameworksWithMappings = new Set<string>();
 for (const { file, data } of raw.mappings) {
   if (!check(vMappings, data, file)) continue;
   const fwId = data.framework_id;
+  sameVersion(data.schema_version, file);
   if (fwId !== stem(file)) err(`${file}: framework_id "${fwId}" does not match the file name`);
   const fw = frameworks.get(fwId);
   if (!fw) {
@@ -128,11 +145,20 @@ for (const { file, data } of raw.mappings) {
     if (!m.rationale || m.rationale.trim().length < 20) err(`${at}: missing or too short rationale`);
     const source = m.source_url ?? req?.source_url ?? fw.framework.source_url;
     if (!source || !source.startsWith("https://")) err(`${at}: does not resolve to an https source`);
+    if (m.mapping_origin === "official" && !m.source_url)
+      err(`${at}: an official mapping must cite where it is published (source_url)`);
+    if (req && req.verification !== "primary" && m.confidence === "high")
+      err(`${at}: high confidence needs a requirement verified against the primary source (this one is ${req.verification})`);
     covered.add(m.requirement_id);
     mappedControls.add(m.control_id);
   }
+  const linkKeys = new Set<string>();
   for (const [i, l] of (data.requirement_links ?? []).entries()) {
     const at = `${file}: requirement_links[${i}] (${l.requirement_id} -> ${l.target_framework_id} ${l.target_ref})`;
+    const linkKey = `${l.requirement_id}|${l.target_framework_id}|${l.target_ref}`;
+    if (linkKeys.has(linkKey)) err(`${at}: duplicate link`);
+    linkKeys.add(linkKey);
+    if (l.target_framework_id === fwId) err(`${at}: a link must point to another framework`);
     if (!reqById.has(l.requirement_id)) err(`${at}: orphan requirement id, not found in framework ${fwId}`);
     pendingLinks.push({ at, target: l.target_framework_id, ids: l.target_requirement_ids ?? [] });
     if (l.mapping_origin === "official" && !l.source_locator && !l.source_url)
@@ -140,9 +166,12 @@ for (const { file, data } of raw.mappings) {
     if (l.mapping_origin === "analyst" && (!l.relationship || !l.rationale || !l.confidence))
       err(`${at}: an analyst link needs relationship, rationale, and confidence`);
   }
+  const unmappedIds = new Set<string>();
   for (const u of data.unmapped ?? []) {
     if (!reqById.has(u.requirement_id)) err(`${file}: unmapped entry ${u.requirement_id} is not in framework ${fwId}`);
-    if (covered.has(u.requirement_id)) err(`${file}: ${u.requirement_id} is both mapped and listed as unmapped`);
+    if (unmappedIds.has(u.requirement_id)) err(`${file}: ${u.requirement_id} is listed under unmapped more than once`);
+    else if (covered.has(u.requirement_id)) err(`${file}: ${u.requirement_id} is both mapped and listed as unmapped`);
+    unmappedIds.add(u.requirement_id);
     covered.add(u.requirement_id);
   }
   for (const r of fw.requirements)
@@ -162,6 +191,7 @@ let riskCount = 0;
 const riskIds = new Set<string>();
 for (const { file, data } of raw.riskTaxonomies) {
   if (!check(vTaxonomy, data, file)) continue;
+  sameVersion(data.schema_version, file);
   if (data.taxonomy.id !== stem(file)) err(`${file}: taxonomy.id "${data.taxonomy.id}" does not match the file name`);
   if (!frameworks.has(data.taxonomy.framework_id))
     err(`${file}: framework "${data.taxonomy.framework_id}" does not exist`);
@@ -183,8 +213,9 @@ for (const { file, data } of raw.riskTaxonomies) {
   noEmDash(data, file);
 }
 
-for (const id of frameworks.keys())
-  if (!frameworksWithMappings.has(id)) warn(`framework ${id} has no mappings file`);
+for (const [id, fw] of frameworks)
+  if (!frameworksWithMappings.has(id) && fw.requirements.length)
+    err(`framework ${id} has no mappings file: its ${fw.requirements.length} requirement(s) are neither mapped nor listed under unmapped`);
 for (const id of controlIds) if (!mappedControls.has(id)) warn(`control ${id} has no mappings from any framework`);
 
 for (const w of warnings) console.warn(`warning: ${w}`);

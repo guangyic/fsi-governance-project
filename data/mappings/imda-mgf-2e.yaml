@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.2.0"
 framework_id: imda-mgf-2e
 mappings:
   - requirement_id: imda-mgf-2e:3.5-3.7(1)
@@ -18,6 +18,13 @@ mappings:
     relationship: narrower
     rationale: The text asks only that people with AI governance functions receive the resources and guidance they need, which is one part of the control's wider people, tooling, and compute scope.
     confidence: medium
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.5-3.7(1)
+    control_id: CC-GOV-05
+    relationship: narrower
+    rationale: Paragraph 3.7(1)(b) says people and departments with AI governance functions should be properly trained and aware of their roles, which is the competence element of the control for governance roles.
+    confidence: high
+    mapping_origin: analyst
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.7(1)(c)(iv)
     control_id: CC-GOV-05
@@ -39,16 +46,23 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.7(2)(a)
     control_id: CC-GOV-04
-    relationship: partial
+    relationship: narrower
     rationale: Both place AI risk inside the enterprise risk management structure, but the framework does not call for a stated risk appetite, tolerances, or key risk indicators.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-2e:3.7(2)(a)
     control_id: CC-DATA-01
     relationship: narrower
     rationale: The paragraph singles out the adequacy of training datasets for the intended purpose, which is one element of the control's wider data quality scope.
+    confidence: high
+    review_status: agreed
+  - requirement_id: imda-mgf-2e:3.7(2)(a)
+    control_id: CC-RISK-02
+    relationship: narrower
+    rationale: Paragraph 3.7(1)(c)(i) asks organisations to assess adverse impact on individuals, including who is most vulnerable, the scale of the impact, and feedback from those affected. Societal impact and the control's timing are not covered.
     confidence: medium
-    review_status: disputed
+    mapping_origin: analyst
+    review_status: agreed
   - requirement_id: imda-mgf-2e:3.7(2)(b)(ii)
     control_id: CC-MON-01
     relationship: partial
@@ -117,10 +131,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.23(b)
     control_id: CC-DATA-01
-    relationship: partial
+    relationship: narrower
     rationale: The framework lists the quality factors to understand and address, such as accuracy, completeness, and relevance, but covers model development data only and not the governance of data used to ground or operate AI.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-2e:3.23(c)
     control_id: CC-DATA-04
     relationship: equivalent
@@ -171,10 +185,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.30
     control_id: CC-ROB-05
-    relationship: partial
-    rationale: Both aim at consistent, repeatable results, but the framework asks for repeatability assessments and exception handling, while the control centres on versioning of models, data, and code.
+    relationship: related
+    rationale: Both aim at consistent, repeatable results, but the framework asks for repeatability assessments and exception handling and does not call for versioning of models, data, or code.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-2e:3.30
     control_id: CC-FAIR-03
     relationship: narrower
@@ -189,10 +203,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.31-3.33
     control_id: CC-ROB-02
-    relationship: equivalent
-    rationale: Both ask for testing of behaviour under erroneous and unexpected input, and the framework's definition of robustness matches the control's scope.
+    relationship: narrower
+    rationale: Paragraph 3.32 asks for scenario-based testing of behaviour under foreseeable erroneous input, with adversarial testing as a risk-based option. Testing under changing conditions and graceful failure sits in paragraph 3.35.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-2e:3.31-3.33
     control_id: CC-ROB-06
     relationship: partial
@@ -219,10 +233,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.36-3.38
     control_id: CC-MON-02
-    relationship: equivalent
-    rationale: Both require decisions, inputs, and key events to be recorded in an audit trail and retained so that outcomes can be investigated.
+    relationship: narrower
+    rationale: Paragraph 3.37 lists an audit trail, an input recorder, and retention as practices to consider, for the features the organisation selects, so that outcomes can be investigated.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-2e:3.36-3.38
     control_id: CC-DATA-02
     relationship: partial
@@ -255,10 +269,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.41-3.44
     control_id: CC-DATA-02
-    relationship: broader
-    rationale: The comprehensive record of data provenance, procurement, pre-processing, and lineage fully covers the control and also extends to storage, security, and qualitative data issues.
-    confidence: high
-    review_status: disputed
+    relationship: partial
+    rationale: The record of data provenance, procurement, pre-processing, and lineage is offered as something organisations can consider, for a risk-based subset of features, and does not name labelling. It also extends to storage and security.
+    confidence: medium
+    review_status: agreed
   - requirement_id: imda-mgf-2e:3.41-3.44
     control_id: CC-TRAN-04
     relationship: partial
@@ -267,10 +281,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.46-3.47
     control_id: CC-TRAN-01
-    relationship: equivalent
-    rationale: Both ask organisations to tell people when AI is used in products, services, and decisions about them, with the chatbot disclosure given as the framework's own example.
+    relationship: broader
+    rationale: The paragraphs ask organisations to tell people when AI is used in products, services, and decisions about them, and add disclosure of risk mitigation steps, the role of AI in the decision, its effect on the individual, and whether it is reversible.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-2e:3.48
     control_id: CC-TRAN-03
     relationship: partial
@@ -333,10 +347,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.59-3.61
     control_id: CC-TPA-05
-    relationship: partial
+    relationship: related
     rationale: The information listed in paragraph 3.60 is what the control expects providers to supply, but the framework addresses the deployer asking for it and not a provider's duty to give it.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-2e:3.59-3.61
     control_id: CC-TPA-02
     relationship: related
@@ -351,7 +365,7 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.62
     control_id: CC-GOV-08
-    relationship: partial
+    relationship: related
     rationale: Both involve assessing the governance framework against a benchmark, but the framework does not require the evaluation to be independent or findings to be tracked to closure.
     confidence: medium
-    review_status: disputed
+    review_status: agreed

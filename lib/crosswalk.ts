@@ -185,8 +185,11 @@ export interface GapInput<R> {
  * For each requirement of the target framework, take the controls it maps to with a relationship
  * other than `related`, and look at how strongly the baseline framework covers those controls.
  *
- * - covered: the baseline has full strength on all of them
- * - partly-covered: the baseline has strength above 0 on at least one, but not full on all
+ * - covered: the baseline has full strength on all of them, and the requirement is `equivalent` or
+ *   `narrower` to each, so that meeting the control would meet the requirement
+ * - partly-covered: the baseline has strength above 0 on at least one, but the test above fails. A
+ *   requirement that is `broader` or `partial` to a control asks for something the control lacks,
+ *   so it is never more than partly covered through that control
  * - gap: the baseline has no strength on any of them
  * - not-assessed: the requirement has no such controls (unmapped, or related only)
  */
@@ -217,7 +220,8 @@ export function gapAnalysis<R extends Pick<Requirement, "id" | "framework_id">>(
     const controls = byRequirement.get(requirement.id) ?? [];
     let status: GapStatus;
     if (controls.length === 0) status = "not-assessed";
-    else if (controls.every((c) => c.baseline.strength === 1)) status = "covered";
+    else if (controls.every((c) => c.baseline.strength === 1 && (c.target_relationship === "equivalent" || c.target_relationship === "narrower")))
+      status = "covered";
     else if (controls.some((c) => c.baseline.strength > 0)) status = "partly-covered";
     else status = "gap";
     summary[status]++;

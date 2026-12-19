@@ -13,7 +13,7 @@ mindforge,MF-ETH-02,Environmental sustainability impact,CC-RISK-02,Impact assess
 mindforge,MF-ETH-02,Environmental sustainability impact,CC-GOV-09,AI resources and infrastructure,Managing compute and platform resources gives a point at which energy use can be considered.,low,analyst,agreed
 mindforge,MF-ETH-03,Dark patterns,CC-RISK-02,Impact assessment for individuals and society,"Impact assessment considers manipulation of customers, including vulnerable groups, before deployment.",medium,analyst,agreed
 mindforge,MF-ETH-03,Dark patterns,CC-ROB-04,Output safeguards for generative AI,Output guardrails can filter or constrain manipulative generative content.,medium,analyst,agreed
-mindforge,MF-ETH-03,Dark patterns,CC-TRAN-01,Disclosure of AI use,Telling people they are dealing with AI reduces the scope for covert influence.,medium,analyst,disputed
+mindforge,MF-ETH-03,Dark patterns,CC-TRAN-01,Disclosure of AI use,Telling people they are dealing with AI reduces the scope for covert influence.,low,analyst,agreed
 mindforge,MF-ETH-04,Toxic and offensive outputs,CC-ROB-04,Output safeguards for generative AI,Output safeguards for generative AI filter harmful content and have their effectiveness measured.,high,analyst,agreed
 mindforge,MF-ETH-04,Toxic and offensive outputs,CC-SEC-05,Input and output handling,Output handling validates and sanitises content before it reaches people.,medium,analyst,agreed
 mindforge,MF-ETH-04,Toxic and offensive outputs,CC-ROB-06,Adversarial testing and red teaming,Adversarial testing probes for toxic outputs before and after deployment.,medium,analyst,agreed
@@ -31,7 +31,7 @@ mindforge,MF-ACC-03,"Lack of use case, data and model governance",CC-INV-01,AI u
 mindforge,MF-ACC-03,"Lack of use case, data and model governance",CC-MON-02,Logging and traceability,Logging makes outcomes traceable when something goes wrong.,medium,analyst,agreed
 mindforge,MF-ACC-04,Inadequate human oversight,CC-HUM-01,Human oversight design,Oversight design sets the level of human involvement for each use case in proportion to risk.,high,analyst,agreed
 mindforge,MF-ACC-04,Inadequate human oversight,CC-HUM-02,Effective human oversight in operation,"Overseers need the competence, information, and authority to challenge or override the AI.",high,analyst,agreed
-mindforge,MF-ACC-04,Inadequate human oversight,CC-HUM-04,"Intervention, override, and stop mechanisms",Intervention and stop mechanisms give people the means to correct a failure.,medium,analyst,disputed
+mindforge,MF-ACC-04,Inadequate human oversight,CC-HUM-04,"Intervention, override, and stop mechanisms",Intervention and stop mechanisms give people the means to correct a failure.,high,analyst,agreed
 mindforge,MF-ACC-05,Inadequate feedback and recourse mechanisms,CC-HUM-03,"Recourse, enquiry, and appeal channels","Enquiry, feedback, and appeal channels are the direct answer to missing recourse.",high,analyst,agreed
 mindforge,MF-ACC-05,Inadequate feedback and recourse mechanisms,CC-INC-03,Corrective action and continual improvement,Corrective action turns feedback and complaints into changes to the system.,medium,analyst,agreed
 mindforge,MF-ACC-05,Inadequate feedback and recourse mechanisms,CC-GOV-02,AI governance operating model and roles,A named accountable owner supplies the missing consequence for outcomes.,medium,analyst,agreed
@@ -44,11 +44,11 @@ mindforge,MF-TRAN-02,Unclear provenance for training/test data,CC-TPA-05,Provide
 mindforge,MF-TRAN-02,Unclear provenance for training/test data,CC-TPA-01,Third-party AI due diligence,Due diligence tests how transparent a provider is about its training data.,medium,analyst,agreed
 mindforge,MF-TRAN-03,Lack of explainability,CC-TRAN-02,Explainability of AI outcomes,"Proportionate explainability methods, and an understanding of their limits, address this risk directly.",high,analyst,agreed
 mindforge,MF-TRAN-03,Lack of explainability,CC-TRAN-04,AI system documentation and user information,System documentation records design and limitations for reviewers and users.,medium,analyst,agreed
-mindforge,MF-TRAN-03,Lack of explainability,CC-TRAN-03,Explanations to affected individuals,"Explanations to affected individuals depend on, and test, the ability to explain outcomes.",medium,analyst,disputed
+mindforge,MF-TRAN-03,Lack of explainability,CC-TRAN-03,Explanations to affected individuals,"Explanations to affected individuals depend on, and test, the ability to explain outcomes.",low,analyst,agreed
 mindforge,MF-TRAN-04,Anthropomorphism,CC-TRAN-01,Disclosure of AI use,Disclosure of AI use tells people they are not dealing with a human.,high,analyst,agreed
 mindforge,MF-TRAN-04,Anthropomorphism,CC-TRAN-05,AI-generated content labelling and provenance,Labelling AI-generated content marks it as machine-made.,medium,analyst,agreed
 mindforge,MF-TRAN-04,Anthropomorphism,CC-HUM-05,User guidance and responsible use,User guidance explains limitations so that fluent outputs are not over-trusted.,medium,analyst,agreed
-mindforge,MF-LEG-01,Inability to ensure location compliance for model hosting and data processing,CC-GOV-07,Legal and regulatory compliance screening,Legal and regulatory screening identifies data location obligations for each use case.,high,analyst,disputed
+mindforge,MF-LEG-01,Inability to ensure location compliance for model hosting and data processing,CC-GOV-07,Legal and regulatory compliance screening,Legal and regulatory screening identifies data location obligations for each use case.,medium,analyst,agreed
 mindforge,MF-LEG-01,Inability to ensure location compliance for model hosting and data processing,CC-TPA-01,Third-party AI due diligence,Due diligence establishes where a provider hosts models and processes data.,medium,analyst,agreed
 mindforge,MF-LEG-01,Inability to ensure location compliance for model hosting and data processing,CC-TPA-02,Contracts and allocation of responsibilities,Contract terms can fix hosting and processing locations.,medium,analyst,agreed
 mindforge,MF-LEG-01,Inability to ensure location compliance for model hosting and data processing,CC-DATA-06,"Data security, access, and retention",Data classification and handling rules govern where data may be held.,medium,analyst,agreed
@@ -66,7 +66,7 @@ mindforge,MF-LEG-05,IP infringement,CC-DATA-05,Intellectual property and data li
 mindforge,MF-LEG-05,IP infringement,CC-ROB-04,Output safeguards for generative AI,Output guardrails can reduce reproduction of protected material.,medium,analyst,agreed
 mindforge,MF-LEG-05,IP infringement,CC-TPA-02,Contracts and allocation of responsibilities,Indemnities and liability terms shift part of the exposure to the provider.,medium,analyst,agreed
 mindforge,MF-LEG-06,Unavailability of IP protection,CC-DATA-05,Intellectual property and data licensing,Confirming rights in generated content includes understanding where protection is unavailable.,medium,analyst,agreed
-mindforge,MF-LEG-06,Unavailability of IP protection,CC-GOV-07,Legal and regulatory compliance screening,Legal screening by jurisdiction identifies where AI-generated content cannot be protected.,medium,analyst,disputed
+mindforge,MF-LEG-06,Unavailability of IP protection,CC-GOV-07,Legal and regulatory compliance screening,Legal screening by jurisdiction identifies where AI-generated content cannot be protected.,low,analyst,agreed
 mindforge,MF-LEG-07,Inadequate privacy protection,CC-DATA-03,Personal data protection and lawful use,"Lawful use of personal data, minimisation, and privacy-preserving measures address this directly.",high,analyst,agreed
 mindforge,MF-LEG-07,Inadequate privacy protection,CC-DATA-06,"Data security, access, and retention",Classification and access control prevent misclassified data from being used freely.,medium,analyst,agreed
 mindforge,MF-LEG-07,Inadequate privacy protection,CC-FAIR-02,Justified use of personal attributes,Justifying personal attributes tests whether their use is warranted.,medium,analyst,agreed
@@ -80,7 +80,7 @@ mindforge,MF-ROB-01,Hallucination/ Fabrication/ Confabulation,CC-HUM-05,User gui
 mindforge,MF-ROB-02,Overconfidence,CC-HUM-05,User guidance and responsible use,Guidance on limitations prompts users to question confident-sounding outputs.,medium,analyst,agreed
 mindforge,MF-ROB-02,Overconfidence,CC-ROB-04,Output safeguards for generative AI,Guardrails can require grounding or expressions of uncertainty in outputs.,medium,analyst,agreed
 mindforge,MF-ROB-02,Overconfidence,CC-HUM-02,Effective human oversight in operation,Trained overseers with time to challenge outputs counter undue deference.,medium,analyst,agreed
-mindforge,MF-ROB-02,Overconfidence,CC-TRAN-02,Explainability of AI outcomes,Communicating the limits of what the system knows supports informed judgement.,medium,analyst,disputed
+mindforge,MF-ROB-02,Overconfidence,CC-TRAN-02,Explainability of AI outcomes,Communicating the limits of what the system knows supports informed judgement.,low,analyst,agreed
 mindforge,MF-ROB-03,Training data or inputs not fit for purpose,CC-DATA-01,Data quality and fitness for purpose,Fitness-for-purpose checks test relevance of data to the intended use.,high,analyst,agreed
 mindforge,MF-ROB-03,Training data or inputs not fit for purpose,CC-DATA-04,Dataset representativeness and bias checks,Representativeness checks compare the data with the population the AI will affect.,high,analyst,agreed
 mindforge,MF-ROB-03,Training data or inputs not fit for purpose,CC-ROB-01,Performance evaluation against defined metrics,Evaluation with suitable test data in the context of use reveals the mismatch.,medium,analyst,agreed
@@ -89,14 +89,14 @@ mindforge,MF-ROB-04,Lack of continuous monitoring,CC-MON-04,Periodic review and 
 mindforge,MF-ROB-04,Lack of continuous monitoring,CC-TPA-03,Ongoing third-party monitoring and change notification,Third-party monitoring extends the watch to providers.,medium,analyst,agreed
 mindforge,MF-ROB-04,Lack of continuous monitoring,CC-MON-02,Logging and traceability,Logging supplies the records that monitoring of usage depends on.,medium,analyst,agreed
 mindforge,MF-ROB-05,Insufficient data quality,CC-DATA-01,Data quality and fitness for purpose,Data quality and fitness checks address this directly.,high,analyst,agreed
-mindforge,MF-ROB-05,Insufficient data quality,CC-DATA-02,Data provenance and lineage,Lineage records show where synthetic or transformed data was used.,medium,analyst,disputed
+mindforge,MF-ROB-05,Insufficient data quality,CC-DATA-02,Data provenance and lineage,Lineage records show where synthetic or transformed data was used.,low,analyst,agreed
 mindforge,MF-ROB-06,Model staleness,CC-MON-01,Ongoing performance monitoring,Drift monitoring detects when live data departs from training data.,high,analyst,agreed
 mindforge,MF-ROB-06,Model staleness,CC-MON-04,Periodic review and revalidation,Periodic review and revalidation confirm the model is still fit for purpose.,high,analyst,agreed
 mindforge,MF-ROB-06,Model staleness,CC-MON-03,AI change management,Change management governs the retraining or update that follows.,medium,analyst,agreed
 mindforge,MF-ROB-07,Insufficient model accuracy/ soundness,CC-ROB-01,Performance evaluation against defined metrics,Evaluation against acceptance thresholds tests fitness for purpose before deployment.,high,analyst,agreed
 mindforge,MF-ROB-07,Insufficient model accuracy/ soundness,CC-ROB-03,Independent validation and review,Independent validation challenges the design and the test evidence.,high,analyst,agreed
 mindforge,MF-ROB-07,Insufficient model accuracy/ soundness,CC-MON-01,Ongoing performance monitoring,Performance monitoring detects accuracy falling below thresholds in use.,medium,analyst,agreed
-mindforge,MF-ROB-08,Model degradation from unexpected use,CC-MON-01,Ongoing performance monitoring,Monitoring of usage and performance detects unexpected patterns and instability.,high,analyst,disputed
+mindforge,MF-ROB-08,Model degradation from unexpected use,CC-MON-01,Ongoing performance monitoring,Monitoring of usage and performance detects unexpected patterns and instability.,medium,analyst,agreed
 mindforge,MF-ROB-08,Model degradation from unexpected use,CC-ROB-02,Robustness and resilience testing,Robustness testing under unusual inputs explores failure modes in advance.,medium,analyst,agreed
 mindforge,MF-ROB-08,Model degradation from unexpected use,CC-GOV-06,Permitted and prohibited AI uses,Defined permitted uses narrow the range of usage the system faces.,medium,analyst,agreed
 mindforge,MF-ROB-08,Model degradation from unexpected use,CC-SEC-05,Input and output handling,Bounding and validating inputs limits out-of-scope interactions.,medium,analyst,agreed
@@ -105,7 +105,7 @@ mindforge,MF-ROB-09,Inadequate operational resilience,CC-TPA-04,"Concentration, 
 mindforge,MF-ROB-09,Inadequate operational resilience,CC-GOV-09,AI resources and infrastructure,Fit-for-purpose infrastructure underpins availability.,medium,analyst,agreed
 mindforge,MF-ROB-10,Unmet architectural requirements,CC-GOV-09,AI resources and infrastructure,"Providing and maintaining the platforms, compute, and people AI needs addresses this directly.",high,analyst,agreed
 mindforge,MF-ROB-10,Unmet architectural requirements,CC-SEC-01,AI security risk assessment,Bringing AI into existing technology risk management subjects its architecture to review.,low,analyst,agreed
-mindforge,MF-ROB-11,Lack of reproducibility,CC-ROB-05,Reproducibility and version control,"Versioning of models, prompts, data, and configurations supports reproduction of results.",high,analyst,disputed
+mindforge,MF-ROB-11,Lack of reproducibility,CC-ROB-05,Reproducibility and version control,"Versioning of models, prompts, data, and configurations supports reproduction of results.",medium,analyst,agreed
 mindforge,MF-ROB-11,Lack of reproducibility,CC-MON-02,Logging and traceability,Logged inputs and outputs allow an outcome to be reconstructed even when it cannot be regenerated.,medium,analyst,agreed
 mindforge,MF-SEC-01,Unintentional inappropriate or illegal use,CC-GOV-06,Permitted and prohibited AI uses,"Stated permitted and prohibited uses, with compliance checks, set and enforce the boundary.",high,analyst,agreed
 mindforge,MF-SEC-01,Unintentional inappropriate or illegal use,CC-HUM-05,User guidance and responsible use,User guidance tells people what proper use is.,high,analyst,agreed

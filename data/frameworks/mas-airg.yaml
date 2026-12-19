@@ -1,6 +1,6 @@
 # MAS Guidelines on Artificial Intelligence Risk Management (AIRG).
 # Summaries are our own paraphrase of the final Guidelines dated 7 October 2026. See the source for the authoritative text.
-schema_version: "1.0.0"
+schema_version: "1.2.0"
 framework:
   id: mas-airg
   name: Guidelines on Artificial Intelligence Risk Management
@@ -13,8 +13,9 @@ framework:
     Final. MAS issued the Guidelines on 7 October 2026, together with its Response to Feedback Received (P017-2025),
     after a consultation paper issued on 13 November 2025 that closed on 31 January 2026. The Guidelines take effect
     on 7 October 2027, with Sections 5 and 6 to be met by 7 October 2028. All requirements in this file were checked
-    against the final PDF on 18 December 2026 and cite final paragraph numbers. The consultation draft itself was not
-    retrieved, so no paragraph concordance between the draft and the final text is offered.
+    against the final PDF on 18 December 2026 and cite final paragraph numbers. The consultation paper was used only
+    to confirm its section numbering (see mas-mindforge), and no paragraph concordance between the draft and the final
+    text is offered.
   nature: supervisory-guidance
   published_on: "2026-10-07"
   effective_on: "2027-10-07"
@@ -85,7 +86,7 @@ requirements:
     summary: Defines AI as machine-based systems or models that derive outputs through learned premises, with varying autonomy and adaptiveness. Tools driven only by predefined logic or rules are excluded. A footnote lists machine learning, generative AI, and AI agents as examples, and says rule-based systems and fixed robotic process automation are not ordinarily AI. Model, system, and use case are defined separately.
     verification: primary
     notes: A definition used by the Guidelines. The expectation that an institution sets its own definitions and criteria is in para 4.2.
-  - id: mas-airg:1.5-2.2
+  - id: mas-airg:1.5-1.6_2.1-2.2
     ref: para 1.5 to 1.6 and 2.1 to 2.2
     section: 2. Application of the Guidelines
     title: Proportionate application and use of group frameworks
@@ -205,7 +206,7 @@ requirements:
     summary: Institutions maintain an accurate inventory of AI use cases, systems, or models, updated at a set frequency and linked to other inventories. It captures attributes such as purpose, approved scope, model type, data, dependencies, life cycle status, risk materiality rating, review status, owners, and documentation links. Its design is reviewed for newer technologies and third-party AI. A designated control function sets inventory policy and oversees accuracy and completeness.
     verification: primary
     notes: The attribute list is indicative ("may include"). Footnote 25 suggests agent identifiers, accessible tools and systems, components, and guardrails as attributes for AI agents.
-  - id: mas-airg:4.10-4.13
+  - id: mas-airg:4.10_4.12-4.13
     ref: para 4.10, 4.12, and 4.13
     section: 4. Key AI Risk Management Systems, Policies and Procedures
     title: Risk materiality assessment methodology and control function approval
@@ -232,7 +233,7 @@ requirements:
     title: Contingency plans for high risk AI use cases
     summary: For use cases assessed as high risk, institutions develop contingency plans with fallback options, such as alternative systems or manual processes, and regularly review and test them under a range of operating conditions. Where AI has a kill switch, activation protocols are defined and tested regularly.
     verification: primary
-  - id: mas-airg:5.4(a)-(c)
+  - id: mas-airg:5.4_5.4(a)_5.4(c)
     ref: para 5.4, 5.4(a), and 5.4(c)
     section: 5. AI Life Cycle Controls
     title: "Data management: governance, fitness for purpose, and data quality"
@@ -274,7 +275,7 @@ requirements:
     ref: para 5.7 to 5.8
     section: 5. AI Life Cycle Controls
     title: Fairness
-    summary: Institutions define what they consider fair outcomes and maintain controls to identify and mitigate harmful bias and discriminatory outcomes across the life cycle, calibrated to context and materiality. Where relevant, fairness assessments may define protected attributes and their proxies, test for systematic disadvantage to groups using suitable fairness metrics, and document results and mitigation.
+    summary: Institutions define what they consider fair outcomes and maintain controls to identify and mitigate harmful bias and discriminatory outcomes across the life cycle, calibrated to context and materiality. Where fairness considerations are relevant, institutions should conduct fairness assessments, which may involve defining protected attributes and their proxies, testing for systematic disadvantage to groups using suitable fairness metrics, and documenting results and mitigation.
     verification: primary
     notes: Footnote 35 points to the FEAT principles as a reference for what counts as fair.
   - id: mas-airg:5.9
@@ -309,7 +310,7 @@ requirements:
     title: "Third-party AI: supply chain assessments"
     summary: Institutions consider whether key third-party and open-source models, datasets, and dependencies have had supply chain risk assessment and validation, including model provenance, training data integrity, and known vulnerabilities.
     verification: primary
-  - id: mas-airg:5.11(c)-(e)
+  - id: mas-airg:5.11(c)_5.11(e)
     ref: para 5.11(c) and 5.11(e)
     section: 5. AI Life Cycle Controls
     title: "Third-party AI: concentration risk and contingency plans"
@@ -389,7 +390,7 @@ requirements:
     title: "Post-deployment monitoring: AI incident and issue management"
     summary: Institutions establish processes to report, track, escalate, and resolve issues or incidents arising from monitoring, with responses ranging from retraining to decommissioning. For high risk materiality AI, kill switches or override mechanisms to deactivate the system rapidly should be considered. Users get mechanisms to give feedback and report issues.
     verification: primary
-  - id: mas-airg:5.23(c)-(e)
+  - id: mas-airg:5.23(c)_5.23(e)
     ref: para 5.23(c) and 5.23(e)
     section: 5. AI Life Cycle Controls
     title: "Post-deployment monitoring: roles, training, and awareness"
@@ -423,13 +424,13 @@ requirements:
   # ---------------------------------------------------------------- Section 6: AI capability and capacity
   - id: mas-airg:6.1-6.2
     ref: para 6.1 to 6.2
-    section: 6. AI Capability and Capacity
+    section: 6. AI Capability & Capacity
     title: AI risk management capabilities
     summary: Institutions ensure the competence and proper conduct of people who develop, deploy, and use AI, through recruitment, training, and support that build skills, knowledge, and culture. Human, technological, and financial resources are allocated in proportion to risk. Capabilities, capacity, and training programmes are reviewed regularly and updated for newer AI technologies.
     verification: primary
   - id: mas-airg:6.3
     ref: para 6.3
-    section: 6. AI Capability and Capacity
+    section: 6. AI Capability & Capacity
     title: Technology infrastructure for AI
     summary: Technology infrastructure should be adequate for the AI the institution wants to run. Hardware and software resources such as compute, network, memory, and secure data pipelines should meet performance, scalability, and resilience needs, taking account of technology risk management guidelines and relevant industry frameworks.
     verification: primary

@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.2.0"
 framework:
   id: imda-mgf-2e
   name: Model Artificial Intelligence Governance Framework, Second Edition
@@ -17,11 +17,8 @@ framework:
   published_on: "2020-01-21"
   source_url: https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/ai/sgmodelaigovframework2.pdf
   additional_sources:
-    - title: PDPC announcement, Second Edition of Model AI Governance Framework Now Available
-      url: https://www.pdpc.gov.sg/news-and-events/announcements/2020/01/second-edition-of-model-ai-governance-framework-now-available
-      kind: primary
     - title: PDPC, Singapore's Approach to AI Governance (landing page for the framework and its companion guides)
-      url: https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework
+      url: https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance
       kind: primary
     - title: IMDA factsheet, Updated Model AI Governance Framework for Agentic AI (confirms the later framework builds on the 2020 framework)
       url: https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2026/updated-model-ai-governance-framework-for-agentic-ai
@@ -37,14 +34,15 @@ framework:
     decision-making, operations management, and stakeholder interaction and communication. It is the source of
     the human-in-the-loop, human-over-the-loop, and human-out-of-the-loop taxonomy.
   change_notes:
-    - The first edition was released in January 2019 at the World Economic Forum annual meeting. The Second Edition (January 2020) added industry illustrations, clarified the human-over-the-loop approach, and added measures such as robustness, reproducibility, and auditability.
+    - The first edition was released on 23 January 2019 at the World Economic Forum annual meeting. The Second Edition (January 2020) added industry illustrations, clarified the human-over-the-loop approach, and added measures such as robustness, reproducibility, and auditability.
+    - The PDPC announcement of January 2020 that this file first cited no longer resolves (checked 19 December 2026). The release dates are now taken from the PDPC page Singapore's Approach to AI Governance.
     - Companion documents are the Implementation and Self-Assessment Guide for Organisations (ISAGO) and a two-volume Compendium of Use Cases. They are not mapped here.
     - Requirements are grouped at the level of the framework's sub-topics. Paragraph groupings and titles are ours. All guidance is voluntary and uses "may", "can", and "are encouraged to" wording, so the summaries describe recommended practices, not obligations.
   timeline:
     - date: "2020-01-21"
-      event: Second Edition released at the World Economic Forum annual meeting in Davos. The document itself is dated January 2020, and the exact day comes from the PDPC announcement as surfaced in search results.
-      source_url: https://www.pdpc.gov.sg/news-and-events/announcements/2020/01/second-edition-of-model-ai-governance-framework-now-available
-      verification: secondary
+      event: Second Edition released at the World Economic Forum annual meeting in Davos. The document itself is dated January 2020, and the exact day is stated on the PDPC page Singapore's Approach to AI Governance.
+      source_url: https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance
+      verification: primary
 requirements:
   - id: imda-mgf-2e:3.5-3.7(1)
     ref: "paras 3.5 to 3.7(1)(b)"

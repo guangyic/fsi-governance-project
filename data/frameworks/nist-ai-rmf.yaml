@@ -1,5 +1,5 @@
 # NIST AI RMF 1.0 (NIST AI 100-1). Summaries are our own paraphrases of the 72 Core subcategories.
-schema_version: 1.0.0
+schema_version: "1.2.0"
 framework:
   id: nist-ai-rmf
   name: Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1
@@ -13,7 +13,7 @@ framework:
   published_on: '2023-01-26'
   source_url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
   additional_sources:
-  - title: NIST AI Risk Management Framework landing page (version and draft status)
+  - title: NIST SI Risk Management Framework landing page, formerly the AI Risk Management Framework page (version and draft status)
     url: https://www.nist.gov/itl/ai-risk-management-framework
     kind: primary
   - title: NIST AI RMF Playbook (subcategory pages by function)
@@ -34,8 +34,8 @@ framework:
   - 'A draft successor was released on 9 December 2026: the Super Intelligence Risk Management Framework 2.0 (SI RMF 2.0), Initial Public Draft, NIST SP 2400-101 ipd, open for comment until 8 February 2027. It is a draft, so it is recorded here and not used.'
   - 'The draft renames the framework: NIST states that an executive order of 29 September 2026 directed agencies to use ''super intelligence'' (SI) in place of ''artificial intelligence'', and NIST web pages now use ''SI'' while still calling the 2023 document AI RMF 1.0.'
   - The draft keeps the four functions and the same 72 subcategory identifiers, and NIST says the changes are intended to be backwards compatible with existing crosswalks. Subcategories gain short titles and several are reworded.
-  - 'Rewording in the draft that would affect mappings if finalised: GOVERN 3.1 and MAP 1.2 drop demographic diversity in favour of skills and expertise; MEASURE 2.11 becomes fairness and accuracy, including systematic error; MEASURE 2.12 changes from environmental impact to resource efficiency. Mappings for these should be revisited when 2.0 is final.'
-  - NIST says companion resources, such as the Playbook and profiles, will be revised after a final SI RMF 2.0 is released.
+  - 'Rewording in the draft that would affect mappings if finalised: GOVERN 3.1 and MAP 1.2 drop demographic diversity in favour of skills and expertise; MEASURE 2.11 becomes fairness and accuracy, including systematic error; MEASURE 2.12 changes from environmental impact to resource efficiency. The draft also rewords GOVERN 4.1, GOVERN 6.1, MAP 2.2, and MEASURE 3.3, and changes the trustworthiness characteristics by retitling 3.7 as Fair and adding 3.8, Accurate with Systematic Error Managed. Mappings for these should be revisited when 2.0 is final.'
+  - NIST says it plans to revise several companion resources (it names the Playbook, Roadmap, Crosswalk, and Perspectives) once a final SI RMF is released. It does not name the profiles.
   timeline:
   - date: '2023-01-26'
     event: AI RMF 1.0 (NIST AI 100-1) published

@@ -114,7 +114,7 @@ export function ReviewBadge({ status }: { status: ReviewStatus }) {
       tone={r.tone}
       title={
         status === "disputed"
-          ? "The independent reviewer disagreed with this mapping. It awaits a decision by the maintainer."
+          ? "The independent reviewer disagreed with this mapping, and no decision has been recorded yet."
           : undefined
       }
     >

@@ -158,6 +158,21 @@ describe("gapAnalysis", () => {
       "a:3": "not-assessed", // related only
     });
   });
+  it("never calls a requirement covered when it asks for more than the control", () => {
+    // The baseline is equivalent to C-9, so it has full strength on it.
+    const reqs = ["equivalent", "narrower", "broader", "partial"].map((rel) => ({ id: `t:${rel}`, framework_id: "t" }));
+    const maps = [
+      { framework_id: "base", requirement_id: "base:1", control_id: "C-9", relationship: "equivalent" as const },
+      ...reqs.map((r) => ({ framework_id: "t", requirement_id: r.id, control_id: "C-9", relationship: r.id.slice(2) as "equivalent" })),
+    ];
+    const result = gapAnalysis({ requirements: reqs, mappings: maps }, "base", "t");
+    expect(Object.fromEntries(result.results.map((r) => [r.requirement.id, r.status]))).toEqual({
+      "t:equivalent": "covered",
+      "t:narrower": "covered", // meeting the control meets the requirement
+      "t:broader": "partly-covered", // the requirement adds elements the control lacks
+      "t:partial": "partly-covered",
+    });
+  });
   it("treats every mapped requirement as a gap when the baseline has no mappings", () => {
     const { summary } = gapAnalysis(data, "c", "b");
     expect(summary).toMatchObject({ covered: 0, "partly-covered": 0, gap: 4, "not-assessed": 2 });

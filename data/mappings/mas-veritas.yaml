@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.2.0"
 framework_id: mas-veritas
 mappings:
   # Generic checklist
@@ -58,10 +58,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-veritas:G9-G10
     control_id: CC-DATA-04
-    relationship: related
-    rationale: G9 asks for representativeness to be documented, while the examination of datasets for bias sits in fairness questions F4 and F5.
+    relationship: narrower
+    rationale: G9 asks for the representativeness of the data to be documented, which is part of the control. The examination of datasets for bias sits in fairness questions F4 and F5.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-veritas:G11
     control_id: CC-TRAN-04
     relationship: narrower
@@ -125,10 +125,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-veritas:F3
     control_id: CC-FAIR-03
-    relationship: partial
+    relationship: narrower
     rationale: F3 fixes the fairness metrics that testing will use, which overlaps with the control's suitable metrics, but measurement itself happens under F9.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-veritas:F4-F5
     control_id: CC-DATA-04
     relationship: equivalent
@@ -143,10 +143,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-veritas:F6-F8
     control_id: CC-FAIR-02
-    relationship: equivalent
-    rationale: Both require personal attributes and their proxies to be identified and their use justified; the checklist asks for documented justification rather than explicit approval, and adds a link to ethical objectives.
+    relationship: partial
+    rationale: Both require personal attributes and their proxies to be identified and their use justified. The checklist asks for documented justification and not approval, and adds a link to ethical objectives and to measured performance and fairness.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-veritas:F9-F11
     control_id: CC-FAIR-03
     relationship: broader
@@ -243,8 +243,8 @@ mappings:
     control_id: CC-ROB-03
     relationship: narrower
     rationale: T12 requires first and second line teams, including model validation, to review and approve explanation outputs before go-live, a subset of the control's independent challenge of design, data, and testing.
-    confidence: high
-    review_status: disputed
+    confidence: medium
+    review_status: agreed
   - requirement_id: mas-veritas:T12-T13
     control_id: CC-TRAN-02
     relationship: partial

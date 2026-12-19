@@ -1,5 +1,5 @@
 # NIST AI 600-1, Generative AI Profile. One requirement per risk; summaries are our own paraphrases.
-schema_version: 1.0.0
+schema_version: "1.2.0"
 framework:
   id: nist-ai-600-1
   name: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
@@ -8,7 +8,7 @@ framework:
   jurisdiction: United States
   version: NIST AI 600-1 (July 2024)
   status: final
-  status_note: Published 26 July 2024 and still listed by NIST as a current publication on 2026-12-18, with no revision or withdrawal notice. It is a profile of AI RMF 1.0. NIST released a draft successor to the parent framework (SI RMF 2.0) on 9 December 2026 and says companion resources will be revised after that framework is final.
+  status_note: Published 26 July 2024 and still listed by NIST as a current publication on 2026-12-18, with no revision or withdrawal notice. It is a profile of AI RMF 1.0. NIST released a draft successor to the parent framework (SI RMF 2.0) on 9 December 2026 and says it plans to revise several companion resources after that framework is final.
   nature: voluntary-framework
   published_on: '2024-07-26'
   source_url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
@@ -25,12 +25,12 @@ framework:
   retrieved_on: '2026-12-18'
   content_policy: paraphrase
   fsi_lens: false
-  description: A cross-sector companion profile to the NIST AI RMF 1.0 for generative AI. It describes 12 risks that are new to or made worse by generative AI, then lists more than 200 suggested actions organised by AI RMF subcategory and tagged to those risks. Requirements here are the 12 risks; each summary paraphrases the risk and the kind of actions attached to it.
+  description: A cross-sector companion profile to the NIST AI RMF 1.0 for generative AI. It describes 12 risks that are new to or made worse by generative AI, then lists more than 200 suggested actions organised by AI RMF subcategory and tagged to those risks. Requirements here are the 12 risks; each summary paraphrases the risk and the kind of actions attached to it. Because a risk description does not itself call for a control, all of its mappings are typed related and it shows no coverage figures.
   change_notes:
   - No revision or withdrawal of NIST AI 600-1 was found on 2026-12-18. The NIST publication record was last updated on 8 April 2026 and still carries the July 2024 document.
-  - The profile was written pursuant to US Executive Order 14110, and its front matter still refers to that order. The later status of the order was not checked for this file.
-  - The parent framework has a draft successor, SI RMF 2.0 (NIST SP 2400-101 ipd, 9 December 2026). NIST says companion resources will be revised after a final version, so this profile may change or be renamed.
-  - Requirements in this file are risks, not controls. Mappings are therefore mostly related, partial, or narrower, and none is rated above medium confidence.
+  - The profile was written pursuant to US Executive Order 14110, and its front matter still refers to that order. Executive Order 14110 was revoked by Executive Order 14148 of 20 January 2025 (Federal Register, checked 19 December 2026). NIST has not withdrawn or revised the profile.
+  - The parent framework has a draft successor, SI RMF 2.0 (NIST SP 2400-101 ipd, 9 December 2026). NIST says it plans to revise several companion resources after a final version. It does not name this profile, so a revision or renaming of AI 600-1 is our inference.
+  - Requirements in this file are the 12 risks, which describe harms and prescribe nothing. Since the adjudication of 19 December 2026 every mapping from this profile is typed related, so the profile shows no coverage in the matrix and the gap analysis. That is a consequence of how the profile is modelled here, not a finding that it lacks content. Its more than 200 suggested actions are optional, sit in a separate section, and are not modelled. No mapping is rated above medium confidence.
   timeline:
   - date: '2024-07-26'
     event: NIST AI 600-1 published
@@ -100,7 +100,7 @@ requirements:
 - id: nist-ai-600-1:risk-2.11
   ref: Section 2.11
   section: Risks unique to or exacerbated by generative AI
-  title: Obscene, degrading, or abusive content
+  title: Obscene, degrading, and/or abusive content
   summary: Risk that generative AI eases the creation of and access to illegal or abusive sexual content, including non-consensual intimate imagery and child sexual abuse material, and that training data may contain such material. Suggested actions include acceptable use policies, screening of training data, output filtering, and reporting and response processes.
   verification: primary
 - id: nist-ai-600-1:risk-2.12

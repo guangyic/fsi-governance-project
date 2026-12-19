@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.2.0"
 framework_id: imda-mgf-genai
 mappings:
   - requirement_id: imda-mgf-genai:acc-1
@@ -53,8 +53,8 @@ mappings:
     control_id: CC-ROB-04
     relationship: partial
     rationale: Input and output filters and retrieval-augmented generation are named as ways to reduce harmful or inaccurate output, as in the control, but the framework adds model-level alignment techniques and does not ask for guardrail effectiveness to be measured.
-    confidence: high
-    review_status: disputed
+    confidence: medium
+    review_status: agreed
   - requirement_id: imda-mgf-genai:tdd-1
     control_id: CC-RISK-01
     relationship: narrower
@@ -63,10 +63,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-genai:tdd-2
     control_id: CC-TPA-05
-    relationship: equivalent
-    rationale: Both ask providers of models and applications to give downstream users information on data, evaluation results, safety measures, risks and limitations, and intended use so that they can use the model responsibly.
-    confidence: high
-    review_status: disputed
+    relationship: partial
+    rationale: The dimension asks providers to disclose information on data, evaluation results, safety measures, risks and limitations, and intended use, as a list that may be reduced to protect proprietary information. It adds training infrastructure and a standardised format.
+    confidence: medium
+    review_status: agreed
   - requirement_id: imda-mgf-genai:tdd-2
     control_id: CC-TRAN-04
     relationship: partial
@@ -99,10 +99,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-genai:inc-2
     control_id: CC-INC-02
-    relationship: equivalent
-    rationale: Both call for serious AI incidents to be notified to authorities and the public where warranted, with a defined severity threshold, although the framework leaves timelines to local regimes.
+    relationship: partial
+    rationale: The framework calls for serious AI incidents to be notified, which could include authorities and the public depending on impact, and leaves thresholds and timelines to be defined. It adds reporting to information-sharing bodies.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-genai:inc-2
     control_id: CC-INC-01
     relationship: partial
@@ -135,22 +135,22 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-genai:sec-2
     control_id: CC-SEC-02
-    relationship: narrower
-    rationale: Input moderation that detects unsafe prompts is one defence against prompt-based attacks, while the control also covers poisoning, evasion, and model extraction.
+    relationship: related
+    rationale: Input moderation that detects unsafe prompts is named as a tool that has to be developed. That is a call for ecosystem tooling and not for each organisation to deploy defences.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-genai:sec-2
     control_id: CC-SEC-05
-    relationship: narrower
-    rationale: Input filters correspond to the input validation part of the control, and the requirement says nothing on output handling or resource limits.
+    relationship: related
+    rationale: Input filters correspond to the input validation part of the control, but the framework names them as tools to be developed and not as a practice asked of organisations.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-genai:prov-1
     control_id: CC-TRAN-05
-    relationship: partial
+    relationship: related
     rationale: Both centre on watermarking and provenance metadata to flag AI-generated or modified content, but the framework presents these as solutions the ecosystem needs to mature and does not place a labelling duty on each organisation.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-genai:prov-2
     control_id: CC-TRAN-05
     relationship: related

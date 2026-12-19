@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.2.0"
 framework_id: owasp-llm-top10
 mappings:
   - requirement_id: owasp-llm-top10:LLM01
@@ -75,10 +75,10 @@ mappings:
     review_status: agreed
   - requirement_id: owasp-llm-top10:LLM04
     control_id: CC-SEC-04
-    relationship: equivalent
-    rationale: Vetting suppliers and sources, scanning components, verifying provenance by signing and hashes, and keeping a signed inventory of models and datasets cover the same vet-before-use and track-afterwards scope.
+    relationship: broader
+    rationale: Vetting suppliers and sources, scanning components, verifying provenance by signing and hashes, and keeping a signed inventory of models and datasets cover the control. The entry adds supplier terms and licence tracking, evaluation of third-party models, and protection of edge deployments.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: owasp-llm-top10:LLM04
     control_id: CC-TPA-01
     relationship: partial
@@ -115,6 +115,13 @@ mappings:
     rationale: The entry recommends continuous red teaming with adversarial and trigger-based prompts to find hidden backdoors, a specific case of adversarial testing.
     confidence: medium
     review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM05
+    control_id: CC-ROB-05
+    relationship: narrower
+    rationale: Mitigation 8 asks for data version control that tracks dataset changes, keeps version history, and enables rollback, which applies the control's versioning and rollback to datasets.
+    confidence: medium
+    mapping_origin: analyst
+    review_status: agreed
   - requirement_id: owasp-llm-top10:LLM06
     control_id: CC-SEC-05
     relationship: narrower
@@ -141,15 +148,22 @@ mappings:
     review_status: agreed
   - requirement_id: owasp-llm-top10:LLM07
     control_id: CC-HUM-02
-    relationship: partial
-    rationale: The entry names overreliance as a key factor and recommends calibrating human trust by separating verified facts from assumptions, which overlaps with guarding against automation bias but not with reviewer authority or competence.
+    relationship: related
+    rationale: The entry names overreliance as a key factor and recommends separating verified facts from assumptions in outputs. It does not call for overseers with competence, time, and authority.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: owasp-llm-top10:LLM07
     control_id: CC-AGT-04
     relationship: partial
     rationale: Separating generation from execution and adding approval workflows for high-impact actions overlap with human approval checkpoints, though the entry also accepts automated system checks in place of a person.
     confidence: medium
+    review_status: agreed
+  - requirement_id: owasp-llm-top10:LLM07
+    control_id: CC-ROB-06
+    relationship: narrower
+    rationale: Mitigation 10 asks for regular adversarial evaluation of workflows against misleading scenarios, which is one application of the control.
+    confidence: medium
+    mapping_origin: analyst
     review_status: agreed
   - requirement_id: owasp-llm-top10:LLM08
     control_id: CC-SEC-03

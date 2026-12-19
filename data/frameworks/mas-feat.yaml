@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.2.0"
 framework:
   id: mas-feat
   name: Principles to Promote Fairness, Ethics, Accountability and Transparency (FEAT) in the Use of Artificial Intelligence and Data Analytics in Singapore's Financial Sector
@@ -44,7 +44,7 @@ framework:
     - Published on 12 November 2018. Paragraph 1.4 was updated on 7 February 2019 to refer to the PDPC Model AI Governance Framework. The 14 principles themselves have not been amended.
     - Not superseded. The MAS Guidelines on Artificial Intelligence Risk Management (issued 7 October 2026, effective 7 October 2027) say they complement existing MAS guidance and that the FEAT principles continue to apply (para 1.2).
     - The Veritas Initiative (2019 to 2023) published assessment methodologies and an open-source toolkit that operationalise FEAT. See the mas-veritas framework in this dataset.
-    - Project MindForge published an AI Risk Management Executive Handbook (cover date November 2025), and an Operationalisation Handbook and implementation examples (cover date January 2026, announced by MAS on 20 March 2026). These are industry companion guides aligned to the Guidelines on AI Risk Management. Neither the MindForge page nor the media release says that they replace FEAT.
+    - Project MindForge published an AI Risk Management Executive Handbook (cover date November 2025), and an Operationalisation Handbook and implementation examples (cover date January 2026, announced by MAS on 20 March 2026). These are industry companion guides written against the proposed Guidelines on AI Risk Management (consultation paper of 13 November 2025). Neither the MindForge page nor the media release says that they replace FEAT.
     - FEAT uses the term AIDA (artificial intelligence and data analytics), defined broadly as technologies that assist or replace human decision-making, so its scope is wider than most later definitions of AI.
     - Para 2.3 lists indicative materiality considerations (for example extent of use, model complexity, degree of automation, severity of impact, and recourse options). It is not a numbered principle, so it is not a separate requirement here.
   timeline:

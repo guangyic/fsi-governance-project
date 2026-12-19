@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.2.0"
 framework:
   id: mas-veritas
   name: Veritas Initiative FEAT Principles Assessment Methodology
@@ -35,7 +35,7 @@ framework:
     - title: MAS media release, 26 June 2023, on Veritas Toolkit version 2.0
       url: https://www.mas.gov.sg/news/media-releases/2023/toolkit-for-responsible-use-of-ai-in-the-financial-sector
       kind: primary
-    - title: Veritas Toolkit open-source repositories
+    - title: Veritas Toolkit GitHub organisation (source repositories no longer public when checked on 19 December 2026; releases remain on PyPI as veritastool)
       url: https://github.com/veritas-toolkit/
       kind: primary
     - title: MAS Project MindForge page
@@ -52,11 +52,12 @@ framework:
     preparation, build and validate, and deploy and monitor. Documents 3A, 3B, and 3C give the detailed
     guidance behind each family. Requirements here group related checklist questions.
   change_notes:
+    - When checked on 19 December 2026, the Veritas Toolkit GitHub organisation stated that its repositories are no longer publicly accessible and are not actively maintained, that existing releases remain on PyPI, and that access to the source code is by request. The MAS Veritas page still links to the organisation.
     - Veritas operationalises the MAS FEAT Principles (2018). It adds no principles of its own, and each checklist family traces back to FEAT principles. See the mas-feat framework in this dataset.
     - Phase 1 (concluded 6 January 2021) published Documents 1 and 2 on fairness only. Phase 2 (concluded 4 February 2022) extended the methodology to all four FEAT areas in Documents 3, 3A, 3B, 3C, and 4, with Toolkit version 1. Document 3A carries forward and renumbers the Phase 1 fairness questions.
     - Phase 3 (concluded 26 June 2023) released Veritas Toolkit 2.0, which adds ethics, accountability, and transparency assessments to the fairness assessment in version 1, plus Document 5 (integration lessons from seven financial institutions) and Document 6 (case studies). The Phase 2 checklist remains the reference methodology.
     - "Numbering discrepancy in the source: Document 3, Appendix A prints fairness questions F6 to F8 with the same text as F9 to F11. Documents 3A and 5 show F6 to F8 as the personal attribute questions. This dataset follows Documents 3A and 5."
-    - Project MindForge is a separate MAS-led consortium. Its AI Risk Management Handbooks (published 20 March 2026) cover AI risk management more broadly, including generative and agentic AI, and are aligned to the MAS Guidelines on AI Risk Management (issued 7 October 2026). The MAS pages checked do not say that MindForge replaces Veritas, and the Guidelines say FEAT continues to apply.
+    - Project MindForge is a separate MAS-led consortium. Its AI Risk Management Handbooks (Executive Handbook, cover date November 2025; Operationalisation Handbook and Implementation Examples, cover date January 2026, announced by MAS on 20 March 2026) cover AI risk management more broadly, including generative and agentic AI, and were written against the proposed MAS Guidelines on AI Risk Management (consultation paper of 13 November 2025; final Guidelines issued 7 October 2026). The MAS pages checked do not say that MindForge replaces Veritas, and the Guidelines say FEAT continues to apply.
     - The methodology predates generative and agentic AI and is written for predictive models used in decisions about customers.
   timeline:
     - date: "2021-01-06"
@@ -161,7 +162,7 @@ requirements:
     verification: primary
   - id: mas-veritas:F6-F8
     ref: Doc 3A, F6 to F8
-    section: "Document 3A: Fairness checklist (Steps 2 and 3)"
+    section: "Document 3A: Fairness checklist (Step 2, prepare input data)"
     title: Identify and justify personal attributes and proxies
     summary: Record the personal attributes used in the system or in its fairness assessment, check that their identification considers ethical objectives and at-risk people, and justify the inclusion of every personal attribute and potential proxy against the system's objectives, data, and measured performance and fairness.
     source_url: *doc3a

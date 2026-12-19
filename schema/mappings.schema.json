@@ -133,6 +133,14 @@
             "type": "string",
             "description": "Citation in the target framework as it stands in its current version, for example 'P7' or 'Section 3, AI Oversight'."
           },
+          "target_scope": {
+            "enum": [
+              "requirement",
+              "section",
+              "framework"
+            ],
+            "description": "How precise the source's own citation is. requirement (the default): the source names this item. section: the source names a section, and target_requirement_ids lists every modelled requirement under it. framework: the source names the framework as a whole or all of its principles. Added in 1.2.0."
+          },
           "target_requirement_ids": {
             "type": "array",
             "items": {
@@ -166,7 +174,7 @@
               "official",
               "analyst"
             ],
-            "description": "official: the mapping is published by the framework's own authors and imported as stated. analyst: our own judgement. Defaults to analyst."
+            "description": "official: the mapping is published by the framework's own authors and imported as stated. analyst: our own judgement."
           },
           "note": {
             "type": "string",
