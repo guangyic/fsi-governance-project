@@ -74,14 +74,23 @@ export default function RequirementsExplorer({ requirements }: { requirements: R
             autoComplete="off"
           />
         </div>
-        <OriginFilterControl value={origin} onChange={setOrigin} counts={counts} />
+        <div>
+          <OriginFilterControl value={origin} onChange={setOrigin} counts={counts} />
+          <p className="mt-1.5 text-sm">
+            <Link href="/guide/#labels" className="link">
+              What the labels on a mapping mean
+            </Link>
+          </p>
+        </div>
       </div>
       <p role="status" aria-live="polite" className="mb-6 mt-5 text-sm font-medium" data-testid="requirement-count">
         Showing {visible.length} of {plural(requirements.length, "requirement")}
         {origin === "all" ? "." : `, with ${origin} mappings and links only.`}
       </p>
 
-      {visible.length === 0 ? <p>No requirements match these filters.</p> : null}
+      {visible.length === 0 ? (
+        <p>No requirements match these filters. Clear the filter box or choose All under mapping origin to see more.</p>
+      ) : null}
 
       <div className={sections.length > 1 ? "grid grid-cols-1 gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10" : ""}>
         {sections.length > 1 ? (

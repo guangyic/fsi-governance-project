@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import RisksExplorer from "@/components/RisksExplorer";
-import { PageBody, PageHeader } from "@/components/ui";
+import { PageBody, PageHeader, PageHelp } from "@/components/ui";
 import { getCrosswalk } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -15,7 +15,21 @@ export default function RisksPage() {
       <PageHeader
         title="Risk taxonomy"
         intro="AI risks grouped by dimension, each with the lifecycle stages at which it arises and the canonical controls that mitigate it."
-      />
+      >
+        <PageHelp guideHref="/guide/#read-risks" guideLabel="reading the risk taxonomy">
+          <ul>
+            <li>
+              Each risk comes from a framework&rsquo;s own taxonomy and shows the lifecycle stages at which it arises, whether
+              it carries the ABS top risk tag, and the canonical controls that mitigate it.
+            </li>
+            <li>Narrow the list by dimension, ABS top risk, or lifecycle stage. Your filters are kept in the address bar.</li>
+            <li>
+              Risk to control mappings are this project&rsquo;s judgement unless marked official. They do not feed the
+              coverage or gap figures.
+            </li>
+          </ul>
+        </PageHelp>
+      </PageHeader>
       <PageBody>
         <RisksExplorer
           taxonomies={cw.risk_taxonomies}

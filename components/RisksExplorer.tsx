@@ -66,17 +66,23 @@ function RisksView({ taxonomies, stages, controls, frameworks, query }: RisksPro
               ))}
             </select>
           </div>
-          <div className="flex min-h-10 items-center gap-2.5">
-            <input
-              id={topOnlyId}
-              type="checkbox"
-              checked={topOnly}
-              onChange={(e) => query.set({ top: e.target.checked ? "1" : null })}
-              className="h-5 w-5 accent-(--accent)"
-            />
-            <label htmlFor={topOnlyId} className="py-1 text-sm">
-              ABS top risks only
-            </label>
+          <div>
+            <div className="flex min-h-10 items-center gap-2.5">
+              <input
+                id={topOnlyId}
+                type="checkbox"
+                checked={topOnly}
+                aria-describedby={`${topOnlyId}-hint`}
+                onChange={(e) => query.set({ top: e.target.checked ? "1" : null })}
+                className="h-5 w-5 accent-(--accent)"
+              />
+              <label htmlFor={topOnlyId} className="py-1 text-sm">
+                ABS top risks only
+              </label>
+            </div>
+            <p id={`${topOnlyId}-hint`} className="text-sm text-muted">
+              Risks the source tags as top risks highlighted by the Association of Banks in Singapore (ABS).
+            </p>
           </div>
         </div>
         <StageFilter query={query} stages={stages} />
@@ -170,7 +176,12 @@ function RisksView({ taxonomies, stages, controls, frameworks, query }: RisksPro
                 </ul>
               ) : null}
 
-              {risks.length === 0 ? <p className="mt-6">No risks in this taxonomy match these filters.</p> : null}
+              {risks.length === 0 ? (
+                <p className="mt-6">
+                  No risks in this taxonomy match these filters. Choose all dimensions, all stages, or untick ABS top risks
+                  only to see more.
+                </p>
+              ) : null}
 
               <div className="mt-6 space-y-8">
                 {groupRisksByDimension(t.dimensions, risks).map(({ dimension: d, risks: list }) => (

@@ -4,12 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo, containerClass } from "@/components/ui";
-import { NAV_ITEMS, SITE_NAME } from "@/lib/site";
+import { REFERENCE_NAV_ITEMS, SITE_NAME, TOOL_NAV_ITEMS } from "@/lib/site";
 
-/** Reference pages sit apart from the explorer tools in the navigation. */
-const REFERENCE = new Set<string>(["/downloads/", "/methodology/"]);
-const TOOLS = NAV_ITEMS.filter((item) => !REFERENCE.has(item.href));
-const REFERENCE_ITEMS = NAV_ITEMS.filter((item) => REFERENCE.has(item.href));
+/** Help and reference pages sit apart from the explorer tools in the navigation. */
+const TOOLS = TOOL_NAV_ITEMS;
+const REFERENCE_ITEMS = REFERENCE_NAV_ITEMS;
 
 export default function Header() {
   const pathname = usePathname() ?? "/";
@@ -37,7 +36,7 @@ export default function Header() {
           href={href}
           aria-current={active ? "page" : undefined}
           onClick={() => setOpen(false)}
-          className={`relative flex min-h-11 items-center rounded-md px-3 text-sm font-medium lg:min-h-16 lg:rounded-none lg:px-2.5 xl:px-3 ${
+          className={`relative flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium lg:min-h-16 lg:rounded-none lg:px-2.5 xl:px-3 ${
             active
               ? "bg-raised text-ink lg:bg-transparent"
               : "text-muted hover:bg-raised hover:text-ink lg:hover:bg-transparent"
@@ -58,15 +57,21 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-page/95 backdrop-blur supports-[backdrop-filter]:bg-page/85">
-      <div className={`${containerClass} flex flex-wrap items-center justify-between gap-x-6 lg:flex-nowrap`}>
-        <Link href="/" className="flex min-h-14 items-center gap-2.5 py-2 font-semibold tracking-tight text-ink lg:min-h-16">
+      <div className={`${containerClass} flex flex-wrap items-center justify-between gap-x-4 sm:gap-x-6 lg:flex-nowrap`}>
+        {/* Below lg the name may wrap onto two lines rather than push the Menu button onto a row of its own, so
+            the header keeps one height (the guide's sticky navigation sits directly under it). */}
+        <Link
+          href="/"
+          className="flex min-h-14 min-w-0 flex-1 basis-0 items-center gap-2.5 py-2 font-semibold leading-tight tracking-tight text-ink lg:min-h-16 lg:flex-initial lg:basis-auto"
+        >
           <Logo />
-          <span className="text-[15px] sm:text-base">{SITE_NAME}</span>
+          {/* Between the lg and xl breakpoints the full navigation needs the room, so only the mark shows. */}
+          <span className="text-[15px] sm:text-base lg:sr-only xl:not-sr-only">{SITE_NAME}</span>
         </Link>
 
         <button
           type="button"
-          className="inline-flex min-h-10 items-center gap-2 rounded-md border border-line-strong bg-page px-3 text-sm font-medium lg:hidden"
+          className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md border border-line-strong bg-page px-3 text-sm font-medium lg:hidden"
           aria-expanded={open}
           aria-controls="primary-nav-list"
           onClick={() => setOpen((v) => !v)}

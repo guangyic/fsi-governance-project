@@ -36,8 +36,13 @@ export default function ControlMappings({ groups }: { groups: ControlMappingGrou
     <div>
       <div className="mt-4 space-y-2">
         <OriginFilterControl value={origin} onChange={setOrigin} counts={countByOrigin(all)} />
-        <p role="status" aria-live="polite" className="text-sm text-muted" data-testid="control-mapping-count">
-          Showing {shown} of {plural(all.length, "mapping")}.
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <span role="status" aria-live="polite" className="text-muted" data-testid="control-mapping-count">
+            Showing {shown} of {plural(all.length, "mapping")}.
+          </span>
+          <Link href="/guide/#labels" className="link">
+            What the labels on a mapping mean
+          </Link>
         </p>
       </div>
 

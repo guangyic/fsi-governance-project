@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { RiskTiers, StageTags, TopRiskBadge } from "@/components/Badges";
 import ControlMappings from "@/components/ControlMappings";
 import { MappingBadges } from "@/components/MappingMeta";
-import { FactList, JumpNav, PageBody, PageHeader } from "@/components/ui";
+import { FactList, JumpNav, PageBody, PageHeader, PageHelp } from "@/components/ui";
 import {
   anchorId,
   getControl,
@@ -69,6 +69,21 @@ export default async function ControlPage({ params }: { params: Promise<Params> 
               : []),
           ]}
         />
+        <div className="mt-5">
+          <PageHelp guideHref="/guide/#read-controls" guideLabel="reading a control">
+            <ul>
+              <li>
+                The profile describes the control: the risk tiers at which it is normally expected, synthetic evidence
+                examples, and the lifecycle stages at which it operates.
+              </li>
+              <li>
+                &ldquo;Mappings by framework&rdquo; lists every requirement that maps to this control. The coverage label
+                beside each framework is its strongest mapping, and &ldquo;No mapping from&rdquo; lists the frameworks that
+                do not address it.
+              </li>
+            </ul>
+          </PageHelp>
+        </div>
       </PageHeader>
 
       <PageBody className="grid grid-cols-1 gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">

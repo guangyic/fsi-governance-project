@@ -25,6 +25,13 @@ export interface GapProps {
 }
 
 const ORDER: GapStatus[] = ["gap", "partly-covered", "covered", "not-assessed"];
+
+/** Comparisons offered as one-click starting points while nothing is selected. Pairs not in the dataset are skipped. */
+const EXAMPLES: [baseline: string, target: string][] = [
+  ["mas-airg", "eu-ai-act"],
+  ["nist-ai-rmf", "iso-42001"],
+  ["mas-mindforge", "mas-airg"],
+];
 const EXPLAIN: Record<GapStatus, string> = {
   gap: "The baseline has no coverage of any control this requirement maps to.",
   "partly-covered": "The baseline covers some of the controls, covers them only in part, or the requirement asks for more than the control does.",
@@ -49,6 +56,12 @@ function GapView({ frameworks, controls, requirements, mappings, query }: GapPro
     () => (baseline && target && !same ? gapAnalysis({ requirements, mappings }, baseline.id, target.id) : null),
     [baseline, target, same, requirements, mappings],
   );
+
+  const examples = EXAMPLES.flatMap(([b, t]) => {
+    const pb = getFramework(options, b);
+    const pt = getFramework(options, t);
+    return pb && pt ? [{ baseline: pb, target: pt }] : [];
+  });
 
   const visible = analysis
     ? analysis.results
@@ -128,6 +141,34 @@ function GapView({ frameworks, controls, requirements, mappings, query }: GapPro
         ) : null}
       </div>
 
+      {!baseline && !target && examples.length > 0 ? (
+        <div className="mt-4" data-testid="gap-examples">
+          <p className="text-sm font-medium">Or start from an example, baseline first:</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {examples.map(({ baseline: b, target: t }) => (
+              <li key={`${b.id}|${t.id}`}>
+                <Link
+                  href={`/gap/?baseline=${b.id}&target=${t.id}${lensOn ? "&lens=fsi" : ""}`}
+                  scroll={false}
+                  className={buttonClass}
+                  data-testid="gap-example"
+                >
+                  <span>
+                    <span className="sr-only">Baseline </span>
+                    {b.short_name}
+                  </span>
+                  <span aria-hidden="true">→</span>
+                  <span>
+                    <span className="sr-only">, target </span>
+                    {t.short_name}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       {analysis && baseline && target ? (
         <>
           <section aria-labelledby="gap-summary-heading" className="mt-6">
@@ -177,6 +218,14 @@ function GapView({ frameworks, controls, requirements, mappings, query }: GapPro
             <p role="status" aria-live="polite" className="mt-2 text-sm text-muted" data-testid="gap-result-count">
               Showing {visible.length} of {plural(analysis.summary.total, "requirement")}.
             </p>
+
+            {visible.length > 0 ? (
+              <p className="mt-1 max-w-3xl text-sm text-muted" data-testid="gap-result-legend">
+                Under each requirement, the label after {target.short_name} says how the requirement relates to that
+                canonical control, and the label after {baseline.short_name} says how strongly {baseline.short_name} covers
+                the control.
+              </p>
+            ) : null}
 
             {visible.length === 0 ? (
               <p className={`${cardClass} mt-4 bg-surface`}>
