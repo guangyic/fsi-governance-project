@@ -32,6 +32,14 @@ test.describe("home page context", () => {
     await expectAccessible(page);
   });
 
+  test("says who made it in the first screen", async ({ page }) => {
+    await page.goto("/");
+    const byline = page.getByTestId("home-byline");
+    await expect(byline).toContainText(AUTHOR_NAME);
+    await expect(byline).toBeInViewport();
+    await expect(byline.getByRole("link", { name: AUTHOR_NAME })).toHaveAttribute("href", "/about/#author");
+  });
+
   test("the in-page links and the About link work", async ({ page }) => {
     await page.goto("/");
     await hydrated(page);
@@ -94,5 +102,21 @@ test.describe("about page", () => {
     await nav.getByRole("link", { name: "About" }).click();
     await expect(page).toHaveURL(/\/about\/$/);
     await expect(page.getByRole("navigation", { name: "Primary" }).locator('[aria-current="page"]')).toHaveText("About");
+  });
+});
+
+test.describe("not for indexing", () => {
+  for (const path of ["/", "/about/", "/guide/", "/methodology/", "/downloads/", "/matrix/", "/gap/"]) {
+    test(`${path} asks robots and AI agents not to index or use it`, async ({ page }) => {
+      await page.goto(path);
+      const robots = await page.locator('meta[name="robots"]').evaluateAll((els) => els.map((el) => el.getAttribute("content")).join(", "));
+      for (const word of ["noindex", "nofollow", "noai"]) expect(robots).toContain(word);
+    });
+  }
+
+  test("robots.txt disallows every agent", async ({ request }) => {
+    const res = await request.get("/robots.txt");
+    expect(res.ok()).toBe(true);
+    expect(await res.text()).toMatch(/User-agent: \*\s+Disallow: \/\s/);
   });
 });

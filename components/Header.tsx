@@ -57,8 +57,13 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-page/95 backdrop-blur supports-[backdrop-filter]:bg-page/85">
-      <div className={`${containerClass} flex flex-wrap items-center justify-between gap-x-6 lg:flex-nowrap`}>
-        <Link href="/" className="flex min-h-14 items-center gap-2.5 py-2 font-semibold tracking-tight text-ink lg:min-h-16">
+      <div className={`${containerClass} flex flex-wrap items-center justify-between gap-x-4 sm:gap-x-6 lg:flex-nowrap`}>
+        {/* Below lg the name may wrap onto two lines rather than push the Menu button onto a row of its own, so
+            the header keeps one height (the guide's sticky navigation sits directly under it). */}
+        <Link
+          href="/"
+          className="flex min-h-14 min-w-0 flex-1 basis-0 items-center gap-2.5 py-2 font-semibold leading-tight tracking-tight text-ink lg:min-h-16 lg:flex-initial lg:basis-auto"
+        >
           <Logo />
           {/* Between the lg and xl breakpoints the full navigation needs the room, so only the mark shows. */}
           <span className="text-[15px] sm:text-base lg:sr-only xl:not-sr-only">{SITE_NAME}</span>
@@ -66,7 +71,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex min-h-10 items-center gap-2 rounded-md border border-line-strong bg-page px-3 text-sm font-medium lg:hidden"
+          className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md border border-line-strong bg-page px-3 text-sm font-medium lg:hidden"
           aria-expanded={open}
           aria-controls="primary-nav-list"
           onClick={() => setOpen((v) => !v)}

@@ -153,6 +153,24 @@ test.describe("help on tool pages", () => {
     await expect(page.locator("#read-matrix")).toBeInViewport();
   });
 
+  test("on a narrow phone the header stays one row and the sticky navigation sits right under it", async ({ page }) => {
+    for (const width of [320, 360, 390]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto("/guide/");
+      await hydrated(page);
+      const header = page.locator("body > header");
+      const headerBox = await header.boundingBox();
+      // One row: the logo, the name, and the Menu button, with the closed navigation taking no space.
+      expect(headerBox!.height, `header height at ${width}px`).toBeLessThanOrEqual(58);
+      await page.evaluate(() => window.scrollTo(0, 2000));
+      const nav = page.getByRole("navigation", { name: "On this page" });
+      const navBox = await nav.boundingBox();
+      // The sticky row must not be hidden under the sticky header.
+      expect(navBox!.y, `sticky navigation at ${width}px`).toBeGreaterThanOrEqual(headerBox!.height - 1);
+      await expect(nav.locator("a").first()).toBeVisible();
+    }
+  });
+
   test("the gap analysis offers examples while nothing is chosen", async ({ page }) => {
     await page.goto("/gap/");
     await hydrated(page, { query: true });

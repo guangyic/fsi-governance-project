@@ -262,6 +262,9 @@ export default function DownloadsPage() {
   const covering = new Set(cw.mappings.filter((m) => m.relationship !== "related").map((m) => m.requirement_id));
   const uncoveredRequirements = cw.requirements.filter((r) => !covering.has(r.id)).length;
 
+  // Files with no typed column: BigQuery cannot tell their header row from the data.
+  const allTextFiles = CSV_FILES.filter((f) => f.columns.every((c) => f.docs[c].type === "STRING")).map((f) => f.name);
+
   const mappingsDoc = csvFile("mappings.csv");
   const requirementsDoc = csvFile("requirements.csv");
   const controlsDoc = csvFile("canonical_controls.csv");
@@ -517,9 +520,19 @@ bq load --source_format=CSV --skip_leading_rows=1 --allow_quoted_newlines \\
 
           <Section id="bigquery" title="Load into BigQuery" testId="bigquery">
             <p>
-              Each CSV file loads as one table. Most files hold text in every column, and BigQuery schema auto-detection
-              cannot recognise a header row in such a file: it names the columns string_field_0, string_field_1, and so on.
-              So give the schema yourself and skip one header row. With the bq command line tool:
+              Each CSV file loads as one table.{" "}
+              {allTextFiles.length > 0 ? (
+                <>
+                  {allTextFiles.length === 1 ? "One file, " : "Some files, such as "}
+                  {allTextFiles[0]}, {allTextFiles.length === 1 ? "holds" : "hold"} text in every column, and BigQuery schema
+                  auto-detection cannot recognise the header row of such a file: it names the columns string_field_0,
+                  string_field_1, and so on. In the other files it guesses each type from a sample of rows.{" "}
+                </>
+              ) : (
+                "BigQuery schema auto-detection guesses each type from a sample of rows. "
+              )}
+              So give the schema yourself, with the types from the data dictionary, and skip one header row. With the bq
+              command line tool:
             </p>
             <CodeBlock label="Example bq load commands" code={bqLoad} testId="bq-load-example" />
             <p>

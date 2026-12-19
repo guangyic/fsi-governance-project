@@ -138,7 +138,12 @@ export default function HomePage() {
       <section aria-labelledby="home-heading" className="border-b border-line bg-surface">
         <div className={`${containerClass} grid grid-cols-1 gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-16`}>
           <div>
-            <p className="mb-3 text-sm font-medium text-muted">Open dataset and explorer</p>
+            <p className="mb-3 text-sm font-medium text-muted" data-testid="home-byline">
+              An open dataset and explorer by{" "}
+              <Link href={`${ABOUT_PATH}#author`} className="link">
+                {AUTHOR_NAME}
+              </Link>
+            </p>
             <h1 id="home-heading" className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-[2.75rem] sm:leading-[1.12]">
               AI governance frameworks for Singapore financial services, mapped to one control library
             </h1>
@@ -280,7 +285,7 @@ export default function HomePage() {
                   ],
                   [
                     "Coverage",
-                    "How fully a framework's requirements ask for a control: full, partial, or not at all.",
+                    "How fully a framework's requirements ask for a control, from its strongest mapping: full, partial, or none. A related mapping on its own does not count.",
                   ],
                 ].map(([term, def]) => (
                   <div key={term as string} className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">

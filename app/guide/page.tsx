@@ -208,7 +208,7 @@ export default function GuidePage() {
     {
       count: cw.mappings.length,
       noun: "mapping",
-      text: "Each one links a requirement to a control and says how closely they match, how sure we are, and where it came from.",
+      text: "Each one links a requirement to a control and says how closely they match, how firm the basis is, and where it came from.",
     },
     {
       count: cw.controls.length,
@@ -497,9 +497,9 @@ export default function GuidePage() {
                     In Google Sheets, import a CSV file. Each file has a header row with snake_case column names.
                   </>,
                   <>
-                    In BigQuery, create a table from each file with one header row to skip. Where every column is text,
-                    enter the column names yourself as STRING columns; the Downloads page lists them and gives an example
-                    query.
+                    In BigQuery, load each file as a table, skip one header row, and give the column names and types
+                    yourself. The Downloads page lists them for every file, with ready-made bq commands and example
+                    queries.
                   </>,
                 ]}
                 note="The data is licensed under CC BY 4.0. The Downloads page gives the suggested credit."
@@ -950,7 +950,8 @@ export default function GuidePage() {
               <Term id="verification" term="Verification" more={{ href: "/methodology/#verification", label: "Verification levels" }}>
                 How a requirement was checked when it was drafted. <strong>Primary</strong>: against the publisher&rsquo;s own
                 text. <strong>Secondary</strong>: against reputable commentary only. <strong>Unverified</strong>: not yet
-                checked, so treat it with caution. A mapping on an unverified requirement cannot have high confidence.
+                checked, so treat it with caution. Only a mapping on a requirement checked against the primary source can
+                have high confidence.
               </Term>
               <Term id="weighted-coverage" term="Weighted coverage" more={{ href: "/methodology/#coverage", label: "How coverage is computed" }}>
                 Like the coverage percentage, but a partial mapping counts as half a control and a full mapping as one. It is

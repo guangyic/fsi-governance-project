@@ -215,6 +215,16 @@ test.describe("methodology reference", () => {
     await expectNoHorizontalOverflow(page);
   });
 
+  test("on a phone the rail is one row, so the first section starts in the first screen", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 740 });
+    for (const path of ["/methodology/", "/downloads/"]) {
+      await page.goto(path);
+      const rail = await page.getByRole("navigation", { name: "On this page" }).boundingBox();
+      expect(rail!.height, `rail height on ${path}`).toBeLessThan(80);
+      await expect(page.locator("#in-short")).toBeInViewport();
+    }
+  });
+
   test("quotes the review figures as the repository records them", async ({ page }) => {
     const root = process.cwd();
     const record = parse(readFileSync(join(root, "review", "decisions.yaml"), "utf8")) as {

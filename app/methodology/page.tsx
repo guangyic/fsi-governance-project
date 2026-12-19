@@ -502,7 +502,10 @@ export default function MethodologyPage() {
                 },
               ]}
             />
-            <p>A mapping on an unverified requirement cannot have high confidence.</p>
+            <p>
+              Only a mapping on a requirement checked against the primary source can have high confidence, so a mapping on
+              a secondary or unverified requirement is at most medium.
+            </p>
           </Section>
 
           <Section id="origin" title="Mapping origin">

@@ -1,28 +1,21 @@
 // Building blocks shared by the two reference pages, /methodology/ and /downloads/.
 import type { ReactNode } from "react";
-import { disclosureClass } from "@/components/ui";
+import { JumpNav, disclosureClass } from "@/components/ui";
 
-/** The sticky "On this page" rail. Below lg it is a box of links above the content. */
+/**
+ * The sticky "On this page" rail. It is the same JumpNav that the About page and the guide use: a row of
+ * chips that scrolls sideways below lg, so that a long list does not push the content below the fold on a
+ * phone, and a vertical side rail from lg up.
+ */
 export function OnThisPage({ items }: { items: readonly (readonly [string, string])[] }) {
   return (
-    <nav
-      aria-label="On this page"
-      className="rounded-lg border border-line bg-surface p-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
-    >
-      <h2 className="text-sm font-semibold lg:text-xs lg:uppercase lg:tracking-wide lg:text-muted">On this page</h2>
-      <ol className="mt-2 grid grid-cols-1 gap-x-6 gap-y-0.5 text-sm sm:grid-cols-2 lg:grid-cols-1 lg:gap-0 lg:border-l lg:border-line">
-        {items.map(([id, label]) => (
-          <li key={id}>
-            <a
-              href={`#${id}`}
-              className="link inline-block py-1 lg:-ml-px lg:block lg:border-l-2 lg:border-transparent lg:py-1.5 lg:pl-3 lg:text-muted lg:no-underline lg:hover:border-line-strong lg:hover:text-ink lg:hover:underline"
-            >
-              {label}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
+      <JumpNav
+        label="On this page"
+        heading="On this page"
+        items={items.map(([id, label]) => ({ key: id, href: `#${id}`, label }))}
+      />
+    </div>
   );
 }
 
