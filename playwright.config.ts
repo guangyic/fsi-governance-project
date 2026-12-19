@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3210;
+const PORT = Number(process.env.E2E_PORT ?? 3210);
 
 // Smoke tests run against the static export in /out. Build it first: npm run build.
 export default defineConfig({

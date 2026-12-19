@@ -11,6 +11,17 @@ export const metadata: Metadata = {
   authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
   creator: AUTHOR_NAME,
   publisher: AUTHOR_NAME,
+  // The owner does not want the site indexed, archived, or used by AI systems. robots.txt and the
+  // X-Robots-Tag header in vercel.json say the same thing.
+  robots: {
+    index: false,
+    follow: false,
+    noarchive: true,
+    nosnippet: true,
+    noimageindex: true,
+    googleBot: { index: false, follow: false, noarchive: true, nosnippet: true, noimageindex: true },
+  },
+  other: { robots: "noai, noimageai" },
 };
 
 export const viewport: Viewport = {
