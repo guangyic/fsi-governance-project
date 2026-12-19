@@ -199,3 +199,54 @@ export const cardTitleLinkClass =
 /** The summary line of a details element: looks and behaves like an in-page link. */
 export const disclosureClass =
   "inline-block cursor-pointer py-0.5 text-accent underline decoration-1 underline-offset-[0.18em] hover:decoration-2";
+
+/**
+ * The "How to read this page" panel at the top of every tool page: collapsed by default, a few lines
+ * of plain-language help, and links to the matching section of the guide and to its glossary.
+ */
+export function PageHelp({
+  guideHref,
+  guideLabel,
+  children,
+}: {
+  /** The section of /guide/ that explains this page in depth, for example "/guide/#read-matrix". */
+  guideHref: string;
+  /** The text of that link, for example "Reading the matrix". */
+  guideLabel: string;
+  children: ReactNode;
+}) {
+  return (
+    <details className="group max-w-3xl" data-testid="page-help">
+      <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-md border border-line-strong bg-page px-3 py-2 text-sm font-medium text-ink hover:bg-raised [&::-webkit-details-marker]:hidden">
+        <span
+          aria-hidden="true"
+          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-ink"
+        >
+          ?
+        </span>
+        How to read this page
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+        >
+          <path d="M4 6l4 4 4-4" />
+        </svg>
+      </summary>
+      <div className="mt-2 rounded-lg border border-line bg-page p-4 text-sm leading-relaxed" data-testid="page-help-body">
+        <div className="space-y-2 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">{children}</div>
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-3">
+          <Link href={guideHref} className="link inline-block py-1 font-medium" data-testid="page-help-guide-link">
+            Guide: {guideLabel}
+          </Link>
+          <Link href="/guide/#glossary" className="link inline-block py-1">
+            Glossary of terms
+          </Link>
+        </p>
+      </div>
+    </details>
+  );
+}

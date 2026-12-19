@@ -68,7 +68,9 @@ function ControlsView({
         </div>
 
         <div className="min-w-0">
-          {visible.length === 0 ? <p>No controls match these filters.</p> : null}
+          {visible.length === 0 ? (
+            <p>No controls match these filters. Clear the search box or choose All stages to see more.</p>
+          ) : null}
 
           <div className="space-y-12">
             {groups.map((g) => (
@@ -100,7 +102,7 @@ function ControlsView({
                         ) : null}
                       </div>
                       <div className="space-y-1.5 text-sm">
-                        <p className="text-muted">Risk tiers</p>
+                        <p className="text-muted">Applies at risk tiers</p>
                         <RiskTiers tiers={c.risk_tier_applicability} />
                         <p className="pt-1 text-muted">
                           {c.mapping_count === 0

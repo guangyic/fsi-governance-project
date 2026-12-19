@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { NATURE_LABEL, NatureBadge, StatusBadge } from "@/components/Badges";
 import { LinkItem, type LinkRow } from "@/components/LinkItem";
 import RequirementsExplorer, { type RequirementRow } from "@/components/RequirementsExplorer";
-import { ExternalLink, FactList, PageBody, PageHeader, disclosureClass } from "@/components/ui";
+import { ExternalLink, FactList, PageBody, PageHeader, PageHelp, disclosureClass } from "@/components/ui";
 import {
   buildCoverageIndex,
   formatDate,
@@ -121,6 +121,24 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
           <a href="#requirements-heading" className="link inline-block py-1 text-sm font-medium">
             Jump to requirements
           </a>
+        </div>
+        <div className="mt-5">
+          <PageHelp guideHref="/guide/#read-frameworks" guideLabel="reading a framework">
+            <ul>
+              <li>
+                &ldquo;About this framework&rdquo; gives the version, status, official source, and the date the source was
+                checked. Coverage counts the canonical controls this framework maps to in full or in part.
+              </li>
+              <li>
+                Each requirement lists the canonical controls it maps to. The labels on a mapping say who made it, how much
+                of the control the requirement asks for, how firm the basis is, and whether a reviewer agreed.
+              </li>
+              <li>
+                Links to other frameworks are direct cross-references between frameworks. Their origin label says whether
+                the framework&rsquo;s own authors published them.
+              </li>
+            </ul>
+          </PageHelp>
         </div>
       </PageHeader>
 
