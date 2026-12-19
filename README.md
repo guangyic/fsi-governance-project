@@ -5,6 +5,10 @@ An open crosswalk of AI governance frameworks relevant to Singapore financial se
 1. **A machine-readable dataset** that maps the requirements of each framework to a single library of canonical controls.
 2. **A web explorer** on top of that dataset, built as a static site.
 
+**Author and maintainer:** [Guang Yi Chua](https://github.com/guangyic)
+
+**Live explorer:** [fsi-governance-crosswalk.vercel.app](https://fsi-governance-crosswalk.vercel.app)
+
 > **Not legal advice.** The mappings are analyst judgement, drafted with AI assistance. They are not endorsed by any regulator or standards body, and they do not show compliance with any framework. Check the source documents, and take professional advice, before relying on them.
 
 ## Why it exists
@@ -174,7 +178,7 @@ npm test              # Vitest unit tests
 npm run test:e2e      # Playwright smoke and accessibility tests (run npm run build first)
 ```
 
-The explorer is a static export and can be hosted on Vercel or any static host.
+The explorer is a static export and can be hosted on Vercel or any static host. The live site is deployed on Vercel from the `main` branch and is rebuilt on every merge.
 
 ## How to contribute
 
@@ -238,5 +242,7 @@ Each heading below has a factual record of what was decided and where the reason
 
 - **Code** (the explorer, scripts, and tests): MIT. See [`LICENSE`](LICENSE).
 - **Data** (everything under `data/`, `dist/`, `schema/`, `review/`, and `fixtures/`): Creative Commons Attribution 4.0 International (CC BY 4.0). See [`LICENSE-DATA`](LICENSE-DATA).
+
+Copyright (c) 2026 Guang Yi Chua. If you reuse the data, a suitable credit is: "Guang Yi Chua, FSI AI Governance Crosswalk, https://github.com/guangyic/fsi-governance-project, licensed under CC BY 4.0."
 
 The framework documents themselves belong to their publishers. This dataset holds only paraphrased summaries, identifiers, and short titles, with links to the sources.

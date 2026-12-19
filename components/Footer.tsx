@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatDate } from "@/lib/crosswalk";
 import { getCrosswalk } from "@/lib/data";
-import { REPO_URL, SITE_NAME } from "@/lib/site";
+import { AUTHOR_NAME, AUTHOR_URL, REPO_URL, SITE_NAME } from "@/lib/site";
 import { ExternalLink } from "./ui";
 
 export default function Footer() {
@@ -19,7 +19,11 @@ export default function Footer() {
           .
         </p>
         <p>
-          {SITE_NAME}. Data as of {formatDate(data_as_of)}. Schema version {schema_version}.
+          {SITE_NAME}. Created and maintained by{" "}
+          <ExternalLink href={AUTHOR_URL} className="link">
+            {AUTHOR_NAME}
+          </ExternalLink>
+          . Data as of {formatDate(data_as_of)}. Schema version {schema_version}.
         </p>
         <ul className="flex flex-wrap gap-x-5 gap-y-1">
           <li>

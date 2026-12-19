@@ -144,7 +144,7 @@ export default function MethodologyPage() {
           <li>
             <strong>Disagreements are logged, not resolved silently.</strong> Every disagreement is recorded in{" "}
             <span className="font-mono text-sm">review/disputed.md</span> in the repository, together with the decision
-            taken on it and the reason. The maintainer delegated adjudication to a third AI agent that had neither
+            taken on it and the reason. The maintainer, Guang Yi Chua, delegated adjudication to a third AI agent that had neither
             drafted nor reviewed any mapping. No human has yet checked those decisions one by one, and each can be
             overturned. The rules they apply are in <span className="font-mono text-sm">docs/DECISIONS.md</span>.
           </li>
