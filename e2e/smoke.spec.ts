@@ -293,6 +293,24 @@ test.describe("matrix", () => {
     await expectAccessible(page);
   });
 
+  test("the list view groups controls into domains that open and close", async ({ page }) => {
+    await page.goto("/matrix/?view=list");
+    await hydrated(page, { query: true });
+    const list = page.getByTestId("matrix-list");
+    const domains = list.locator("details");
+    await expect(domains).toHaveCount(crosswalk.domains.length);
+    const toggle = page.getByTestId("matrix-list-toggle-all");
+    // Narrow screens start closed and wide screens start open, so bring both to the same state first.
+    if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
+    await expect(list.locator("details[open]")).toHaveCount(crosswalk.domains.length);
+    await toggle.click();
+    await expect(list.locator("details[open]")).toHaveCount(0);
+    await domains.first().locator("summary").click();
+    await expect(list.locator("details[open]")).toHaveCount(1);
+    await expect(domains.first().locator("li[data-control-id]").first()).toBeVisible();
+    await expectAccessible(page);
+  });
+
   test("a cell leads to the control detail", async ({ page }) => {
     test.skip(crosswalk.mappings.length === 0, "no mappings in this dataset");
     await page.goto("/matrix/?view=grid");
