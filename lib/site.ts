@@ -20,3 +20,4 @@ export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || "https://github.com/
 /** The author and maintainer of the project, shown in the footer, page metadata, and attribution text. */
 export const AUTHOR_NAME = "Guang Yi Chua";
 export const AUTHOR_URL = "https://github.com/guangyic";
+export const AUTHOR_LINKEDIN_URL = "https://www.linkedin.com/in/guangyic";

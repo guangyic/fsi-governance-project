@@ -5,7 +5,7 @@ An open crosswalk of AI governance frameworks relevant to Singapore financial se
 1. **A machine-readable dataset** that maps the requirements of each framework to a single library of canonical controls.
 2. **A web explorer** on top of that dataset, built as a static site.
 
-**Author and maintainer:** [Guang Yi Chua](https://github.com/guangyic)
+**Author and maintainer:** [Guang Yi Chua](https://github.com/guangyic) ([LinkedIn](https://www.linkedin.com/in/guangyic))
 
 **Live explorer:** [fsi-governance-crosswalk.vercel.app](https://fsi-governance-crosswalk.vercel.app)
 
