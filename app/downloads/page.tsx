@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader, cardClass } from "@/components/ui";
+import { AUTHOR_NAME, REPO_URL, SITE_NAME } from "@/lib/site";
 import {
   CONTROLS_COLUMNS,
   FRAMEWORKS_COLUMNS,
@@ -191,6 +192,9 @@ export default function DownloadsPage() {
             adapt it, including commercially, provided that you give credit and indicate any changes. The source code
             is under the MIT licence. The full terms are in the LICENSE and LICENSE-DATA files in the project
             repository.
+          </p>
+          <p>
+            Suggested credit: {AUTHOR_NAME}, {SITE_NAME}, {REPO_URL}, licensed under CC BY 4.0.
           </p>
           <p>
             The framework documents themselves belong to their publishers. This dataset holds paraphrased summaries with

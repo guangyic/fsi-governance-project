@@ -1,6 +1,10 @@
 {
   "name": "fsi-ai-governance-crosswalk",
   "version": "0.1.0",
+  "author": {
+    "name": "Guang Yi Chua",
+    "url": "https://github.com/guangyic"
+  },
   "private": true,
   "description": "Open crosswalk of AI governance frameworks relevant to Singapore financial services: dataset and web explorer.",
   "scripts": {

@@ -16,3 +16,7 @@ export const LENS_VALUE = "fsi";
 
 /** Link to the source repository. Can be overridden at build time with NEXT_PUBLIC_REPO_URL. */
 export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || "https://github.com/guangyic/fsi-governance-project";
+
+/** The author and maintainer of the project, shown in the footer, page metadata, and attribution text. */
+export const AUTHOR_NAME = "Guang Yi Chua";
+export const AUTHOR_URL = "https://github.com/guangyic";

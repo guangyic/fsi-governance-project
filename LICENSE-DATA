@@ -1,6 +1,10 @@
 The dataset in this repository is licensed under the Creative Commons
 Attribution 4.0 International licence (CC BY 4.0).
 
+Copyright (c) 2026 Guang Yi Chua. Suggested credit: "Guang Yi Chua,
+FSI AI Governance Crosswalk, https://github.com/guangyic/fsi-governance-project,
+licensed under CC BY 4.0."
+
 Covered: the files under /data, /dist, /schema, /review, and /fixtures,
 including the canonical control library, the framework requirement
 summaries, the mappings, the risk taxonomy mappings, and the generated
