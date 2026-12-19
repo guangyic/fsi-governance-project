@@ -131,6 +131,38 @@ export function JumpNav({
   );
 }
 
+/** A right-pointing arrow for calls to action. Decorative: the link text carries the meaning. */
+export function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className={`${className} shrink-0`} fill="none" stroke="currentColor" strokeWidth="1.75">
+      <path d="M3 8h10M9 4l4 4-4 4" />
+    </svg>
+  );
+}
+
+/** The heading block that opens a section of a long page: an optional eyebrow, the h2, and a lede. */
+export function SectionHeading({
+  id,
+  eyebrow,
+  title,
+  children,
+}: {
+  id: string;
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="max-w-3xl">
+      {eyebrow ? <p className="mb-1.5 text-sm font-semibold text-accent">{eyebrow}</p> : null}
+      <h2 id={id} className="scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
+        {title}
+      </h2>
+      {children ? <div className="mt-3 text-base text-muted sm:text-lg">{children}</div> : null}
+    </div>
+  );
+}
+
 export function ExternalLink({ href, children, className = "link" }: { href: string; children: ReactNode; className?: string }) {
   return (
     <a href={href} rel="noopener noreferrer" className={className}>
