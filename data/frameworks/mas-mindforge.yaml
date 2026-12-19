@@ -1,6 +1,6 @@
 # Project MindForge: AI Risk Management Handbook (Executive Handbook, Operationalisation Handbook, and Implementation Examples).
 # Summaries and titles are our own paraphrase. See the source documents on mas.gov.sg for the authoritative text.
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework:
   id: mas-mindforge
   name: Project MindForge AI Risk Management Handbook
@@ -22,19 +22,19 @@ framework:
   published_on: "2025-11-13"
   source_url: https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge
   additional_sources:
-    - title: "MindForge AI Risk Management Executive Handbook, dated November 2025 (PDF, 26 pages; file last modified 13 November 2025; retrieved 18 December 2026)"
+    - title: "MindForge AI Risk Management Executive Handbook, dated November 2025 (PDF, 26 pages; PDF metadata last modified 12 November 2025; published 13 November 2025; retrieved 18 December 2026)"
       url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-executive-handbook.pdf
       kind: primary
-    - title: "MindForge AI Risk Management Operationalisation Handbook, dated January 2026, part of the MAS AI Risk Management Toolkit (PDF, 173 pages; file last modified 26 February 2026; retrieved 18 December 2026)"
+    - title: "MindForge AI Risk Management Operationalisation Handbook, dated January 2026, part of the MAS AI Risk Management Toolkit (PDF, 173 pages; PDF metadata last modified 26 February 2026; retrieved 18 December 2026)"
       url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
       kind: primary
-    - title: "MindForge AI Risk Management Implementation Examples, dated January 2026 (PDF, 23 pages; file last modified 26 February 2026; retrieved 18 December 2026)"
+    - title: "MindForge AI Risk Management Implementation Examples, dated January 2026 (PDF, 23 pages; PDF metadata last modified 26 February 2026; retrieved 18 December 2026)"
       url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-implementation-examples.pdf
       kind: primary
-    - title: "MindForge Phase 1 white paper: Emerging Risks and Opportunities of Generative AI for Banks, undated on its cover, published May 2024 per the handbooks (PDF, 121 pages; file last modified 27 May 2024; retrieved 18 December 2026)"
+    - title: "MindForge Phase 1 white paper: Emerging Risks and Opportunities of Generative AI for Banks, undated on its cover, published May 2024 per the handbooks (PDF, 121 pages; PDF metadata last modified 24 May 2024; retrieved 18 December 2026)"
       url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/emerging-risks-and-opportunities-of-generative-ai-for-banks.pdf
       kind: primary
-    - title: "MAS Project MindForge page (page dated 13 November 2025; retrieved 18 December 2026)"
+    - title: "MAS Project MindForge page (page published 13 November 2025, last updated 20 March 2026; retrieved 18 December 2026)"
       url: https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge
       kind: primary
     - title: "MAS media release, 20 March 2026: MAS Partners Industry to Develop AI Risk Management Toolkit for the Financial Sector (retrieved 18 December 2026)"
@@ -75,13 +75,13 @@ framework:
       event: "Executive summary of the Phase 1 white paper released."
       source_url: https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge
       verification: primary
-    - date: "2024-05-27"
-      event: "Full Phase 1 white paper, Emerging Risks and Opportunities of Generative AI for Banks, published (May 2024 per the handbooks; the date shown is the file date on mas.gov.sg)."
+    - date: "2024-05-24"
+      event: "Full Phase 1 white paper, Emerging Risks and Opportunities of Generative AI for Banks, published in May 2024 per the handbooks. MAS states no day; the date shown is the last-modified date in the PDF metadata."
       source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/emerging-risks-and-opportunities-of-generative-ai-for-banks.pdf
       verification: primary
     - date: "2025-11-13"
-      event: "Executive Handbook (dated November 2025) published on the MAS Project MindForge page and launched at the Singapore FinTech Festival."
-      source_url: https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge
+      event: "Executive Handbook (dated November 2025) published on the MAS Project MindForge page and announced in the MAS Managing Director's remarks at the Singapore FinTech Festival."
+      source_url: https://www.mas.gov.sg/news/speeches/2025/creating-the-future-of-finance
       verification: primary
     - date: "2026-03-20"
       event: "MAS announces the conclusion of Phase 2 and the AI Risk Management Toolkit, with the Operationalisation Handbook and Implementation Examples (both dated January 2026)."
@@ -438,7 +438,7 @@ requirements:
     ref: "C9 P5"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Ownership of derived or transformed data"
-    summary: "Assign clear stewardship for derived or transformed data used in the use case, such as feature stores or vector indexes, covering quality, access, security, and secure disposal."
+    summary: "Assign clear stewardship for derived or transformed data used in the use case, such as feature marts or vector indexes, covering quality, access, security, and secure disposal."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 5 of Consideration 9 (child of mas-mindforge:C9)."

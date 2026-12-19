@@ -29,6 +29,9 @@ jobs:
       - name: Validate the dataset
         run: npm run validate
 
+      - name: Validate the synthetic fixture dataset
+        run: npx tsx scripts/validate.ts --data-dir fixtures/data
+
       - name: Type check
         run: npm run lint
 
@@ -37,6 +40,9 @@ jobs:
 
       - name: Build the dataset and the static site
         run: npm run build
+
+      - name: Check that the committed dist files match the data
+        run: git diff --exit-code -- dist
 
       - name: Install the browser for end-to-end tests
         run: npx playwright install --with-deps chromium

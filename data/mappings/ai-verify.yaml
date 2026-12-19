@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework_id: ai-verify
 mappings:
   - requirement_id: ai-verify:1.1_1.7

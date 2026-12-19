@@ -166,7 +166,7 @@
               "official",
               "analyst"
             ],
-            "description": "official: the mapping is published by the framework's own authors and imported as stated. analyst: our own judgement. Defaults to analyst."
+            "description": "official: the mapping is published by the framework's own authors and imported as stated. analyst: our own judgement."
           },
           "note": {
             "type": "string",

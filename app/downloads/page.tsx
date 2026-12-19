@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "Download the crosswalk as JSON or as BigQuery-friendly CSV files.",
 };
 
-const SQL = `-- Canonical controls that each framework covers in full
+const SQL = `-- Canonical controls that each framework covers in full, leaving out disputed mappings
 SELECT
   framework_id,
   COUNT(DISTINCT control_id) AS controls_fully_covered
@@ -163,8 +163,11 @@ export default function DownloadsPage() {
             Fields that contain commas or line breaks are quoted in the standard way, and the files are UTF-8.
           </p>
           <p>
-            In BigQuery, create a table from each file with schema auto-detection and one header row to skip. An example
-            query over the mappings table:
+            In BigQuery, create a table from each file with one header row to skip. Most of these files hold text in
+            every column, and BigQuery schema auto-detection cannot recognise a header row in such a file: it names the
+            columns string_field_0, string_field_1, and so on. For those files, enter the column names yourself as a
+            schema of STRING columns; the first line of each file lists them in order. An example query over the
+            mappings table:
           </p>
         </div>
         <pre
@@ -191,7 +194,7 @@ export default function DownloadsPage() {
           </p>
           <p>
             The framework documents themselves belong to their publishers. This dataset holds paraphrased summaries with
-            links to the sources and, for paywalled standards, identifiers and short titles only.
+            links to the sources and, for paywalled standards, identifiers, short titles, and our own one-line summaries only.
           </p>
         </div>
       </section>

@@ -1,5 +1,5 @@
 # Synthetic framework used only for tests and frontend development.
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework:
   id: demo-alpha
   name: Demo Alpha Framework (synthetic)

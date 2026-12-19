@@ -1,5 +1,5 @@
 # Mappings from NIST AI RMF 1.0 subcategories to canonical controls. Drafted, not yet independently reviewed.
-schema_version: 1.0.0
+schema_version: "1.1.0"
 framework_id: nist-ai-rmf
 mappings:
   - requirement_id: nist-ai-rmf:GOVERN-1.1

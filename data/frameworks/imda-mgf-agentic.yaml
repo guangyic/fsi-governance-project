@@ -1,7 +1,7 @@
 # IMDA: Model AI Governance Framework for Agentic AI, version 1.5.
 # Summaries are our own paraphrases of the publisher's text. Refs use the document's section numbers,
 # with the sub-heading in brackets where a section holds several distinct recommendations.
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework:
   id: imda-mgf-agentic
   name: Model AI Governance Framework for Agentic AI
@@ -40,7 +40,7 @@ framework:
     - "Version 1.0 was launched on 22 January 2026 at the World Economic Forum in Davos as a living document with an open call for feedback and case studies."
     - "Version 1.5 was published on 20 May 2026 (updated 5 June 2026) and states that it incorporates feedback from more than 60 companies. This dataset uses version 1.5."
     - "Changes in version 1.5 include a new section on systemic and multi-agent risks, added risk factors (system complexity and use of third-party solutions), a refined value chain that separates platform providers from system providers, more practices against automation bias, an overview of control types, change management recommendations, material on loss of tradecraft and business continuity, and new case studies."
-    - "The feedback call remains open in Annex B of version 1.5, so further versions are possible. IMDA has also said it is developing separate guidelines on testing agentic AI applications."
+    - "The feedback call remains open in Annex B of version 1.5, so further versions are possible. On 14 October 2026 IMDA published a separate Starter Kit for Testing Agentic Systems for Safety and Reliability (version 1.0). The Starter Kit is not mapped here. Version 1.5 of the framework was still the current version on 19 December 2026."
   timeline:
     - date: "2026-01-22"
       event: Version 1.0 launched at the World Economic Forum, Davos

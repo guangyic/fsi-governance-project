@@ -138,7 +138,7 @@ export default function MethodologyPage() {
             listed as unmapped, with a reason.
           </li>
           <li>
-            <strong>An independent AI reviewer challenged the mappings.</strong> A separate AI reviewer that did not
+            <strong>Independent AI reviewers challenged the mappings.</strong> Separate AI reviewers that did not
             draft the mappings challenged the relationship type and the confidence level of each one.
           </li>
           <li>

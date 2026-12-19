@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework_id: demo-alpha
 mappings:
   - requirement_id: demo-alpha:1.1
@@ -8,6 +8,7 @@ mappings:
     confidence: high
     review_status: agreed
     mapping_origin: official
+    source_url: https://example.com/alpha/official-mapping
   - requirement_id: demo-alpha:1.2
     control_id: CC-INV-01
     relationship: broader

@@ -1,6 +1,6 @@
 # ISO/IEC 42001:2023. Paywalled standard: identifiers, short titles, and our own one-line summaries only.
 # No control text, objectives, or implementation guidance from the standard is reproduced here.
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework:
   id: iso-42001
   name: "ISO/IEC 42001:2023 Information technology, Artificial intelligence, Management system"
@@ -12,7 +12,7 @@ framework:
   status_note: >-
     Published and current as a first edition. The IEC webstore lifecycle data, checked on 2026-12-18, shows the
     standard as published with no later edition and nothing listed as under development. The ISO catalogue page
-    could not be fetched in this session (HTTP 403), so the absence of an amendment, corrigendum, or revision
+    could not be fetched on 18 December 2026 (HTTP 403), so the absence of an amendment, corrigendum, or revision
     rests on the IEC record and on secondary trackers. The standard is certifiable: accredited bodies can certify
     an organisation's AI management system against clauses 4 to 10 and the applicable Annex A controls.
     Certification attests to the management system, not to the safety, fairness, or legal compliance of any
@@ -22,10 +22,13 @@ framework:
   source_url: https://www.iso.org/standard/42001
   additional_sources:
     - title: IEC webstore record for ISO/IEC 42001:2023 (publication date, edition, and lifecycle status)
-      url: https://webstore.iec.ch/publication/90574
+      url: https://webstore.iec.ch/en/publication/90574
       kind: primary
     - title: Table of contents of ISO/IEC 42001:2023 as distributed by DIN (clause and sub-clause titles, annex titles)
       url: https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download
+      kind: primary
+    - title: BSI record for BS EN ISO/IEC 42001:2026 (European adoption; BSI states no technical differences from the 2023 edition)
+      url: https://knowledge.bsigroup.com/products/information-technology-artificial-intelligence-management-system-1
       kind: primary
     - title: Modulos documentation, ISO/IEC 42001 Annexes A to D (Annex A control identifiers and titles)
       url: https://docs.modulos.ai/frameworks/iso-42001/annexes-a-d
@@ -42,7 +45,7 @@ framework:
   description: >-
     The international management system standard for AI. Clauses 4 to 10 set requirements for establishing,
     running, and improving an AI management system, following the same high-level structure as other ISO
-    management system standards. Annex A (normative) lists 38 reference controls under nine objectives, A.2 to
+    management system standards. Annex A (normative) lists 38 reference controls in nine control areas, A.2 to
     A.10; Annex B (normative) gives implementation guidance; Annexes C and D are informative. This file holds
     identifiers, short titles, and our own one-line summaries only, written from general understanding and not
     from the control wording. Titles keep the spelling used by the standard. Related standards, for context
@@ -51,9 +54,9 @@ framework:
     ISO/IEC 22989:2022 (AI concepts and terminology).
   change_notes:
     - No amendment, corrigendum, or revision of ISO/IEC 42001:2023 was found as at 2026-12-18. The IEC webstore lists edition 1.0 as published with nothing under development.
-    - Secondary sources report a European adoption, EN ISO/IEC 42001:2026, with text identical to the 2023 edition, and a matching change of designation for national adoptions such as the British one. This was not confirmed on a publisher's site in this session.
+    - A European adoption, EN ISO/IEC 42001:2026, was published in spring 2026, and national adoptions were redesignated to match, for example BS EN ISO/IEC 42001:2026 (BSI, published 31 March 2026). BSI states that there are no technical differences from the 2023 edition (BSI record checked 19 December 2026). The ISO/IEC edition itself is unchanged.
     - Secondary sources report that implementation guidance, ISO/IEC 42003, was still an early-stage work item in October 2026 and was not published.
-    - "Verification: clause and sub-clause numbers and titles for clauses 4 to 10 were checked against the standard's own table of contents (primary). Annex A control identifiers and titles were checked against two independent public summaries (secondary), because the ISO Online Browsing Platform could not be fetched."
+    - "Verification: clause and sub-clause numbers and titles for clauses 4 to 10 were checked against the standard's own table of contents (primary). Annex A control identifiers were checked against two independent public summaries, and control titles against one of them (secondary), because the ISO Online Browsing Platform could not be fetched."
 requirements:
   - id: "iso-42001:4.1"
     ref: "Clause 4.1"

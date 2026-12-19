@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework_id: hkma-ai
 mappings:
   - requirement_id: hkma-ai:art-1

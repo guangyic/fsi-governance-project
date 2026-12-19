@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework:
   id: owasp-llm-top10
   name: OWASP Top 10 for LLM Applications 2026
@@ -19,7 +19,7 @@ framework:
       url: https://genai.owasp.org/llm-top-10/
       kind: primary
     - title: OWASP Top 10 for Large Language Model Applications (original OWASP project page)
-      url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+      url: https://owasp.org/projects/top-10-for-large-language-model-applications
       kind: primary
   retrieved_on: "2026-12-18"
   content_policy: paraphrase
@@ -28,7 +28,7 @@ framework:
   change_notes:
     - The 2026 edition replaces the 2025 edition (published November 2024). The 2025 list was LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, and LLM10 Unbounded Consumption.
     - The 2026 edition keeps LLM01 and LLM02 in place and renumbers the rest. Excessive Agency moves from LLM06 to LLM03, Supply Chain from LLM03 to LLM04, Data and Model Poisoning from LLM04 to LLM05, Unbounded Consumption from LLM10 to LLM06, Misinformation from LLM09 to LLM07, Vector and Embedding Weaknesses from LLM08 to LLM09, and Improper Output Handling from LLM05 to LLM10.
-    - The 2025 entry System Prompt Leakage (LLM07) has no entry of that name in 2026. Its subject matter sits within the new and wider LLM08:2026 Hidden Context Exposure, which also covers developer instructions, retrieved policy text, and tool schemas. Reading this as a rename is our inference from the two lists.
+    - The 2025 entry System Prompt Leakage (LLM07) has no entry of that name in 2026. Its subject matter sits within the new and wider LLM08:2026 Hidden Context Exposure, which also covers developer instructions, retrieved policy text, and tool schemas. The preface to the 2026 edition states that System Prompt Leakage is now Hidden Context Exposure, a broader treatment of the same failure.
     - Entry identifiers carry the edition year (for example LLM03:2026), so the same number means a different risk in the 2025 and 2026 editions. Always cite the year.
     - The project began as the OWASP Top 10 for Large Language Model Applications (versions 1.0 and 1.1 in 2023) and now sits under the OWASP GenAI Security Project at genai.owasp.org.
 requirements:
@@ -93,7 +93,7 @@ requirements:
     summary: System prompts, developer instructions, retrieved policy text, tool schemas, and other material assembled into the model's context but not meant for users can be extracted, inferred, or reconstructed. The entry advises designing on the assumption that hidden context is discoverable. Keep credentials and other secrets out of it, do not rely on it as the main way to control behaviour, use deterministic guardrails instead, and enforce authorisation and privilege separation outside the model.
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM08_HiddenContextExposure.md
     verification: primary
-    notes: New title in 2026. It takes in the subject matter of the 2025 entry LLM07 System Prompt Leakage and widens it to all hidden context.
+    notes: Renamed and widened in 2026. The edition's preface states that the 2025 entry LLM07 System Prompt Leakage is now Hidden Context Exposure, covering all hidden context.
   - id: owasp-llm-top10:LLM09
     ref: "LLM09:2026"
     section: OWASP Top 10 for LLM Applications 2026

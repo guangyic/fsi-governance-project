@@ -1,6 +1,6 @@
 # Mappings from ISO/IEC 42001:2023 to the canonical control library.
 # Confidence is capped at medium: the standard is paywalled, so no mapping rests on control text checked in a primary source.
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework_id: iso-42001
 mappings:
   - requirement_id: "iso-42001:4.2"

@@ -1,7 +1,7 @@
 # Mappings from EU AI Act requirements to canonical controls.
 # Drafting convention: most EU AI Act duties bind only high-risk AI systems. Where that scope limit is the main
 # difference from a control that applies to all AI use cases, the relationship is "narrower".
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework_id: eu-ai-act
 mappings:
   # Art. 4 AI literacy

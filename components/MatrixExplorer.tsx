@@ -47,7 +47,9 @@ const LEGEND: Record<CoverageLevel, string> = {
 function MatrixView({ frameworks, domains, controls, stages, mappings, query }: MatrixProps & { query: QueryState }) {
   const domainSelectId = useId();
   const lensOn = lensIsOn(query);
-  const domainFilter = query.get("domain");
+  // An unknown id in the URL (for example an old shared link) is ignored, so the select and the grid agree.
+  const rawDomain = query.get("domain");
+  const domainFilter = domains.some((d) => d.id === rawDomain) ? rawDomain : "";
   const isNarrow = useSyncExternalStore(
     subscribeNarrow,
     () => window.matchMedia(NARROW).matches,

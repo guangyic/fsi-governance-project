@@ -20,13 +20,15 @@ export interface RisksProps {
 function RisksView({ taxonomies, stages, controls, frameworks, query }: RisksProps & { query: QueryState }) {
   const dimensionSelectId = useId();
   const topOnlyId = useId();
-  const dimension = query.get("dimension");
+  const rawDimension = query.get("dimension");
   const topOnly = query.get("top") === "1";
   const stageIds = selectedStages(query, stages);
 
   const controlTitle = new Map(controls.map((c) => [c.id, c.title]));
   const frameworkName = new Map(frameworks.map((f) => [f.id, f.short_name]));
   const dimensions = [...new Map(taxonomies.flatMap((t) => t.dimensions).map((d) => [d.id, d])).values()];
+  // An unknown id in the URL (for example an old shared link) is ignored, so the select and the list agree.
+  const dimension = dimensions.some((d) => d.id === rawDimension) ? rawDimension : "";
   const total = taxonomies.reduce((n, t) => n + t.risks.length, 0);
   const filtered = taxonomies.map((t) => ({
     taxonomy: t,
@@ -52,7 +54,7 @@ function RisksView({ taxonomies, stages, controls, frameworks, query }: RisksPro
             </label>
             <select
               id={dimensionSelectId}
-              value={dimensions.some((d) => d.id === dimension) ? dimension : ""}
+              value={dimension}
               onChange={(e) => query.set({ dimension: e.target.value || null })}
               className={inputClass}
             >

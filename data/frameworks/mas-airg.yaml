@@ -1,6 +1,6 @@
 # MAS Guidelines on Artificial Intelligence Risk Management (AIRG).
 # Summaries are our own paraphrase of the final Guidelines dated 7 October 2026. See the source for the authoritative text.
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework:
   id: mas-airg
   name: Guidelines on Artificial Intelligence Risk Management
@@ -13,8 +13,9 @@ framework:
     Final. MAS issued the Guidelines on 7 October 2026, together with its Response to Feedback Received (P017-2025),
     after a consultation paper issued on 13 November 2025 that closed on 31 January 2026. The Guidelines take effect
     on 7 October 2027, with Sections 5 and 6 to be met by 7 October 2028. All requirements in this file were checked
-    against the final PDF on 18 December 2026 and cite final paragraph numbers. The consultation draft itself was not
-    retrieved, so no paragraph concordance between the draft and the final text is offered.
+    against the final PDF on 18 December 2026 and cite final paragraph numbers. The consultation paper was used only
+    to confirm its section numbering (see mas-mindforge), and no paragraph concordance between the draft and the final
+    text is offered.
   nature: supervisory-guidance
   published_on: "2026-10-07"
   effective_on: "2027-10-07"
@@ -274,7 +275,7 @@ requirements:
     ref: para 5.7 to 5.8
     section: 5. AI Life Cycle Controls
     title: Fairness
-    summary: Institutions define what they consider fair outcomes and maintain controls to identify and mitigate harmful bias and discriminatory outcomes across the life cycle, calibrated to context and materiality. Where relevant, fairness assessments may define protected attributes and their proxies, test for systematic disadvantage to groups using suitable fairness metrics, and document results and mitigation.
+    summary: Institutions define what they consider fair outcomes and maintain controls to identify and mitigate harmful bias and discriminatory outcomes across the life cycle, calibrated to context and materiality. Where fairness considerations are relevant, institutions should conduct fairness assessments, which may involve defining protected attributes and their proxies, testing for systematic disadvantage to groups using suitable fairness metrics, and documenting results and mitigation.
     verification: primary
     notes: Footnote 35 points to the FEAT principles as a reference for what counts as fair.
   - id: mas-airg:5.9
@@ -423,13 +424,13 @@ requirements:
   # ---------------------------------------------------------------- Section 6: AI capability and capacity
   - id: mas-airg:6.1-6.2
     ref: para 6.1 to 6.2
-    section: 6. AI Capability and Capacity
+    section: 6. AI Capability & Capacity
     title: AI risk management capabilities
     summary: Institutions ensure the competence and proper conduct of people who develop, deploy, and use AI, through recruitment, training, and support that build skills, knowledge, and culture. Human, technological, and financial resources are allocated in proportion to risk. Capabilities, capacity, and training programmes are reviewed regularly and updated for newer AI technologies.
     verification: primary
   - id: mas-airg:6.3
     ref: para 6.3
-    section: 6. AI Capability and Capacity
+    section: 6. AI Capability & Capacity
     title: Technology infrastructure for AI
     summary: Technology infrastructure should be adequate for the AI the institution wants to run. Hardware and software resources such as compute, network, memory, and secure data pipelines should meet performance, scalability, and resilience needs, taking account of technology risk management guidelines and relevant industry frameworks.
     verification: primary

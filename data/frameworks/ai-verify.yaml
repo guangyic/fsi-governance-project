@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework:
   id: ai-verify
   name: AI Verify Testing Framework for Traditional and Generative AI
@@ -15,7 +15,7 @@ framework:
     Foundation has since added crosswalks, the latest dated November 2026. Use of the framework is voluntary.
   nature: voluntary-framework
   published_on: "2025-05-29"
-  source_url: https://aiverifyfoundation.sg/what-is-ai-verify/
+  source_url: https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/
   additional_sources:
     - title: AI Verify Testing Framework for Traditional and Generative AI (PDF, the text checked for every requirement)
       url: https://go.gov.sg/aivtf-pdf
@@ -51,7 +51,7 @@ framework:
   timeline:
     - date: "2025-05-29"
       event: Updated testing framework covering traditional and generative AI released, with a crosswalk to the NIST Generative AI Profile
-      source_url: https://aiverifyfoundation.sg/what-is-ai-verify/
+      source_url: https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/
       verification: primary
 requirements:
   - id: ai-verify:1.1_1.7

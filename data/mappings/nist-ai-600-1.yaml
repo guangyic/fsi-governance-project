@@ -1,5 +1,5 @@
 # Mappings from the 12 NIST AI 600-1 risks to canonical controls. Risks are not controls, so read relationship types with care.
-schema_version: 1.0.0
+schema_version: "1.1.0"
 framework_id: nist-ai-600-1
 mappings:
   - requirement_id: nist-ai-600-1:risk-2.1

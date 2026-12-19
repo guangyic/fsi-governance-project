@@ -1,6 +1,6 @@
 # Mappings for Project MindForge. The 'mappings' block is our own analyst judgement. The 'requirement_links' block imports
 # MindForge's own published mapping (Operationalisation Handbook, Appendix D) as stated, with mapping_origin: official.
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework_id: mas-mindforge
 mappings:
   - requirement_id: mas-mindforge:C1

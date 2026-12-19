@@ -10,38 +10,40 @@ Cross-cutting questions of method, gaps in the control library, and sources to r
 
 1. Read the dispute, and check the source text where needed.
 2. Replace `_open_` on the **Decision** line with the outcome and a short reason, for example `keep as drafted: ...`, `accept reviewer: ...`, or `other: ...`. Decision lines are preserved when this file is regenerated.
-3. If the decision changes the mapping, edit the mapping in `data/mappings/` (or the risk taxonomy file) and set its `review_status` to `agreed`.
+3. Edit the mapping in `data/mappings/` (or the risk taxonomy file) if the decision changes it, and set its `review_status` to `agreed`. Once a decision is recorded, regenerating this file leaves that item's `review_status` alone.
 
-The drafter and the reviewer were separate AI agents. The reviewer did not draft any mapping, and neither saw the other's reasoning beyond the rationale stored in the data. Definitions of the relationship types and confidence levels are in `docs/MAPPING_GUIDE.md`.
+Entry ids are built from the items they concern (`M` mapping, `L` link, `C` contradiction, `R` risk mapping), so they stay the same when other entries are added or resolved.
+
+The drafters and the reviewers were separate AI agents. No reviewer drafted any mapping, and neither side saw the other's reasoning beyond the rationale stored in the data. Definitions of the relationship types and confidence levels are in `docs/MAPPING_GUIDE.md`.
 
 ## Summary
 
-186 open disputes out of 1100 items reviewed.
+The reviewer disputed 177 of 1100 items reviewed (mappings, links, and risk-control mappings). Separately, the reviewer logged 9 contradictions between analyst mappings and official mappings; these are not among the 1100 items. That makes 186 entries in this file, of which 186 are open.
 
-| Framework | Items reviewed | Disputed | Missing mappings proposed | Other findings |
-|---|---|---|---|---|
-| `mas-mindforge` | 281 | 46 | 13 | 19 |
-| `mas-feat` | 23 | 5 | 0 | 4 |
-| `mas-veritas` | 44 | 4 | 0 | 3 |
-| `mas-airg` | 111 | 19 | 1 | 8 |
-| `imda-mgf-2e` | 59 | 10 | 2 | 6 |
-| `imda-mgf-genai` | 28 | 6 | 0 | 3 |
-| `imda-mgf-agentic` | 48 | 4 | 2 | 4 |
-| `ai-verify` | 90 | 18 | 3 | 8 |
-| `nist-ai-rmf` | 125 | 16 | 1 | 6 |
-| `nist-ai-600-1` | 35 | 15 | 0 | 7 |
-| `iso-42001` | 81 | 13 | 0 | 6 |
-| `eu-ai-act` | 69 | 14 | 2 | 8 |
-| `owasp-llm-top10` | 32 | 2 | 2 | 5 |
-| `hkma-ai` | 74 | 14 | 2 | 6 |
+| Framework | Items reviewed | Disputed | Contradictions | Decided | Missing mappings proposed | Other findings |
+|---|---|---|---|---|---|---|
+| `mas-mindforge` | 281 | 37 | 9 | 0 | 13 | 19 |
+| `mas-feat` | 23 | 5 | 0 | 0 | 0 | 4 |
+| `mas-veritas` | 44 | 4 | 0 | 0 | 0 | 3 |
+| `mas-airg` | 111 | 19 | 0 | 0 | 1 | 8 |
+| `imda-mgf-2e` | 59 | 10 | 0 | 0 | 2 | 6 |
+| `imda-mgf-genai` | 28 | 6 | 0 | 0 | 0 | 3 |
+| `imda-mgf-agentic` | 48 | 4 | 0 | 0 | 2 | 4 |
+| `ai-verify` | 90 | 18 | 0 | 0 | 3 | 8 |
+| `nist-ai-rmf` | 125 | 16 | 0 | 0 | 1 | 6 |
+| `nist-ai-600-1` | 35 | 15 | 0 | 0 | 0 | 7 |
+| `iso-42001` | 81 | 13 | 0 | 0 | 0 | 6 |
+| `eu-ai-act` | 69 | 14 | 0 | 0 | 2 | 8 |
+| `owasp-llm-top10` | 32 | 2 | 0 | 0 | 2 | 5 |
+| `hkma-ai` | 74 | 14 | 0 | 0 | 2 | 6 |
 
 ## Disputes by framework
 
 ### Project MindForge AI Risk Management Handbook (`mas-mindforge`)
 
-Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
+Reviewed on 2026-12-19. 281 items reviewed, 37 disputed, plus 9 contradictions between analyst and official mappings.
 
-#### D-mas-mindforge-001: C1, AI governance and risk management operating model to CC-GOV-02
+#### D-mas-mindforge-M-C1--CC-GOV-02: C1, AI governance and risk management operating model to CC-GOV-02
 
 - **Mapping:** `mas-mindforge:C1` to `CC-GOV-02` (analyst)
 - **Drafted:** relationship `broader`, confidence `high`
@@ -51,7 +53,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Sets the operating model and roles across the enterprise and adds board, senior management, and effectiveness measures that the control does not cover.
 - **Decision:** _open_
 
-#### D-mas-mindforge-002: C1 P1, Board and senior management responsibilities for AI to CC-GOV-01
+#### D-mas-mindforge-M-C1-P1--CC-GOV-01: C1 P1, Board and senior management responsibilities for AI to CC-GOV-01
 
 - **Mapping:** `mas-mindforge:C1-P1` to `CC-GOV-01` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -61,7 +63,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Both place AI risk accountability on the board and senior management, including keeping the board informed.
 - **Decision:** _open_
 
-#### D-mas-mindforge-003: C1 P2, Clear roles for operational governance functions to CC-GOV-02
+#### D-mas-mindforge-M-C1-P2--CC-GOV-02: C1 P2, Clear roles for operational governance functions to CC-GOV-02
 
 - **Mapping:** `mas-mindforge:C1-P2` to `CC-GOV-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -71,7 +73,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Assigns AI responsibilities to operational governance functions, while a named owner per use case comes from C7 P1 instead.
 - **Decision:** _open_
 
-#### D-mas-mindforge-004: C2, Governance documents that define AI concepts, processes, and responsibilities to CC-GOV-03
+#### D-mas-mindforge-M-C2--CC-GOV-03: C2, Governance documents that define AI concepts, processes, and responsibilities to CC-GOV-03
 
 - **Mapping:** `mas-mindforge:C2` to `CC-GOV-03` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -81,7 +83,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Both require approved governance documents that define AI concepts, principles, and processes and are kept under review.
 - **Decision:** _open_
 
-#### D-mas-mindforge-005: C2 P1, AI principles, definitions, and AI identification to CC-INV-02
+#### D-mas-mindforge-M-C2-P1--CC-INV-02: C2 P1, AI principles, definitions, and AI identification to CC-INV-02
 
 - **Mapping:** `mas-mindforge:C2-P1` to `CC-INV-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -91,7 +93,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Calls for an AI definition and identification framework with rules and responsibilities, but does not specify an arbiter or unsanctioned use.
 - **Decision:** _open_
 
-#### D-mas-mindforge-006: C3 P3, AI key risk indicators and tracking of incidents and risk events to CC-INC-01
+#### D-mas-mindforge-M-C3-P3--CC-INC-01: C3 P3, AI key risk indicators and tracking of incidents and risk events to CC-INC-01
 
 - **Mapping:** `mas-mindforge:C3-P3` to `CC-INC-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -101,7 +103,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Asks for AI incidents, issues, and risk events to be tracked by severity and responded to, without setting out a full incident process.
 - **Decision:** _open_
 
-#### D-mas-mindforge-007: C4 P2, AI risk evaluated across procurement, onboarding, and after to CC-TPA-03
+#### D-mas-mindforge-M-C4-P2--CC-TPA-03: C4 P2, AI risk evaluated across procurement, onboarding, and after to CC-TPA-03
 
 - **Mapping:** `mas-mindforge:C4-P2` to `CC-TPA-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -111,7 +113,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Calls for continuous monitoring and reassessment of third-party AI, without the control's detail on provider updates and terms.
 - **Decision:** _open_
 
-#### D-mas-mindforge-008: C5 P1, Risk materiality levels for AI use cases to CC-RISK-03
+#### D-mas-mindforge-M-C5-P1--CC-RISK-03: C5 P1, Risk materiality levels for AI use cases to CC-RISK-03
 
 - **Mapping:** `mas-mindforge:C5-P1` to `CC-RISK-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -121,7 +123,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Defines tiers and criteria such as impact, complexity, and reliance, but does not require control function approval of a tier.
 - **Decision:** _open_
 
-#### D-mas-mindforge-009: C5 P2, Inherent risk materiality assessment process to CC-RISK-01
+#### D-mas-mindforge-M-C5-P2--CC-RISK-01: C5 P2, Inherent risk materiality assessment process to CC-RISK-01
 
 - **Mapping:** `mas-mindforge:C5-P2` to `CC-RISK-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -131,7 +133,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Defines the inherent assessment and risk identification process, leaving the residual basis to C5 P3.
 - **Decision:** _open_
 
-#### D-mas-mindforge-010: C5 P4, Controls matched to use case risks and materiality to CC-RISK-04
+#### D-mas-mindforge-M-C5-P4--CC-RISK-04: C5 P4, Controls matched to use case risks and materiality to CC-RISK-04
 
 - **Mapping:** `mas-mindforge:C5-P4` to `CC-RISK-04` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -141,7 +143,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Both select and assign controls in proportion to the tier and specific risks of the use case.
 - **Decision:** _open_
 
-#### D-mas-mindforge-011: C5 P5, Approach to pre-deployment AI-specific review to CC-ROB-03
+#### D-mas-mindforge-M-C5-P5--CC-ROB-03: C5 P5, Approach to pre-deployment AI-specific review to CC-ROB-03
 
 - **Mapping:** `mas-mindforge:C5-P5` to `CC-ROB-03` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -151,7 +153,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Both define a pre-deployment challenge by a party with autonomy from the use case, with depth scaled to materiality.
 - **Decision:** _open_
 
-#### D-mas-mindforge-012: C7 P1, Use case ownership and alignment with responsible AI values to CC-GOV-07
+#### D-mas-mindforge-M-C7-P1--CC-GOV-07: C7 P1, Use case ownership and alignment with responsible AI values to CC-GOV-07
 
 - **Mapping:** `mas-mindforge:C7-P1` to `CC-GOV-07` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -161,7 +163,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** The preliminary assessment covers legal and regulatory requirements, without regulatory classification or tracking to closure.
 - **Decision:** _open_
 
-#### D-mas-mindforge-013: C9 P1, Data fit for purpose to CC-DATA-04
+#### D-mas-mindforge-M-C9-P1--CC-DATA-04: C9 P1, Data fit for purpose to CC-DATA-04
 
 - **Mapping:** `mas-mindforge:C9-P1` to `CC-DATA-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -171,7 +173,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Representativeness and balance are part of the fitness assessment, with bias treatment left to C9 P6.
 - **Decision:** _open_
 
-#### D-mas-mindforge-014: C9 P2, Justified use of personal attributes to CC-FAIR-02
+#### D-mas-mindforge-M-C9-P2--CC-FAIR-02: C9 P2, Justified use of personal attributes to CC-FAIR-02
 
 - **Mapping:** `mas-mindforge:C9-P2` to `CC-FAIR-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -181,7 +183,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Both require the use of personal attributes to be identified, justified, and documented.
 - **Decision:** _open_
 
-#### D-mas-mindforge-015: C9 P3, Metadata and data sources documented to CC-DATA-02
+#### D-mas-mindforge-M-C9-P3--CC-DATA-02: C9 P3, Metadata and data sources documented to CC-DATA-02
 
 - **Mapping:** `mas-mindforge:C9-P3` to `CC-DATA-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -191,7 +193,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Both require data sources, metadata, and lineage to be recorded so that datasets can be traced and audited.
 - **Decision:** _open_
 
-#### D-mas-mindforge-016: C9 P6, Bias identified and mitigated in training and test data to CC-FAIR-04
+#### D-mas-mindforge-M-C9-P6--CC-FAIR-04: C9 P6, Bias identified and mitigated in training and test data to CC-FAIR-04
 
 - **Mapping:** `mas-mindforge:C9-P6` to `CC-FAIR-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -201,7 +203,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Mitigates bias at the dataset level before deployment, without the control's ongoing post-deployment fairness review.
 - **Decision:** _open_
 
-#### D-mas-mindforge-017: C10, AI-specific due diligence when onboarding third-party AI to CC-ROB-01
+#### D-mas-mindforge-M-C10--CC-ROB-01: C10, AI-specific due diligence when onboarding third-party AI to CC-ROB-01
 
 - **Mapping:** `mas-mindforge:C10` to `CC-ROB-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -211,7 +213,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Asks for testing of third-party AI for fitness in context, without requiring documented acceptance thresholds.
 - **Decision:** _open_
 
-#### D-mas-mindforge-018: C13 P1, Monitoring plan, contingency measures, and accountable person to CC-MON-05
+#### D-mas-mindforge-M-C13-P1--CC-MON-05: C13 P1, Monitoring plan, contingency measures, and accountable person to CC-MON-05
 
 - **Mapping:** `mas-mindforge:C13-P1` to `CC-MON-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -221,7 +223,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Sets safeguards and contingency measures for breaches found in monitoring, without business continuity testing.
 - **Decision:** _open_
 
-#### D-mas-mindforge-019: C13 P4, Documentation, security, retention, and approvals before production to CC-RISK-05
+#### D-mas-mindforge-M-C13-P4--CC-RISK-05: C13 P4, Documentation, security, retention, and approvals before production to CC-RISK-05
 
 - **Mapping:** `mas-mindforge:C13-P4` to `CC-RISK-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -231,7 +233,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Requires documentation and relevant approvals before production, without stating that the approving authority scales with tier.
 - **Decision:** _open_
 
-#### D-mas-mindforge-020: C14 P1, Monitoring of risk metrics, guardrails, and operating environment to CC-INC-01
+#### D-mas-mindforge-M-C14-P1--CC-INC-01: C14 P1, Monitoring of risk metrics, guardrails, and operating environment to CC-INC-01
 
 - **Mapping:** `mas-mindforge:C14-P1` to `CC-INC-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -241,7 +243,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Issues are handled through the use case's incident and problem plan, without describing classification or investigation.
 - **Decision:** _open_
 
-#### D-mas-mindforge-021: C14 P6, Avenues for enquiry, feedback, and review of AI decisions to CC-HUM-03
+#### D-mas-mindforge-M-C14-P6--CC-HUM-03: C14 P6, Avenues for enquiry, feedback, and review of AI decisions to CC-HUM-03
 
 - **Mapping:** `mas-mindforge:C14-P6` to `CC-HUM-03` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -251,7 +253,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Both give affected people channels to enquire, give feedback, contest outcomes, and request human review.
 - **Decision:** _open_
 
-#### D-mas-mindforge-022: C14 P7, Security monitoring during usage to CC-SEC-02
+#### D-mas-mindforge-M-C14-P7--CC-SEC-02: C14 P7, Security monitoring during usage to CC-SEC-02
 
 - **Mapping:** `mas-mindforge:C14-P7` to `CC-SEC-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -261,7 +263,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Detects and blocks prompt injection and manipulation in use, but does not cover poisoning or model extraction.
 - **Decision:** _open_
 
-#### D-mas-mindforge-023: C14 P7, Security monitoring during usage to CC-SEC-05
+#### D-mas-mindforge-M-C14-P7--CC-SEC-05: C14 P7, Security monitoring during usage to CC-SEC-05
 
 - **Mapping:** `mas-mindforge:C14-P7` to `CC-SEC-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -271,7 +273,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Uses input and output filtering as the safeguard, without the control's bounding of resource consumption.
 - **Decision:** _open_
 
-#### D-mas-mindforge-024: C15, AI change management and traceability to CC-ROB-05
+#### D-mas-mindforge-M-C15--CC-ROB-05: C15, AI change management and traceability to CC-ROB-05
 
 - **Mapping:** `mas-mindforge:C15` to `CC-ROB-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -281,7 +283,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** The handbook suggests version control of models, data, and parameters for traceability, as a means and not a requirement.
 - **Decision:** _open_
 
-#### D-mas-mindforge-025: C16, AI skills, knowledge, culture, and representative teams to CC-GOV-05
+#### D-mas-mindforge-M-C16--CC-GOV-05: C16, AI skills, knowledge, culture, and representative teams to CC-GOV-05
 
 - **Mapping:** `mas-mindforge:C16` to `CC-GOV-05` (analyst)
 - **Drafted:** relationship `broader`, confidence `high`
@@ -291,7 +293,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Covers skills, knowledge, and culture as the control does, and adds representative governance teams.
 - **Decision:** _open_
 
-#### D-mas-mindforge-026: C16 P3, Culture and conduct for responsible AI use to CC-GOV-06
+#### D-mas-mindforge-M-C16-P3--CC-GOV-06: C16 P3, Culture and conduct for responsible AI use to CC-GOV-06
 
 - **Mapping:** `mas-mindforge:C16-P3` to `CC-GOV-06` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -301,7 +303,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Updates conduct rules against inappropriate or unauthorised AI use, without a full statement of permitted and prohibited uses.
 - **Decision:** _open_
 
-#### D-mas-mindforge-027: C17, AI infrastructure fit for purpose to CC-GOV-09
+#### D-mas-mindforge-M-C17--CC-GOV-09: C17, AI infrastructure fit for purpose to CC-GOV-09
 
 - **Mapping:** `mas-mindforge:C17` to `CC-GOV-09` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -311,7 +313,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Covers infrastructure and platforms being fit for purpose, but not the people and tooling resources in the control.
 - **Decision:** _open_
 
-#### D-mas-mindforge-028: C17, AI infrastructure fit for purpose to CC-SEC-01
+#### D-mas-mindforge-M-C17--CC-SEC-01: C17, AI infrastructure fit for purpose to CC-SEC-01
 
 - **Mapping:** `mas-mindforge:C17` to `CC-SEC-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -321,7 +323,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Keeps AI environments under existing security and technology governance, without a use case-level threat assessment.
 - **Decision:** _open_
 
-#### D-mas-mindforge-029: analyst mapping contradicts an official mapping, C3, AI risks in the enterprise risk framework, risk appetite, and KRIs
+#### D-mas-mindforge-C-C3: analyst mapping contradicts an official mapping, C3, AI risks in the enterprise risk framework, risk appetite, and KRIs
 
 - **Requirement:** `mas-mindforge:C3`
 - **Official mapping says:** Appendix D links Consideration 3 to FEAT Principle 6 (AI-driven decisions held to at least the same ethical standards as human decisions) and, in the guidelines column, to the oversight section and the key systems, policies, and procedures section (Sections 3 and 4 of the final Guidelines).
@@ -329,7 +331,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Reviewer's reason:** This is a real gap between the two sources: the official link says C3 carries an ethical standard and part of the Section 4 systems, and the analyst mappings read C3 purely as enterprise risk framework, appetite, and indicators. The analyst reading matches the C3 text, so the question for the maintainer is whether the official link is high level only, or whether a C3 mapping to CC-GOV-03 or a note on the link is needed.
 - **Decision:** _open_
 
-#### D-mas-mindforge-030: analyst mapping contradicts an official mapping, C5, Use case-level AI risk management framework
+#### D-mas-mindforge-C-C5: analyst mapping contradicts an official mapping, C5, Use case-level AI risk management framework
 
 - **Requirement:** `mas-mindforge:C5`
 - **Official mapping says:** Appendix D links Consideration 5 to FEAT Principles 3, 4, and 5.
@@ -337,7 +339,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Reviewer's reason:** A partial contradiction on one of three principles. Principle 5 is about AI use being consistent with the firm's ethical standards and values, and the canonical library has no use-case-level values check, so both mas-feat:P5 and any C5 element that would carry it land elsewhere. The analyst side needs attention, possibly as a control library gap and not a mapping error.
 - **Decision:** _open_
 
-#### D-mas-mindforge-031: analyst mapping contradicts an official mapping, C7, Use case assessment and proportionate governance at design
+#### D-mas-mindforge-C-C7: analyst mapping contradicts an official mapping, C7, Use case assessment and proportionate governance at design
 
 - **Requirement:** `mas-mindforge:C7`
 - **Official mapping says:** Appendix D links Consideration 7 to FEAT Principles 1 and 5.
@@ -345,7 +347,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Reviewer's reason:** Real, and the analyst side needs attention. The handbook text for C7 P1 asks who could be systematically disadvantaged and whether the use case fits the firm's values, which is the wording of Principles 1 and 5, so the missing C7-P1 to CC-FAIR-01 mapping proposed above would close the Principle 1 half. The Principle 7 overlap is incidental: it comes from use case ownership inside a broad roles control.
 - **Decision:** _open_
 
-#### D-mas-mindforge-032: analyst mapping contradicts an official mapping, C8, Compatibility of data use with ethical, regulatory, and organisational standards
+#### D-mas-mindforge-C-C8: analyst mapping contradicts an official mapping, C8, Compatibility of data use with ethical, regulatory, and organisational standards
 
 - **Requirement:** `mas-mindforge:C8`
 - **Official mapping says:** Appendix D links Consideration 8 to FEAT Principle 2 (justified use of personal attributes).
@@ -353,7 +355,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Reviewer's reason:** Real. The analyst mappings read C8 as privacy law and data rights and place the justification of personal attributes under C9 P2, where the handbook's Practice of that name sits. Either a C8 mapping to CC-FAIR-02 is missing, or the official row is better matched by C9 (see the C9 entry). The maintainer should decide which, and the official link should not be altered.
 - **Decision:** _open_
 
-#### D-mas-mindforge-033: analyst mapping contradicts an official mapping, C9, Data management practices for AI use cases
+#### D-mas-mindforge-C-C9: analyst mapping contradicts an official mapping, C9, Data management practices for AI use cases
 
 - **Requirement:** `mas-mindforge:C9`
 - **Official mapping says:** Appendix D states that Consideration 9 does not correspond directly to an existing FEAT Principle.
@@ -361,7 +363,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Reviewer's reason:** Real, and not an artefact of a broad control: CC-FAIR-02 exists for exactly this obligation, and the handbook's own text for C9 P2 says its approach follows FEAT terminology. The analyst mapping looks right on substance, so the tension is inside the source, which credits Principle 2 to C8. The overlaps with Principles 3 and 4 are incidental, through general data quality and bias controls.
 - **Decision:** _open_
 
-#### D-mas-mindforge-034: analyst mapping contradicts an official mapping, C10, AI-specific due diligence when onboarding third-party AI
+#### D-mas-mindforge-C-C10: analyst mapping contradicts an official mapping, C10, AI-specific due diligence when onboarding third-party AI
 
 - **Requirement:** `mas-mindforge:C10`
 - **Official mapping says:** Appendix D links Consideration 10 to FEAT Principles 12, 13, and 14 (the transparency principles).
@@ -369,7 +371,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Reviewer's reason:** Real. C10 is use case due diligence when onboarding third-party AI, and neither its statement nor its Practice text calls for disclosure or explanations to data subjects, so the analyst mappings are faithful to the text and cannot reflect the official link. The maintainer should note that the transparency content sits under C11 P4 (see the C11 entry).
 - **Decision:** _open_
 
-#### D-mas-mindforge-035: analyst mapping contradicts an official mapping, C11, Guardrails and metrics built into the AI use case
+#### D-mas-mindforge-C-C11: analyst mapping contradicts an official mapping, C11, Guardrails and metrics built into the AI use case
 
 - **Requirement:** `mas-mindforge:C11`
 - **Official mapping says:** Appendix D states that Consideration 11 does not correspond directly to an existing FEAT Principle.
@@ -377,7 +379,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Reviewer's reason:** Real. The overlap comes from the disclosure control, not a broad governance control, and the C11 P1 approach in the handbook expressly invokes FEAT. The analyst mappings look right on substance, so the official statement of no direct principle sits oddly beside the Practice text, and the maintainer may want a note on C11 pointing to this.
 - **Decision:** _open_
 
-#### D-mas-mindforge-036: analyst mapping contradicts an official mapping, C12, Testing and review before deployment
+#### D-mas-mindforge-C-C12: analyst mapping contradicts an official mapping, C12, Testing and review before deployment
 
 - **Requirement:** `mas-mindforge:C12`
 - **Official mapping says:** Appendix D links Consideration 12 to FEAT Principle 3 (regular review and validation of data and models for accuracy, relevance, and bias).
@@ -385,7 +387,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Reviewer's reason:** Real but narrow. The official link reads Principle 3's validation element as the pre-deployment review in C12, and the analyst side discounts that element on the FEAT side by typing P3 to CC-ROB-03 as related. The maintainer should look at mas-feat:P3 to CC-ROB-03 and at the missing C12-P1 to CC-FAIR-03 mapping proposed above, which would carry the bias element.
 - **Decision:** _open_
 
-#### D-mas-mindforge-037: analyst mapping contradicts an official mapping, C13, Monitoring and contingency plans, and risk-informed deployment
+#### D-mas-mindforge-C-C13: analyst mapping contradicts an official mapping, C13, Monitoring and contingency plans, and risk-informed deployment
 
 - **Requirement:** `mas-mindforge:C13`
 - **Official mapping says:** Appendix D states that Consideration 13 does not correspond directly to an existing FEAT Principle.
@@ -393,7 +395,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Reviewer's reason:** The Principle 7 overlap is real on substance but small: Principle 7 asks for approval of AI use by an appropriate internal authority, and C13 P4 asks for relevant approvals before deployment, through a specific gate control. MindForge places Principle 7 under C1 as a governance matter, so this is a difference of level, and the official side is defensible. The Principle 4 overlap is incidental, because C13 only plans the monitoring that C14 performs.
 - **Decision:** _open_
 
-#### D-mas-mindforge-038: risk MF-ETH-03, Dark patterns to CC-TRAN-01
+#### D-mas-mindforge-R-MF-ETH-03--CC-TRAN-01: risk MF-ETH-03, Dark patterns to CC-TRAN-01
 
 - **Risk mapping:** `MF-ETH-03` mitigated by `CC-TRAN-01`
 - **Drafted:** confidence `medium`
@@ -402,7 +404,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Telling people they are dealing with AI reduces the scope for covert influence.
 - **Decision:** _open_
 
-#### D-mas-mindforge-039: risk MF-ACC-04, Inadequate human oversight to CC-HUM-04
+#### D-mas-mindforge-R-MF-ACC-04--CC-HUM-04: risk MF-ACC-04, Inadequate human oversight to CC-HUM-04
 
 - **Risk mapping:** `MF-ACC-04` mitigated by `CC-HUM-04`
 - **Drafted:** confidence `medium`
@@ -411,7 +413,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Intervention and stop mechanisms give people the means to correct a failure.
 - **Decision:** _open_
 
-#### D-mas-mindforge-040: risk MF-TRAN-03, Lack of explainability to CC-TRAN-03
+#### D-mas-mindforge-R-MF-TRAN-03--CC-TRAN-03: risk MF-TRAN-03, Lack of explainability to CC-TRAN-03
 
 - **Risk mapping:** `MF-TRAN-03` mitigated by `CC-TRAN-03`
 - **Drafted:** confidence `medium`
@@ -420,7 +422,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Explanations to affected individuals depend on, and test, the ability to explain outcomes.
 - **Decision:** _open_
 
-#### D-mas-mindforge-041: risk MF-LEG-01, Inability to ensure location compliance for model hosting and data processing to CC-GOV-07
+#### D-mas-mindforge-R-MF-LEG-01--CC-GOV-07: risk MF-LEG-01, Inability to ensure location compliance for model hosting and data processing to CC-GOV-07
 
 - **Risk mapping:** `MF-LEG-01` mitigated by `CC-GOV-07`
 - **Drafted:** confidence `high`
@@ -429,7 +431,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Legal and regulatory screening identifies data location obligations for each use case.
 - **Decision:** _open_
 
-#### D-mas-mindforge-042: risk MF-LEG-06, Unavailability of IP protection to CC-GOV-07
+#### D-mas-mindforge-R-MF-LEG-06--CC-GOV-07: risk MF-LEG-06, Unavailability of IP protection to CC-GOV-07
 
 - **Risk mapping:** `MF-LEG-06` mitigated by `CC-GOV-07`
 - **Drafted:** confidence `medium`
@@ -438,7 +440,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Legal screening by jurisdiction identifies where AI-generated content cannot be protected.
 - **Decision:** _open_
 
-#### D-mas-mindforge-043: risk MF-ROB-02, Overconfidence to CC-TRAN-02
+#### D-mas-mindforge-R-MF-ROB-02--CC-TRAN-02: risk MF-ROB-02, Overconfidence to CC-TRAN-02
 
 - **Risk mapping:** `MF-ROB-02` mitigated by `CC-TRAN-02`
 - **Drafted:** confidence `medium`
@@ -447,7 +449,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Communicating the limits of what the system knows supports informed judgement.
 - **Decision:** _open_
 
-#### D-mas-mindforge-044: risk MF-ROB-05, Insufficient data quality to CC-DATA-02
+#### D-mas-mindforge-R-MF-ROB-05--CC-DATA-02: risk MF-ROB-05, Insufficient data quality to CC-DATA-02
 
 - **Risk mapping:** `MF-ROB-05` mitigated by `CC-DATA-02`
 - **Drafted:** confidence `medium`
@@ -456,7 +458,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Lineage records show where synthetic or transformed data was used.
 - **Decision:** _open_
 
-#### D-mas-mindforge-045: risk MF-ROB-08, Model degradation from unexpected use to CC-MON-01
+#### D-mas-mindforge-R-MF-ROB-08--CC-MON-01: risk MF-ROB-08, Model degradation from unexpected use to CC-MON-01
 
 - **Risk mapping:** `MF-ROB-08` mitigated by `CC-MON-01`
 - **Drafted:** confidence `high`
@@ -465,7 +467,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - **Drafter's rationale:** Monitoring of usage and performance detects unexpected patterns and instability.
 - **Decision:** _open_
 
-#### D-mas-mindforge-046: risk MF-ROB-11, Lack of reproducibility to CC-ROB-05
+#### D-mas-mindforge-R-MF-ROB-11--CC-ROB-05: risk MF-ROB-11, Lack of reproducibility to CC-ROB-05
 
 - **Risk mapping:** `MF-ROB-11` mitigated by `CC-ROB-05`
 - **Drafted:** confidence `high`
@@ -506,7 +508,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 - MF-ETH-02 (environmental sustainability): both links are rated low and the risk note says so, which I agreed. The handbook's text for C17 names environmental sustainability among the risks that infrastructure management addresses, which gives the CC-GOV-09 link a textual footing the rationale could cite.
 - Convention used for relationship types: like the other MAS files, this file mostly types a mapping by the part of the requirement that addresses the control, not by the whole requirement, and I judged it that way. On that reading a mapping is narrower when the relevant part is a subset of the control and the rationale names only what the requirement lacks, and most of my relationship disputes are of that kind. Read literally against the whole requirement, several drafted narrower mappings would instead be partial (for example C3-P3 to CC-GOV-04, C7-P1 to CC-GOV-02, and C2-P1 to CC-GOV-03). The guide should state which reading applies.
 - Parent Considerations: I left the umbrella Considerations (C4, C5, C7, C8, C9, C11, C12, C13, and C14) as drafted where the detail sits in their Practices, apart from the disputes above. The same subset pattern appears in several of their partial mappings (C4 to CC-TPA-02 and CC-TPA-03, C5 to CC-RISK-01 and CC-RISK-04, C7 to CC-RISK-03 and CC-GOV-07, C11 to CC-RISK-04 and CC-ROB-01, C12 to CC-ROB-01 and CC-ROB-03, and C13 to CC-MON-01 and CC-MON-05), so if the maintainer accepts the narrower disputes at Practice level these should be settled the same way. The file is also inconsistent on whether a parent is judged on its own statement or on its Practices: C1 to CC-GOV-01 is partial because reporting 'is described only in the Practices', while C14 to CC-MON-01 is broader on the strength of its Practices.
-- Requirement summary: the C2-P1 summary omits two things the handbook text includes, the final authority or forum that applies the AI definition and settles differences, and controls to limit 'shadow AI'. Both matter for the CC-INV-02 mapping disputed above and should be added to the summary.
+- Requirement summary: the C2-P1 summary omits two things the handbook text includes, the final authority or forum that applies the AI definition and settles differences, and controls to limit 'shadow AI'. Both matter for the CC-INV-02 mapping disputed above and should be added to the summary. Fixed on 2026-12-18: both are now in the summary. The rationale of the C2-P1 to CC-INV-02 mapping has not been changed and awaits the maintainer's decision on that dispute.
 - Rationale slips that do not change my verdict: C5-P2 to CC-RISK-03 names no difference on either side although it is typed partial; C9 to CC-DATA-06 says retention 'appears under C13 P4', but no C13-P4 mapping covers retention, and the handbook's retention text there concerns use case information and documentation more than data; and C16-P3 to CC-GOV-06 understates the source, which illustrates a table of approved tools by type of use.
 - Controls that no MindForge mapping reaches although the handbook text touches them: CC-RISK-02, CC-FAIR-03, CC-TRAN-03, CC-HUM-04, CC-SEC-03, and CC-MON-02. Each is covered by a proposed missing mapping above. Because MindForge is the first framework in the FSI lens, these gaps would show as uncovered controls in that view.
 - C14 and FEAT Principle 4: the analyst mappings imply an overlap (CC-MON-01 and CC-MON-04) that Appendix D does not list for C14, where it names Principles 3, 10, and 11. I did not treat this as a contradiction, because Appendix D places Principle 4 on C5, whose Practice 6 defines the periodic review that C14 P4 carries out, and Principle 3 already links C14 through the same controls.
@@ -516,7 +518,7 @@ Reviewed on 2026-12-19. 281 items reviewed, 46 disputed.
 
 Reviewed on 2026-12-19. 23 items reviewed, 5 disputed.
 
-#### D-mas-feat-001: Principle 3, Regular review and validation of data and models to CC-FAIR-04
+#### D-mas-feat-M-P3--CC-FAIR-04: Principle 3, Regular review and validation of data and models to CC-FAIR-04
 
 - **Mapping:** `mas-feat:P3` to `CC-FAIR-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -526,7 +528,7 @@ Reviewed on 2026-12-19. 23 items reviewed, 5 disputed.
 - **Drafter's rationale:** Regular review to minimise unintentional bias overlaps with ongoing fairness review, but the principle does not expressly require mitigation of bias that is found.
 - **Decision:** _open_
 
-#### D-mas-feat-002: Principle 3, Regular review and validation of data and models to CC-DATA-01
+#### D-mas-feat-M-P3--CC-DATA-01: Principle 3, Regular review and validation of data and models to CC-DATA-01
 
 - **Mapping:** `mas-feat:P3` to `CC-DATA-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -536,7 +538,7 @@ Reviewed on 2026-12-19. 23 items reviewed, 5 disputed.
 - **Drafter's rationale:** The principle asks for data to be reviewed for accuracy and relevance, which overlaps with data quality checks, but it says nothing on data governance or fitness across training, testing, and grounding.
 - **Decision:** _open_
 
-#### D-mas-feat-003: Principle 4, Regular review of decisions against design intent to CC-MON-01
+#### D-mas-feat-M-P4--CC-MON-01: Principle 4, Regular review of decisions against design intent to CC-MON-01
 
 - **Mapping:** `mas-feat:P4` to `CC-MON-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -546,7 +548,7 @@ Reviewed on 2026-12-19. 23 items reviewed, 5 disputed.
 - **Drafter's rationale:** Regular review of decisions to confirm models behave as intended overlaps with post-deployment monitoring, but the principle does not specify metrics, thresholds, drift, or user feedback.
 - **Decision:** _open_
 
-#### D-mas-feat-004: Principle 6, Same ethical bar as human decisions to CC-GOV-03
+#### D-mas-feat-M-P6--CC-GOV-03: Principle 6, Same ethical bar as human decisions to CC-GOV-03
 
 - **Mapping:** `mas-feat:P6` to `CC-GOV-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -556,7 +558,7 @@ Reviewed on 2026-12-19. 23 items reviewed, 5 disputed.
 - **Drafter's rationale:** Holding AI-driven decisions to the same ethical standards as human decisions is a principle a firm would embed in policy, but it sets a benchmark rather than requiring approved AI policies and standards.
 - **Decision:** _open_
 
-#### D-mas-feat-005: Principle 7, Approval by an appropriate internal authority to CC-GOV-02
+#### D-mas-feat-M-P7--CC-GOV-02: Principle 7, Approval by an appropriate internal authority to CC-GOV-02
 
 - **Mapping:** `mas-feat:P7` to `CC-GOV-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -577,7 +579,7 @@ Reviewed on 2026-12-19. 23 items reviewed, 5 disputed.
 
 Reviewed on 2026-12-19. 44 items reviewed, 4 disputed.
 
-#### D-mas-veritas-001: Doc 3, Appendix A, G9 and G10, Document data, provenance, quality, and pre-processing to CC-DATA-04
+#### D-mas-veritas-M-G9-G10--CC-DATA-04: Doc 3, Appendix A, G9 and G10, Document data, provenance, quality, and pre-processing to CC-DATA-04
 
 - **Mapping:** `mas-veritas:G9-G10` to `CC-DATA-04` (analyst)
 - **Drafted:** relationship `related`, confidence `medium`
@@ -587,7 +589,7 @@ Reviewed on 2026-12-19. 44 items reviewed, 4 disputed.
 - **Drafter's rationale:** G9 asks for representativeness to be documented, while the examination of datasets for bias sits in fairness questions F4 and F5.
 - **Decision:** _open_
 
-#### D-mas-veritas-002: Doc 3A, F3, Fairness objectives and metrics to CC-FAIR-03
+#### D-mas-veritas-M-F3--CC-FAIR-03: Doc 3A, F3, Fairness objectives and metrics to CC-FAIR-03
 
 - **Mapping:** `mas-veritas:F3` to `CC-FAIR-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -597,7 +599,7 @@ Reviewed on 2026-12-19. 44 items reviewed, 4 disputed.
 - **Drafter's rationale:** F3 fixes the fairness metrics that testing will use, which overlaps with the control's suitable metrics, but measurement itself happens under F9.
 - **Decision:** _open_
 
-#### D-mas-veritas-003: Doc 3A, F6 to F8, Identify and justify personal attributes and proxies to CC-FAIR-02
+#### D-mas-veritas-M-F6-F8--CC-FAIR-02: Doc 3A, F6 to F8, Identify and justify personal attributes and proxies to CC-FAIR-02
 
 - **Mapping:** `mas-veritas:F6-F8` to `CC-FAIR-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -607,7 +609,7 @@ Reviewed on 2026-12-19. 44 items reviewed, 4 disputed.
 - **Drafter's rationale:** Both require personal attributes and their proxies to be identified and their use justified; the checklist asks for documented justification rather than explicit approval, and adds a link to ethical objectives.
 - **Decision:** _open_
 
-#### D-mas-veritas-004: Doc 3C, T12 and T13, Control function review of explanations, with mitigation to CC-ROB-03
+#### D-mas-veritas-M-T12-T13--CC-ROB-03: Doc 3C, T12 and T13, Control function review of explanations, with mitigation to CC-ROB-03
 
 - **Mapping:** `mas-veritas:T12-T13` to `CC-ROB-03` (analyst)
 - **Drafted:** relationship `narrower`, confidence `high`
@@ -627,7 +629,7 @@ Reviewed on 2026-12-19. 44 items reviewed, 4 disputed.
 
 Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 
-#### D-mas-airg-001: para 2.5(b), 2.5(c), and 2.5(e), Basic governance: permitted and prohibited uses, approved tools, and compliance checks to CC-GOV-06
+#### D-mas-airg-M-2-5-b-c-e--CC-GOV-06: para 2.5(b), 2.5(c), and 2.5(e), Basic governance: permitted and prohibited uses, approved tools, and compliance checks to CC-GOV-06
 
 - **Mapping:** `mas-airg:2.5(b)-(c)-(e)` to `CC-GOV-06` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -637,7 +639,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Stated permitted and prohibited uses, an approved tool list with an approval process, and regular compliance checks together match the control's boundaries and checking.
 - **Decision:** _open_
 
-#### D-mas-airg-002: para 3.5(g), Competence and resources for AI risk management to CC-GOV-05
+#### D-mas-airg-M-3-5-g--CC-GOV-05: para 3.5(g), Competence and resources for AI risk management to CC-GOV-05
 
 - **Mapping:** `mas-airg:3.5(g)` to `CC-GOV-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -647,7 +649,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Both require competence supported by training, but the requirement is framed around AI risk management staff and does not mention a culture of raising concerns.
 - **Decision:** _open_
 
-#### D-mas-airg-003: para 3.5(g), Competence and resources for AI risk management to CC-GOV-09
+#### D-mas-airg-M-3-5-g--CC-GOV-09: para 3.5(g), Competence and resources for AI risk management to CC-GOV-09
 
 - **Mapping:** `mas-airg:3.5(g)` to `CC-GOV-09` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -657,7 +659,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Both require adequate human and technological resources, but the requirement targets resources for risk management and the control also covers platforms for building and running AI.
 - **Decision:** _open_
 
-#### D-mas-airg-004: para 4.5 to 4.9, AI inventory to CC-INV-01
+#### D-mas-airg-M-4-5-4-9--CC-INV-01: para 4.5 to 4.9, AI inventory to CC-INV-01
 
 - **Mapping:** `mas-airg:4.5-4.9` to `CC-INV-01` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -667,7 +669,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Both require an accurate, maintained inventory with attributes such as purpose, scope, models, data, dependencies, materiality, review status, and owners, and the listed attributes align closely.
 - **Decision:** _open_
 
-#### D-mas-airg-005: para 4.10, 4.12, and 4.13, Risk materiality assessment methodology and control function approval to CC-RISK-02
+#### D-mas-airg-M-4-10-4-13--CC-RISK-02: para 4.10, 4.12, and 4.13, Risk materiality assessment methodology and control function approval to CC-RISK-02
 
 - **Mapping:** `mas-airg:4.10-4.13` to `CC-RISK-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -677,7 +679,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** The impact dimension considers consequences for customers and stakeholders, including fairness and consumer protection, but as an input to a rating and not a documented impact assessment covering society.
 - **Decision:** _open_
 
-#### D-mas-airg-006: para 5.3, Contingency plans for high risk AI use cases to CC-HUM-04
+#### D-mas-airg-M-5-3--CC-HUM-04: para 5.3, Contingency plans for high risk AI use cases to CC-HUM-04
 
 - **Mapping:** `mas-airg:5.3` to `CC-HUM-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -687,7 +689,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Where a kill switch exists its activation protocol must be defined and tested, but the requirement does not oblige every system to have an intervention or stop mechanism.
 - **Decision:** _open_
 
-#### D-mas-airg-007: para 5.5 to 5.6, Transparency and explainability to CC-TRAN-02
+#### D-mas-airg-M-5-5-5-6--CC-TRAN-02: para 5.5 to 5.6, Transparency and explainability to CC-TRAN-02
 
 - **Mapping:** `mas-airg:5.5-5.6` to `CC-TRAN-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -697,7 +699,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Both require explainability proportionate to the use case, including key drivers of outputs, but the requirement does not ask the institution to understand the limits of its explanation methods.
 - **Decision:** _open_
 
-#### D-mas-airg-008: para 5.5 to 5.6, Transparency and explainability to CC-TRAN-01
+#### D-mas-airg-M-5-5-5-6--CC-TRAN-01: para 5.5 to 5.6, Transparency and explainability to CC-TRAN-01
 
 - **Mapping:** `mas-airg:5.5-5.6` to `CC-TRAN-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -707,7 +709,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Informing customers of AI use is a matter to attend to for use cases needing higher transparency, not a general disclosure duty, and timing and form are not specified.
 - **Decision:** _open_
 
-#### D-mas-airg-009: para 5.5 to 5.6, Transparency and explainability to CC-TRAN-03
+#### D-mas-airg-M-5-5-5-6--CC-TRAN-03: para 5.5 to 5.6, Transparency and explainability to CC-TRAN-03
 
 - **Mapping:** `mas-airg:5.5-5.6` to `CC-TRAN-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -717,7 +719,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** The definition of transparency includes explanations where relevant and requested, and consequences of decisions, but does not set out what an explanation must contain.
 - **Decision:** _open_
 
-#### D-mas-airg-010: para 5.7 to 5.8, Fairness to CC-FAIR-01
+#### D-mas-airg-M-5-7-5-8--CC-FAIR-01: para 5.7 to 5.8, Fairness to CC-FAIR-01
 
 - **Mapping:** `mas-airg:5.7-5.8` to `CC-FAIR-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -727,7 +729,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Both require the institution to define fair outcomes and consider groups that could be systematically disadvantaged, but the requirement does not mention fairness objectives or trade-offs.
 - **Decision:** _open_
 
-#### D-mas-airg-011: para 5.9, Human oversight to CC-HUM-04
+#### D-mas-airg-M-5-9--CC-HUM-04: para 5.9, Human oversight to CC-HUM-04
 
 - **Mapping:** `mas-airg:5.9` to `CC-HUM-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -737,7 +739,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Overseers must have the authority and ability to intervene, but the paragraph does not require a tested pause or stop mechanism.
 - **Decision:** _open_
 
-#### D-mas-airg-012: para 5.11(c) and 5.11(e), Third-party AI: concentration risk and contingency plans to CC-TPA-04
+#### D-mas-airg-M-5-11-c-e--CC-TPA-04: para 5.11(c) and 5.11(e), Third-party AI: concentration risk and contingency plans to CC-TPA-04
 
 - **Mapping:** `mas-airg:5.11(c)-(e)` to `CC-TPA-04` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -747,7 +749,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Both address concentration on key AI providers and contingency for failure or vendor withdrawal for material use cases, though the requirement frames them as considerations.
 - **Decision:** _open_
 
-#### D-mas-airg-013: para 5.14, Evaluation and testing to CC-ROB-02
+#### D-mas-airg-M-5-14--CC-ROB-02: para 5.14, Evaluation and testing to CC-ROB-02
 
 - **Mapping:** `mas-airg:5.14` to `CC-ROB-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -757,7 +759,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Sensitivity, stability, stress, and edge-case testing cover behaviour under unusual and changing conditions, but the requirement does not ask for evidence of failing safely.
 - **Decision:** _open_
 
-#### D-mas-airg-014: para 5.15, Guardrails, and testing of generative AI and AI agent failure modes to CC-AGT-08
+#### D-mas-airg-M-5-15--CC-AGT-08: para 5.15, Guardrails, and testing of generative AI and AI agent failure modes to CC-AGT-08
 
 - **Mapping:** `mas-airg:5.15` to `CC-AGT-08` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -767,7 +769,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Testing of AI agents must cover key failure modes and guardrail effectiveness, but ongoing agent monitoring is in para 5.23(a) and realistic environments are not specified.
 - **Decision:** _open_
 
-#### D-mas-airg-015: para 5.23 and 5.23(a), Post-deployment monitoring: measures and thresholds to CC-AGT-08
+#### D-mas-airg-M-5-23-a--CC-AGT-08: para 5.23 and 5.23(a), Post-deployment monitoring: measures and thresholds to CC-AGT-08
 
 - **Mapping:** `mas-airg:5.23(a)` to `CC-AGT-08` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -777,7 +779,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Monitoring of reasoning, actions taken, and tools used across AI workflows is expected where relevant, but agent testing and phased rollout are outside this paragraph.
 - **Decision:** _open_
 
-#### D-mas-airg-016: para 5.23(b), Post-deployment monitoring: AI incident and issue management to CC-INC-01
+#### D-mas-airg-M-5-23-b--CC-INC-01: para 5.23(b), Post-deployment monitoring: AI incident and issue management to CC-INC-01
 
 - **Mapping:** `mas-airg:5.23(b)` to `CC-INC-01` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -787,7 +789,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Both require a defined process to report, track, escalate, and resolve AI incidents and issues, though the requirement does not mention classification criteria.
 - **Decision:** _open_
 
-#### D-mas-airg-017: para 5.23(b), Post-deployment monitoring: AI incident and issue management to CC-HUM-04
+#### D-mas-airg-M-5-23-b--CC-HUM-04: para 5.23(b), Post-deployment monitoring: AI incident and issue management to CC-HUM-04
 
 - **Mapping:** `mas-airg:5.23(b)` to `CC-HUM-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -797,7 +799,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** Kill switches or override mechanisms are something to consider for high risk materiality AI, not a firm requirement, and testing is addressed in para 5.3.
 - **Decision:** _open_
 
-#### D-mas-airg-018: para 5.25, Change management to CC-MON-03
+#### D-mas-airg-M-5-25--CC-MON-03: para 5.25, Change management to CC-MON-03
 
 - **Mapping:** `mas-airg:5.25` to `CC-MON-03` (analyst)
 - **Drafted:** relationship `broader`, confidence `high`
@@ -807,7 +809,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 - **Drafter's rationale:** The requirement covers significance-based assessment, review, and re-approval of changes as in the control, and adds prevention of unauthorised change and enhanced controls for automatic updates.
 - **Decision:** _open_
 
-#### D-mas-airg-019: para 5.25, Change management to CC-ROB-05
+#### D-mas-airg-M-5-25--CC-ROB-05: para 5.25, Change management to CC-ROB-05
 
 - **Mapping:** `mas-airg:5.25` to `CC-ROB-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -836,7 +838,7 @@ Reviewed on 2026-12-19. 111 items reviewed, 19 disputed.
 
 Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 
-#### D-imda-mgf-2e-001: paras 3.7(1)(c)(i) and 3.7(2)(a) to (b)(i), Risk management and internal controls for AI deployment to CC-GOV-04
+#### D-imda-mgf-2e-M-3-7-2-a--CC-GOV-04: paras 3.7(1)(c)(i) and 3.7(2)(a) to (b)(i), Risk management and internal controls for AI deployment to CC-GOV-04
 
 - **Mapping:** `imda-mgf-2e:3.7(2)(a)` to `CC-GOV-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -846,7 +848,7 @@ Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 - **Drafter's rationale:** Both place AI risk inside the enterprise risk management structure, but the framework does not call for a stated risk appetite, tolerances, or key risk indicators.
 - **Decision:** _open_
 
-#### D-imda-mgf-2e-002: paras 3.7(1)(c)(i) and 3.7(2)(a) to (b)(i), Risk management and internal controls for AI deployment to CC-DATA-01
+#### D-imda-mgf-2e-M-3-7-2-a--CC-DATA-01: paras 3.7(1)(c)(i) and 3.7(2)(a) to (b)(i), Risk management and internal controls for AI deployment to CC-DATA-01
 
 - **Mapping:** `imda-mgf-2e:3.7(2)(a)` to `CC-DATA-01` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -856,7 +858,7 @@ Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 - **Drafter's rationale:** The paragraph singles out the adequacy of training datasets for the intended purpose, which is one element of the control's wider data quality scope.
 - **Decision:** _open_
 
-#### D-imda-mgf-2e-003: para 3.23(b), Ensuring data quality to CC-DATA-01
+#### D-imda-mgf-2e-M-3-23-b--CC-DATA-01: para 3.23(b), Ensuring data quality to CC-DATA-01
 
 - **Mapping:** `imda-mgf-2e:3.23(b)` to `CC-DATA-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -866,7 +868,7 @@ Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 - **Drafter's rationale:** The framework lists the quality factors to understand and address, such as accuracy, completeness, and relevance, but covers model development data only and not the governance of data used to ground or operate AI.
 - **Decision:** _open_
 
-#### D-imda-mgf-2e-004: para 3.30, Repeatability to CC-ROB-05
+#### D-imda-mgf-2e-M-3-30--CC-ROB-05: para 3.30, Repeatability to CC-ROB-05
 
 - **Mapping:** `imda-mgf-2e:3.30` to `CC-ROB-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -876,7 +878,7 @@ Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 - **Drafter's rationale:** Both aim at consistent, repeatable results, but the framework asks for repeatability assessments and exception handling, while the control centres on versioning of models, data, and code.
 - **Decision:** _open_
 
-#### D-imda-mgf-2e-005: paras 3.31 to 3.33, Robustness to CC-ROB-02
+#### D-imda-mgf-2e-M-3-31-3-33--CC-ROB-02: paras 3.31 to 3.33, Robustness to CC-ROB-02
 
 - **Mapping:** `imda-mgf-2e:3.31-3.33` to `CC-ROB-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -886,7 +888,7 @@ Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 - **Drafter's rationale:** Both ask for testing of behaviour under erroneous and unexpected input, and the framework's definition of robustness matches the control's scope.
 - **Decision:** _open_
 
-#### D-imda-mgf-2e-006: paras 3.36 to 3.38, Traceability to CC-MON-02
+#### D-imda-mgf-2e-M-3-36-3-38--CC-MON-02: paras 3.36 to 3.38, Traceability to CC-MON-02
 
 - **Mapping:** `imda-mgf-2e:3.36-3.38` to `CC-MON-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -896,7 +898,7 @@ Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 - **Drafter's rationale:** Both require decisions, inputs, and key events to be recorded in an audit trail and retained so that outcomes can be investigated.
 - **Decision:** _open_
 
-#### D-imda-mgf-2e-007: paras 3.41 to 3.44, Auditability to CC-DATA-02
+#### D-imda-mgf-2e-M-3-41-3-44--CC-DATA-02: paras 3.41 to 3.44, Auditability to CC-DATA-02
 
 - **Mapping:** `imda-mgf-2e:3.41-3.44` to `CC-DATA-02` (analyst)
 - **Drafted:** relationship `broader`, confidence `high`
@@ -906,7 +908,7 @@ Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 - **Drafter's rationale:** The comprehensive record of data provenance, procurement, pre-processing, and lineage fully covers the control and also extends to storage, security, and qualitative data issues.
 - **Decision:** _open_
 
-#### D-imda-mgf-2e-008: paras 3.46 to 3.47, General disclosure of AI use to CC-TRAN-01
+#### D-imda-mgf-2e-M-3-46-3-47--CC-TRAN-01: paras 3.46 to 3.47, General disclosure of AI use to CC-TRAN-01
 
 - **Mapping:** `imda-mgf-2e:3.46-3.47` to `CC-TRAN-01` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -916,7 +918,7 @@ Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 - **Drafter's rationale:** Both ask organisations to tell people when AI is used in products, services, and decisions about them, with the chatbot disclosure given as the framework's own example.
 - **Decision:** _open_
 
-#### D-imda-mgf-2e-009: paras 3.59 to 3.61, Obtaining information and support from AI solution providers to CC-TPA-05
+#### D-imda-mgf-2e-M-3-59-3-61--CC-TPA-05: paras 3.59 to 3.61, Obtaining information and support from AI solution providers to CC-TPA-05
 
 - **Mapping:** `imda-mgf-2e:3.59-3.61` to `CC-TPA-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -926,7 +928,7 @@ Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 - **Drafter's rationale:** The information listed in paragraph 3.60 is what the control expects providers to supply, but the framework addresses the deployer asking for it and not a provider's duty to give it.
 - **Decision:** _open_
 
-#### D-imda-mgf-2e-010: para 3.62, Ethical evaluation against evolving standards to CC-GOV-08
+#### D-imda-mgf-2e-M-3-62--CC-GOV-08: para 3.62, Ethical evaluation against evolving standards to CC-GOV-08
 
 - **Mapping:** `imda-mgf-2e:3.62` to `CC-GOV-08` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -954,7 +956,7 @@ Reviewed on 2026-12-19. 59 items reviewed, 10 disputed.
 
 Reviewed on 2026-12-19. 28 items reviewed, 6 disputed.
 
-#### D-imda-mgf-genai-001: Dimension 3, Trusted Development and Deployment: Development, baseline safety practices, Baseline safety practices in development to CC-ROB-04
+#### D-imda-mgf-genai-M-tdd-1--CC-ROB-04: Dimension 3, Trusted Development and Deployment: Development, baseline safety practices, Baseline safety practices in development to CC-ROB-04
 
 - **Mapping:** `imda-mgf-genai:tdd-1` to `CC-ROB-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -964,7 +966,7 @@ Reviewed on 2026-12-19. 28 items reviewed, 6 disputed.
 - **Drafter's rationale:** Input and output filters and retrieval-augmented generation are named as ways to reduce harmful or inaccurate output, as in the control, but the framework adds model-level alignment techniques and does not ask for guardrail effectiveness to be measured.
 - **Decision:** _open_
 
-#### D-imda-mgf-genai-002: Dimension 3, Trusted Development and Deployment: Disclosure, food labels, Standardised disclosure to downstream users to CC-TPA-05
+#### D-imda-mgf-genai-M-tdd-2--CC-TPA-05: Dimension 3, Trusted Development and Deployment: Disclosure, food labels, Standardised disclosure to downstream users to CC-TPA-05
 
 - **Mapping:** `imda-mgf-genai:tdd-2` to `CC-TPA-05` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -974,7 +976,7 @@ Reviewed on 2026-12-19. 28 items reviewed, 6 disputed.
 - **Drafter's rationale:** Both ask providers of models and applications to give downstream users information on data, evaluation results, safety measures, risks and limitations, and intended use so that they can use the model responsibly.
 - **Decision:** _open_
 
-#### D-imda-mgf-genai-003: Dimension 4, Incident Reporting: Incident reporting, Incident reporting processes and proportionate notification to CC-INC-02
+#### D-imda-mgf-genai-M-inc-2--CC-INC-02: Dimension 4, Incident Reporting: Incident reporting, Incident reporting processes and proportionate notification to CC-INC-02
 
 - **Mapping:** `imda-mgf-genai:inc-2` to `CC-INC-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -984,7 +986,7 @@ Reviewed on 2026-12-19. 28 items reviewed, 6 disputed.
 - **Drafter's rationale:** Both call for serious AI incidents to be notified to authorities and the public where warranted, with a defined severity threshold, although the framework leaves timelines to local regimes.
 - **Decision:** _open_
 
-#### D-imda-mgf-genai-004: Dimension 6, Security: Develop new security safeguards, New security safeguards such as input filters and forensics tools to CC-SEC-02
+#### D-imda-mgf-genai-M-sec-2--CC-SEC-02: Dimension 6, Security: Develop new security safeguards, New security safeguards such as input filters and forensics tools to CC-SEC-02
 
 - **Mapping:** `imda-mgf-genai:sec-2` to `CC-SEC-02` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -994,7 +996,7 @@ Reviewed on 2026-12-19. 28 items reviewed, 6 disputed.
 - **Drafter's rationale:** Input moderation that detects unsafe prompts is one defence against prompt-based attacks, while the control also covers poisoning, evasion, and model extraction.
 - **Decision:** _open_
 
-#### D-imda-mgf-genai-005: Dimension 6, Security: Develop new security safeguards, New security safeguards such as input filters and forensics tools to CC-SEC-05
+#### D-imda-mgf-genai-M-sec-2--CC-SEC-05: Dimension 6, Security: Develop new security safeguards, New security safeguards such as input filters and forensics tools to CC-SEC-05
 
 - **Mapping:** `imda-mgf-genai:sec-2` to `CC-SEC-05` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -1004,7 +1006,7 @@ Reviewed on 2026-12-19. 28 items reviewed, 6 disputed.
 - **Drafter's rationale:** Input filters correspond to the input validation part of the control, and the requirement says nothing on output handling or resource limits.
 - **Decision:** _open_
 
-#### D-imda-mgf-genai-006: Dimension 7, Content Provenance: technical solutions, Watermarking and cryptographic provenance for AI-generated content to CC-TRAN-05
+#### D-imda-mgf-genai-M-prov-1--CC-TRAN-05: Dimension 7, Content Provenance: technical solutions, Watermarking and cryptographic provenance for AI-generated content to CC-TRAN-05
 
 - **Mapping:** `imda-mgf-genai:prov-1` to `CC-TRAN-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1024,7 +1026,7 @@ Reviewed on 2026-12-19. 28 items reviewed, 6 disputed.
 
 Reviewed on 2026-12-19. 48 items reviewed, 4 disputed.
 
-#### D-imda-mgf-agentic-001: 2.1.2 (Agent limits: access to tools and systems), Limit each agent's access to tools and systems on a least-privilege basis to CC-AGT-02
+#### D-imda-mgf-agentic-M-2-1-2-limits-access--CC-AGT-02: 2.1.2 (Agent limits: access to tools and systems), Limit each agent's access to tools and systems on a least-privilege basis to CC-AGT-02
 
 - **Mapping:** `imda-mgf-agentic:2.1.2-limits-access` to `CC-AGT-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -1034,7 +1036,7 @@ Reviewed on 2026-12-19. 48 items reviewed, 4 disputed.
 - **Drafter's rationale:** Both require agents to have only the minimum tools and data access their task needs, enforced through technical access controls, although the framework places regular review of permissions under identity management.
 - **Decision:** _open_
 
-#### D-imda-mgf-agentic-002: 2.2.1 (Within the organisation), Allocate responsibilities across internal teams over the agent lifecycle to CC-GOV-06
+#### D-imda-mgf-agentic-M-2-2-1-internal-roles--CC-GOV-06: 2.2.1 (Within the organisation), Allocate responsibilities across internal teams over the agent lifecycle to CC-GOV-06
 
 - **Mapping:** `imda-mgf-agentic:2.2.1-internal-roles` to `CC-GOV-06` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1044,7 +1046,7 @@ Reviewed on 2026-12-19. 48 items reviewed, 4 disputed.
 - **Drafter's rationale:** Key decision makers are expected to define the permitted use cases for agents and limits on data access, which overlaps with the control, but checking that staff keep within those boundaries is not covered.
 - **Decision:** _open_
 
-#### D-imda-mgf-agentic-003: 2.3.3 (Robust change management), Apply change management to agentic systems to CC-MON-03
+#### D-imda-mgf-agentic-M-2-3-3-change-management--CC-MON-03: 2.3.3 (Robust change management), Apply change management to agentic systems to CC-MON-03
 
 - **Mapping:** `imda-mgf-agentic:2.3.3-change-management` to `CC-MON-03` (analyst)
 - **Drafted:** relationship `narrower`, confidence `high`
@@ -1054,7 +1056,7 @@ Reviewed on 2026-12-19. 48 items reviewed, 4 disputed.
 - **Drafter's rationale:** Defined triggers for change review and risk-scaled review depth apply the control to agentic systems, without spelling out the testing and recording of each change.
 - **Decision:** _open_
 
-#### D-imda-mgf-agentic-004: 2.4.3 (education and training), Educate and train users who integrate agents into their work to CC-HUM-05
+#### D-imda-mgf-agentic-M-2-4-3-user-training--CC-HUM-05: 2.4.3 (education and training), Educate and train users who integrate agents into their work to CC-HUM-05
 
 - **Mapping:** `imda-mgf-agentic:2.4.3-user-training` to `CC-HUM-05` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -1080,7 +1082,7 @@ Reviewed on 2026-12-19. 48 items reviewed, 4 disputed.
 
 Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 
-#### D-ai-verify-001: Principle 1 Transparency, Outcomes 1.1 and 1.7, Informing stakeholders about AI use, AI-generated content, and system information to CC-TRAN-05
+#### D-ai-verify-M-1-1-1-7--CC-TRAN-05: Principle 1 Transparency, Outcomes 1.1 and 1.7, Informing stakeholders about AI use, AI-generated content, and system information to CC-TRAN-05
 
 - **Mapping:** `ai-verify:1.1_1.7` to `CC-TRAN-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1090,7 +1092,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Process 1.1.3 asks for labelling or disclaimers so users understand content lineage and origin, but only where possible and appropriate and without requiring machine-detectable provenance.
 - **Decision:** _open_
 
-#### D-ai-verify-002: Principle 1 Transparency, Outcomes 1.2 to 1.4, Guidance on proper use and information on personal data use to CC-HUM-05
+#### D-ai-verify-M-1-2-1-4--CC-HUM-05: Principle 1 Transparency, Outcomes 1.2 to 1.4, Guidance on proper use and information on personal data use to CC-HUM-05
 
 - **Mapping:** `ai-verify:1.2-1.4` to `CC-HUM-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1100,7 +1102,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Outcome 1.2 gives end users information on purpose and intended use to guide proper use, but it does not cover training or users' responsibility for checking outputs.
 - **Decision:** _open_
 
-#### D-ai-verify-003: Principle 2 Explainability, Outcomes 2.1 to 2.2, Explainability methods and preference for explainable models to CC-TRAN-02
+#### D-ai-verify-M-2-1-2-2--CC-TRAN-02: Principle 2 Explainability, Outcomes 2.1 to 2.2, Explainability methods and preference for explainable models to CC-TRAN-02
 
 - **Mapping:** `ai-verify:2.1-2.2` to `CC-TRAN-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -1110,7 +1112,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Both ask the organisation to apply suitable explainability methods to each model and to document the rationale and trade-offs where a less explainable approach is used.
 - **Decision:** _open_
 
-#### D-ai-verify-004: Principle 4 Safety, Outcomes 4.5 to 4.6, Failure detection, contingency, and fault tolerance to CC-ROB-02
+#### D-ai-verify-M-4-5-4-6--CC-ROB-02: Principle 4 Safety, Outcomes 4.5 to 4.6, Failure detection, contingency, and fault tolerance to CC-ROB-02
 
 - **Mapping:** `ai-verify:4.5-4.6` to `CC-ROB-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1120,7 +1122,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Confidence scores, outlier detection, and designed fallback address failing safely, but these outcomes concern design and deployment strategy and not stress testing.
 - **Decision:** _open_
 
-#### D-ai-verify-005: Principle 5 Security, Outcomes 5.3 to 5.7, Securing the supply chain, AI assets, and environments to CC-SEC-04
+#### D-ai-verify-M-5-3-5-7--CC-SEC-04: Principle 5 Security, Outcomes 5.3 to 5.7, Securing the supply chain, AI assets, and environments to CC-SEC-04
 
 - **Mapping:** `ai-verify:5.3-5.7` to `CC-SEC-04` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -1130,7 +1132,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Outcome 5.3 requires supply chain security risks to be assessed and monitored across the lifecycle, including checking components for vulnerabilities and holding suppliers to standards.
 - **Decision:** _open_
 
-#### D-ai-verify-006: Principle 5 Security, Outcomes 5.9 to 5.12, Secure release, input and output monitoring, and secure updates to CC-MON-02
+#### D-ai-verify-M-5-9-5-12--CC-MON-02: Principle 5 Security, Outcomes 5.9 to 5.12, Secure release, input and output monitoring, and secure updates to CC-MON-02
 
 - **Mapping:** `ai-verify:5.9-5.12` to `CC-MON-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1140,7 +1142,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Outcome 5.10 requires inputs such as prompts and queries to be monitored and logged for audit and investigation, covering inputs but not outputs or decisions.
 - **Decision:** _open_
 
-#### D-ai-verify-007: Principle 5 Security, Outcomes 5.8, 5.13, and 5.14, Incident response, vulnerability disclosure, and secure disposal to CC-INC-01
+#### D-ai-verify-M-5-8-5-13-5-14--CC-INC-01: Principle 5 Security, Outcomes 5.8, 5.13, and 5.14, Incident response, vulnerability disclosure, and secure disposal to CC-INC-01
 
 - **Mapping:** `ai-verify:5.8_5.13-5.14` to `CC-INC-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1150,7 +1152,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Outcome 5.8 asks for incident response, escalation, and remediation plans, scoped to security and without classification or near-miss handling.
 - **Decision:** _open_
 
-#### D-ai-verify-008: Principle 5 Security, Outcomes 5.8, 5.13, and 5.14, Incident response, vulnerability disclosure, and secure disposal to CC-HUM-03
+#### D-ai-verify-M-5-8-5-13-5-14--CC-HUM-03: Principle 5 Security, Outcomes 5.8, 5.13, and 5.14, Incident response, vulnerability disclosure, and secure disposal to CC-HUM-03
 
 - **Mapping:** `ai-verify:5.8_5.13-5.14` to `CC-HUM-03` (analyst)
 - **Drafted:** relationship `related`, confidence `low`
@@ -1160,7 +1162,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** The vulnerability disclosure process is a user feedback channel, but its purpose is to surface security weaknesses and not to give recourse on decisions.
 - **Decision:** _open_
 
-#### D-ai-verify-009: Principle 6 Robustness, Outcomes 6.1 to 6.3 and 6.7, Performance and robustness testing, data currency, and continued validity to CC-ROB-02
+#### D-ai-verify-M-6-1-6-3-6-7--CC-ROB-02: Principle 6 Robustness, Outcomes 6.1 to 6.3 and 6.7, Performance and robustness testing, data currency, and continued validity to CC-ROB-02
 
 - **Mapping:** `ai-verify:6.1-6.3_6.7` to `CC-ROB-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1170,7 +1172,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Process 6.1.1 compares performance with and without noise or perturbed prompts, which tests stability under unusual inputs but not stress conditions or safe failure.
 - **Decision:** _open_
 
-#### D-ai-verify-010: Principle 7 Fairness, Outcomes 7.6 to 7.7, Defining sensitive features and consulting on fairness to CC-FAIR-02
+#### D-ai-verify-M-7-6-7-7--CC-FAIR-02: Principle 7 Fairness, Outcomes 7.6 to 7.7, Defining sensitive features and consulting on fairness to CC-FAIR-02
 
 - **Mapping:** `ai-verify:7.6-7.7` to `CC-FAIR-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1180,7 +1182,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Both require sensitive attributes to be identified, but the framework identifies them for testing and does not ask that their use as model inputs be justified and approved.
 - **Decision:** _open_
 
-#### D-ai-verify-011: Principle 7 Fairness, Outcomes 7.4, 7.9, and 7.10, Lifecycle fairness monitoring and flagging of bias issues to CC-FAIR-04
+#### D-ai-verify-M-7-4-7-9-7-10--CC-FAIR-04: Principle 7 Fairness, Outcomes 7.4, 7.9, and 7.10, Lifecycle fairness monitoring and flagging of bias issues to CC-FAIR-04
 
 - **Mapping:** `ai-verify:7.4_7.9-7.10` to `CC-FAIR-04` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -1190,7 +1192,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** The outcomes monitor fairness metrics across the lifecycle and for threshold violations after deployment so that practitioners can act to mitigate bias, matching the control.
 - **Decision:** _open_
 
-#### D-ai-verify-012: Principle 9 Accountability, Outcome 9.1, AI policies aligned with other organisational policies to CC-HUM-03
+#### D-ai-verify-M-9-1--CC-HUM-03: Principle 9 Accountability, Outcome 9.1, AI policies aligned with other organisational policies to CC-HUM-03
 
 - **Mapping:** `ai-verify:9.1` to `CC-HUM-03` (analyst)
 - **Drafted:** relationship `related`, confidence `low`
@@ -1200,7 +1202,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** The policy process mentions implementing mechanisms for recourse and compiling violations and take-down requests, without describing the channels.
 - **Decision:** _open_
 
-#### D-ai-verify-013: Principle 9 Accountability, Outcome 9.5, Internal governance mechanisms, roles, and incident management process to CC-GOV-02
+#### D-ai-verify-M-9-5--CC-GOV-02: Principle 9 Accountability, Outcome 9.5, Internal governance mechanisms, roles, and incident management process to CC-GOV-02
 
 - **Mapping:** `ai-verify:9.5` to `CC-GOV-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -1210,7 +1212,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Outcome 9.5 establishes clear roles and responsibilities through adapted structures such as three lines of defence and a cross-functional AI governance committee.
 - **Decision:** _open_
 
-#### D-ai-verify-014: Principle 9 Accountability, Outcome 9.5, Internal governance mechanisms, roles, and incident management process to CC-GOV-05
+#### D-ai-verify-M-9-5--CC-GOV-05: Principle 9 Accountability, Outcome 9.5, Internal governance mechanisms, roles, and incident management process to CC-GOV-05
 
 - **Mapping:** `ai-verify:9.5` to `CC-GOV-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1220,7 +1222,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Process 9.5.3 trains staff on their duties and the organisation's risk management practices, without addressing culture or role-specific competence for builders and reviewers.
 - **Decision:** _open_
 
-#### D-ai-verify-015: Principle 9 Accountability, Outcomes 9.6 and 9.8, Role-based access rights and auditability by design to CC-SEC-03
+#### D-ai-verify-M-9-6-9-8--CC-SEC-03: Principle 9 Accountability, Outcomes 9.6 and 9.8, Role-based access rights and auditability by design to CC-SEC-03
 
 - **Mapping:** `ai-verify:9.6_9.8` to `CC-SEC-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1230,7 +1232,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Outcome 9.6 requires fine-grained role-based access to code, data, and execution environments, covering the access control element but not secure configuration or confidentiality of outputs.
 - **Decision:** _open_
 
-#### D-ai-verify-016: Principle 9 Accountability, Outcomes 9.6 and 9.8, Role-based access rights and auditability by design to CC-MON-02
+#### D-ai-verify-M-9-6-9-8--CC-MON-02: Principle 9 Accountability, Outcomes 9.6 and 9.8, Role-based access rights and auditability by design to CC-MON-02
 
 - **Mapping:** `ai-verify:9.6_9.8` to `CC-MON-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1240,7 +1242,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Outcome 9.8 asks for deployment audit trails and logging of inputs and outputs tied to the originating model, as an auditability mechanism without retention requirements.
 - **Decision:** _open_
 
-#### D-ai-verify-017: Principle 9 Accountability, Outcomes 9.6 and 9.8, Role-based access rights and auditability by design to CC-ROB-05
+#### D-ai-verify-M-9-6-9-8--CC-ROB-05: Principle 9 Accountability, Outcomes 9.6 and 9.8, Role-based access rights and auditability by design to CC-ROB-05
 
 - **Mapping:** `ai-verify:9.6_9.8` to `CC-ROB-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1250,7 +1252,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 - **Drafter's rationale:** Outcome 9.8 lists version control of code, models, and data as auditability features, overlapping versioning without the reproduction and rollback aims.
 - **Decision:** _open_
 
-#### D-ai-verify-018: Principle 10 Human Agency and Oversight, Outcomes 10.3 and 10.6, Defined human role and control measures for autonomous or self-learning systems to CC-HUM-04
+#### D-ai-verify-M-10-3-10-6--CC-HUM-04: Principle 10 Human Agency and Oversight, Outcomes 10.3 and 10.6, Defined human role and control measures for autonomous or self-learning systems to CC-HUM-04
 
 - **Mapping:** `ai-verify:10.3_10.6` to `CC-HUM-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1268,7 +1270,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 
 #### Other findings from the reviewer
 
-- The framework file's change_notes say the document has 86 numbered outcomes. The PDF at the additional source URL has 88 outcome numbers (7, 2, 12, 10, 14, 7, 11, 5, 12, 6, and 2 across the 11 principles) and 112 processes. Three pairs of outcomes share identical wording in the source (1.3 and 1.4, 3.7 and 3.8, and 7.6 and 7.7), which may explain the miscount. Every outcome number is covered by a requirement grouping.
+- The framework file's change_notes say the document has 86 numbered outcomes. The PDF at the additional source URL has 88 outcome numbers (7, 2, 12, 10, 14, 7, 11, 5, 12, 6, and 2 across the 11 principles) and 112 processes. Three pairs of outcomes share identical wording in the source (1.3 and 1.4, 3.7 and 3.8, and 7.6 and 7.7), which may explain the miscount. Every outcome number is covered by a requirement grouping. Fixed on 2026-12-18: the change_notes now say 88.
 - Pattern across this file: partial is often assigned where the rationale names only what the outcome lacks against the control, while narrower is assigned in like cases elsewhere (5.1-5.2 to CC-GOV-05, 5.8_5.13-5.14 to CC-MON-06). The clearest cases are disputed above. Others with the same one-sided rationale that were left as agreed are 5.9-5.12 and 6.4-6.6 to CC-MON-03, 6.4-6.6 to CC-SEC-02, and 9.2_9.10-9.12 to CC-GOV-09. The maintainer may wish to state whether a grouped requirement is judged as a whole or on the part that addresses the control.
 - Several summaries state optional steps as firm practices. Process 10.3.2 says to consider designing the system to flag uncertain cases for human review, and its override monitoring refers to generative AI decisions. Process 5.3.1 says to consider evaluating supply chain components. Outcome 1.1 and Processes 1.1.3, 7.6.1, 7.7.1, and 7.11.1 are qualified by where possible or where feasible.
 - The source labels each process as applying to traditional AI, generative AI, or both, and the mappings do not carry this. For example, Processes 2.1.1, 7.1.1, 7.3.1, 7.5.1, 7.6.1, and 7.7.1 are traditional AI only, so the mappings from 7.6-7.7 to CC-FAIR-01 and CC-FAIR-02 do not reach generative AI, and Processes 1.1.3, 4.1.1, 4.8.1, 4.9.1, 4.9.2, and 7.2.1 are generative AI only.
@@ -1281,7 +1283,7 @@ Reviewed on 2026-12-19. 90 items reviewed, 18 disputed.
 
 Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 
-#### D-nist-ai-rmf-001: GOVERN 1.3, Level of risk management set by risk tolerance to CC-GOV-04
+#### D-nist-ai-rmf-M-GOVERN-1-3--CC-GOV-04: GOVERN 1.3, Level of risk management set by risk tolerance to CC-GOV-04
 
 - **Mapping:** `nist-ai-rmf:GOVERN-1.3` to `CC-GOV-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1291,7 +1293,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** The subcategory relies on a defined risk tolerance to drive effort, which overlaps the control's appetite and tolerances, but it does not ask for key risk indicators or escalation.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-002: GOVERN 1.7, Decommissioning and phase-out to CC-MON-06
+#### D-nist-ai-rmf-M-GOVERN-1-7--CC-MON-06: GOVERN 1.7, Decommissioning and phase-out to CC-MON-06
 
 - **Mapping:** `nist-ai-rmf:GOVERN-1.7` to `CC-MON-06` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -1301,7 +1303,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Both require a defined, controlled process for retiring AI systems safely; the control only spells out the items such a process would cover.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-003: GOVERN 2.3, Executive leadership responsibility to CC-GOV-01
+#### D-nist-ai-rmf-M-GOVERN-2-3--CC-GOV-01: GOVERN 2.3, Executive leadership responsibility to CC-GOV-01
 
 - **Mapping:** `nist-ai-rmf:GOVERN-2.3` to `CC-GOV-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1311,7 +1313,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Both place accountability for AI risk at the top of the organisation, but the subcategory names executive leadership only and does not require board involvement or regular portfolio reporting.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-004: GOVERN 3.2, Roles for human-AI configurations and oversight to CC-GOV-02
+#### D-nist-ai-rmf-M-GOVERN-3-2--CC-GOV-02: GOVERN 3.2, Roles for human-AI configurations and oversight to CC-GOV-02
 
 - **Mapping:** `nist-ai-rmf:GOVERN-3.2` to `CC-GOV-02` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -1321,7 +1323,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Defining oversight and human-AI roles is one specific part of the wider set of AI roles and responsibilities that the control requires.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-005: MAP 1.1, Intended purpose and deployment context to CC-RISK-01
+#### D-nist-ai-rmf-M-MAP-1-1--CC-RISK-01: MAP 1.1, Intended purpose and deployment context to CC-RISK-01
 
 - **Mapping:** `nist-ai-rmf:MAP-1.1` to `CC-RISK-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1331,7 +1333,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Both require the use case to be understood and documented in its context of use, but the subcategory sets context only and does not require inherent and residual risk analysis.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-006: MAP 1.1, Intended purpose and deployment context to CC-GOV-07
+#### D-nist-ai-rmf-M-MAP-1-1--CC-GOV-07: MAP 1.1, Intended purpose and deployment context to CC-GOV-07
 
 - **Mapping:** `nist-ai-rmf:MAP-1.1` to `CC-GOV-07` (analyst)
 - **Drafted:** relationship `related`, confidence `medium`
@@ -1341,7 +1343,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Context-specific laws are to be understood as part of framing the system, but the subcategory does not require screening against regulatory classifications or tracking obligations.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-007: MAP 1.5, Organisational risk tolerances to CC-GOV-04
+#### D-nist-ai-rmf-M-MAP-1-5--CC-GOV-04: MAP 1.5, Organisational risk tolerances to CC-GOV-04
 
 - **Mapping:** `nist-ai-rmf:MAP-1.5` to `CC-GOV-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1351,7 +1353,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Both require documented AI risk tolerances, but the subcategory does not ask for integration into enterprise risk management, key risk indicators, or escalation on breach.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-008: MAP 2.2, Knowledge limits and human use of outputs documented to CC-TRAN-04
+#### D-nist-ai-rmf-M-MAP-2-2--CC-TRAN-04: MAP 2.2, Knowledge limits and human use of outputs documented to CC-TRAN-04
 
 - **Mapping:** `nist-ai-rmf:MAP-2.2` to `CC-TRAN-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1361,7 +1363,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Both require documented limitations and information that lets people use the system properly, but the subcategory does not cover data, performance, or tier-scaled documentation.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-009: MAP 2.3, Scientific integrity and test considerations to CC-DATA-01
+#### D-nist-ai-rmf-M-MAP-2-3--CC-DATA-01: MAP 2.3, Scientific integrity and test considerations to CC-DATA-01
 
 - **Mapping:** `nist-ai-rmf:MAP-2.3` to `CC-DATA-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1371,7 +1373,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** The subcategory covers the suitability and availability of data selected for the system, which overlaps data fitness for purpose, but it does not require ongoing data governance or quality checks.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-010: MEASURE 2.1, Documenting test sets, metrics, and tools to CC-ROB-01
+#### D-nist-ai-rmf-M-MEASURE-2-1--CC-ROB-01: MEASURE 2.1, Documenting test sets, metrics, and tools to CC-ROB-01
 
 - **Mapping:** `nist-ai-rmf:MEASURE-2.1` to `CC-ROB-01` (analyst)
 - **Drafted:** relationship `narrower`, confidence `high`
@@ -1381,7 +1383,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** The subcategory covers only the documentation of test sets, metrics, and tools, a subset of the control's evaluation against thresholds before deployment.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-011: MEASURE 2.3, Performance demonstrated for deployment-like conditions to CC-ROB-01
+#### D-nist-ai-rmf-M-MEASURE-2-3--CC-ROB-01: MEASURE 2.3, Performance demonstrated for deployment-like conditions to CC-ROB-01
 
 - **Mapping:** `nist-ai-rmf:MEASURE-2.3` to `CC-ROB-01` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -1391,7 +1393,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Both require performance to be measured against documented criteria that reflect the intended setting; the control's explicit thresholds and pre-deployment timing are implied but not stated in the subcategory.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-012: MEASURE 2.5, Validity, reliability, and generalisability limits to CC-TRAN-04
+#### D-nist-ai-rmf-M-MEASURE-2-5--CC-TRAN-04: MEASURE 2.5, Validity, reliability, and generalisability limits to CC-TRAN-04
 
 - **Mapping:** `nist-ai-rmf:MEASURE-2.5` to `CC-TRAN-04` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -1401,7 +1403,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Documenting generalisability limits supplies the limitations element of the fuller system documentation that the control requires.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-013: MEASURE 2.10, Privacy risk to CC-DATA-03
+#### D-nist-ai-rmf-M-MEASURE-2-10--CC-DATA-03: MEASURE 2.10, Privacy risk to CC-DATA-03
 
 - **Mapping:** `nist-ai-rmf:MEASURE-2.10` to `CC-DATA-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1411,7 +1413,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Both address privacy in AI, but the subcategory requires privacy risk to be examined and documented, while the control requires lawful use, minimisation, and privacy-preserving measures.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-014: MEASURE 2.11, Fairness and bias evaluation to CC-FAIR-03
+#### D-nist-ai-rmf-M-MEASURE-2-11--CC-FAIR-03: MEASURE 2.11, Fairness and bias evaluation to CC-FAIR-03
 
 - **Mapping:** `nist-ai-rmf:MEASURE-2.11` to `CC-FAIR-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1421,7 +1423,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Both require fairness and bias to be evaluated and recorded, but the subcategory does not specify metrics, thresholds, or pre-deployment timing.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-015: MANAGE 4.1, Post-deployment monitoring plans to CC-HUM-03
+#### D-nist-ai-rmf-M-MANAGE-4-1--CC-HUM-03: MANAGE 4.1, Post-deployment monitoring plans to CC-HUM-03
 
 - **Mapping:** `nist-ai-rmf:MANAGE-4.1` to `CC-HUM-03` (analyst)
 - **Drafted:** relationship `related`, confidence `medium`
@@ -1431,7 +1433,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 - **Drafter's rationale:** Appeal is listed as a mechanism within the monitoring plan, but the subcategory does not describe channels for affected people or how requests are handled.
 - **Decision:** _open_
 
-#### D-nist-ai-rmf-016: MANAGE 4.1, Post-deployment monitoring plans to CC-MON-06
+#### D-nist-ai-rmf-M-MANAGE-4-1--CC-MON-06: MANAGE 4.1, Post-deployment monitoring plans to CC-MON-06
 
 - **Mapping:** `nist-ai-rmf:MANAGE-4.1` to `CC-MON-06` (analyst)
 - **Drafted:** relationship `related`, confidence `medium`
@@ -1458,7 +1460,7 @@ Reviewed on 2026-12-19. 125 items reviewed, 16 disputed.
 
 Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 
-#### D-nist-ai-600-1-001: Section 2.2, Confabulation to CC-ROB-04
+#### D-nist-ai-600-1-M-risk-2-2--CC-ROB-04: Section 2.2, Confabulation to CC-ROB-04
 
 - **Mapping:** `nist-ai-600-1:risk-2.2` to `CC-ROB-04` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -1468,7 +1470,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** Inaccurate and fabricated output is one of the output types the control's guardrails target, and the profile's actions on verification and output monitoring sit within that control.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-002: Section 2.3, Dangerous, violent, or hateful content to CC-ROB-04
+#### D-nist-ai-600-1-M-risk-2-3--CC-ROB-04: Section 2.3, Dangerous, violent, or hateful content to CC-ROB-04
 
 - **Mapping:** `nist-ai-600-1:risk-2.3` to `CC-ROB-04` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -1478,7 +1480,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** Harmful output is one of the categories the control's guardrails reduce, and the profile's moderation and filtering actions for this risk fall within it.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-003: Section 2.4, Data privacy to CC-DATA-03
+#### D-nist-ai-600-1-M-risk-2-4--CC-DATA-03: Section 2.4, Data privacy to CC-DATA-03
 
 - **Mapping:** `nist-ai-600-1:risk-2.4` to `CC-DATA-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1488,7 +1490,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** The profile's actions for this risk address lawful and transparent use of personal data in generative AI, overlapping the control, but they also cover memorisation and inference harms that the control does not name.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-004: Section 2.6, Harmful bias and homogenisation to CC-FAIR-03
+#### D-nist-ai-600-1-M-risk-2-6--CC-FAIR-03: Section 2.6, Harmful bias and homogenisation to CC-FAIR-03
 
 - **Mapping:** `nist-ai-600-1:risk-2.6` to `CC-FAIR-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1498,7 +1500,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** The profile's fairness assessments and subgroup performance measures for this risk overlap the control, but the risk also covers homogenisation and model collapse, and sets no thresholds.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-005: Section 2.6, Harmful bias and homogenisation to CC-DATA-04
+#### D-nist-ai-600-1-M-risk-2-6--CC-DATA-04: Section 2.6, Harmful bias and homogenisation to CC-DATA-04
 
 - **Mapping:** `nist-ai-600-1:risk-2.6` to `CC-DATA-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1508,7 +1510,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** The profile's actions on unrepresentative or overly synthetic training data overlap the control's dataset checks, but the risk reaches beyond data to model behaviour.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-006: Section 2.7, Human-AI configuration to CC-HUM-02
+#### D-nist-ai-600-1-M-risk-2-7--CC-HUM-02: Section 2.7, Human-AI configuration to CC-HUM-02
 
 - **Mapping:** `nist-ai-600-1:risk-2.7` to `CC-HUM-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1518,7 +1520,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** Automation bias and over-reliance are named in both, but the risk also covers aversion and emotional entanglement, and it does not require reviewers to have authority, time, and competence.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-007: Section 2.7, Human-AI configuration to CC-HUM-05
+#### D-nist-ai-600-1-M-risk-2-7--CC-HUM-05: Section 2.7, Human-AI configuration to CC-HUM-05
 
 - **Mapping:** `nist-ai-600-1:risk-2.7` to `CC-HUM-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1528,7 +1530,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** The profile's user training and literacy actions for this risk overlap the control's guidance on proper use and limitations, but the risk is wider than user guidance.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-008: Section 2.8, Information integrity to CC-TRAN-05
+#### D-nist-ai-600-1-M-risk-2-8--CC-TRAN-05: Section 2.8, Information integrity to CC-TRAN-05
 
 - **Mapping:** `nist-ai-600-1:risk-2.8` to `CC-TRAN-05` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1538,7 +1540,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** Content provenance, watermarking, and detection of synthetic content are the profile's main actions for this risk and match the control, but the risk also covers confabulated misinformation and societal effects.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-009: Section 2.9, Information security to CC-SEC-02
+#### D-nist-ai-600-1-M-risk-2-9--CC-SEC-02: Section 2.9, Information security to CC-SEC-02
 
 - **Mapping:** `nist-ai-600-1:risk-2.9` to `CC-SEC-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1548,7 +1550,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** Prompt injection and data poisoning are named in both, but the risk also covers AI-enabled offensive capability and does not itself require technical defences.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-010: Section 2.9, Information security to CC-SEC-01
+#### D-nist-ai-600-1-M-risk-2-9--CC-SEC-01: Section 2.9, Information security to CC-SEC-01
 
 - **Mapping:** `nist-ai-600-1:risk-2.9` to `CC-SEC-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1558,7 +1560,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** The profile asks for generative AI attack points to be identified and for existing cyber practices to adapt, which overlaps the control, but the risk entry is a threat description and sets no assessment process.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-011: Section 2.10, Intellectual property to CC-DATA-05
+#### D-nist-ai-600-1-M-risk-2-10--CC-DATA-05: Section 2.10, Intellectual property to CC-DATA-05
 
 - **Mapping:** `nist-ai-600-1:risk-2.10` to `CC-DATA-05` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -1568,7 +1570,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** The risk covers intellectual property infringement in generative AI training data and outputs, a specific case of the control's wider management of rights to data, models, and generated content.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-012: Section 2.11, Obscene, degrading, or abusive content to CC-ROB-04
+#### D-nist-ai-600-1-M-risk-2-11--CC-ROB-04: Section 2.11, Obscene, degrading, and/or abusive content to CC-ROB-04
 
 - **Mapping:** `nist-ai-600-1:risk-2.11` to `CC-ROB-04` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -1578,7 +1580,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** Blocking obscene and abusive output is one application of the control's guardrails against harmful generative output.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-013: Section 2.11, Obscene, degrading, or abusive content to CC-DATA-01
+#### D-nist-ai-600-1-M-risk-2-11--CC-DATA-01: Section 2.11, Obscene, degrading, and/or abusive content to CC-DATA-01
 
 - **Mapping:** `nist-ai-600-1:risk-2.11` to `CC-DATA-01` (analyst)
 - **Drafted:** relationship `related`, confidence `medium`
@@ -1588,7 +1590,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** The profile suggests assessing training data for such material, which touches data governance, but the control concerns quality and fitness for purpose and not illegal content.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-014: Section 2.12, Value chain and component integration to CC-TPA-01
+#### D-nist-ai-600-1-M-risk-2-12--CC-TPA-01: Section 2.12, Value chain and component integration to CC-TPA-01
 
 - **Mapping:** `nist-ai-600-1:risk-2.12` to `CC-TPA-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1598,7 +1600,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 - **Drafter's rationale:** The profile's supplier risk assessment and vetting actions for this risk overlap the control's due diligence, but the risk also covers open components and attribution of faults.
 - **Decision:** _open_
 
-#### D-nist-ai-600-1-015: Section 2.12, Value chain and component integration to CC-SEC-04
+#### D-nist-ai-600-1-M-risk-2-12--CC-SEC-04: Section 2.12, Value chain and component integration to CC-SEC-04
 
 - **Mapping:** `nist-ai-600-1:risk-2.12` to `CC-SEC-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1622,7 +1624,7 @@ Reviewed on 2026-12-19. 35 items reviewed, 15 disputed.
 
 Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 
-#### D-iso-42001-001: Clause 6.1.4, AI system impact assessment to CC-RISK-02
+#### D-iso-42001-M-6-1-4--CC-RISK-02: Clause 6.1.4, AI system impact assessment to CC-RISK-02
 
 - **Mapping:** `iso-42001:6.1.4` to `CC-RISK-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -1632,7 +1634,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** Both call for a documented assessment of the consequences of an AI system for individuals, groups, and society, in its context of use.
 - **Decision:** _open_
 
-#### D-iso-42001-002: Clause 8.4, AI system impact assessment to CC-RISK-02
+#### D-iso-42001-M-8-4--CC-RISK-02: Clause 8.4, AI system impact assessment to CC-RISK-02
 
 - **Mapping:** `iso-42001:8.4` to `CC-RISK-02` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -1642,7 +1644,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** The clause covers only the performance, timing, and record of impact assessments, which is the execution part of the control.
 - **Decision:** _open_
 
-#### D-iso-42001-003: Clause 9.2, Internal audit to CC-GOV-08
+#### D-iso-42001-M-9-2--CC-GOV-08: Clause 9.2, Internal audit to CC-GOV-08
 
 - **Mapping:** `iso-42001:9.2` to `CC-GOV-08` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -1652,7 +1654,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** Both require objective, independent assessment of whether the AI governance arrangements are properly designed and working, with results reported to management.
 - **Decision:** _open_
 
-#### D-iso-42001-004: Annex A, A.2.2, AI policy to CC-GOV-03
+#### D-iso-42001-M-A-2-2--CC-GOV-03: Annex A, A.2.2, AI policy to CC-GOV-03
 
 - **Mapping:** `iso-42001:A.2.2` to `CC-GOV-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1662,7 +1664,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** Both require a documented AI policy, while the canonical control additionally expects a definition of AI, supporting standards, and a set review cycle.
 - **Decision:** _open_
 
-#### D-iso-42001-005: Annex A, A.2.3, Alignment with other organizational policies to CC-GOV-03
+#### D-iso-42001-M-A-2-3--CC-GOV-03: Annex A, A.2.3, Alignment with other organizational policies to CC-GOV-03
 
 - **Mapping:** `iso-42001:A.2.3` to `CC-GOV-03` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -1672,7 +1674,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** Consistency between the AI policy and neighbouring policies is one specific aspect of maintaining approved AI policies and standards.
 - **Decision:** _open_
 
-#### D-iso-42001-006: Annex A, A.3.2, AI roles and responsibilities to CC-GOV-02
+#### D-iso-42001-M-A-3-2--CC-GOV-02: Annex A, A.3.2, AI roles and responsibilities to CC-GOV-02
 
 - **Mapping:** `iso-42001:A.3.2` to `CC-GOV-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1682,7 +1684,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** Both require AI roles and responsibilities to be defined and allocated, but the Annex A control does not prescribe lines of defence, a named owner per use case, or escalation paths.
 - **Decision:** _open_
 
-#### D-iso-42001-007: Annex A, A.4.3, Data resources to CC-GOV-09
+#### D-iso-42001-M-A-4-3--CC-GOV-09: Annex A, A.4.3, Data resources to CC-GOV-09
 
 - **Mapping:** `iso-42001:A.4.3` to `CC-GOV-09` (analyst)
 - **Drafted:** relationship `narrower`, confidence `medium`
@@ -1692,7 +1694,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** Data is one of the resource types that the canonical control expects to be identified.
 - **Decision:** _open_
 
-#### D-iso-42001-008: Annex A, A.6.2.3, Documentation of AI system design and development to CC-TRAN-04
+#### D-iso-42001-M-A-6-2-3--CC-TRAN-04: Annex A, A.6.2.3, Documentation of AI system design and development to CC-TRAN-04
 
 - **Mapping:** `iso-42001:A.6.2.3` to `CC-TRAN-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1702,7 +1704,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** Both require documentation of an AI system's design, but the Annex A control is limited to the build record and does not cover information for deployers and users.
 - **Decision:** _open_
 
-#### D-iso-42001-009: Annex A, A.6.2.8, AI system recording of event logs to CC-MON-02
+#### D-iso-42001-M-A-6-2-8--CC-MON-02: Annex A, A.6.2.8, AI system recording of event logs to CC-MON-02
 
 - **Mapping:** `iso-42001:A.6.2.8` to `CC-MON-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1712,7 +1714,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** Both require event logging for AI in use, but the Annex A control does not specify retention or that logs must allow outcomes to be traced and audited.
 - **Decision:** _open_
 
-#### D-iso-42001-010: Annex A, A.7.3, Acquisition of data to CC-DATA-02
+#### D-iso-42001-M-A-7-3--CC-DATA-02: Annex A, A.7.3, Acquisition of data to CC-DATA-02
 
 - **Mapping:** `iso-42001:A.7.3` to `CC-DATA-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1722,7 +1724,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** Recording how data was acquired covers the origin and acquisition part of lineage, but not transformation or labelling.
 - **Decision:** _open_
 
-#### D-iso-42001-011: Annex A, A.7.6, Data preparation to CC-DATA-02
+#### D-iso-42001-M-A-7-6--CC-DATA-02: Annex A, A.7.6, Data preparation to CC-DATA-02
 
 - **Mapping:** `iso-42001:A.7.6` to `CC-DATA-02` (analyst)
 - **Drafted:** relationship `related`, confidence `low`
@@ -1732,7 +1734,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** Recorded preparation methods contribute to the transformation history in data lineage, but the Annex A control is not a lineage requirement.
 - **Decision:** _open_
 
-#### D-iso-42001-012: Annex A, A.8.2, System documentation and information for users to CC-TRAN-04
+#### D-iso-42001-M-A-8-2--CC-TRAN-04: Annex A, A.8.2, System documentation and information for users to CC-TRAN-04
 
 - **Mapping:** `iso-42001:A.8.2` to `CC-TRAN-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1742,7 +1744,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 - **Drafter's rationale:** The Annex A control covers the user information half of the canonical control, without the internal system documentation scaled to tier.
 - **Decision:** _open_
 
-#### D-iso-42001-013: Annex A, A.10.2, Allocating responsibilities to CC-TPA-02
+#### D-iso-42001-M-A-10-2--CC-TPA-02: Annex A, A.10.2, Allocating responsibilities to CC-TPA-02
 
 - **Mapping:** `iso-42001:A.10.2` to `CC-TPA-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1765,7 +1767,7 @@ Reviewed on 2026-12-19. 81 items reviewed, 13 disputed.
 
 Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 
-#### D-eu-ai-act-001: Annex III, point 5(b) and 5(c), High-risk use cases in financial services to CC-GOV-07
+#### D-eu-ai-act-M-annex-III-5--CC-GOV-07: Annex III, point 5(b) and 5(c), High-risk use cases in financial services to CC-GOV-07
 
 - **Mapping:** `eu-ai-act:annex-III-5` to `CC-GOV-07` (analyst)
 - **Drafted:** relationship `narrower`, confidence `high`
@@ -1775,7 +1777,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** The credit scoring and life and health insurance entries are specific high-risk categories that the control's regulatory screening must test each use case against.
 - **Decision:** _open_
 
-#### D-eu-ai-act-002: Art. 9, Risk management system to CC-ROB-01
+#### D-eu-ai-act-M-art-9--CC-ROB-01: Art. 9, Risk management system to CC-ROB-01
 
 - **Mapping:** `eu-ai-act:art-9` to `CC-ROB-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1785,7 +1787,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** Article 9 requires testing against metrics and thresholds defined in advance before market placement, but its aim is choosing risk measures, not full performance evaluation.
 - **Decision:** _open_
 
-#### D-eu-ai-act-003: Art. 10, Data and data governance to CC-FAIR-04
+#### D-eu-ai-act-M-art-10--CC-FAIR-04: Art. 10, Data and data governance to CC-FAIR-04
 
 - **Mapping:** `eu-ai-act:art-10` to `CC-FAIR-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1795,7 +1797,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** Article 10 requires measures to detect, prevent, and mitigate data bias during development, but not the control's ongoing review of fairness outcomes after deployment.
 - **Decision:** _open_
 
-#### D-eu-ai-act-004: Art. 12, Record-keeping (automatic logging) to CC-MON-02
+#### D-eu-ai-act-M-art-12--CC-MON-02: Art. 12, Record-keeping (automatic logging) to CC-MON-02
 
 - **Mapping:** `eu-ai-act:art-12` to `CC-MON-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1805,7 +1807,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** Article 12 requires that the system can log events automatically for traceability, but retention sits in Articles 19 and 26 and the control's audit use is not specified.
 - **Decision:** _open_
 
-#### D-eu-ai-act-005: Art. 13, Transparency and provision of information to deployers to CC-TRAN-04
+#### D-eu-ai-act-M-art-13--CC-TRAN-04: Art. 13, Transparency and provision of information to deployers to CC-TRAN-04
 
 - **Mapping:** `eu-ai-act:art-13` to `CC-TRAN-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1815,7 +1817,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** The instructions for use deliver the user-information half of the control, while the design documentation half sits in Article 11.
 - **Decision:** _open_
 
-#### D-eu-ai-act-006: Art. 14, Human oversight to CC-HUM-02
+#### D-eu-ai-act-M-art-14--CC-HUM-02: Art. 14, Human oversight to CC-HUM-02
 
 - **Mapping:** `eu-ai-act:art-14` to `CC-HUM-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1825,7 +1827,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** Article 14 requires that overseers can understand the system and stay alert to automation bias, but competence, authority, and time are left to the deployer under Article 26.
 - **Decision:** _open_
 
-#### D-eu-ai-act-007: Art. 15, Accuracy, robustness, and cybersecurity to CC-SEC-02
+#### D-eu-ai-act-M-art-15--CC-SEC-02: Art. 15, Accuracy, robustness, and cybersecurity to CC-SEC-02
 
 - **Mapping:** `eu-ai-act:art-15` to `CC-SEC-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -1835,7 +1837,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** Article 15 requires measures to prevent, detect, and respond to data poisoning, model poisoning, adversarial examples, and confidentiality attacks, matching the control for high-risk systems.
 - **Decision:** _open_
 
-#### D-eu-ai-act-008: Art. 16, Obligations of providers of high-risk AI systems to CC-GOV-07
+#### D-eu-ai-act-M-art-16--CC-GOV-07: Art. 16, Obligations of providers of high-risk AI systems to CC-GOV-07
 
 - **Mapping:** `eu-ai-act:art-16` to `CC-GOV-07` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1845,7 +1847,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** Article 16 is the catalogue of provider obligations that follow from high-risk classification and must be tracked to closure, but it does not itself require screening.
 - **Decision:** _open_
 
-#### D-eu-ai-act-009: Art. 17, Quality management system to CC-GOV-02
+#### D-eu-ai-act-M-art-17--CC-GOV-02: Art. 17, Quality management system to CC-GOV-02
 
 - **Mapping:** `eu-ai-act:art-17` to `CC-GOV-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1855,7 +1857,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** The required accountability framework sets management and staff responsibilities for the quality system, but it does not require a named owner per use case or defined escalation paths.
 - **Decision:** _open_
 
-#### D-eu-ai-act-010: Art. 17, Quality management system to CC-MON-03
+#### D-eu-ai-act-M-art-17--CC-MON-03: Art. 17, Quality management system to CC-MON-03
 
 - **Mapping:** `eu-ai-act:art-17` to `CC-MON-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1865,7 +1867,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** The quality system must include procedures for managing modifications to the high-risk system, which overlaps change management without specifying assessment and approval steps.
 - **Decision:** _open_
 
-#### D-eu-ai-act-011: Art. 26, Obligations of deployers of high-risk AI systems to CC-HUM-02
+#### D-eu-ai-act-M-art-26--CC-HUM-02: Art. 26, Obligations of deployers of high-risk AI systems to CC-HUM-02
 
 - **Mapping:** `eu-ai-act:art-26` to `CC-HUM-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1875,7 +1877,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** Article 26 requires oversight to be assigned to people with competence, training, authority, and support, but does not address safeguards against automation bias or reviewer fatigue.
 - **Decision:** _open_
 
-#### D-eu-ai-act-012: Art. 27, Fundamental rights impact assessment to CC-RISK-02
+#### D-eu-ai-act-M-art-27--CC-RISK-02: Art. 27, Fundamental rights impact assessment to CC-RISK-02
 
 - **Mapping:** `eu-ai-act:art-27` to `CC-RISK-02` (analyst)
 - **Drafted:** relationship `narrower`, confidence `high`
@@ -1885,7 +1887,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** Article 27 requires a documented pre-deployment impact assessment, updated on change, but only on fundamental rights and only for listed deployers such as credit scorers and life and health insurers.
 - **Decision:** _open_
 
-#### D-eu-ai-act-013: Art. 50, Transparency obligations for providers and deployers of certain AI systems to CC-TRAN-05
+#### D-eu-ai-act-M-art-50--CC-TRAN-05: Art. 50, Transparency obligations for providers and deployers of certain AI systems to CC-TRAN-05
 
 - **Mapping:** `eu-ai-act:art-50` to `CC-TRAN-05` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -1895,7 +1897,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 - **Drafter's rationale:** Article 50 requires machine-readable, detectable marking of synthetic content and disclosure of deep fakes, matching the control's labelling and detectability scope.
 - **Decision:** _open_
 
-#### D-eu-ai-act-014: Art. 86, Right to explanation of individual decision-making to CC-TRAN-03
+#### D-eu-ai-act-M-art-86--CC-TRAN-03: Art. 86, Right to explanation of individual decision-making to CC-TRAN-03
 
 - **Mapping:** `eu-ai-act:art-86` to `CC-TRAN-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -1925,7 +1927,7 @@ Reviewed on 2026-12-19. 69 items reviewed, 14 disputed.
 
 Reviewed on 2026-12-19. 32 items reviewed, 2 disputed.
 
-#### D-owasp-llm-top10-001: LLM04:2026, Supply Chain to CC-SEC-04
+#### D-owasp-llm-top10-M-LLM04--CC-SEC-04: LLM04:2026, Supply Chain to CC-SEC-04
 
 - **Mapping:** `owasp-llm-top10:LLM04` to `CC-SEC-04` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -1935,7 +1937,7 @@ Reviewed on 2026-12-19. 32 items reviewed, 2 disputed.
 - **Drafter's rationale:** Vetting suppliers and sources, scanning components, verifying provenance by signing and hashes, and keeping a signed inventory of models and datasets cover the same vet-before-use and track-afterwards scope.
 - **Decision:** _open_
 
-#### D-owasp-llm-top10-002: LLM07:2026, Misinformation to CC-HUM-02
+#### D-owasp-llm-top10-M-LLM07--CC-HUM-02: LLM07:2026, Misinformation to CC-HUM-02
 
 - **Mapping:** `owasp-llm-top10:LLM07` to `CC-HUM-02` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -1962,7 +1964,7 @@ Reviewed on 2026-12-19. 32 items reviewed, 2 disputed.
 
 Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 
-#### D-hkma-ai-001: Principle 4, Management commensurate with the materiality and risks of the use case to CC-RISK-03
+#### D-hkma-ai-M-art-4--CC-RISK-03: Principle 4, Management commensurate with the materiality and risks of the use case to CC-RISK-03
 
 - **Mapping:** `hkma-ai:art-4` to `CC-RISK-03` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -1972,7 +1974,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Both require a consistent framework that assigns materiality and risk to each use case and drives the level of scrutiny, though the principle speaks of control function challenge and not tier approval as such.
 - **Decision:** _open_
 
-#### D-hkma-ai-002: Principle 4, Testing, review and validation, Testing, review, and validation to CC-ROB-03
+#### D-hkma-ai-M-art-4-testing--CC-ROB-03: Principle 4, Testing, review and validation, Testing, review, and validation to CC-ROB-03
 
 - **Mapping:** `hkma-ai:art-4-testing` to `CC-ROB-03` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -1982,7 +1984,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Independent validation is required for material or higher-risk use cases, which matches independent challenge scaled to tier, although lower-tier cases are left to general review.
 - **Decision:** _open_
 
-#### D-hkma-ai-003: Principle 4, On-going monitoring, Ongoing monitoring tailored to the use case to CC-MON-01
+#### D-hkma-ai-M-art-4-monitoring--CC-MON-01: Principle 4, On-going monitoring, Ongoing monitoring tailored to the use case to CC-MON-01
 
 - **Mapping:** `hkma-ai:art-4-monitoring` to `CC-MON-01` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -1992,7 +1994,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** The monitoring plan must set indicators, escalation thresholds, response actions, and review frequency and watch for drift and emerging risks, matching the control apart from user feedback.
 - **Decision:** _open_
 
-#### D-hkma-ai-004: Principle 4, Response and recovery, Incident response, recovery, and kill switch to CC-MON-05
+#### D-hkma-ai-M-art-4-response--CC-MON-05: Principle 4, Response and recovery, Incident response, recovery, and kill switch to CC-MON-05
 
 - **Mapping:** `hkma-ai:art-4-response` to `CC-MON-05` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -2002,7 +2004,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Both require fallback and recovery arrangements for AI failure, including third-party failure, although the guidance asks for credible, resourced arrangements and does not state that they be tested.
 - **Decision:** _open_
 
-#### D-hkma-ai-005: Principle 8, Explainability and transparency to CC-TRAN-02
+#### D-hkma-ai-M-art-8--CC-TRAN-02: Principle 8, Explainability and transparency to CC-TRAN-02
 
 - **Mapping:** `hkma-ai:art-8` to `CC-TRAN-02` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -2012,7 +2014,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Both require the institution to understand and document how explainable each use case is and the limits of that explainability, in proportion to materiality and risk.
 - **Decision:** _open_
 
-#### D-hkma-ai-006: Principle 9, Ethical AI and fair treatment of customers to CC-FAIR-04
+#### D-hkma-ai-M-art-9--CC-FAIR-04: Principle 9, Ethical AI and fair treatment of customers to CC-FAIR-04
 
 - **Mapping:** `hkma-ai:art-9` to `CC-FAIR-04` (analyst)
 - **Drafted:** relationship `partial`, confidence `high`
@@ -2022,7 +2024,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Regular monitoring, benchmarking of outputs with customer consequences, and mitigating action on anomalies match ongoing fairness review, without the control's link to pre-defined mitigation of identified bias.
 - **Decision:** _open_
 
-#### D-hkma-ai-007: Principle 9, Ethical AI and fair treatment of customers to CC-FAIR-03
+#### D-hkma-ai-M-art-9--CC-FAIR-03: Principle 9, Ethical AI and fair treatment of customers to CC-FAIR-03
 
 - **Mapping:** `hkma-ai:art-9` to `CC-FAIR-03` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -2032,7 +2034,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Decisions must not discriminate and outputs are assessed for reasonableness, for example by sample review, but no pre-deployment bias metrics or thresholds are specified here.
 - **Decision:** _open_
 
-#### D-hkma-ai-008: Principle 9, Ethical AI and fair treatment of customers to CC-HUM-03
+#### D-hkma-ai-M-art-9--CC-HUM-03: Principle 9, Ethical AI and fair treatment of customers to CC-HUM-03
 
 - **Mapping:** `hkma-ai:art-9` to `CC-HUM-03` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `medium`
@@ -2042,7 +2044,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Affected parties must be able to seek clarification, review, or re-assessment, with reviewers empowered to correct outcomes, which matches the control apart from feedback and corrected-information channels.
 - **Decision:** _open_
 
-#### D-hkma-ai-009: Principle 9, Ethical AI and fair treatment of customers to CC-TRAN-01
+#### D-hkma-ai-M-art-9--CC-TRAN-01: Principle 9, Ethical AI and fair treatment of customers to CC-TRAN-01
 
 - **Mapping:** `hkma-ai:art-9` to `CC-TRAN-01` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -2052,7 +2054,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Consumers must be clearly informed that a service uses AI before it is provided, with the added element of informing them of the relevant risks.
 - **Decision:** _open_
 
-#### D-hkma-ai-010: Guiding principle 2, Fairness of BDAI outcomes for customers to CC-FAIR-01
+#### D-hkma-ai-M-bdai-2--CC-FAIR-01: Guiding principle 2, Fairness of BDAI outcomes for customers to CC-FAIR-01
 
 - **Mapping:** `hkma-ai:bdai-2` to `CC-FAIR-01` (analyst)
 - **Drafted:** relationship `partial`, confidence `medium`
@@ -2062,7 +2064,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** The circular sets outcome expectations of objective, consistent, ethical, and fair treatment, including financial inclusion, but does not ask institutions to define fairness objectives or trade-offs per use case.
 - **Decision:** _open_
 
-#### D-hkma-ai-011: Guiding principle 3, Transparency and disclosure to customers to CC-TRAN-01
+#### D-hkma-ai-M-bdai-3--CC-TRAN-01: Guiding principle 3, Transparency and disclosure to customers to CC-TRAN-01
 
 - **Mapping:** `hkma-ai:bdai-3` to `CC-TRAN-01` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -2072,7 +2074,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Customers must be told before service provision that the service is powered by BDAI, with the added element of disclosing the associated risks.
 - **Decision:** _open_
 
-#### D-hkma-ai-012: Guiding principle 3, Transparency and disclosure to customers to CC-HUM-03
+#### D-hkma-ai-M-bdai-3--CC-HUM-03: Guiding principle 3, Transparency and disclosure to customers to CC-HUM-03
 
 - **Mapping:** `hkma-ai:bdai-3` to `CC-HUM-03` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -2082,7 +2084,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Both require a mechanism for customers to enquire about and request review of AI-driven decisions, with accessible and fair complaint handling and redress.
 - **Decision:** _open_
 
-#### D-hkma-ai-013: Additional principle 3, Transparency and disclosure of generative AI use to CC-TRAN-01
+#### D-hkma-ai-M-genai-3--CC-TRAN-01: Additional principle 3, Transparency and disclosure of generative AI use to CC-TRAN-01
 
 - **Mapping:** `hkma-ai:genai-3` to `CC-TRAN-01` (analyst)
 - **Drafted:** relationship `equivalent`, confidence `high`
@@ -2092,7 +2094,7 @@ Reviewed on 2026-12-19. 74 items reviewed, 14 disputed.
 - **Drafter's rationale:** Both require clear disclosure to customers that generative AI is being used.
 - **Decision:** _open_
 
-#### D-hkma-ai-014: Additional principle 4, Data privacy and protection for generative AI to CC-DATA-06
+#### D-hkma-ai-M-genai-4--CC-DATA-06: Additional principle 4, Data privacy and protection for generative AI to CC-DATA-06
 
 - **Mapping:** `hkma-ai:genai-4` to `CC-DATA-06` (analyst)
 - **Drafted:** relationship `related`, confidence `low`

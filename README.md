@@ -24,7 +24,7 @@ This project puts that comparison in the open, in a form that can be queried, ch
 | `mas-mindforge` | Project MindForge AI Risk Management Handbooks | MindForge Consortium, led by MAS |
 | `mas-feat` | FEAT Principles | Monetary Authority of Singapore |
 | `mas-veritas` | Veritas FEAT assessment methodology | Veritas Consortium, led by MAS |
-| `mas-airg` | Guidelines on AI Risk Management | Monetary Authority of Singapore |
+| `mas-airg` | Guidelines on Artificial Intelligence Risk Management | Monetary Authority of Singapore |
 | `imda-mgf-2e` | Model AI Governance Framework, Second Edition | IMDA and PDPC |
 | `imda-mgf-genai` | Model AI Governance Framework for Generative AI | IMDA and AI Verify Foundation |
 | `imda-mgf-agentic` | Model AI Governance Framework for Agentic AI | IMDA |
@@ -50,8 +50,11 @@ data/
   risk-taxonomies/<name>.yaml  Published risk taxonomies, mapped to mitigating controls
 schema/                        JSON Schemas for all of the above, plus CHANGELOG.md
 dist/                          Generated: crosswalk.json and CSVs
-review/disputed.md             Mappings challenged by the independent reviewer
+review/disputed.md             Mappings challenged by the independent reviewers
+review/open-questions.md       Cross-cutting questions of method and sources to recheck
+review/verdicts/<framework>.yaml  The reviewers' verdicts, from which disputed.md is generated
 docs/MAPPING_GUIDE.md          The standard for drafting and reviewing mappings
+docs/RESEARCH_BRIEF.md, docs/REVIEW_BRIEF.md  The briefs given to the drafting and review agents
 scripts/                       validate.ts, build-data.ts, and apply-review.ts
 app/, components/, lib/        The web explorer (Next.js)
 tests/, e2e/                   Vitest unit tests and Playwright smoke tests
@@ -145,7 +148,7 @@ ORDER BY control_id;
 1. **Canonical control library first.** The library was drafted before any mapping, so that frameworks are compared against a neutral set of controls and not against each other.
 2. **Verification of each framework.** For every framework, the current version, status, and official URL were checked on the publisher's site, and the retrieval date was recorded. Where a primary source could not be read, the requirement is marked `secondary` or `unverified`.
 3. **Drafting.** Requirements and mappings were drafted by AI research agents, one per framework or small group of frameworks, working to [`docs/MAPPING_GUIDE.md`](docs/MAPPING_GUIDE.md).
-4. **Independent review.** A separate AI reviewer that did not draft the mappings challenged the relationship type and confidence of each one. Every disagreement is logged in [`review/disputed.md`](review/disputed.md) and flagged in the explorer, including any analyst mapping that contradicts an official mapping. Disputes are adjudicated by the maintainer and are never resolved silently.
+4. **Independent review.** Separate AI reviewers that did not draft the mappings challenged the relationship type and confidence of each one. Every disagreement is logged in [`review/disputed.md`](review/disputed.md) and flagged in the explorer, including any analyst mapping that contradicts an official mapping. Disputes are adjudicated by the maintainer and are never resolved silently.
 5. **Validation.** `npm run validate` checks every file against its JSON Schema, flags orphan and duplicate identifiers, and confirms that every mapping has a rationale and resolves to a source with a retrieval date. It runs in CI.
 
 **Copyright.** Summaries are paraphrased, with links to the source, and quote at most a short phrase. ISO/IEC 42001 is a paid standard, so the dataset stores only clause and control identifiers, short titles, and our own one-line summaries.

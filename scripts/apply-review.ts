@@ -3,13 +3,15 @@
  *
  *   tsx scripts/apply-review.ts
  *
- * Reads review/verdicts/<framework>.yaml, checks that every mapping has exactly one verdict,
- * sets review_status (agreed or disputed) on each mapping, link, and risk-control mapping in the
- * data files, and regenerates review/disputed.md.
+ * Reads review/verdicts/<framework>.yaml, checks that every mapping, link, and risk-control
+ * mapping has exactly one verdict, sets review_status (agreed or disputed) on each in the data
+ * files, and regenerates review/disputed.md.
  *
  * It never changes a relationship type, a confidence level, or a rationale. Disputes are recorded
- * for the maintainer to adjudicate; the "Decision" line of each entry in review/disputed.md is
- * preserved across runs.
+ * for the maintainer to adjudicate. Each dispute has an id derived from the items it concerns, so
+ * the id does not move when other disputes are added or resolved. The "Decision" line of each
+ * entry in review/disputed.md is preserved across runs, and once a decision is recorded the script
+ * no longer touches that item's review_status.
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, basename } from "node:path";
@@ -63,7 +65,11 @@ if (existsSync(OUT)) {
   const text = readFileSync(OUT, "utf8");
   for (const m of text.matchAll(/^#### (D-[A-Za-z0-9-]+)[^\n]*\n[\s\S]*?^- \*\*Decision:\*\* (.*)$/gm)) decisions.set(m[1], m[2]);
 }
-const decision = (id: string) => decisions.get(id) ?? "_open_";
+const OPEN = "_open_";
+const decision = (id: string) => decisions.get(id) ?? OPEN;
+const isResolved = (id: string) => decision(id).trim() !== OPEN && decision(id).trim() !== "";
+const slug = (s: string) => s.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const usedIds = new Set<string>();
 
 const files = existsSync(VERDICT_DIR) ? readdirSync(VERDICT_DIR).filter((f) => f.endsWith(".yaml")) : [];
 const order = (id: string) => (FRAMEWORK_ORDER.indexOf(id) < 0 ? 99 : FRAMEWORK_ORDER.indexOf(id));
@@ -73,6 +79,8 @@ const clean = (s: string | undefined) => (s ?? "").replace(/\u2014/g, ", ").repl
 const sections: string[] = [];
 const summary: string[] = [];
 let totalDisputes = 0;
+let totalContradictions = 0;
+let totalResolved = 0;
 let totalReviewed = 0;
 
 for (const file of files) {
@@ -95,10 +103,20 @@ for (const file of files) {
 
   const doc = parseDocument(readFileSync(mapPath, "utf8"), { schema: "core" });
   const lines: string[] = [];
-  let n = 0;
   let disputes = 0;
+  let contradictions = 0;
+  let resolved = 0;
   let reviewed = 0;
-  const nextId = () => `D-${fwId}-${String(++n).padStart(3, "0")}`;
+  // Stable ids: M mapping, L link, C contradiction, R risk mapping.
+  const local = (reqId: string) => (reqId.startsWith(`${fwId}:`) ? reqId.slice(fwId.length + 1) : reqId);
+  const disputeId = (kind: "M" | "L" | "C" | "R", ...parts: string[]) => {
+    const id = `D-${fwId}-${kind}-${parts.map(slug).join("--")}`;
+    if (usedIds.has(id)) errors.push(`${file}: two disputes produce the same id ${id}`);
+    usedIds.add(id);
+    if (isResolved(id)) resolved++;
+    return id;
+  };
+  const drafted = (id: string) => (isResolved(id) ? "Now in the data" : "Drafted");
 
   // ---- requirement to control mappings
   const verdictByPair = new Map<string, Verdict>();
@@ -121,11 +139,14 @@ for (const file of files) {
         continue;
       }
       reviewed++;
-      m.set("review_status", v.verdict);
-      if (v.verdict !== "disputed") continue;
+      if (v.verdict !== "disputed") {
+        m.set("review_status", v.verdict);
+        continue;
+      }
       if (!v.reason) errors.push(`${file}: disputed verdict for ${key} has no reason`);
       disputes++;
-      const id = nextId();
+      const id = disputeId("M", local(String(m.get("requirement_id"))), String(m.get("control_id")));
+      if (!isResolved(id)) m.set("review_status", "disputed");
       const proposed =
         v.issue === "remove"
           ? "remove the mapping"
@@ -139,7 +160,7 @@ for (const file of files) {
         `#### ${id}: ${reqLabel(String(m.get("requirement_id")))} to ${m.get("control_id")}`,
         "",
         `- **Mapping:** \`${m.get("requirement_id")}\` to \`${m.get("control_id")}\` (${m.get("mapping_origin") ?? "analyst"})`,
-        `- **Drafted:** relationship \`${m.get("relationship")}\`, confidence \`${m.get("confidence")}\``,
+        `- **${drafted(id)}:** relationship \`${m.get("relationship")}\`, confidence \`${m.get("confidence")}\``,
         `- **Reviewer proposes:** ${proposed}`,
         `- **Issue:** ${v.issue ?? "relationship"}`,
         `- **Reviewer's reason:** ${clean(v.reason)}`,
@@ -153,22 +174,33 @@ for (const file of files) {
 
   // ---- requirement links
   const links = doc.get("requirement_links");
-  const linkVerdicts = new Map((vf.link_verdicts ?? []).map((v) => [`${v.requirement_id}|${v.target_framework_id}|${v.target_ref}`, v]));
-  if (isSeq(links) && vf.link_verdicts) {
+  const linkVerdicts = new Map<string, LinkVerdict>();
+  for (const v of vf.link_verdicts ?? []) {
+    const key = `${v.requirement_id}|${v.target_framework_id}|${v.target_ref}`;
+    if (linkVerdicts.has(key)) errors.push(`${file}: duplicate link verdict for ${key}`);
+    linkVerdicts.set(key, v);
+  }
+  const seenLinks = new Set<string>();
+  if (isSeq(links)) {
     for (const item of links.items) {
       if (!isMap(item)) continue;
       const l = item as YAMLMap;
       const key = `${l.get("requirement_id")}|${l.get("target_framework_id")}|${l.get("target_ref")}`;
+      seenLinks.add(key);
       const v = linkVerdicts.get(key);
       if (!v) {
         errors.push(`${file}: no link verdict for ${key}`);
         continue;
       }
       reviewed++;
-      l.set("review_status", v.verdict);
-      if (v.verdict !== "disputed") continue;
+      if (v.verdict !== "disputed") {
+        l.set("review_status", v.verdict);
+        continue;
+      }
+      if (!v.reason) errors.push(`${file}: disputed link verdict for ${key} has no reason`);
       disputes++;
-      const id = nextId();
+      const id = disputeId("L", local(String(l.get("requirement_id"))), String(l.get("target_framework_id")), String(l.get("target_ref")));
+      if (!isResolved(id)) l.set("review_status", "disputed");
       lines.push(
         `#### ${id}: link ${reqLabel(String(l.get("requirement_id")))} to ${l.get("target_framework_id")} ${l.get("target_ref")}`,
         "",
@@ -180,12 +212,16 @@ for (const file of files) {
       );
     }
   }
+  for (const key of linkVerdicts.keys()) if (!seenLinks.has(key)) errors.push(`${file}: link verdict for unknown link ${key}`);
   writeFileSync(mapPath, doc.toString({ lineWidth: 0 }));
 
   // ---- analyst mappings that contradict official ones
+  const contradictionCount = new Map<string, number>();
   for (const c of vf.contradictions ?? []) {
-    disputes++;
-    const id = nextId();
+    contradictions++;
+    const nth = (contradictionCount.get(c.requirement_id) ?? 0) + 1;
+    contradictionCount.set(c.requirement_id, nth);
+    const id = disputeId("C", local(c.requirement_id), ...(nth > 1 ? [String(nth)] : []));
     lines.push(
       `#### ${id}: analyst mapping contradicts an official mapping, ${reqLabel(c.requirement_id)}`,
       "",
@@ -199,10 +235,17 @@ for (const file of files) {
   }
 
   // ---- risk to control mappings
-  if (vf.risk_taxonomy_id && vf.risk_verdicts) {
+  if (vf.risk_verdicts && !vf.risk_taxonomy_id) errors.push(`${file}: risk_verdicts given without risk_taxonomy_id`);
+  if (vf.risk_taxonomy_id) {
     const taxPath = join("data", "risk-taxonomies", `${vf.risk_taxonomy_id}.yaml`);
     const tdoc = parseDocument(readFileSync(taxPath, "utf8"), { schema: "core" });
-    const byPair = new Map(vf.risk_verdicts.map((v) => [`${v.risk_id}|${v.control_id}`, v]));
+    const byPair = new Map<string, RiskVerdict>();
+    for (const v of vf.risk_verdicts ?? []) {
+      const key = `${v.risk_id}|${v.control_id}`;
+      if (byPair.has(key)) errors.push(`${file}: duplicate risk verdict for ${key}`);
+      byPair.set(key, v);
+    }
+    const seenRisks = new Set<string>();
     const risks = tdoc.get("risks");
     if (isSeq(risks)) {
       for (const r of risks.items) {
@@ -213,21 +256,26 @@ for (const file of files) {
           if (!isMap(item)) continue;
           const m = item as YAMLMap;
           const riskId = String((r as YAMLMap).get("id"));
+          seenRisks.add(`${riskId}|${m.get("control_id")}`);
           const v = byPair.get(`${riskId}|${m.get("control_id")}`);
           if (!v) {
             errors.push(`${file}: no risk verdict for ${riskId}|${m.get("control_id")}`);
             continue;
           }
           reviewed++;
-          m.set("review_status", v.verdict);
-          if (v.verdict !== "disputed") continue;
+          if (v.verdict !== "disputed") {
+            m.set("review_status", v.verdict);
+            continue;
+          }
+          if (!v.reason) errors.push(`${file}: disputed risk verdict for ${riskId}|${m.get("control_id")} has no reason`);
           disputes++;
-          const id = nextId();
+          const id = disputeId("R", riskId, String(m.get("control_id")));
+          if (!isResolved(id)) m.set("review_status", "disputed");
           lines.push(
             `#### ${id}: risk ${riskId}, ${(r as YAMLMap).get("title")} to ${m.get("control_id")}`,
             "",
             `- **Risk mapping:** \`${riskId}\` mitigated by \`${m.get("control_id")}\``,
-            `- **Drafted:** confidence \`${m.get("confidence")}\``,
+            `- **${drafted(id)}:** confidence \`${m.get("confidence")}\``,
             `- **Reviewer proposes:** ${v.issue === "remove" ? "remove the mapping" : v.proposed_confidence ? `confidence \`${v.proposed_confidence}\`` : "see reason"}`,
             `- **Reviewer's reason:** ${clean(v.reason)}`,
             `- **Drafter's rationale:** ${clean(String(m.get("rationale")))}`,
@@ -237,10 +285,11 @@ for (const file of files) {
         }
       }
     }
+    for (const key of byPair.keys()) if (!seenRisks.has(key)) errors.push(`${file}: risk verdict for unknown risk mapping ${key}`);
     writeFileSync(taxPath, tdoc.toString({ lineWidth: 0 }));
   }
 
-  const section = [`### ${fw.framework.name} (\`${fwId}\`)`, "", `Reviewed on ${vf.reviewed_on}. ${reviewed} items reviewed, ${disputes} disputed.`, ""];
+  const section = [`### ${fw.framework.name} (\`${fwId}\`)`, "", `Reviewed on ${vf.reviewed_on}. ${reviewed} items reviewed, ${disputes} disputed${contradictions ? `, plus ${contradictions} contradictions between analyst and official mappings` : ""}.${resolved ? ` ${resolved} decided.` : ""}`, ""];
   section.push(...lines.filter((l, i, a) => !(l === "" && a[i - 1] === "")));
   if (vf.missing?.length) {
     section.push("#### Mappings the reviewer thinks are missing", "");
@@ -256,8 +305,10 @@ for (const file of files) {
     section.push("");
   }
   sections.push(section.join("\n"));
-  summary.push(`| \`${fwId}\` | ${reviewed} | ${disputes} | ${vf.missing?.length ?? 0} | ${vf.other_findings?.length ?? 0} |`);
+  summary.push(`| \`${fwId}\` | ${reviewed} | ${disputes} | ${contradictions} | ${resolved} | ${vf.missing?.length ?? 0} | ${vf.other_findings?.length ?? 0} |`);
   totalDisputes += disputes;
+  totalContradictions += contradictions;
+  totalResolved += resolved;
   totalReviewed += reviewed;
 }
 
@@ -267,32 +318,42 @@ if (errors.length) {
   process.exit(1);
 }
 
+const totalEntries = totalDisputes + totalContradictions;
+const state =
+  totalResolved === 0
+    ? `**Nothing here has been resolved.** The data files still hold the drafter's relationship type and confidence level, with \`review_status: disputed\`, and the explorer flags these mappings. Each dispute awaits a decision by the maintainer.`
+    : `**${totalResolved} of ${totalEntries} entries have a decision recorded; ${totalEntries - totalResolved} are open.** Open disputes still hold the drafter's relationship type and confidence level in the data files, with \`review_status: disputed\`, and the explorer flags them.`;
+
 const md = `# Disputed mappings
 
 This file lists every mapping where the independent reviewer disagreed with the drafter. It is generated by \`scripts/apply-review.ts\` from the verdict files in \`review/verdicts/\`.
 
 Cross-cutting questions of method, gaps in the control library, and sources to recheck are in [open-questions.md](open-questions.md).
 
-**Nothing here has been resolved.** The data files still hold the drafter's relationship type and confidence level, with \`review_status: disputed\`, and the explorer flags these mappings. Each dispute awaits a decision by the maintainer.
+${state}
 
 ## How to adjudicate
 
 1. Read the dispute, and check the source text where needed.
 2. Replace \`_open_\` on the **Decision** line with the outcome and a short reason, for example \`keep as drafted: ...\`, \`accept reviewer: ...\`, or \`other: ...\`. Decision lines are preserved when this file is regenerated.
-3. If the decision changes the mapping, edit the mapping in \`data/mappings/\` (or the risk taxonomy file) and set its \`review_status\` to \`agreed\`.
+3. Edit the mapping in \`data/mappings/\` (or the risk taxonomy file) if the decision changes it, and set its \`review_status\` to \`agreed\`. Once a decision is recorded, regenerating this file leaves that item's \`review_status\` alone.
 
-The drafter and the reviewer were separate AI agents. The reviewer did not draft any mapping, and neither saw the other's reasoning beyond the rationale stored in the data. Definitions of the relationship types and confidence levels are in \`docs/MAPPING_GUIDE.md\`.
+Entry ids are built from the items they concern (\`M\` mapping, \`L\` link, \`C\` contradiction, \`R\` risk mapping), so they stay the same when other entries are added or resolved.
+
+The drafters and the reviewers were separate AI agents. No reviewer drafted any mapping, and neither side saw the other's reasoning beyond the rationale stored in the data. Definitions of the relationship types and confidence levels are in \`docs/MAPPING_GUIDE.md\`.
 
 ## Summary
 
-${totalDisputes} open disputes out of ${totalReviewed} items reviewed.
+The reviewer disputed ${totalDisputes} of ${totalReviewed} items reviewed (mappings, links, and risk-control mappings). Separately, the reviewer logged ${totalContradictions} contradictions between analyst mappings and official mappings; these are not among the ${totalReviewed} items. That makes ${totalEntries} entries in this file, of which ${totalEntries - totalResolved} are open.
 
-| Framework | Items reviewed | Disputed | Missing mappings proposed | Other findings |
-|---|---|---|---|---|
+| Framework | Items reviewed | Disputed | Contradictions | Decided | Missing mappings proposed | Other findings |
+|---|---|---|---|---|---|---|
 ${summary.join("\n")}
 
 ## Disputes by framework
 
 ${sections.join("\n")}`;
 writeFileSync(OUT, md.replace(/\n{3,}/g, "\n\n").trimEnd() + "\n");
-console.log(`Applied ${files.length} verdict file(s): ${totalReviewed} items reviewed, ${totalDisputes} disputed. Wrote ${OUT}.`);
+console.log(
+  `Applied ${files.length} verdict file(s): ${totalReviewed} items reviewed, ${totalDisputes} disputed, ${totalContradictions} contradictions, ${totalResolved} decided. Wrote ${OUT}.`,
+);

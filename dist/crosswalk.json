@@ -1342,27 +1342,27 @@
       "source_url": "https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge",
       "additional_sources": [
         {
-          "title": "MindForge AI Risk Management Executive Handbook, dated November 2025 (PDF, 26 pages; file last modified 13 November 2025; retrieved 18 December 2026)",
+          "title": "MindForge AI Risk Management Executive Handbook, dated November 2025 (PDF, 26 pages; PDF metadata last modified 12 November 2025; published 13 November 2025; retrieved 18 December 2026)",
           "url": "https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-executive-handbook.pdf",
           "kind": "primary"
         },
         {
-          "title": "MindForge AI Risk Management Operationalisation Handbook, dated January 2026, part of the MAS AI Risk Management Toolkit (PDF, 173 pages; file last modified 26 February 2026; retrieved 18 December 2026)",
+          "title": "MindForge AI Risk Management Operationalisation Handbook, dated January 2026, part of the MAS AI Risk Management Toolkit (PDF, 173 pages; PDF metadata last modified 26 February 2026; retrieved 18 December 2026)",
           "url": "https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf",
           "kind": "primary"
         },
         {
-          "title": "MindForge AI Risk Management Implementation Examples, dated January 2026 (PDF, 23 pages; file last modified 26 February 2026; retrieved 18 December 2026)",
+          "title": "MindForge AI Risk Management Implementation Examples, dated January 2026 (PDF, 23 pages; PDF metadata last modified 26 February 2026; retrieved 18 December 2026)",
           "url": "https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-implementation-examples.pdf",
           "kind": "primary"
         },
         {
-          "title": "MindForge Phase 1 white paper: Emerging Risks and Opportunities of Generative AI for Banks, undated on its cover, published May 2024 per the handbooks (PDF, 121 pages; file last modified 27 May 2024; retrieved 18 December 2026)",
+          "title": "MindForge Phase 1 white paper: Emerging Risks and Opportunities of Generative AI for Banks, undated on its cover, published May 2024 per the handbooks (PDF, 121 pages; PDF metadata last modified 24 May 2024; retrieved 18 December 2026)",
           "url": "https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/emerging-risks-and-opportunities-of-generative-ai-for-banks.pdf",
           "kind": "primary"
         },
         {
-          "title": "MAS Project MindForge page (page dated 13 November 2025; retrieved 18 December 2026)",
+          "title": "MAS Project MindForge page (page published 13 November 2025, last updated 20 March 2026; retrieved 18 December 2026)",
           "url": "https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge",
           "kind": "primary"
         },
@@ -1406,15 +1406,15 @@
           "verification": "primary"
         },
         {
-          "date": "2024-05-27",
-          "event": "Full Phase 1 white paper, Emerging Risks and Opportunities of Generative AI for Banks, published (May 2024 per the handbooks; the date shown is the file date on mas.gov.sg).",
+          "date": "2024-05-24",
+          "event": "Full Phase 1 white paper, Emerging Risks and Opportunities of Generative AI for Banks, published in May 2024 per the handbooks. MAS states no day; the date shown is the last-modified date in the PDF metadata.",
           "source_url": "https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/emerging-risks-and-opportunities-of-generative-ai-for-banks.pdf",
           "verification": "primary"
         },
         {
           "date": "2025-11-13",
-          "event": "Executive Handbook (dated November 2025) published on the MAS Project MindForge page and launched at the Singapore FinTech Festival.",
-          "source_url": "https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge",
+          "event": "Executive Handbook (dated November 2025) published on the MAS Project MindForge page and announced in the MAS Managing Director's remarks at the Singapore FinTech Festival.",
+          "source_url": "https://www.mas.gov.sg/news/speeches/2025/creating-the-future-of-finance",
           "verification": "primary"
         },
         {
@@ -1474,7 +1474,7 @@
         "Published on 12 November 2018. Paragraph 1.4 was updated on 7 February 2019 to refer to the PDPC Model AI Governance Framework. The 14 principles themselves have not been amended.",
         "Not superseded. The MAS Guidelines on Artificial Intelligence Risk Management (issued 7 October 2026, effective 7 October 2027) say they complement existing MAS guidance and that the FEAT principles continue to apply (para 1.2).",
         "The Veritas Initiative (2019 to 2023) published assessment methodologies and an open-source toolkit that operationalise FEAT. See the mas-veritas framework in this dataset.",
-        "Project MindForge published an AI Risk Management Executive Handbook (cover date November 2025), and an Operationalisation Handbook and implementation examples (cover date January 2026, announced by MAS on 20 March 2026). These are industry companion guides aligned to the Guidelines on AI Risk Management. Neither the MindForge page nor the media release says that they replace FEAT.",
+        "Project MindForge published an AI Risk Management Executive Handbook (cover date November 2025), and an Operationalisation Handbook and implementation examples (cover date January 2026, announced by MAS on 20 March 2026). These are industry companion guides written against the proposed Guidelines on AI Risk Management (consultation paper of 13 November 2025). Neither the MindForge page nor the media release says that they replace FEAT.",
         "FEAT uses the term AIDA (artificial intelligence and data analytics), defined broadly as technologies that assist or replace human decision-making, so its scope is wider than most later definitions of AI.",
         "Para 2.3 lists indicative materiality considerations (for example extent of use, model complexity, degree of automation, severity of impact, and recourse options). It is not a numbered principle, so it is not a separate requirement here."
       ],
@@ -1545,7 +1545,7 @@
           "kind": "primary"
         },
         {
-          "title": "Veritas Toolkit open-source repositories",
+          "title": "Veritas Toolkit GitHub organisation (source repositories no longer public when checked on 19 December 2026; releases remain on PyPI as veritastool)",
           "url": "https://github.com/veritas-toolkit/",
           "kind": "primary"
         },
@@ -1560,11 +1560,12 @@
       "fsi_lens": false,
       "description": "A voluntary methodology for assessing AI and data analytics (AIDA) systems against the 14 MAS FEAT principles. Its citable core is a checklist of 51 questions in Document 3, Appendix A: generic (G1 to G13), fairness (F0 to F12), ethics and accountability (EA1 to EA8), and transparency (T1 to T17). The questions follow five steps: a one-off foundational set-up (Step 0), then system context and design, data preparation, build and validate, and deploy and monitor. Documents 3A, 3B, and 3C give the detailed guidance behind each family. Requirements here group related checklist questions.",
       "change_notes": [
+        "When checked on 19 December 2026, the Veritas Toolkit GitHub organisation stated that its repositories are no longer publicly accessible and are not actively maintained, that existing releases remain on PyPI, and that access to the source code is by request. The MAS Veritas page still links to the organisation.",
         "Veritas operationalises the MAS FEAT Principles (2018). It adds no principles of its own, and each checklist family traces back to FEAT principles. See the mas-feat framework in this dataset.",
         "Phase 1 (concluded 6 January 2021) published Documents 1 and 2 on fairness only. Phase 2 (concluded 4 February 2022) extended the methodology to all four FEAT areas in Documents 3, 3A, 3B, 3C, and 4, with Toolkit version 1. Document 3A carries forward and renumbers the Phase 1 fairness questions.",
         "Phase 3 (concluded 26 June 2023) released Veritas Toolkit 2.0, which adds ethics, accountability, and transparency assessments to the fairness assessment in version 1, plus Document 5 (integration lessons from seven financial institutions) and Document 6 (case studies). The Phase 2 checklist remains the reference methodology.",
         "Numbering discrepancy in the source: Document 3, Appendix A prints fairness questions F6 to F8 with the same text as F9 to F11. Documents 3A and 5 show F6 to F8 as the personal attribute questions. This dataset follows Documents 3A and 5.",
-        "Project MindForge is a separate MAS-led consortium. Its AI Risk Management Handbooks (published 20 March 2026) cover AI risk management more broadly, including generative and agentic AI, and are aligned to the MAS Guidelines on AI Risk Management (issued 7 October 2026). The MAS pages checked do not say that MindForge replaces Veritas, and the Guidelines say FEAT continues to apply.",
+        "Project MindForge is a separate MAS-led consortium. Its AI Risk Management Handbooks (Executive Handbook, cover date November 2025; Operationalisation Handbook and Implementation Examples, cover date January 2026, announced by MAS on 20 March 2026) cover AI risk management more broadly, including generative and agentic AI, and were written against the proposed MAS Guidelines on AI Risk Management (consultation paper of 13 November 2025; final Guidelines issued 7 October 2026). The MAS pages checked do not say that MindForge replaces Veritas, and the Guidelines say FEAT continues to apply.",
         "The methodology predates generative and agentic AI and is written for predictive models used in decisions about customers."
       ],
       "timeline": [
@@ -1598,7 +1599,7 @@
       "jurisdiction": "Singapore",
       "version": "Final Guidelines, 7 October 2026",
       "status": "final",
-      "status_note": "Final. MAS issued the Guidelines on 7 October 2026, together with its Response to Feedback Received (P017-2025), after a consultation paper issued on 13 November 2025 that closed on 31 January 2026. The Guidelines take effect on 7 October 2027, with Sections 5 and 6 to be met by 7 October 2028. All requirements in this file were checked against the final PDF on 18 December 2026 and cite final paragraph numbers. The consultation draft itself was not retrieved, so no paragraph concordance between the draft and the final text is offered.",
+      "status_note": "Final. MAS issued the Guidelines on 7 October 2026, together with its Response to Feedback Received (P017-2025), after a consultation paper issued on 13 November 2025 that closed on 31 January 2026. The Guidelines take effect on 7 October 2027, with Sections 5 and 6 to be met by 7 October 2028. All requirements in this file were checked against the final PDF on 18 December 2026 and cite final paragraph numbers. The consultation paper was used only to confirm its section numbering (see mas-mindforge), and no paragraph concordance between the draft and the final text is offered.",
       "nature": "supervisory-guidance",
       "published_on": "2026-10-07",
       "effective_on": "2027-10-07",
@@ -1692,13 +1693,8 @@
       "source_url": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/ai/sgmodelaigovframework2.pdf",
       "additional_sources": [
         {
-          "title": "PDPC announcement, Second Edition of Model AI Governance Framework Now Available",
-          "url": "https://www.pdpc.gov.sg/news-and-events/announcements/2020/01/second-edition-of-model-ai-governance-framework-now-available",
-          "kind": "primary"
-        },
-        {
           "title": "PDPC, Singapore's Approach to AI Governance (landing page for the framework and its companion guides)",
-          "url": "https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework",
+          "url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance",
           "kind": "primary"
         },
         {
@@ -1712,16 +1708,17 @@
       "fsi_lens": false,
       "description": "A voluntary, sector-agnostic framework that turns common AI ethics principles into practices for organisations that deploy AI at scale. It rests on two guiding principles (AI-assisted decisions should be explainable, transparent, and fair, and AI solutions should be human-centric) and gives guidance in four areas: internal governance structures and measures, the level of human involvement in AI-augmented decision-making, operations management, and stakeholder interaction and communication. It is the source of the human-in-the-loop, human-over-the-loop, and human-out-of-the-loop taxonomy.",
       "change_notes": [
-        "The first edition was released in January 2019 at the World Economic Forum annual meeting. The Second Edition (January 2020) added industry illustrations, clarified the human-over-the-loop approach, and added measures such as robustness, reproducibility, and auditability.",
+        "The first edition was released on 23 January 2019 at the World Economic Forum annual meeting. The Second Edition (January 2020) added industry illustrations, clarified the human-over-the-loop approach, and added measures such as robustness, reproducibility, and auditability.",
+        "The PDPC announcement of January 2020 that this file first cited no longer resolves (checked 19 December 2026). The release dates are now taken from the PDPC page Singapore's Approach to AI Governance.",
         "Companion documents are the Implementation and Self-Assessment Guide for Organisations (ISAGO) and a two-volume Compendium of Use Cases. They are not mapped here.",
         "Requirements are grouped at the level of the framework's sub-topics. Paragraph groupings and titles are ours. All guidance is voluntary and uses \"may\", \"can\", and \"are encouraged to\" wording, so the summaries describe recommended practices, not obligations."
       ],
       "timeline": [
         {
           "date": "2020-01-21",
-          "event": "Second Edition released at the World Economic Forum annual meeting in Davos. The document itself is dated January 2020, and the exact day comes from the PDPC announcement as surfaced in search results.",
-          "source_url": "https://www.pdpc.gov.sg/news-and-events/announcements/2020/01/second-edition-of-model-ai-governance-framework-now-available",
-          "verification": "secondary"
+          "event": "Second Edition released at the World Economic Forum annual meeting in Davos. The document itself is dated January 2020, and the exact day is stated on the PDPC page Singapore's Approach to AI Governance.",
+          "source_url": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance",
+          "verification": "primary"
         }
       ],
       "requirement_count": 28,
@@ -1824,7 +1821,7 @@
         "Version 1.0 was launched on 22 January 2026 at the World Economic Forum in Davos as a living document with an open call for feedback and case studies.",
         "Version 1.5 was published on 20 May 2026 (updated 5 June 2026) and states that it incorporates feedback from more than 60 companies. This dataset uses version 1.5.",
         "Changes in version 1.5 include a new section on systemic and multi-agent risks, added risk factors (system complexity and use of third-party solutions), a refined value chain that separates platform providers from system providers, more practices against automation bias, an overview of control types, change management recommendations, material on loss of tradecraft and business continuity, and new case studies.",
-        "The feedback call remains open in Annex B of version 1.5, so further versions are possible. IMDA has also said it is developing separate guidelines on testing agentic AI applications."
+        "The feedback call remains open in Annex B of version 1.5, so further versions are possible. On 14 October 2026 IMDA published a separate Starter Kit for Testing Agentic Systems for Safety and Reliability (version 1.0). The Starter Kit is not mapped here. Version 1.5 of the framework was still the current version on 19 December 2026."
       ],
       "timeline": [
         {
@@ -1860,7 +1857,7 @@
       "status_note": "The updated testing framework, which extends the original traditional AI framework to generative AI, is the current version. The AI Verify Foundation site gives 29 May 2025 as the release date, and the related press release on its news page is dated 28 May 2025. The publisher gives no version number, so the version label here is ours. No later edition of the testing framework was found on 18 December 2026, although the Foundation has since added crosswalks, the latest dated November 2026. Use of the framework is voluntary.",
       "nature": "voluntary-framework",
       "published_on": "2025-05-29",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "additional_sources": [
         {
           "title": "AI Verify Testing Framework for Traditional and Generative AI (PDF, the text checked for every requirement)",
@@ -1902,7 +1899,7 @@
         {
           "date": "2025-05-29",
           "event": "Updated testing framework covering traditional and generative AI released, with a crosswalk to the NIST Generative AI Profile",
-          "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+          "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
           "verification": "primary"
         }
       ],
@@ -1923,7 +1920,7 @@
       "source_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
       "additional_sources": [
         {
-          "title": "NIST AI Risk Management Framework landing page (version and draft status)",
+          "title": "NIST SI Risk Management Framework landing page, formerly the AI Risk Management Framework page (version and draft status)",
           "url": "https://www.nist.gov/itl/ai-risk-management-framework",
           "kind": "primary"
         },
@@ -1952,8 +1949,8 @@
         "A draft successor was released on 9 December 2026: the Super Intelligence Risk Management Framework 2.0 (SI RMF 2.0), Initial Public Draft, NIST SP 2400-101 ipd, open for comment until 8 February 2027. It is a draft, so it is recorded here and not used.",
         "The draft renames the framework: NIST states that an executive order of 29 September 2026 directed agencies to use 'super intelligence' (SI) in place of 'artificial intelligence', and NIST web pages now use 'SI' while still calling the 2023 document AI RMF 1.0.",
         "The draft keeps the four functions and the same 72 subcategory identifiers, and NIST says the changes are intended to be backwards compatible with existing crosswalks. Subcategories gain short titles and several are reworded.",
-        "Rewording in the draft that would affect mappings if finalised: GOVERN 3.1 and MAP 1.2 drop demographic diversity in favour of skills and expertise; MEASURE 2.11 becomes fairness and accuracy, including systematic error; MEASURE 2.12 changes from environmental impact to resource efficiency. Mappings for these should be revisited when 2.0 is final.",
-        "NIST says companion resources, such as the Playbook and profiles, will be revised after a final SI RMF 2.0 is released."
+        "Rewording in the draft that would affect mappings if finalised: GOVERN 3.1 and MAP 1.2 drop demographic diversity in favour of skills and expertise; MEASURE 2.11 becomes fairness and accuracy, including systematic error; MEASURE 2.12 changes from environmental impact to resource efficiency. The draft also rewords GOVERN 4.1, GOVERN 6.1, MAP 2.2, and MEASURE 3.3, and changes the trustworthiness characteristics by retitling 3.7 as Fair and adding 3.8, Accurate with Systematic Error Managed. Mappings for these should be revisited when 2.0 is final.",
+        "NIST says it plans to revise several companion resources (it names the Playbook, Roadmap, Crosswalk, and Perspectives) once a final SI RMF is released. It does not name the profiles."
       ],
       "timeline": [
         {
@@ -1992,7 +1989,7 @@
       "jurisdiction": "United States",
       "version": "NIST AI 600-1 (July 2024)",
       "status": "final",
-      "status_note": "Published 26 July 2024 and still listed by NIST as a current publication on 2026-12-18, with no revision or withdrawal notice. It is a profile of AI RMF 1.0. NIST released a draft successor to the parent framework (SI RMF 2.0) on 9 December 2026 and says companion resources will be revised after that framework is final.",
+      "status_note": "Published 26 July 2024 and still listed by NIST as a current publication on 2026-12-18, with no revision or withdrawal notice. It is a profile of AI RMF 1.0. NIST released a draft successor to the parent framework (SI RMF 2.0) on 9 December 2026 and says it plans to revise several companion resources after that framework is final.",
       "nature": "voluntary-framework",
       "published_on": "2024-07-26",
       "source_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
@@ -2019,8 +2016,8 @@
       "description": "A cross-sector companion profile to the NIST AI RMF 1.0 for generative AI. It describes 12 risks that are new to or made worse by generative AI, then lists more than 200 suggested actions organised by AI RMF subcategory and tagged to those risks. Requirements here are the 12 risks; each summary paraphrases the risk and the kind of actions attached to it.",
       "change_notes": [
         "No revision or withdrawal of NIST AI 600-1 was found on 2026-12-18. The NIST publication record was last updated on 8 April 2026 and still carries the July 2024 document.",
-        "The profile was written pursuant to US Executive Order 14110, and its front matter still refers to that order. The later status of the order was not checked for this file.",
-        "The parent framework has a draft successor, SI RMF 2.0 (NIST SP 2400-101 ipd, 9 December 2026). NIST says companion resources will be revised after a final version, so this profile may change or be renamed.",
+        "The profile was written pursuant to US Executive Order 14110, and its front matter still refers to that order. Executive Order 14110 was revoked by Executive Order 14148 of 20 January 2025 (Federal Register, checked 19 December 2026). NIST has not withdrawn or revised the profile.",
+        "The parent framework has a draft successor, SI RMF 2.0 (NIST SP 2400-101 ipd, 9 December 2026). NIST says it plans to revise several companion resources after a final version. It does not name this profile, so a revision or renaming of AI 600-1 is our inference.",
         "Requirements in this file are risks, not controls. Mappings are therefore mostly related, partial, or narrower, and none is rated above medium confidence."
       ],
       "timeline": [
@@ -2042,19 +2039,24 @@
       "jurisdiction": "International",
       "version": "ISO/IEC 42001:2023 (Edition 1)",
       "status": "final",
-      "status_note": "Published and current as a first edition. The IEC webstore lifecycle data, checked on 2026-12-18, shows the standard as published with no later edition and nothing listed as under development. The ISO catalogue page could not be fetched in this session (HTTP 403), so the absence of an amendment, corrigendum, or revision rests on the IEC record and on secondary trackers. The standard is certifiable: accredited bodies can certify an organisation's AI management system against clauses 4 to 10 and the applicable Annex A controls. Certification attests to the management system, not to the safety, fairness, or legal compliance of any given AI use case.",
+      "status_note": "Published and current as a first edition. The IEC webstore lifecycle data, checked on 2026-12-18, shows the standard as published with no later edition and nothing listed as under development. The ISO catalogue page could not be fetched on 18 December 2026 (HTTP 403), so the absence of an amendment, corrigendum, or revision rests on the IEC record and on secondary trackers. The standard is certifiable: accredited bodies can certify an organisation's AI management system against clauses 4 to 10 and the applicable Annex A controls. Certification attests to the management system, not to the safety, fairness, or legal compliance of any given AI use case.",
       "nature": "standard",
       "published_on": "2023-12-18",
       "source_url": "https://www.iso.org/standard/42001",
       "additional_sources": [
         {
           "title": "IEC webstore record for ISO/IEC 42001:2023 (publication date, edition, and lifecycle status)",
-          "url": "https://webstore.iec.ch/publication/90574",
+          "url": "https://webstore.iec.ch/en/publication/90574",
           "kind": "primary"
         },
         {
           "title": "Table of contents of ISO/IEC 42001:2023 as distributed by DIN (clause and sub-clause titles, annex titles)",
           "url": "https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:376160445/toc-3516210/download",
+          "kind": "primary"
+        },
+        {
+          "title": "BSI record for BS EN ISO/IEC 42001:2026 (European adoption; BSI states no technical differences from the 2023 edition)",
+          "url": "https://knowledge.bsigroup.com/products/information-technology-artificial-intelligence-management-system-1",
           "kind": "primary"
         },
         {
@@ -2076,12 +2078,12 @@
       "retrieved_on": "2026-12-18",
       "content_policy": "ids-and-titles-only",
       "fsi_lens": true,
-      "description": "The international management system standard for AI. Clauses 4 to 10 set requirements for establishing, running, and improving an AI management system, following the same high-level structure as other ISO management system standards. Annex A (normative) lists 38 reference controls under nine objectives, A.2 to A.10; Annex B (normative) gives implementation guidance; Annexes C and D are informative. This file holds identifiers, short titles, and our own one-line summaries only, written from general understanding and not from the control wording. Titles keep the spelling used by the standard. Related standards, for context only: ISO/IEC 42005:2025 (AI system impact assessment), ISO/IEC 42006:2025 (requirements for bodies that audit and certify AI management systems), ISO/IEC 23894:2023 (guidance on AI risk management), and ISO/IEC 22989:2022 (AI concepts and terminology).",
+      "description": "The international management system standard for AI. Clauses 4 to 10 set requirements for establishing, running, and improving an AI management system, following the same high-level structure as other ISO management system standards. Annex A (normative) lists 38 reference controls in nine control areas, A.2 to A.10; Annex B (normative) gives implementation guidance; Annexes C and D are informative. This file holds identifiers, short titles, and our own one-line summaries only, written from general understanding and not from the control wording. Titles keep the spelling used by the standard. Related standards, for context only: ISO/IEC 42005:2025 (AI system impact assessment), ISO/IEC 42006:2025 (requirements for bodies that audit and certify AI management systems), ISO/IEC 23894:2023 (guidance on AI risk management), and ISO/IEC 22989:2022 (AI concepts and terminology).",
       "change_notes": [
         "No amendment, corrigendum, or revision of ISO/IEC 42001:2023 was found as at 2026-12-18. The IEC webstore lists edition 1.0 as published with nothing under development.",
-        "Secondary sources report a European adoption, EN ISO/IEC 42001:2026, with text identical to the 2023 edition, and a matching change of designation for national adoptions such as the British one. This was not confirmed on a publisher's site in this session.",
+        "A European adoption, EN ISO/IEC 42001:2026, was published in spring 2026, and national adoptions were redesignated to match, for example BS EN ISO/IEC 42001:2026 (BSI, published 31 March 2026). BSI states that there are no technical differences from the 2023 edition (BSI record checked 19 December 2026). The ISO/IEC edition itself is unchanged.",
         "Secondary sources report that implementation guidance, ISO/IEC 42003, was still an early-stage work item in October 2026 and was not published.",
-        "Verification: clause and sub-clause numbers and titles for clauses 4 to 10 were checked against the standard's own table of contents (primary). Annex A control identifiers and titles were checked against two independent public summaries (secondary), because the ISO Online Browsing Platform could not be fetched."
+        "Verification: clause and sub-clause numbers and titles for clauses 4 to 10 were checked against the standard's own table of contents (primary). Annex A control identifiers were checked against two independent public summaries, and control titles against one of them (secondary), because the ISO Online Browsing Platform could not be fetched."
       ],
       "requirement_count": 65,
       "mapping_count": 81
@@ -2094,7 +2096,7 @@
       "jurisdiction": "European Union",
       "version": "Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI), position at 18 December 2026",
       "status": "final",
-      "status_note": "In force since 1 August 2024 and applying in stages. Regulation (EU) 2026/1744 (the Digital Omnibus on AI), published on 24 July 2026 and in force from 27 July 2026, amended the Act before the high-risk rules began to apply. At 18 December 2026 the following apply: the general provisions and prohibitions (since 2 February 2025), the general-purpose AI model, governance, and penalty provisions (since 2 August 2025), the general application date of 2 August 2026, which brought in the Article 50 transparency duties, and the two added prohibitions on non-consensual intimate imagery and child sexual abuse material (since 2 December 2026). The high-risk regime in Chapter III, Sections 1 to 3 (Articles 6 to 27) does not yet apply: it starts on 2 December 2027 for Annex III systems, which include credit scoring and life and health insurance pricing, and on 2 August 2028 for Annex I product-related systems. Provisions outside those sections that attach to high-risk systems, such as Articles 43, 49, 72, 73, and 86, were not individually postponed, but on our reading they have little practical effect until the classification rules apply. All dates were confirmed against the Official Journal texts and the European Commission's AI Act page. EUR-Lex pages could not be fetched by script on the retrieval date, so the same Official Journal texts were read through the Publications Office endpoints listed under additional sources. A consolidated EUR-Lex version was not checked. This is a summary, not legal advice.",
+      "status_note": "In force since 1 August 2024 and applying in stages. Regulation (EU) 2026/1744 (the Digital Omnibus on AI), published on 24 July 2026 and in force from 27 July 2026, amended the Act before the high-risk rules began to apply. At 18 December 2026 the following apply: the general provisions and prohibitions (since 2 February 2025), the general-purpose AI model, governance, and penalty provisions (since 2 August 2025), the general application date of 2 August 2026, which brought in the Article 50 transparency duties, and the two added prohibitions on non-consensual intimate imagery and child sexual abuse material (since 2 December 2026). The high-risk regime in Chapter III, Sections 1 to 3 (Articles 6 to 27) does not yet apply: it starts on 2 December 2027 for Annex III systems, which include credit scoring and life and health insurance pricing, and on 2 August 2028 for Annex I product-related systems. Provisions outside those sections that attach to high-risk systems, such as Articles 43, 49, 72, 73, and 86, were not individually postponed, but on our reading they have little practical effect until the classification rules apply. All dates were confirmed against the Official Journal texts and the European Commission's AI Act page. EUR-Lex pages could not be fetched by script on the retrieval date, so the same Official Journal texts were read through the Publications Office endpoints listed under additional sources. The consolidated version of 27 July 2026 (CELEX 02024R1689-20260727, a documentation tool without legal effect) was read through the Publications Office on 19 December 2026 and shows the same Article 113 dates. This is a summary, not legal advice.",
       "nature": "regulation",
       "published_on": "2024-07-12",
       "effective_on": "2024-08-01",
@@ -2103,6 +2105,11 @@
         {
           "title": "Regulation (EU) 2026/1744 (Digital Omnibus on AI), Official Journal L series, 24 July 2026",
           "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+          "kind": "primary"
+        },
+        {
+          "title": "Regulation (EU) 2024/1689, consolidated version of 27 July 2026 (CELEX 02024R1689-20260727), served by the Publications Office of the European Union",
+          "url": "https://publications.europa.eu/resource/celex/02024R1689-20260727",
           "kind": "primary"
         },
         {
@@ -2132,7 +2139,7 @@
       "description": "The European Union's horizontal, risk-based regulation of AI. It bans a short list of practices, imposes detailed requirements on high-risk AI systems and on the providers and deployers of those systems, sets transparency duties for certain systems, and regulates providers of general-purpose AI models. It reaches firms outside the Union whose systems are placed on the Union market or whose outputs are used there. For financial institutions the central entries are the Annex III use cases for creditworthiness assessment and credit scoring of natural persons, and for risk assessment and pricing in life and health insurance. Requirements here are at article level and favour the obligations most relevant to a financial institution acting as provider or deployer.",
       "change_notes": [
         "Amended by Regulation (EU) 2026/1744 of 8 July 2026 (Digital Omnibus on AI), published 24 July 2026, in force 27 July 2026. The amending regulation also amends Regulations (EU) 2018/1139 and (EU) 2023/1230.",
-        "High-risk timeline moved: Chapter III, Sections 1 to 3 now apply from 2 December 2027 for Annex III systems (previously 2 August 2026) and from 2 August 2028 for Annex I systems (previously 2 August 2027).",
+        "High-risk timeline moved: Chapter III, Sections 1 to 3, with the exception of Article 6(5), now apply from 2 December 2027 for Annex III systems (previously 2 August 2026) and from 2 August 2028 for Annex I systems (previously 2 August 2027).",
         "Article 4 (AI literacy) was replaced. It remains an obligation on providers and deployers, but now asks for measures to support the development of AI literacy rather than to ensure a sufficient level, and states that no specific level need be guaranteed for any individual.",
         "Two prohibitions were added to Article 5(1), points (ba) and (bb), covering AI systems that generate non-consensual intimate or sexually explicit imagery of identifiable persons and child sexual abuse material. They apply from 2 December 2026.",
         "A new Article 4a replaces the former Article 10(5) and widens the conditional basis for processing special categories of personal data for bias detection and correction to other AI systems, models, and deployers.",
@@ -2141,7 +2148,8 @@
         "Article 25 now requires the initial provider to give a new provider documentation, known limitations, and technical access, and Article 27 lets a fundamental rights impact assessment cross-refer to a data protection impact assessment.",
         "The AI Office gained exclusive competence over AI systems built on a general-purpose AI model by the same provider, with exceptions that include financial institution systems under Article 74(6), and over systems integrated into very large online platforms and search engines.",
         "Article 111(4) gives providers of generative AI systems placed on the market before 2 August 2026 until 2 December 2026 to meet the Article 50(2) marking duty. The deadline for national regulatory sandboxes moved to 2 August 2027.",
-        "The task hint of Regulation (EU) 2026/1744, in force 27 July 2026, was confirmed against the Official Journal."
+        "Regulation (EU) 2026/1744, in force 27 July 2026, was confirmed against the Official Journal.",
+        "Corrigenda were checked through the Publications Office on 19 December 2026. One corrigendum to Regulation (EU) 2026/1744 (29 September 2026) exists in German only. Three corrigenda to Regulation (EU) 2024/1689 (9 October 2025, 19 December 2025, and 27 March 2026) have no English version. None changes the English text used here."
       ],
       "timeline": [
         {
@@ -2194,7 +2202,7 @@
         },
         {
           "date": "2027-08-02",
-          "event": "General-purpose AI models placed on the market before 2 August 2025 must comply (Article 111(3)). National AI regulatory sandboxes must be operational (Article 57(1) as amended).",
+          "event": "General-purpose AI models placed on the market before 2 August 2025 must comply (Article 111(3), unchanged from Regulation (EU) 2024/1689). National AI regulatory sandboxes must be operational (Article 57(1) as amended by Regulation (EU) 2026/1744).",
           "source_url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
           "verification": "primary"
         },
@@ -2251,7 +2259,7 @@
         },
         {
           "title": "OWASP Top 10 for Large Language Model Applications (original OWASP project page)",
-          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "url": "https://owasp.org/projects/top-10-for-large-language-model-applications",
           "kind": "primary"
         }
       ],
@@ -2262,7 +2270,7 @@
       "change_notes": [
         "The 2026 edition replaces the 2025 edition (published November 2024). The 2025 list was LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, and LLM10 Unbounded Consumption.",
         "The 2026 edition keeps LLM01 and LLM02 in place and renumbers the rest. Excessive Agency moves from LLM06 to LLM03, Supply Chain from LLM03 to LLM04, Data and Model Poisoning from LLM04 to LLM05, Unbounded Consumption from LLM10 to LLM06, Misinformation from LLM09 to LLM07, Vector and Embedding Weaknesses from LLM08 to LLM09, and Improper Output Handling from LLM05 to LLM10.",
-        "The 2025 entry System Prompt Leakage (LLM07) has no entry of that name in 2026. Its subject matter sits within the new and wider LLM08:2026 Hidden Context Exposure, which also covers developer instructions, retrieved policy text, and tool schemas. Reading this as a rename is our inference from the two lists.",
+        "The 2025 entry System Prompt Leakage (LLM07) has no entry of that name in 2026. Its subject matter sits within the new and wider LLM08:2026 Hidden Context Exposure, which also covers developer instructions, retrieved policy text, and tool schemas. The preface to the 2026 edition states that System Prompt Leakage is now Hidden Context Exposure, a broader treatment of the same failure.",
         "Entry identifiers carry the edition year (for example LLM03:2026), so the same number means a different risk in the 2025 and 2026 editions. Always cite the year.",
         "The project began as the OWASP Top 10 for Large Language Model Applications (versions 1.0 and 1.1 in 2023) and now sits under the OWASP GenAI Security Project at genai.owasp.org."
       ],
@@ -2838,7 +2846,7 @@
       "ref": "C9 P5",
       "section": "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing",
       "title": "Ownership of derived or transformed data",
-      "summary": "Assign clear stewardship for derived or transformed data used in the use case, such as feature stores or vector indexes, covering quality, access, security, and secure disposal.",
+      "summary": "Assign clear stewardship for derived or transformed data used in the use case, such as feature marts or vector indexes, covering quality, access, security, and secure disposal.",
       "source_url": "https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf",
       "verification": "primary",
       "notes": "Practice 5 of Consideration 9 (child of mas-mindforge:C9).",
@@ -3457,7 +3465,7 @@
     {
       "id": "mas-veritas:F6-F8",
       "ref": "Doc 3A, F6 to F8",
-      "section": "Document 3A: Fairness checklist (Steps 2 and 3)",
+      "section": "Document 3A: Fairness checklist (Step 2, prepare input data)",
       "title": "Identify and justify personal attributes and proxies",
       "summary": "Record the personal attributes used in the system or in its fairness assessment, check that their identification considers ethical objectives and at-risk people, and justify the inclusion of every personal attribute and potential proxy against the system's objectives, data, and measured performance and fairness.",
       "source_url": "https://www.mas.gov.sg/-/media/mas-media-library/news/media-releases/2022/veritas-document-3a---feat-fairness-principles-assessment-methodology.pdf",
@@ -3892,7 +3900,7 @@
       "ref": "para 5.7 to 5.8",
       "section": "5. AI Life Cycle Controls",
       "title": "Fairness",
-      "summary": "Institutions define what they consider fair outcomes and maintain controls to identify and mitigate harmful bias and discriminatory outcomes across the life cycle, calibrated to context and materiality. Where relevant, fairness assessments may define protected attributes and their proxies, test for systematic disadvantage to groups using suitable fairness metrics, and document results and mitigation.",
+      "summary": "Institutions define what they consider fair outcomes and maintain controls to identify and mitigate harmful bias and discriminatory outcomes across the life cycle, calibrated to context and materiality. Where fairness considerations are relevant, institutions should conduct fairness assessments, which may involve defining protected attributes and their proxies, testing for systematic disadvantage to groups using suitable fairness metrics, and documenting results and mitigation.",
       "verification": "primary",
       "notes": "Footnote 35 points to the FEAT principles as a reference for what counts as fair.",
       "framework_id": "mas-airg",
@@ -4135,7 +4143,7 @@
     {
       "id": "mas-airg:6.1-6.2",
       "ref": "para 6.1 to 6.2",
-      "section": "6. AI Capability and Capacity",
+      "section": "6. AI Capability & Capacity",
       "title": "AI risk management capabilities",
       "summary": "Institutions ensure the competence and proper conduct of people who develop, deploy, and use AI, through recruitment, training, and support that build skills, knowledge, and culture. Human, technological, and financial resources are allocated in proportion to risk. Capabilities, capacity, and training programmes are reviewed regularly and updated for newer AI technologies.",
       "verification": "primary",
@@ -4145,7 +4153,7 @@
     {
       "id": "mas-airg:6.3",
       "ref": "para 6.3",
-      "section": "6. AI Capability and Capacity",
+      "section": "6. AI Capability & Capacity",
       "title": "Technology infrastructure for AI",
       "summary": "Technology infrastructure should be adequate for the AI the institution wants to run. Hardware and software resources such as compute, network, memory, and secure data pipelines should meet performance, scalability, and resilience needs, taking account of technology risk management guidelines and relevant industry frameworks.",
       "verification": "primary",
@@ -4940,7 +4948,7 @@
       "summary": "Organisations set a communication policy, tell stakeholders that AI is used, and tell those affected when a decision was made or materially influenced by an automated system and what factors led to it. For generative AI, labels or disclaimers let users know they are dealing with AI and understand content origin. Information such as intended use, accuracy, limitations, and risk assessment is reported, and model or system cards are published where the public interest warrants it.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:1.2-1.4",
@@ -4950,7 +4958,7 @@
       "summary": "End users receive accessible information on the purpose, intended use, and intended response of the AI system so that they can use it properly. Organisations align with data protection law and publish a privacy policy that explains how personal data is used in the AI system.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:1.5-1.6",
@@ -4960,7 +4968,7 @@
       "summary": "Processes exist to tell end users when an incident has occurred, and to let end users and other external parties report adverse impacts of the AI system to the organisation, with protection for whistleblowers.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:2.1-2.2",
@@ -4970,7 +4978,7 @@
       "summary": "For each model, explainability methods are run to show users what drives its output, including technical testing of feature contributions for traditional AI. Organisations prefer models that explain their output or are interpretable by default. Where a less explainable approach is chosen, the rationale, risk assessment, and trade-offs are documented.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:3.1-3.4",
@@ -4980,7 +4988,7 @@
       "summary": "Version control records each model version with its code, parameters, and source data. The data used to train a model version and to produce inferences is logged, outputs can be linked back to the model and code that produced them, and inputs and outputs are logged and kept long enough to be reviewed.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:3.5-3.12",
@@ -4990,7 +4998,7 @@
       "summary": "Model artefacts, experiments, and training data are versioned so that training can be reproduced, and the development process and its assessment metrics are defined. Repeated inferences are checked for consistency, input and output distributions are recorded to flag divergence on retraining, deployments are logged in an audit trail, and a vendor's accuracy claims for black box or third-party models are checked on a curated test set.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:4.1_4.8-4.10",
@@ -5000,7 +5008,7 @@
       "summary": "Generative AI is tested regularly for harms such as hallucination and toxicity, using benchmarks and red teaming. Measures such as guardrails, content filters, and moderation prevent unlawful or harmful output, and output is monitored. Policies address content provenance, and test, evaluation, verification, and validation considerations are documented, including fact-checking techniques.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:4.2-4.4_4.7",
@@ -5010,7 +5018,7 @@
       "summary": "A materiality assessment is completed, justified, and submitted to the parties accountable for the AI system. Risks, risk metrics, and risk levels are assessed for each use case, with intended use and limitations documented and safeguards stated. Outcomes and risks are reassessed after deployment by a reviewer who knows the downstream use, and residual risk is documented with reasons for the tolerance level.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:4.5-4.6",
@@ -5020,7 +5028,7 @@
       "summary": "Organisations consider how the AI system might fail, for example by using confidence scores and outlier detection, and keep contingency processes, including for failures of third-party systems. Fault tolerance is planned through staged deployment strategies, backup model servers, and fallback to sensible default behaviour when the model fails or has low confidence.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:5.1-5.2",
@@ -5030,7 +5038,7 @@
       "summary": "All relevant personnel, including developers, system owners, and senior leaders, are trained on AI security risks. Threats and risks to the AI system are modelled in line with industry standards and best practice, with metrics for the effectiveness of security measures.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:5.3-5.7",
@@ -5040,7 +5048,7 @@
       "summary": "Security risks in the AI supply chain are assessed and monitored across the lifecycle, and suppliers are held to security standards. Security is weighed when selecting a model. AI assets such as models, data, prompts, and logs are tracked, authenticated, versioned, and secured, and development and deployment environments apply access control, logging, segregation, and secure-by-default configuration.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:5.9-5.12",
@@ -5050,7 +5058,7 @@
       "summary": "Models, applications, and systems are released only after appropriate security checks and evaluation. Inputs such as prompts and queries are monitored and logged, outputs and behaviour are monitored after deployment with alerts to system owners, and the risks of model updates and continuous learning are managed.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:5.8_5.13-5.14",
@@ -5060,7 +5068,7 @@
       "summary": "Incident response, escalation, and remediation plans are in place. A feedback process lets users report findings that may reveal vulnerabilities. Data and models are disposed of or destroyed securely in line with industry standards or regulations.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:6.1-6.3_6.7",
@@ -5070,7 +5078,7 @@
       "summary": "Tests document and monitor performance, for example accuracy with and without added noise for traditional AI, and benchmarking with perturbed prompts for generative AI. Data is kept current, complete, and representative, with drift monitoring. Intended uses, risks, and limitations are documented, and a policy provides for continuous monitoring and periodic validation of output quality before and after go-live.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:6.4-6.6",
@@ -5080,7 +5088,7 @@
       "summary": "Organisations consider whether operation of the system could invalidate its training assumptions, for example through feedback loops or adversarial attacks. A review process highlights changes in code, input data, and output data that merit a new robustness review. Known adversarial attacks are mitigated at training time, live requests are monitored for suspicious use, and action is taken against suspicious users.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:7.1-7.3_7.5",
@@ -5090,7 +5098,7 @@
       "summary": "The system owner selects fairness metrics suited to the intended application, for example with a fairness decision tree, and measures disparities across groups for the sensitive features. Generative AI is benchmarked and red teamed for harms against individuals or groups, and counterfactual fairness assessment is applied to check within-group fairness.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:7.6-7.7",
@@ -5100,7 +5108,7 @@
       "summary": "Organisations define sensitive features, with their privileged and unprivileged groups, in a way that is consistent with legislation and corporate values. Where feasible, they consult affected communities on the right definition of fairness.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:7.4_7.9-7.10",
@@ -5110,7 +5118,7 @@
       "summary": "Fairness metric values are monitored across the lifecycle of the AI system and on the latest data for the deployed model. Threshold violations and actual harms are monitored after deployment, so that issues of bias, discrimination, or poor performance are flagged and can be mitigated.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:7.8_7.11",
@@ -5120,7 +5128,7 @@
       "summary": "Exploratory data analysis tests how well each group is represented in the training data relative to the end-user population. Where a group is under-represented or the data is overly homogeneous, data is resampled or more is collected, using techniques such as oversampling, undersampling, or synthetic samples.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:8.1-8.2",
@@ -5130,7 +5138,7 @@
       "summary": "Data quality is verified against factors such as accuracy, completeness, veracity, recency, relevance, integrity, and usability, including checks for privacy and intellectual property risk and unsafe content. A data provenance record shows where data came from and how it was collected, curated, and transformed.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:8.3-8.5",
@@ -5140,7 +5148,7 @@
       "summary": "Data consent, collection, use, and retention follow regulatory requirements and industry standards. For generative AI, personal or sensitive data in outputs is detected and privacy-enhancing techniques are applied. Team members know their data governance responsibilities. Practices manage third-party intellectual property in training data and outputs, including responding to infringement claims.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:9.1",
@@ -5150,7 +5158,7 @@
       "summary": "The organisation sets policies on the development and use of AI that fit with its other policies. They identify acceptable, unacceptable, and illegal uses of the model and its output, take account of end users' expectations, provide mechanisms for recourse, and are reviewed regularly for continued suitability and effectiveness in proportion to risk.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:9.2_9.10-9.12",
@@ -5160,7 +5168,7 @@
       "summary": "The intended purpose, deployment setting, applicable laws, and norms are documented. Practices and people support regular feedback from external AI actors before and after deployment. An impact assessment compares AI with non-AI alternatives and the resources needed to manage AI risk. An inventory of AI systems, including third-party entities, records the data, tooling, computing, and people each needs, with risk priorities and exemptions.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:9.3_9.7_9.9",
@@ -5170,7 +5178,7 @@
       "summary": "Suppliers are chosen for alignment with the organisation's approach, with remedial action when they underperform. Responsibilities across partners, suppliers, and customers are communicated and set in contracts and service level agreements, and third parties are risk assessed and monitored. For third-party black box models, the organisation assesses necessity, how the model was built and tested, and where it performs poorly.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:9.4",
@@ -5180,7 +5188,7 @@
       "summary": "A policy and manual cover how to deactivate, decommission, and phase out an AI model safely, taking account of data security, retention, leakage, and users' dependency on the model, with a plan for communicating the change to stakeholders.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:9.5",
@@ -5190,7 +5198,7 @@
       "summary": "Existing structures, such as the three lines of defence, are adapted or new ones created to give clear roles and responsibilities for AI. A cross-functional team or AI governance committee oversees the lifecycle where AI is used across departments. Staff are trained on their duties and risk management practices, and an incident management process covers reporting, response, and review.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:9.6_9.8",
@@ -5200,7 +5208,7 @@
       "summary": "Fine-grained access control governs who can reach code, data, and execution environments for training and deploying models, and who can perform each action. Processes or technology support auditability through version control of code, models, and data, deployment audit trails, and logging that ties predictions to the originating model.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:10.1_10.4-10.5",
@@ -5210,7 +5218,7 @@
       "summary": "Reviewers are distinct from the people who train and deploy models. Before production, a systematic review presents performance, explainability, and fairness metrics in a form that decision-makers across functions can understand. After deployment, models are re-evaluated continuously or at set intervals, on a time or event basis, and after substantial modification.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:10.2",
@@ -5220,7 +5228,7 @@
       "summary": "People who use, review, and sponsor the AI system are trained and given the tools and information they need for oversight, including guided documentation such as model cards and a data management system that organises information by role, so that past decisions can be examined.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:10.3_10.6",
@@ -5230,7 +5238,7 @@
       "summary": "The human's role in oversight and control is defined, for example in the loop, over the loop, or out of the loop. Low-confidence or outlier cases are flagged and triaged for human review, and human overrides are monitored. Accountable parties consider and declare how and where the AI system complements or replaces the human in decision-making.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "ai-verify:11.1-11.2",
@@ -5240,7 +5248,7 @@
       "summary": "A process determines that the AI system is developed and deployed for the benefit of the environment, people, and society, where applicable. Examples include impact assessments on the natural environment and on matters such as health, work, and skills, measures to minimise negative impact, and monitoring of energy use.",
       "verification": "primary",
       "framework_id": "ai-verify",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/"
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/"
     },
     {
       "id": "nist-ai-rmf:GOVERN-1.1",
@@ -6066,7 +6074,7 @@
       "id": "nist-ai-600-1:risk-2.11",
       "ref": "Section 2.11",
       "section": "Risks unique to or exacerbated by generative AI",
-      "title": "Obscene, degrading, or abusive content",
+      "title": "Obscene, degrading, and/or abusive content",
       "summary": "Risk that generative AI eases the creation of and access to illegal or abusive sexual content, including non-consensual intimate imagery and child sexual abuse material, and that training data may contain such material. Suggested actions include acceptable use policies, screening of training data, output filtering, and reporting and response processes.",
       "verification": "primary",
       "framework_id": "nist-ai-600-1",
@@ -6773,7 +6781,7 @@
       "summary": "Bans the placing on the market, putting into service, or use of AI for a closed list of practices, including harmful manipulation, exploitation of vulnerabilities, social scoring, predicting criminality from profiling alone, untargeted scraping of facial images, emotion recognition in workplaces and education, biometric categorisation by sensitive traits, and most real-time remote biometric identification for law enforcement. The 2026 amendment adds systems that generate non-consensual intimate imagery or child sexual abuse material.",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_5",
       "verification": "primary",
-      "notes": "Original prohibitions apply since 2 February 2025. Points (ba) and (bb), added by Regulation (EU) 2026/1744, apply from 2 December 2026. Breaches attract the highest tier of fines.",
+      "notes": "Original prohibitions apply since 2 February 2025. Points (ba) and (bb), added by Regulation (EU) 2026/1744, apply since 2 December 2026. Breaches attract the highest tier of fines.",
       "framework_id": "eu-ai-act"
     },
     {
@@ -6816,7 +6824,7 @@
       "summary": "Training, validation, and testing data sets for high-risk AI systems must be subject to data governance practices covering design choices, data origin and collection, preparation steps such as labelling and cleaning, assumptions, examination for possible biases, measures to detect and mitigate those biases, and identification of data gaps. Data sets must be relevant, sufficiently representative, and, as far as possible, free of errors and complete for the intended purpose and setting.",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_10",
       "verification": "primary",
-      "notes": "Paragraph 5 on special categories of personal data was deleted by Regulation (EU) 2026/1744 and moved to Article 4a.",
+      "notes": "Regulation (EU) 2026/1744 replaced paragraphs 1 and 6 and deleted paragraph 5 on special categories of personal data, which moved to Article 4a.",
       "framework_id": "eu-ai-act"
     },
     {
@@ -6888,7 +6896,7 @@
       "summary": "Providers of high-risk AI systems must run a documented quality management system of written policies and procedures. It covers a regulatory compliance strategy, design and development controls, testing and validation, data management, risk management, post-market monitoring, incident reporting, record-keeping, resource management, and an accountability framework for management and staff. Financial institutions under Union financial services governance rules are largely deemed to comply through those rules.",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17",
       "verification": "primary",
-      "notes": "The financial institution carve-out in paragraph 4 does not extend to risk management, post-market monitoring, and serious incident reporting (points (g), (h), and (i)).",
+      "notes": "The financial institution carve-out in paragraph 4 does not extend to risk management, post-market monitoring, and serious incident reporting (points (g), (h), and (i)). Paragraph 2 was replaced by Regulation (EU) 2026/1744 to extend proportionate implementation to small mid-cap enterprises.",
       "framework_id": "eu-ai-act"
     },
     {
@@ -6973,7 +6981,7 @@
       "summary": "Providers must design AI systems that interact directly with people so that those people know they are dealing with AI, unless that is obvious, and must mark synthetic audio, image, video, and text output as artificially generated in a machine-readable, detectable way. Deployers must tell people exposed to emotion recognition or biometric categorisation, and must disclose deep fakes and AI-generated text published on matters of public interest. Information is given clearly by the first interaction or exposure.",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_50",
       "verification": "primary",
-      "notes": "Applies from 2 August 2026. Systems already on the market before that date have until 2 December 2026 to meet the paragraph 2 marking duty (Article 111(4)).",
+      "notes": "Applies since 2 August 2026. Systems already on the market before that date had until 2 December 2026 to meet the paragraph 2 marking duty (Article 111(4)).",
       "framework_id": "eu-ai-act"
     },
     {
@@ -7035,7 +7043,7 @@
       "ref": "Art. 99",
       "section": "Chapter XII: Penalties",
       "title": "Penalties",
-      "summary": "Member States set penalties within ceilings: up to EUR 35 million or 7 per cent of worldwide annual turnover for prohibited practices, and up to EUR 15 million or 3 per cent for breaches of most operator obligations, including those of providers and deployers. Lower ceilings apply to SMEs and, since the 2026 amendment, to small mid-cap enterprises.",
+      "summary": "Member States set penalties within ceilings: up to EUR 35 million or 7 per cent of worldwide annual turnover for prohibited practices, and up to EUR 15 million or 3 per cent for breaches of most operator obligations, including those of providers and deployers. For SMEs, each fine is capped at the lower of the percentage and the fixed amount. Since the 2026 amendment the same rule applies to small mid-cap enterprises, but only for the fines in paragraphs 4 and 5, not for the prohibited-practice tier in paragraph 3.",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_99",
       "verification": "primary",
       "notes": "Included for context. It carries no control content.",
@@ -7124,7 +7132,7 @@
       "summary": "System prompts, developer instructions, retrieved policy text, tool schemas, and other material assembled into the model's context but not meant for users can be extracted, inferred, or reconstructed. The entry advises designing on the assumption that hidden context is discoverable. Keep credentials and other secrets out of it, do not rely on it as the main way to control behaviour, use deterministic guardrails instead, and enforce authorisation and privilege separation outside the model.",
       "source_url": "https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM08_HiddenContextExposure.md",
       "verification": "primary",
-      "notes": "New title in 2026. It takes in the subject matter of the 2025 entry LLM07 System Prompt Leakage and widens it to all hidden context.",
+      "notes": "Renamed and widened in 2026. The edition's preface states that the 2025 entry LLM07 System Prompt Leakage is now Hidden Context Exposure, covering all hidden context.",
       "framework_id": "owasp-llm-top10"
     },
     {
@@ -12076,7 +12084,7 @@
       "rationale": "Processes 1.1.2 to 1.1.4 cover telling stakeholders and affected people that AI is used or made a decision, and the outcomes go further into public reporting and early user consultation.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12087,7 +12095,7 @@
       "rationale": "Process 1.1.3 asks for labelling or disclaimers so users understand content lineage and origin, but only where possible and appropriate and without requiring machine-detectable provenance.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12098,7 +12106,7 @@
       "rationale": "Processes 1.1.6 and 1.7.2 call for model or system cards covering intended use, accuracy, and limitations, aimed at external reporting and not at tier-scaled internal documentation.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12109,7 +12117,7 @@
       "rationale": "Process 1.1.4 asks that people affected by a decision be told the factors behind it, which overlaps individual explanations but does not cover the data used or consequences.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12120,7 +12128,7 @@
       "rationale": "Outcome 1.2 gives end users information on purpose and intended use to guide proper use, but it does not cover training or users' responsibility for checking outputs.",
       "confidence": "medium",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12131,7 +12139,7 @@
       "rationale": "Outcomes 1.3 and 1.4 require alignment with data protection law and a published privacy policy, covering lawfulness and notice but not minimisation or privacy-preserving measures.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12142,7 +12150,7 @@
       "rationale": "Outcome 1.5 covers communicating incidents to end users, which is the affected-party half of the control, and it is silent on reporting to regulators and on timelines.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12153,7 +12161,7 @@
       "rationale": "Outcome 1.6 gives end users and external parties a means to report adverse impacts, which overlaps the feedback channel but does not provide for review or correction of decisions.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12164,7 +12172,7 @@
       "rationale": "External reports of adverse impact feed incident detection, but these outcomes do not set out classification, escalation, or investigation.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12175,7 +12183,7 @@
       "rationale": "Both ask the organisation to apply suitable explainability methods to each model and to document the rationale and trade-offs where a less explainable approach is used.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12186,7 +12194,7 @@
       "rationale": "Outcome 3.1 asks for version control of code, parameters, hyperparameters, and source data for each model version, which matches the control's versioning for reproduction and traceability.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12197,7 +12205,7 @@
       "rationale": "Outcomes 3.2 to 3.4 ask for inputs and inference outputs to be logged, retained for review, and linked back to the model, matching the control's logging and traceability scope.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12208,7 +12216,7 @@
       "rationale": "Logging which data trained each model version records part of the data lineage, without the origin, acquisition, and labelling history the control expects.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12219,7 +12227,7 @@
       "rationale": "The outcomes cover versioning of artefacts, experiments, and training data for reproduction, and go beyond the control into repeatability checks on outputs and retraining divergence.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12230,7 +12238,7 @@
       "rationale": "Outcome 3.7 asks for technical and business metrics that models are assessed against, and Outcome 3.12 applies a curated test set, but acceptance thresholds are not required.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12241,7 +12249,7 @@
       "rationale": "Outcome 3.12 tests a vendor's accuracy claim for a black box or third-party model, which is one check within third-party due diligence.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12252,7 +12260,7 @@
       "rationale": "Outcome 4.8 asks for guardrails, content filters, and moderation against unlawful or harmful generative output with regular output review, and Outcome 4.1 measures hallucination and toxicity.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12263,7 +12271,7 @@
       "rationale": "Process 4.1.1 requires benchmarking and red teaming of generative AI for possible harms, focused on safety and content harms more than security weaknesses.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12274,7 +12282,7 @@
       "rationale": "Outcome 4.9 asks for content provenance policies and evaluation of how provenance mechanisms perform, which supports labelling without itself requiring that content be labelled.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12285,7 +12293,7 @@
       "rationale": "Outcome 4.2 requires a justified materiality assessment submitted to accountable parties, but it does not prescribe a tiering scale or approval of the tier by a control function.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12296,7 +12304,7 @@
       "rationale": "Outcomes 4.3, 4.4, and 4.7 call for documented use-case risks, metrics, and levels, reassessment after deployment and on fine-tuning, and tracking of residual risk.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12307,7 +12315,7 @@
       "rationale": "Outcome 4.7 asks for residual risk to be documented with reasons for the tolerance level, and Process 4.3.1 for safeguards to be stated, without tying treatment to a tier.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12318,7 +12326,7 @@
       "rationale": "Outcome 4.4 requires continuous assessment and monitoring of outcomes and risks after deployment, framed around risk review by a designated reviewer and not metric thresholds.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12329,7 +12337,7 @@
       "rationale": "Both call for contingency processes and fallback arrangements for AI failure, here through backup model servers and default behaviour, with third-party failure included.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12340,7 +12348,7 @@
       "rationale": "Confidence scores, outlier detection, and designed fallback address failing safely, but these outcomes concern design and deployment strategy and not stress testing.",
       "confidence": "medium",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12351,7 +12359,7 @@
       "rationale": "Process 4.5.2 calls for continuous monitoring of third-party systems and of the controls around them, without addressing notification of model updates or changed terms.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12362,7 +12370,7 @@
       "rationale": "Staged release strategies such as blue-green and canary deployment support controlled change, but the outcome is about fault tolerance and not change assessment and approval.",
       "confidence": "low",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12373,7 +12381,7 @@
       "rationale": "Outcome 5.2 asks for threats and risks to the AI system to be modelled holistically in line with industry standards, which matches the control's lifecycle security risk assessment.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12384,7 +12392,7 @@
       "rationale": "Outcome 5.1 covers training and guidance for all personnel on AI security risks only, which is one subject within the control's wider competence and culture scope.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12395,7 +12403,7 @@
       "rationale": "Outcome 5.3 requires supply chain security risks to be assessed and monitored across the lifecycle, including checking components for vulnerabilities and holding suppliers to standards.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12406,7 +12414,7 @@
       "rationale": "Outcomes 5.5 to 5.7 ask for AI assets such as models, prompts, and logs to be tracked and secured, with access control and secure configuration of development and deployment environments.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12417,7 +12425,7 @@
       "rationale": "Securing and tracking data, prompts, and logs as AI assets overlaps the control's access and leakage protections, while classification and retention are not addressed here.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12428,7 +12436,7 @@
       "rationale": "Outcome 5.9 gates release on security checks and evaluation only, which is one of the confirmations the control's approval gate covers.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12439,7 +12447,7 @@
       "rationale": "Outcome 5.10 requires inputs such as prompts and queries to be monitored and logged for audit and investigation, covering inputs but not outputs or decisions.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12450,7 +12458,7 @@
       "rationale": "Outcome 5.11 monitors deployed models for intended performance and alerts system owners, from a security perspective and without defined metrics or user feedback.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12461,7 +12469,7 @@
       "rationale": "Outcome 5.12 asks for the risks of model updates and continuous learning to be considered and managed, without the control's testing, approval, and recording steps.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12472,7 +12480,7 @@
       "rationale": "Monitoring inputs and outputs is adjacent to input and output handling, but the outcomes do not call for validation, sanitisation, or resource limits.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12483,7 +12491,7 @@
       "rationale": "Outcome 5.8 asks for incident response, escalation, and remediation plans, scoped to security and without classification or near-miss handling.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12494,7 +12502,7 @@
       "rationale": "Outcome 5.14 covers secure disposal or destruction of data and models, which is the disposal element of controlled retirement.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12505,7 +12513,7 @@
       "rationale": "The vulnerability disclosure process is a user feedback channel, but its purpose is to surface security weaknesses and not to give recourse on decisions.",
       "confidence": "low",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12516,7 +12524,7 @@
       "rationale": "Outcome 6.1 puts tests in place to document accuracy and benchmark performance on use-case data, but the framework leaves acceptance thresholds to the system owner.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12527,7 +12535,7 @@
       "rationale": "Process 6.1.1 compares performance with and without noise or perturbed prompts, which tests stability under unusual inputs but not stress conditions or safe failure.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12538,7 +12546,7 @@
       "rationale": "Outcome 6.7 sets a policy for continuous monitoring of feature and inference drift, accuracy, error rates, and negative impacts after go-live, matching the control.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12549,7 +12557,7 @@
       "rationale": "Outcome 6.2 keeps development data current, complete, and representative and watches for drift against production data, covering part of the control's quality scope.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12560,7 +12568,7 @@
       "rationale": "Process 6.7.1 includes periodic validation of output quality and safety measures after go-live, without a tier-based frequency or fitness-for-purpose sign-off.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12571,7 +12579,7 @@
       "rationale": "Outcome 6.6 mitigates known adversarial attacks at training time and detects and blocks suspicious querying of live systems, without naming prompt injection or poisoning controls.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12582,7 +12590,7 @@
       "rationale": "Outcome 6.5 sets a mechanism to identify changes in code, input data, and output data that merit a new robustness review, without the approval and recording steps of change management.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12593,7 +12601,7 @@
       "rationale": "Process 6.6.3 rate-limits or blocks suspicious users, which is the resource and request bounding element of the control.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12604,7 +12612,7 @@
       "rationale": "The outcomes require quantitative measurement of disparities across groups with selected fairness metrics, plus counterfactual assessment and generative AI bias benchmarking.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12615,7 +12623,7 @@
       "rationale": "Outcome 7.5 asks for a strategy to select fairness metrics aligned with the intended application, which sets objectives in part but does not ask who could be disadvantaged or which trade-offs apply.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12626,7 +12634,7 @@
       "rationale": "Process 7.2.1 red teams generative AI specifically for toxic output against individuals or groups, one target within the control's wider adversarial testing.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12637,7 +12645,7 @@
       "rationale": "Defining sensitive features and groups and consulting affected communities on the definition of fairness covers who could be disadvantaged, but not objectives and trade-offs per use case.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12648,7 +12656,7 @@
       "rationale": "Both require sensitive attributes to be identified, but the framework identifies them for testing and does not ask that their use as model inputs be justified and approved.",
       "confidence": "medium",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12659,7 +12667,7 @@
       "rationale": "The outcomes monitor fairness metrics across the lifecycle and for threshold violations after deployment so that practitioners can act to mitigate bias, matching the control.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12670,7 +12678,7 @@
       "rationale": "Outcome 7.8 tests the representation of each group against the end-user population and Outcome 7.11 adjusts for under-representation, matching the control's check and remediation.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12681,7 +12689,7 @@
       "rationale": "Resampling and synthetic sampling for minority groups is one data-level bias mitigation technique within the control's wider mitigation and review scope.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12692,7 +12700,7 @@
       "rationale": "Outcome 8.1 verifies data quality over time against accuracy, completeness, veracity, recency, relevance, and integrity for the intended purpose.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12703,7 +12711,7 @@
       "rationale": "Outcome 8.2 maintains a data provenance record of where data came from and how it was collected, curated, and transformed, which is the control's scope.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12714,7 +12722,7 @@
       "rationale": "Outcome 8.3 requires consent, collection, use, and retention to follow data protection requirements and adds anonymisation and privacy-enhancing techniques for generative output.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12725,7 +12733,7 @@
       "rationale": "Outcome 8.5 manages third-party intellectual property in training data and outputs, including practices for use of external data and responses to infringement claims.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12736,7 +12744,7 @@
       "rationale": "Outcome 8.4 ensures team members know their roles and responsibilities for data governance, a single competence area within the control.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12747,7 +12755,7 @@
       "rationale": "Both require approved AI policies that are regularly reviewed, but the outcome does not ask the policy to define what counts as AI or to set out ethical principles.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12758,7 +12766,7 @@
       "rationale": "Process 9.1.1 identifies acceptable, unacceptable, and illegal uses of the model and its output, without requiring checks that staff and business units stay within them.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12769,7 +12777,7 @@
       "rationale": "The policy process mentions implementing mechanisms for recourse and compiling violations and take-down requests, without describing the channels.",
       "confidence": "low",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12780,7 +12788,7 @@
       "rationale": "Outcome 9.12 requires an inventory of AI systems with resources, risk priorities, and third-party entities, but does not list owner, purpose, approved scope, or review status as fields.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12791,7 +12799,7 @@
       "rationale": "Outcomes 9.11 and 9.12 ask that data, tooling, computing, and human resources be identified and taken into account, without requiring that they be kept fit for purpose.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12802,7 +12810,7 @@
       "rationale": "Outcome 9.2 documents context, norms, and expectations, and Outcome 9.10 gathers feedback on unanticipated impacts, which supports but does not amount to a documented impact assessment.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12813,7 +12821,7 @@
       "rationale": "Outcome 9.2 documents intended purpose and deployment setting as the context for risk work, and Process 9.11.1 assesses AI against non-AI alternatives, which the control does not cover.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12824,7 +12832,7 @@
       "rationale": "Process 9.12.1 allows documented inventory exemptions such as generative AI embedded in application software, which touches identification of embedded AI without defining a process for it.",
       "confidence": "low",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12835,7 +12843,7 @@
       "rationale": "Outcomes 9.3 and 9.9 require supplier selection and an assessment of how a third-party model was built, tested, and where it performs poorly before relying on it.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12846,7 +12854,7 @@
       "rationale": "Outcome 9.7 sets clear responsibilities across partners, suppliers, and customers through contracts and service level agreements covering usage rights and security requirements.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12857,7 +12865,7 @@
       "rationale": "Process 9.7.1 evaluates and monitors third-party performance and Outcome 9.3 provides for remedial action, without addressing notification of model updates or new features.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12868,7 +12876,7 @@
       "rationale": "Both require a controlled way to deactivate and phase out AI systems that covers data security and retention, dependencies, and communication.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12879,7 +12887,7 @@
       "rationale": "Outcome 9.5 establishes clear roles and responsibilities through adapted structures such as three lines of defence and a cross-functional AI governance committee.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12890,7 +12898,7 @@
       "rationale": "Process 9.5.4 enables an incident management process with reporting criteria, skilled responders, and review, without explicit classification or near-miss coverage.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12901,7 +12909,7 @@
       "rationale": "Process 9.5.3 trains staff on their duties and the organisation's risk management practices, without addressing culture or role-specific competence for builders and reviewers.",
       "confidence": "medium",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12912,7 +12920,7 @@
       "rationale": "Process 9.5.4 measures how quickly recommendations from security checks and incidents are implemented, which tracks corrective action without covering lessons from audits or reviews.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12923,7 +12931,7 @@
       "rationale": "The framework defines accountability as proper management oversight of AI, but Outcome 9.5 does not assign duties or reporting to the board or senior management.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12934,7 +12942,7 @@
       "rationale": "Outcome 9.6 requires fine-grained role-based access to code, data, and execution environments, covering the access control element but not secure configuration or confidentiality of outputs.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12945,7 +12953,7 @@
       "rationale": "Outcome 9.8 asks for deployment audit trails and logging of inputs and outputs tied to the originating model, as an auditability mechanism without retention requirements.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12956,7 +12964,7 @@
       "rationale": "Outcome 9.8 lists version control of code, models, and data as auditability features, overlapping versioning without the reproduction and rollback aims.",
       "confidence": "high",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12967,7 +12975,7 @@
       "rationale": "Outcome 10.1 requires reviewers to be distinct from those who train and deploy models, but does not specify challenge of design, data, and controls or depth scaled to tier.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12978,7 +12986,7 @@
       "rationale": "Outcome 10.4 puts a review before production in front of cross-functional decision-makers, but does not state that go-live depends on confirmed completion of assessments and tests.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -12989,7 +12997,7 @@
       "rationale": "Outcome 10.5 sets a frequency and process for re-evaluating deployed AI on a time or event basis, including after substantial modification.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -13000,7 +13008,7 @@
       "rationale": "Both require overseers to be trained and given the information needed for oversight, but the outcome does not address authority to override, time, or automation bias.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -13011,7 +13019,7 @@
       "rationale": "Process 10.2.1 sets a guided flow for documenting key information through model cards, serving internal reviewers and not deployers and users.",
       "confidence": "medium",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -13022,7 +13030,7 @@
       "rationale": "Process 10.3.1 defines the human's role using the in, over, and out of the loop terms, and Outcome 10.6 has accountable parties consider where AI complements or replaces the human.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -13033,7 +13041,7 @@
       "rationale": "Process 10.3.2 flags uncertain cases for human review and monitors human overrides, which presumes an override path without requiring a tested stop mechanism.",
       "confidence": "medium",
       "review_status": "disputed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -13044,7 +13052,7 @@
       "rationale": "Monitoring and evaluating instances of human override gives evidence on how oversight works in practice, without requirements on overseer competence or automation bias.",
       "confidence": "low",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {
@@ -13055,7 +13063,7 @@
       "rationale": "Both call for an assessment of impact on people and society, and the principle adds environmental impact while not fixing the assessment to pre-deployment or to change events.",
       "confidence": "high",
       "review_status": "agreed",
-      "source_url": "https://aiverifyfoundation.sg/what-is-ai-verify/",
+      "source_url": "https://aiverifyfoundation.sg/tools/ai-verify-testing-framework/",
       "mapping_origin": "analyst"
     },
     {

@@ -1,4 +1,4 @@
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 framework_id: imda-mgf-2e
 mappings:
   - requirement_id: imda-mgf-2e:3.5-3.7(1)

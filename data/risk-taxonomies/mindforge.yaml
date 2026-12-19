@@ -1,6 +1,6 @@
 # MindForge AI Risk Taxonomy (Operationalisation Handbook, Appendix B). Risk ids are our own. Titles are the source's short risk names.
 # Summaries are our own paraphrase. Links to canonical controls are analyst judgement, not part of the source.
-schema_version: "1.0.0"
+schema_version: "1.1.0"
 taxonomy:
   id: mindforge
   name: MindForge AI Risk Taxonomy

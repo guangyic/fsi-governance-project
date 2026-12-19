@@ -44,3 +44,8 @@ Controls with little or no MindForge coverage, although the reviewer found handb
 - **HKMA:** the HKMA document repository still labels the 2019 High-level Principles as current, although the guidance of 15 October 2026 says it supersedes them. A discussion paper is open for responses until 1 February 2027.
 - **IMDA agentic AI framework:** version 1.5 still invites feedback, so a later version is possible.
 - **EU AI Act:** per-article deep links could not be loaded on EUR-Lex itself and were checked against the same text on the Publications Office site.
+- **Veritas Toolkit:** on 19 December 2026 the toolkit's GitHub organisation stated that its source repositories are no longer public and are not maintained, with releases still on PyPI. The MAS Veritas page still links to it.
+- **IMDA testing guidance for agentic systems:** IMDA published a Starter Kit for Testing Agentic Systems for Safety and Reliability (version 1.0) on 14 October 2026. It is not in scope and is not mapped.
+- **ISO/IEC 42001, European adoption:** EN ISO/IEC 42001:2026 was confirmed on the BSI site on 19 December 2026, with no technical differences from the 2023 edition.
+
+All 14 frameworks were rechecked against their live sources on 19 December 2026. No framework had been superseded, withdrawn, or re-versioned since the first retrieval on 18 December 2026. The corrections from that recheck are recorded in each framework file's change notes and sources.

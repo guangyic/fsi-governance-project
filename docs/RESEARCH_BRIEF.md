@@ -2,7 +2,7 @@
 
 You are drafting one part of an open-source crosswalk of AI governance frameworks relevant to Singapore financial services. The audience is AI governance practitioners and risk teams at banks and insurers, so accuracy and honest uncertainty matter more than volume.
 
-Repository: `/home/user/fsi-governance-project`. Today's date is 2026-12-18; use it as `retrieved_on` for sources you check today.
+Repository: the root of this repository. Use today's date as `retrieved_on` for sources you check today.
 
 ## Read first
 
