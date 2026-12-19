@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useMemo } from "react";
 import { CoverageBadge, GapBadge, RelationshipBadge } from "@/components/Badges";
 import { LensToggle, lensIsOn, withQuery, type QueryState } from "@/components/query";
-import { buttonClass, cardClass, inputClass } from "@/components/ui";
+import { buttonClass, cardClass, inputClass, labelClass, toolbarClass } from "@/components/ui";
 import {
   GAP_STATUS_LABEL,
   anchorId,
@@ -58,11 +58,10 @@ function GapView({ frameworks, controls, requirements, mappings, query }: GapPro
 
   return (
     <div>
-      <div className="mb-8 space-y-4">
-        <LensToggle query={query} lensNames={fsiLensFrameworks(frameworks).map((f) => f.short_name)} />
+      <div className={`${toolbarClass} mb-8`}>
         <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
           <div>
-            <label htmlFor={baselineSelectId} className="mb-1 block text-sm font-medium">
+            <label htmlFor={baselineSelectId} className={labelClass}>
               Baseline framework <span className="font-normal text-muted">(what you already meet)</span>
             </label>
             <select
@@ -89,7 +88,7 @@ function GapView({ frameworks, controls, requirements, mappings, query }: GapPro
             <span aria-hidden="true">⇄</span> Swap
           </button>
           <div>
-            <label htmlFor={targetSelectId} className="mb-1 block text-sm font-medium">
+            <label htmlFor={targetSelectId} className={labelClass}>
               Target framework <span className="font-normal text-muted">(what you want to meet)</span>
             </label>
             <select
@@ -108,13 +107,16 @@ function GapView({ frameworks, controls, requirements, mappings, query }: GapPro
             </select>
           </div>
         </div>
+        <div className="mt-4 border-t border-line pt-4">
+          <LensToggle query={query} lensNames={fsiLensFrameworks(frameworks).map((f) => f.short_name)} />
+        </div>
       </div>
 
       <div role="status" aria-live="polite" data-testid="gap-status">
         {!baseline || !target ? (
-          <p className={`${cardClass} bg-surface`}>Choose a baseline framework and a target framework to see the gap analysis.</p>
+          <p className={`${cardClass} border-dashed`}>Choose a baseline framework and a target framework to see the gap analysis.</p>
         ) : same ? (
-          <p className={`${cardClass} bg-surface`}>The baseline and the target are the same framework. Choose two different frameworks.</p>
+          <p className={`${cardClass} border-dashed`}>The baseline and the target are the same framework. Choose two different frameworks.</p>
         ) : analysis ? (
           <p className="text-lg">
             Of the {plural(analysis.summary.total, "requirement")} in <strong>{target.short_name}</strong>,{" "}

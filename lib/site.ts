@@ -2,8 +2,8 @@ export const SITE_NAME = "FSI AI Governance Crosswalk";
 export const SITE_TAGLINE = "AI governance frameworks for Singapore financial services, mapped to one control library.";
 
 export const NAV_ITEMS = [
-  { href: "/frameworks/", label: "Frameworks" },
   { href: "/matrix/", label: "Matrix" },
+  { href: "/frameworks/", label: "Frameworks" },
   { href: "/gap/", label: "Gap analysis" },
   { href: "/controls/", label: "Controls" },
   { href: "/risks/", label: "Risks" },

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ControlsExplorer from "@/components/ControlsExplorer";
-import { PageHeader } from "@/components/ui";
+import { PageBody, PageHeader } from "@/components/ui";
 import { mappingsForControl } from "@/lib/crosswalk";
 import { getCrosswalk } from "@/lib/data";
 
@@ -25,12 +25,14 @@ export default function ControlsPage() {
     };
   });
   return (
-    <div>
+    <>
       <PageHeader
         title="Canonical controls"
         intro={`The ${cw.controls.length} controls that every framework requirement is mapped to, in ${cw.domains.length} domains. Select a control to see its evidence examples and all of its mappings.`}
       />
-      <ControlsExplorer domains={cw.domains} controls={controls} stages={cw.lifecycle_stages} />
-    </div>
+      <PageBody>
+        <ControlsExplorer domains={cw.domains} controls={controls} stages={cw.lifecycle_stages} />
+      </PageBody>
+    </>
   );
 }

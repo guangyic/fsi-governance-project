@@ -5,9 +5,11 @@ import { ORIGIN_FILTERS, parseStages, toggleStage, type OriginFilter } from "@/l
 import type { LifecycleStage } from "@/lib/types";
 
 const chip = (on: boolean) =>
-  `inline-flex min-h-9 items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium ${
-    on ? "border-accent bg-accent text-accent-ink" : "border-line-strong bg-page text-ink hover:bg-surface"
+  `inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1.5 text-sm font-medium ${
+    on ? "border-accent bg-accent text-accent-ink" : "border-line-strong bg-page text-ink hover:bg-raised"
   }`;
+
+const groupLabel = "mb-1.5 text-sm font-medium";
 
 const ORIGIN_LABEL: Record<OriginFilter, string> = { all: "All", official: "Official", analyst: "Analyst" };
 
@@ -23,7 +25,7 @@ export function OriginFilterControl({
 }) {
   return (
     <div role="group" aria-label="Mapping origin" data-testid="origin-filter">
-      <p className="mb-1 text-sm font-medium" aria-hidden="true">
+      <p className={groupLabel} aria-hidden="true">
         Mapping origin
       </p>
       <div className="flex flex-wrap gap-1.5">
@@ -54,10 +56,11 @@ export function StageFilter({ query, stages }: { query: QueryState; stages: Life
   const selected = selectedStages(query, stages);
   return (
     <div role="group" aria-label="Lifecycle stage" data-testid="stage-filter">
-      <p className="mb-1 text-sm font-medium" aria-hidden="true">
+      <p className={groupLabel} aria-hidden="true">
         Lifecycle stage
       </p>
-      <div className="flex flex-wrap gap-1.5">
+      {/* On narrow screens the chips scroll sideways instead of stacking five rows deep. */}
+      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
         <button
           type="button"
           aria-pressed={selected.length === 0}

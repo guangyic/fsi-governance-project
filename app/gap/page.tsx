@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import GapExplorer from "@/components/GapExplorer";
-import { PageHeader } from "@/components/ui";
+import { PageBody, PageHeader } from "@/components/ui";
 import { getCrosswalk } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -11,22 +11,24 @@ export const metadata: Metadata = {
 export default function GapPage() {
   const cw = getCrosswalk();
   return (
-    <div>
+    <>
       <PageHeader
         title="Gap analysis"
         intro="If you already meet one framework, what would another ask of you in addition? Pick a baseline and a target. The address of this page updates with your selection, so you can share the result."
       />
-      <GapExplorer
-        frameworks={cw.frameworks.map(({ id, name, short_name, fsi_lens }) => ({ id, name, short_name, fsi_lens }))}
-        controls={cw.controls.map(({ id, title }) => ({ id, title }))}
-        requirements={cw.requirements.map(({ id, framework_id, ref, title, summary }) => ({ id, framework_id, ref, title, summary }))}
-        mappings={cw.mappings.map(({ framework_id, requirement_id, control_id, relationship }) => ({
-          framework_id,
-          requirement_id,
-          control_id,
-          relationship,
-        }))}
-      />
-    </div>
+      <PageBody>
+        <GapExplorer
+          frameworks={cw.frameworks.map(({ id, name, short_name, fsi_lens }) => ({ id, name, short_name, fsi_lens }))}
+          controls={cw.controls.map(({ id, title }) => ({ id, title }))}
+          requirements={cw.requirements.map(({ id, framework_id, ref, title, summary }) => ({ id, framework_id, ref, title, summary }))}
+          mappings={cw.mappings.map(({ framework_id, requirement_id, control_id, relationship }) => ({
+            framework_id,
+            requirement_id,
+            control_id,
+            relationship,
+          }))}
+        />
+      </PageBody>
+    </>
   );
 }

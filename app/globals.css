@@ -78,7 +78,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 1rem;
+    /* Clears the sticky header when the page jumps to an anchor. */
+    scroll-padding-top: 5rem;
   }
 
   body {
