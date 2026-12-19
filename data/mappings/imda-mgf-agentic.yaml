@@ -1,4 +1,4 @@
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 framework_id: imda-mgf-agentic
 mappings:
   - requirement_id: imda-mgf-agentic:2.1.1-suitability
@@ -27,10 +27,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-agentic:2.1.2-limits-access
     control_id: CC-AGT-02
-    relationship: equivalent
-    rationale: Both require agents to have only the minimum tools and data access their task needs, enforced through technical access controls, although the framework places regular review of permissions under identity management.
+    relationship: narrower
+    rationale: The framework asks for agents to have only the minimum tools and data access their task needs, enforced through technical access controls. Regular review of permissions sits under identity management.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-agentic:2.1.2-limits-autonomy
     control_id: CC-AGT-01
     relationship: narrower
@@ -87,10 +87,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-agentic:2.2.1-internal-roles
     control_id: CC-GOV-06
-    relationship: partial
-    rationale: Key decision makers are expected to define the permitted use cases for agents and limits on data access, which overlaps with the control, but checking that staff keep within those boundaries is not covered.
+    relationship: related
+    rationale: Defining permitted use cases for agents and limits on data access is given as an example of what key decision makers can be responsible for. The section allocates responsibilities and does not itself call for a statement of permitted and prohibited uses.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-agentic:2.2.1-internal-roles
     control_id: CC-GOV-01
     relationship: related
@@ -205,6 +205,13 @@ mappings:
     rationale: Testing at multi-agent system level for emergent behaviour and the effect of a compromised agent informs multi-agent safeguards but is a test activity and not a control on interactions.
     confidence: medium
     review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.3.2-testing
+    control_id: CC-ROB-01
+    relationship: narrower
+    rationale: The section expects testing before deployment of whether agents complete tasks accurately, using representative datasets and suitable metrics, which applies the control to agentic systems.
+    confidence: medium
+    mapping_origin: analyst
+    review_status: agreed
   - requirement_id: imda-mgf-agentic:2.3.3-gradual-rollout
     control_id: CC-AGT-08
     relationship: narrower
@@ -243,10 +250,10 @@ mappings:
     review_status: agreed
   - requirement_id: imda-mgf-agentic:2.3.3-change-management
     control_id: CC-MON-03
-    relationship: narrower
-    rationale: Defined triggers for change review and risk-scaled review depth apply the control to agentic systems, without spelling out the testing and recording of each change.
+    relationship: partial
+    rationale: Defined triggers for change review and risk-scaled review depth overlap the control. The framework adds triggers from the environment, performance, and regulation, and does not spell out the testing, approval, and recording of each change.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-agentic:2.4.2-user-transparency
     control_id: CC-TRAN-01
     relationship: partial
@@ -265,12 +272,19 @@ mappings:
     rationale: Being clear on how agents collect, store, and use user data, with explicit consent where necessary, is the notice and consent part of lawful personal data use.
     confidence: medium
     review_status: agreed
+  - requirement_id: imda-mgf-agentic:2.4.2-user-transparency
+    control_id: CC-HUM-05
+    relationship: narrower
+    rationale: The section asks organisations to define users' responsibilities clearly, such as checking information the agent provides, which is the control's element on users' own responsibility for outputs.
+    confidence: medium
+    mapping_origin: analyst
+    review_status: agreed
   - requirement_id: imda-mgf-agentic:2.4.3-user-training
     control_id: CC-HUM-05
-    relationship: equivalent
-    rationale: Both require users to be trained on proper use, limitations and failure modes, and their own oversight role, with the framework applying this to agents and adding refreshers and feedback loops.
+    relationship: narrower
+    rationale: Users who work with agents are to be trained on proper use, limitations and failure modes, and their own oversight role, which applies the control to agentic systems.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: imda-mgf-agentic:2.4.3-user-training
     control_id: CC-GOV-05
     relationship: narrower

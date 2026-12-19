@@ -1,6 +1,6 @@
 # Mappings from the MAS Guidelines on AI Risk Management (final, 7 October 2026) to canonical controls.
 # Relationship reads as "the requirement is ... the canonical control".
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 framework_id: mas-airg
 mappings:
   # ---------------------------------------------------------------- Sections 1 and 2
@@ -10,7 +10,7 @@ mappings:
     rationale: The paragraphs give the regulator's own definition of AI, which informs an institution's definition but does not itself ask for an identification process (that is in para 4.2).
     confidence: high
     review_status: agreed
-  - requirement_id: mas-airg:1.5-2.2
+  - requirement_id: mas-airg:1.5-1.6_2.1-2.2
     control_id: CC-RISK-04
     relationship: partial
     rationale: Both scale controls to risk materiality, but the requirement also scales by institution size and allows group frameworks, while the control adds formal acceptance of residual risk.
@@ -36,10 +36,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-airg:2.5(b)-(c)-(e)
     control_id: CC-GOV-06
-    relationship: equivalent
-    rationale: Stated permitted and prohibited uses, an approved tool list with an approval process, and regular compliance checks together match the control's boundaries and checking.
+    relationship: narrower
+    rationale: Stated permitted and prohibited uses, an approved tool list with an approval process, and regular compliance checks match the control, but para 2.5 applies only to institutions that take the basic route under para 2.3.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:2.5(b)-(c)-(e)
     control_id: CC-HUM-01
     relationship: narrower
@@ -152,16 +152,16 @@ mappings:
     review_status: agreed
   - requirement_id: mas-airg:3.5(g)
     control_id: CC-GOV-05
-    relationship: partial
+    relationship: narrower
     rationale: Both require competence supported by training, but the requirement is framed around AI risk management staff and does not mention a culture of raising concerns.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:3.5(g)
     control_id: CC-GOV-09
-    relationship: partial
+    relationship: narrower
     rationale: Both require adequate human and technological resources, but the requirement targets resources for risk management and the control also covers platforms for building and running AI.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:3.6
     control_id: CC-GOV-01
     relationship: narrower
@@ -186,8 +186,8 @@ mappings:
     control_id: CC-INV-01
     relationship: equivalent
     rationale: Both require an accurate, maintained inventory with attributes such as purpose, scope, models, data, dependencies, materiality, review status, and owners, and the listed attributes align closely.
-    confidence: high
-    review_status: disputed
+    confidence: medium
+    review_status: agreed
   - requirement_id: mas-airg:4.5-4.9
     control_id: CC-GOV-02
     relationship: narrower
@@ -200,24 +200,24 @@ mappings:
     rationale: A footnote suggests agent identifiers, tool access, and guardrails as possible inventory attributes for AI agents, but does not require unique agent identities or a named accountable human.
     confidence: medium
     review_status: agreed
-  - requirement_id: mas-airg:4.10-4.13
+  - requirement_id: mas-airg:4.10_4.12-4.13
     control_id: CC-RISK-03
     relationship: equivalent
     rationale: Both require a consistent method that rates each use case on impact, complexity, and reliance, with a control function approving or arbitrating the rating.
     confidence: high
     review_status: agreed
-  - requirement_id: mas-airg:4.10-4.13
+  - requirement_id: mas-airg:4.10_4.12-4.13
     control_id: CC-RISK-04
     relationship: narrower
     rationale: The requirement states that materiality drives proportionate and more stringent controls, but residual risk and acceptance are dealt with in para 4.11 and 5.2.
     confidence: high
     review_status: agreed
-  - requirement_id: mas-airg:4.10-4.13
+  - requirement_id: mas-airg:4.10_4.12-4.13
     control_id: CC-RISK-02
-    relationship: partial
+    relationship: narrower
     rationale: The impact dimension considers consequences for customers and stakeholders, including fairness and consumer protection, but as an input to a rating and not a documented impact assessment covering society.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:4.11
     control_id: CC-RISK-01
     relationship: partial
@@ -252,17 +252,17 @@ mappings:
     review_status: agreed
   - requirement_id: mas-airg:5.3
     control_id: CC-HUM-04
-    relationship: partial
+    relationship: narrower
     rationale: Where a kill switch exists its activation protocol must be defined and tested, but the requirement does not oblige every system to have an intervention or stop mechanism.
     confidence: medium
-    review_status: disputed
-  - requirement_id: mas-airg:5.4(a)-(c)
+    review_status: agreed
+  - requirement_id: mas-airg:5.4_5.4(a)_5.4(c)
     control_id: CC-DATA-01
     relationship: equivalent
     rationale: Both require governed data that is checked for quality, relevance, and fitness for the intended purpose across the AI life cycle.
     confidence: high
     review_status: agreed
-  - requirement_id: mas-airg:5.4(a)-(c)
+  - requirement_id: mas-airg:5.4_5.4(a)_5.4(c)
     control_id: CC-DATA-05
     relationship: narrower
     rationale: The requirement applies general data governance standards on intellectual property rights to AI data, but does not address rights in models or generated content.
@@ -296,22 +296,22 @@ mappings:
   # ---------------------------------------------------------------- Section 5: transparency, fairness, oversight
   - requirement_id: mas-airg:5.5-5.6
     control_id: CC-TRAN-02
-    relationship: partial
+    relationship: narrower
     rationale: Both require explainability proportionate to the use case, including key drivers of outputs, but the requirement does not ask the institution to understand the limits of its explanation methods.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.5-5.6
     control_id: CC-TRAN-01
-    relationship: partial
+    relationship: narrower
     rationale: Informing customers of AI use is a matter to attend to for use cases needing higher transparency, not a general disclosure duty, and timing and form are not specified.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.5-5.6
     control_id: CC-TRAN-03
-    relationship: partial
+    relationship: narrower
     rationale: The definition of transparency includes explanations where relevant and requested, and consequences of decisions, but does not set out what an explanation must contain.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.5-5.6
     control_id: CC-HUM-03
     relationship: narrower
@@ -326,10 +326,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-airg:5.7-5.8
     control_id: CC-FAIR-01
-    relationship: partial
+    relationship: narrower
     rationale: Both require the institution to define fair outcomes and consider groups that could be systematically disadvantaged, but the requirement does not mention fairness objectives or trade-offs.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.7-5.8
     control_id: CC-FAIR-03
     relationship: narrower
@@ -362,10 +362,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-airg:5.9
     control_id: CC-HUM-04
-    relationship: partial
+    relationship: narrower
     rationale: Overseers must have the authority and ability to intervene, but the paragraph does not require a tested pause or stop mechanism.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.9
     control_id: CC-MON-02
     relationship: partial
@@ -416,13 +416,13 @@ mappings:
     rationale: The requirement covers vetting of external models, datasets, and dependencies for provenance, integrity, and vulnerabilities, but not tracking them after onboarding.
     confidence: high
     review_status: agreed
-  - requirement_id: mas-airg:5.11(c)-(e)
+  - requirement_id: mas-airg:5.11(c)_5.11(e)
     control_id: CC-TPA-04
-    relationship: equivalent
-    rationale: Both address concentration on key AI providers and contingency for failure or vendor withdrawal for material use cases, though the requirement frames them as considerations.
+    relationship: narrower
+    rationale: The paragraphs ask institutions to consider concentration on key AI providers and whether contingency plans exist, particularly for high risk materiality use cases. They do not call for exit or substitution arrangements.
     confidence: medium
-    review_status: disputed
-  - requirement_id: mas-airg:5.11(c)-(e)
+    review_status: agreed
+  - requirement_id: mas-airg:5.11(c)_5.11(e)
     control_id: CC-MON-05
     relationship: narrower
     rationale: The requirement expects contingency plans for the third-party subset of AI and does not mention testing them.
@@ -480,10 +480,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-airg:5.14
     control_id: CC-ROB-02
-    relationship: partial
+    relationship: narrower
     rationale: Sensitivity, stability, stress, and edge-case testing cover behaviour under unusual and changing conditions, but the requirement does not ask for evidence of failing safely.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.15
     control_id: CC-ROB-04
     relationship: broader
@@ -492,10 +492,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-airg:5.15
     control_id: CC-AGT-08
-    relationship: partial
+    relationship: narrower
     rationale: Testing of AI agents must cover key failure modes and guardrail effectiveness, but ongoing agent monitoring is in para 5.23(a) and realistic environments are not specified.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.16
     control_id: CC-SEC-01
     relationship: partial
@@ -584,41 +584,48 @@ mappings:
     review_status: agreed
   - requirement_id: mas-airg:5.23(a)
     control_id: CC-AGT-08
-    relationship: partial
+    relationship: narrower
     rationale: Monitoring of reasoning, actions taken, and tools used across AI workflows is expected where relevant, but agent testing and phased rollout are outside this paragraph.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.23(b)
     control_id: CC-INC-01
-    relationship: equivalent
-    rationale: Both require a defined process to report, track, escalate, and resolve AI incidents and issues, though the requirement does not mention classification criteria.
+    relationship: narrower
+    rationale: The paragraph covers reporting, tracking, escalating, and resolving issues that arise from monitoring breaches or anomalies. Classification, investigation, near misses, and the link to existing incident management are not covered.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.23(b)
     control_id: CC-HUM-04
-    relationship: partial
+    relationship: narrower
     rationale: Kill switches or override mechanisms are something to consider for high risk materiality AI, not a firm requirement, and testing is addressed in para 5.3.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.23(b)
     control_id: CC-MON-01
     relationship: narrower
     rationale: User feedback and issue reporting mechanisms, and resolution of monitoring breaches, supply the feedback and response elements of the control.
     confidence: high
     review_status: agreed
-  - requirement_id: mas-airg:5.23(c)-(e)
+  - requirement_id: mas-airg:5.23(b)
+    control_id: CC-INC-03
+    relationship: narrower
+    rationale: Para 5.23(b) expects monitoring breaches to be resolved through actions such as retraining, redevelopment, or decommissioning, and user feedback to support continuous improvement, which is the corrective action element of the control.
+    confidence: medium
+    mapping_origin: analyst
+    review_status: agreed
+  - requirement_id: mas-airg:5.23(c)_5.23(e)
     control_id: CC-GOV-02
     relationship: narrower
     rationale: The requirement assigns roles and a designated accountable person for monitoring and incidents, one part of the wider operating model.
     confidence: medium
     review_status: agreed
-  - requirement_id: mas-airg:5.23(c)-(e)
+  - requirement_id: mas-airg:5.23(c)_5.23(e)
     control_id: CC-GOV-05
     relationship: narrower
     rationale: Training for people who monitor AI is a role-specific slice of the competence the control expects across all AI roles.
     confidence: medium
     review_status: agreed
-  - requirement_id: mas-airg:5.23(c)-(e)
+  - requirement_id: mas-airg:5.23(c)_5.23(e)
     control_id: CC-HUM-05
     relationship: partial
     rationale: Users are trained to recognise and report unintended behaviour, which overlaps with user guidance but does not cover proper use or checking outputs.
@@ -652,14 +659,14 @@ mappings:
     control_id: CC-MON-03
     relationship: broader
     rationale: The requirement covers significance-based assessment, review, and re-approval of changes as in the control, and adds prevention of unauthorised change and enhanced controls for automatic updates.
-    confidence: high
-    review_status: disputed
+    confidence: medium
+    review_status: agreed
   - requirement_id: mas-airg:5.25
     control_id: CC-ROB-05
-    relationship: partial
+    relationship: related
     rationale: Version control over code, data, parameters, and artefacts with rollback is given as a supporting means and not a firm expectation, and reproducing results is not its purpose here.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-airg:5.26
     control_id: CC-MON-06
     relationship: equivalent

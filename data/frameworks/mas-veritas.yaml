@@ -1,4 +1,4 @@
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 framework:
   id: mas-veritas
   name: Veritas Initiative FEAT Principles Assessment Methodology

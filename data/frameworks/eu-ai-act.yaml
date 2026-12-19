@@ -1,6 +1,6 @@
 # EU AI Act, Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744.
 # Summaries are our own paraphrases. Checked against the Official Journal texts on 2026-12-18.
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 framework:
   id: eu-ai-act
   name: "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)"

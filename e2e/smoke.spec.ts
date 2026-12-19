@@ -231,6 +231,10 @@ test.describe("framework detail", () => {
     await expect(page.getByTestId("link-note")).toHaveCount(
       [...outgoing, ...incomingToSource].filter((l) => l.note).length,
     );
+    // Links that the source makes to a whole section or framework say so.
+    await expect(page.getByTestId("link-scope")).toHaveCount(
+      [...outgoing, ...incomingToSource].filter((l) => l.target_scope !== "requirement").length,
+    );
 
     const targetIsFramework = crosswalk.frameworks.some((f) => f.id === link.target_framework_id);
     test.skip(!targetIsFramework, "the link target is not a framework in this dataset");

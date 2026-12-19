@@ -1,4 +1,4 @@
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 framework_id: mas-feat
 mappings:
   - requirement_id: mas-feat:P1
@@ -27,16 +27,16 @@ mappings:
     review_status: agreed
   - requirement_id: mas-feat:P3
     control_id: CC-FAIR-04
-    relationship: partial
+    relationship: narrower
     rationale: Regular review to minimise unintentional bias overlaps with ongoing fairness review, but the principle does not expressly require mitigation of bias that is found.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-feat:P3
     control_id: CC-DATA-01
-    relationship: partial
+    relationship: narrower
     rationale: The principle asks for data to be reviewed for accuracy and relevance, which overlaps with data quality checks, but it says nothing on data governance or fitness across training, testing, and grounding.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-feat:P3
     control_id: CC-ROB-03
     relationship: related
@@ -45,10 +45,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-feat:P4
     control_id: CC-MON-01
-    relationship: partial
+    relationship: narrower
     rationale: Regular review of decisions to confirm models behave as intended overlaps with post-deployment monitoring, but the principle does not specify metrics, thresholds, drift, or user feedback.
-    confidence: high
-    review_status: disputed
+    confidence: medium
+    review_status: agreed
   - requirement_id: mas-feat:P4
     control_id: CC-MON-04
     relationship: partial
@@ -69,10 +69,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-feat:P6
     control_id: CC-GOV-03
-    relationship: partial
+    relationship: related
     rationale: Holding AI-driven decisions to the same ethical standards as human decisions is a principle a firm would embed in policy, but it sets a benchmark rather than requiring approved AI policies and standards.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-feat:P7
     control_id: CC-RISK-05
     relationship: narrower
@@ -81,10 +81,10 @@ mappings:
     review_status: agreed
   - requirement_id: mas-feat:P7
     control_id: CC-GOV-02
-    relationship: partial
+    relationship: narrower
     rationale: The accompanying text in para 7.1 calls for clear responsibility and ownership of AIDA-driven decisions, which overlaps with named owners, but the principle does not define roles across lines of defence or escalation paths.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: mas-feat:P8
     control_id: CC-TPA-02
     relationship: narrower

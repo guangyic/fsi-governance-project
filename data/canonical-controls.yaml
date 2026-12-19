@@ -2,7 +2,7 @@
 # Stable IDs: never renumber or reuse an ID. Retire a control by recording it in /schema/CHANGELOG.md.
 # risk_tier_applicability uses an illustrative three-tier scale (low, medium, high) for the AI use case.
 # evidence_examples are synthetic and illustrative.
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 
 domains:
   - id: governance

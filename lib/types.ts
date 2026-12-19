@@ -104,10 +104,14 @@ export interface MappingSource {
   mapping_origin?: MappingOrigin;
 }
 
+/** requirement: the source names this item. section: it names a section. framework: it names the whole framework. */
+export type LinkScope = "requirement" | "section" | "framework";
+
 export interface RequirementLinkSource {
   requirement_id: string;
   target_framework_id: string;
   target_ref: string;
+  target_scope?: LinkScope;
   target_requirement_ids?: string[];
   relationship?: Relationship;
   rationale?: string;
@@ -199,6 +203,8 @@ export interface RequirementLink {
   requirement_id: string;
   target_framework_id: string;
   target_ref: string;
+  /** How precise the source's own citation is (schema 1.2.0). */
+  target_scope: LinkScope;
   target_requirement_ids: string[];
   relationship?: Relationship;
   rationale?: string;

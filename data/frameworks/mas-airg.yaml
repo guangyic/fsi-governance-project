@@ -1,6 +1,6 @@
 # MAS Guidelines on Artificial Intelligence Risk Management (AIRG).
 # Summaries are our own paraphrase of the final Guidelines dated 7 October 2026. See the source for the authoritative text.
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 framework:
   id: mas-airg
   name: Guidelines on Artificial Intelligence Risk Management
@@ -86,7 +86,7 @@ requirements:
     summary: Defines AI as machine-based systems or models that derive outputs through learned premises, with varying autonomy and adaptiveness. Tools driven only by predefined logic or rules are excluded. A footnote lists machine learning, generative AI, and AI agents as examples, and says rule-based systems and fixed robotic process automation are not ordinarily AI. Model, system, and use case are defined separately.
     verification: primary
     notes: A definition used by the Guidelines. The expectation that an institution sets its own definitions and criteria is in para 4.2.
-  - id: mas-airg:1.5-2.2
+  - id: mas-airg:1.5-1.6_2.1-2.2
     ref: para 1.5 to 1.6 and 2.1 to 2.2
     section: 2. Application of the Guidelines
     title: Proportionate application and use of group frameworks
@@ -206,7 +206,7 @@ requirements:
     summary: Institutions maintain an accurate inventory of AI use cases, systems, or models, updated at a set frequency and linked to other inventories. It captures attributes such as purpose, approved scope, model type, data, dependencies, life cycle status, risk materiality rating, review status, owners, and documentation links. Its design is reviewed for newer technologies and third-party AI. A designated control function sets inventory policy and oversees accuracy and completeness.
     verification: primary
     notes: The attribute list is indicative ("may include"). Footnote 25 suggests agent identifiers, accessible tools and systems, components, and guardrails as attributes for AI agents.
-  - id: mas-airg:4.10-4.13
+  - id: mas-airg:4.10_4.12-4.13
     ref: para 4.10, 4.12, and 4.13
     section: 4. Key AI Risk Management Systems, Policies and Procedures
     title: Risk materiality assessment methodology and control function approval
@@ -233,7 +233,7 @@ requirements:
     title: Contingency plans for high risk AI use cases
     summary: For use cases assessed as high risk, institutions develop contingency plans with fallback options, such as alternative systems or manual processes, and regularly review and test them under a range of operating conditions. Where AI has a kill switch, activation protocols are defined and tested regularly.
     verification: primary
-  - id: mas-airg:5.4(a)-(c)
+  - id: mas-airg:5.4_5.4(a)_5.4(c)
     ref: para 5.4, 5.4(a), and 5.4(c)
     section: 5. AI Life Cycle Controls
     title: "Data management: governance, fitness for purpose, and data quality"
@@ -310,7 +310,7 @@ requirements:
     title: "Third-party AI: supply chain assessments"
     summary: Institutions consider whether key third-party and open-source models, datasets, and dependencies have had supply chain risk assessment and validation, including model provenance, training data integrity, and known vulnerabilities.
     verification: primary
-  - id: mas-airg:5.11(c)-(e)
+  - id: mas-airg:5.11(c)_5.11(e)
     ref: para 5.11(c) and 5.11(e)
     section: 5. AI Life Cycle Controls
     title: "Third-party AI: concentration risk and contingency plans"
@@ -390,7 +390,7 @@ requirements:
     title: "Post-deployment monitoring: AI incident and issue management"
     summary: Institutions establish processes to report, track, escalate, and resolve issues or incidents arising from monitoring, with responses ranging from retraining to decommissioning. For high risk materiality AI, kill switches or override mechanisms to deactivate the system rapidly should be considered. Users get mechanisms to give feedback and report issues.
     verification: primary
-  - id: mas-airg:5.23(c)-(e)
+  - id: mas-airg:5.23(c)_5.23(e)
     ref: para 5.23(c) and 5.23(e)
     section: 5. AI Life Cycle Controls
     title: "Post-deployment monitoring: roles, training, and awareness"

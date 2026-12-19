@@ -1,7 +1,7 @@
 # Mappings from EU AI Act requirements to canonical controls.
 # Drafting convention: most EU AI Act duties bind only high-risk AI systems. Where that scope limit is the main
 # difference from a control that applies to all AI use cases, the relationship is "narrower".
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 framework_id: eu-ai-act
 mappings:
   # Art. 4 AI literacy
@@ -67,10 +67,10 @@ mappings:
     review_status: agreed
   - requirement_id: eu-ai-act:annex-III-5
     control_id: CC-GOV-07
-    relationship: narrower
-    rationale: The credit scoring and life and health insurance entries are specific high-risk categories that the control's regulatory screening must test each use case against.
+    relationship: related
+    rationale: The credit scoring and life and health insurance entries define high-risk categories that regulatory screening must test each use case against. The entry imposes no duty of its own; the duty to classify sits in Article 6.
     confidence: high
-    review_status: disputed
+    review_status: agreed
 
   # Art. 9 risk management system
   - requirement_id: eu-ai-act:art-9
@@ -87,10 +87,17 @@ mappings:
     review_status: agreed
   - requirement_id: eu-ai-act:art-9
     control_id: CC-ROB-01
-    relationship: partial
+    relationship: narrower
     rationale: Article 9 requires testing against metrics and thresholds defined in advance before market placement, but its aim is choosing risk measures, not full performance evaluation.
+    confidence: high
+    review_status: agreed
+  - requirement_id: eu-ai-act:art-9
+    control_id: CC-RISK-02
+    relationship: partial
+    rationale: Article 9(2)(a) and 9(9) require risks to health, safety, and fundamental rights to be identified and analysed, including for minors and other vulnerable groups, before market placement and under review. The article is limited to high-risk systems, omits societal impact, and adds a full risk management system.
     confidence: medium
-    review_status: disputed
+    mapping_origin: analyst
+    review_status: agreed
 
   # Art. 10 data and data governance
   - requirement_id: eu-ai-act:art-10
@@ -113,10 +120,10 @@ mappings:
     review_status: agreed
   - requirement_id: eu-ai-act:art-10
     control_id: CC-FAIR-04
-    relationship: partial
+    relationship: narrower
     rationale: Article 10 requires measures to detect, prevent, and mitigate data bias during development, but not the control's ongoing review of fairness outcomes after deployment.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
 
   # Art. 11 technical documentation
   - requirement_id: eu-ai-act:art-11
@@ -129,10 +136,10 @@ mappings:
   # Art. 12 record-keeping
   - requirement_id: eu-ai-act:art-12
     control_id: CC-MON-02
-    relationship: partial
+    relationship: narrower
     rationale: Article 12 requires that the system can log events automatically for traceability, but retention sits in Articles 19 and 26 and the control's audit use is not specified.
     confidence: high
-    review_status: disputed
+    review_status: agreed
 
   # Art. 13 transparency to deployers
   - requirement_id: eu-ai-act:art-13
@@ -143,10 +150,10 @@ mappings:
     review_status: agreed
   - requirement_id: eu-ai-act:art-13
     control_id: CC-TRAN-04
-    relationship: partial
+    relationship: narrower
     rationale: The instructions for use deliver the user-information half of the control, while the design documentation half sits in Article 11.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: eu-ai-act:art-13
     control_id: CC-TRAN-02
     relationship: partial
@@ -163,10 +170,10 @@ mappings:
     review_status: agreed
   - requirement_id: eu-ai-act:art-14
     control_id: CC-HUM-02
-    relationship: partial
+    relationship: narrower
     rationale: Article 14 requires that overseers can understand the system and stay alert to automation bias, but competence, authority, and time are left to the deployer under Article 26.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: eu-ai-act:art-14
     control_id: CC-HUM-04
     relationship: narrower
@@ -189,18 +196,18 @@ mappings:
     review_status: agreed
   - requirement_id: eu-ai-act:art-15
     control_id: CC-SEC-02
-    relationship: equivalent
-    rationale: Article 15 requires measures to prevent, detect, and respond to data poisoning, model poisoning, adversarial examples, and confidentiality attacks, matching the control for high-risk systems.
+    relationship: narrower
+    rationale: Article 15(5) requires measures, where appropriate, to prevent, detect, and respond to data poisoning, model poisoning, adversarial examples, and confidentiality attacks, for high-risk systems only.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
 
   # Art. 16 provider obligations
   - requirement_id: eu-ai-act:art-16
     control_id: CC-GOV-07
-    relationship: partial
-    rationale: Article 16 is the catalogue of provider obligations that follow from high-risk classification and must be tracked to closure, but it does not itself require screening.
+    relationship: related
+    rationale: Article 16 lists the provider obligations that follow from high-risk classification, which is the content the control would track. It requires neither screening nor tracking.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: eu-ai-act:art-16
     control_id: CC-RISK-05
     relationship: partial
@@ -217,16 +224,16 @@ mappings:
     review_status: agreed
   - requirement_id: eu-ai-act:art-17
     control_id: CC-GOV-02
-    relationship: partial
+    relationship: narrower
     rationale: The required accountability framework sets management and staff responsibilities for the quality system, but it does not require a named owner per use case or defined escalation paths.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: eu-ai-act:art-17
     control_id: CC-MON-03
-    relationship: partial
+    relationship: narrower
     rationale: The quality system must include procedures for managing modifications to the high-risk system, which overlaps change management without specifying assessment and approval steps.
     confidence: medium
-    review_status: disputed
+    review_status: agreed
   - requirement_id: eu-ai-act:art-17
     control_id: CC-GOV-09
     relationship: partial
@@ -285,10 +292,10 @@ mappings:
   # Art. 26 deployer obligations
   - requirement_id: eu-ai-act:art-26
     control_id: CC-HUM-02
-    relationship: partial
+    relationship: narrower
     rationale: Article 26 requires oversight to be assigned to people with competence, training, authority, and support, but does not address safeguards against automation bias or reviewer fatigue.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: eu-ai-act:art-26
     control_id: CC-MON-01
     relationship: partial
@@ -329,10 +336,10 @@ mappings:
   # Art. 27 fundamental rights impact assessment
   - requirement_id: eu-ai-act:art-27
     control_id: CC-RISK-02
-    relationship: narrower
-    rationale: Article 27 requires a documented pre-deployment impact assessment, updated on change, but only on fundamental rights and only for listed deployers such as credit scorers and life and health insurers.
+    relationship: partial
+    rationale: Article 27 requires a documented pre-deployment impact assessment, updated on change, but only on fundamental rights and only for listed deployers such as credit scorers and life and health insurers. It adds notification of the results to the market surveillance authority and prescribed content on oversight and complaints.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: eu-ai-act:art-27
     control_id: CC-HUM-03
     relationship: related
@@ -379,8 +386,8 @@ mappings:
     control_id: CC-TRAN-05
     relationship: equivalent
     rationale: Article 50 requires machine-readable, detectable marking of synthetic content and disclosure of deep fakes, matching the control's labelling and detectability scope.
-    confidence: high
-    review_status: disputed
+    confidence: medium
+    review_status: agreed
 
   # Art. 53 general-purpose AI model providers
   - requirement_id: eu-ai-act:art-53
@@ -433,6 +440,13 @@ mappings:
     rationale: Both require risk identification and assessment, but Article 55 targets systemic risks at Union level from a model, not the risks of a use case in its context.
     confidence: medium
     review_status: agreed
+  - requirement_id: eu-ai-act:art-55
+    control_id: CC-ROB-01
+    relationship: partial
+    rationale: Article 55(1)(a) requires model evaluation under standardised, state-of-the-art protocols, which overlaps evaluation against documented metrics before release. It sets no thresholds tied to an intended use, and it applies to general-purpose models with systemic risk.
+    confidence: medium
+    mapping_origin: analyst
+    review_status: agreed
 
   # Art. 72 post-market monitoring
   - requirement_id: eu-ai-act:art-72
@@ -460,9 +474,9 @@ mappings:
   - requirement_id: eu-ai-act:art-86
     control_id: CC-TRAN-03
     relationship: partial
-    rationale: Article 86 gives affected persons a right to an explanation of the AI system's role and the main elements of the decision, but does not specify the data used and is limited to Annex III systems.
+    rationale: Article 86 gives affected persons a right to an explanation of the AI system's role in the decision-making procedure and the main elements of the decision. The role in the procedure is not an element of the control, and the article does not specify the data used and is limited to Annex III systems.
     confidence: high
-    review_status: disputed
+    review_status: agreed
   - requirement_id: eu-ai-act:art-86
     control_id: CC-TRAN-02
     relationship: related

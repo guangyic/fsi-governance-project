@@ -21,7 +21,7 @@
  *     (source_locator or source_url); official mappings carry a source_url.
  * 11. Risk taxonomies are schema-valid, risk ids are unique, dimensions are declared,
  *     and every mitigating control exists.
- * 12. A mapping on a requirement marked verification: unverified cannot have high confidence.
+ * 12. A mapping can have high confidence only on a requirement marked verification: primary.
  * 13. Every file declares the same schema_version as the control library.
  * Warnings (do not fail the build): canonical controls with no mappings.
  */
@@ -147,8 +147,8 @@ for (const { file, data } of raw.mappings) {
     if (!source || !source.startsWith("https://")) err(`${at}: does not resolve to an https source`);
     if (m.mapping_origin === "official" && !m.source_url)
       err(`${at}: an official mapping must cite where it is published (source_url)`);
-    if (req?.verification === "unverified" && m.confidence === "high")
-      err(`${at}: a mapping on an unverified requirement cannot have high confidence`);
+    if (req && req.verification !== "primary" && m.confidence === "high")
+      err(`${at}: high confidence needs a requirement verified against the primary source (this one is ${req.verification})`);
     covered.add(m.requirement_id);
     mappedControls.add(m.control_id);
   }

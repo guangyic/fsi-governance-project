@@ -1,6 +1,6 @@
 # MindForge AI Risk Taxonomy (Operationalisation Handbook, Appendix B). Risk ids are our own. Titles are the source's short risk names.
 # Summaries are our own paraphrase. Links to canonical controls are analyst judgement, not part of the source.
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 taxonomy:
   id: mindforge
   name: MindForge AI Risk Taxonomy
@@ -189,9 +189,9 @@ risks:
         review_status: agreed
       - control_id: CC-TRAN-01
         rationale: "Telling people they are dealing with AI reduces the scope for covert influence."
-        confidence: medium
+        confidence: low
         mapping_origin: analyst
-        review_status: disputed
+        review_status: agreed
   - id: MF-ETH-04
     dimension: ethics
     title: "Toxic and offensive outputs"
@@ -329,9 +329,9 @@ risks:
         review_status: agreed
       - control_id: CC-HUM-04
         rationale: "Intervention and stop mechanisms give people the means to correct a failure."
-        confidence: medium
+        confidence: high
         mapping_origin: analyst
-        review_status: disputed
+        review_status: agreed
   - id: MF-ACC-05
     dimension: accountability-governance
     title: "Inadequate feedback and recourse mechanisms"
@@ -434,9 +434,9 @@ risks:
         review_status: agreed
       - control_id: CC-TRAN-03
         rationale: "Explanations to affected individuals depend on, and test, the ability to explain outcomes."
-        confidence: medium
+        confidence: low
         mapping_origin: analyst
-        review_status: disputed
+        review_status: agreed
   - id: MF-TRAN-04
     dimension: transparency
     title: "Anthropomorphism"
@@ -474,9 +474,9 @@ risks:
     mitigating_controls:
       - control_id: CC-GOV-07
         rationale: "Legal and regulatory screening identifies data location obligations for each use case."
-        confidence: high
+        confidence: medium
         mapping_origin: analyst
-        review_status: disputed
+        review_status: agreed
       - control_id: CC-TPA-01
         rationale: "Due diligence establishes where a provider hosts models and processes data."
         confidence: medium
@@ -614,9 +614,9 @@ risks:
         review_status: agreed
       - control_id: CC-GOV-07
         rationale: "Legal screening by jurisdiction identifies where AI-generated content cannot be protected."
-        confidence: medium
+        confidence: low
         mapping_origin: analyst
-        review_status: disputed
+        review_status: agreed
   - id: MF-LEG-07
     dimension: legal-regulatory
     title: "Inadequate privacy protection"
@@ -724,9 +724,9 @@ risks:
         review_status: agreed
       - control_id: CC-TRAN-02
         rationale: "Communicating the limits of what the system knows supports informed judgement."
-        confidence: medium
+        confidence: low
         mapping_origin: analyst
-        review_status: disputed
+        review_status: agreed
   - id: MF-ROB-03
     dimension: robustness-stability
     title: "Training data or inputs not fit for purpose"
@@ -799,9 +799,9 @@ risks:
         review_status: agreed
       - control_id: CC-DATA-02
         rationale: "Lineage records show where synthetic or transformed data was used."
-        confidence: medium
+        confidence: low
         mapping_origin: analyst
-        review_status: disputed
+        review_status: agreed
   - id: MF-ROB-06
     dimension: robustness-stability
     title: "Model staleness"
@@ -864,9 +864,9 @@ risks:
     mitigating_controls:
       - control_id: CC-MON-01
         rationale: "Monitoring of usage and performance detects unexpected patterns and instability."
-        confidence: high
+        confidence: medium
         mapping_origin: analyst
-        review_status: disputed
+        review_status: agreed
       - control_id: CC-ROB-02
         rationale: "Robustness testing under unusual inputs explores failure modes in advance."
         confidence: medium
@@ -939,9 +939,9 @@ risks:
     mitigating_controls:
       - control_id: CC-ROB-05
         rationale: "Versioning of models, prompts, data, and configurations supports reproduction of results."
-        confidence: high
+        confidence: medium
         mapping_origin: analyst
-        review_status: disputed
+        review_status: agreed
       - control_id: CC-MON-02
         rationale: "Logged inputs and outputs allow an outcome to be reconstructed even when it cannot be regenerated."
         confidence: medium

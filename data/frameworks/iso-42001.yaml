@@ -1,6 +1,6 @@
 # ISO/IEC 42001:2023. Paywalled standard: identifiers, short titles, and our own one-line summaries only.
 # No control text, objectives, or implementation guidance from the standard is reproduced here.
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 framework:
   id: iso-42001
   name: "ISO/IEC 42001:2023 Information technology, Artificial intelligence, Management system"

@@ -1,5 +1,5 @@
 # NIST AI RMF 1.0 (NIST AI 100-1). Summaries are our own paraphrases of the 72 Core subcategories.
-schema_version: "1.1.0"
+schema_version: "1.2.0"
 framework:
   id: nist-ai-rmf
   name: Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1

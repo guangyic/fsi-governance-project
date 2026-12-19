@@ -101,8 +101,8 @@ export default function HomePage() {
             <>
               {" "}
               {disputed === 1
-                ? "1 mapping is flagged as disputed by the independent review and awaits a decision by the maintainer."
-                : `${disputed} mappings are flagged as disputed by the independent review and await a decision by the maintainer.`}
+                ? "1 mapping is flagged as disputed by the independent review and awaits a decision."
+                : `${disputed} mappings are flagged as disputed by the independent review and await a decision.`}
             </>
           ) : null}
         </p>

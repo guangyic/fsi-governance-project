@@ -52,12 +52,12 @@ describe("validate.ts rules", () => {
     expect(r.output).toContain("an official mapping must cite where it is published");
   }, 30_000);
 
-  it("fails when a mapping on an unverified requirement has high confidence", () => {
+  it.each(["unverified", "secondary"])("fails when a mapping on a requirement marked %s has high confidence", (level) => {
     const r = validateWith({
-      [ALPHA_FW]: (t) => t.replace(/(- id: demo-alpha:1\.1\n(?:    .*\n)*?    verification: )\w+/, "$1unverified"),
+      [ALPHA_FW]: (t) => t.replace(/(- id: demo-alpha:1\.1\n(?:    .*\n)*?    verification: )\w+/, `$1${level}`),
     });
     expect(r.ok).toBe(false);
-    expect(r.output).toContain("unverified requirement cannot have high confidence");
+    expect(r.output).toContain(`high confidence needs a requirement verified against the primary source (this one is ${level})`);
   }, 30_000);
 
   it("fails on a line break inside a text field", () => {
@@ -73,7 +73,7 @@ describe("validate.ts rules", () => {
   }, 30_000);
 
   it("fails when a data file declares a different schema_version", () => {
-    const r = validateWith({ [ALPHA_MAP]: (t) => t.replace('schema_version: "1.1.0"', 'schema_version: "1.0.0"') });
+    const r = validateWith({ [ALPHA_MAP]: (t) => t.replace('schema_version: "1.2.0"', 'schema_version: "1.0.0"') });
     expect(r.ok).toBe(false);
     expect(r.output).toContain("schema_version 1.0.0 differs");
   }, 30_000);

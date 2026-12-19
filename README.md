@@ -50,7 +50,9 @@ data/
   risk-taxonomies/<name>.yaml  Published risk taxonomies, mapped to mitigating controls
 schema/                        JSON Schemas for all of the above, plus CHANGELOG.md
 dist/                          Generated: crosswalk.json and CSVs
-review/disputed.md             Mappings challenged by the independent reviewers
+review/disputed.md             Mappings challenged by the independent reviewers, with the decision on each
+review/decisions.yaml          The adjudication record, applied to the data by scripts/apply-review.ts
+docs/DECISIONS.md              Decisions of method and scope, with reasons
 review/open-questions.md       Cross-cutting questions of method and sources to recheck
 review/verdicts/<framework>.yaml  The reviewers' verdicts, from which disputed.md is generated
 docs/MAPPING_GUIDE.md          The standard for drafting and reviewing mappings
@@ -148,12 +150,13 @@ ORDER BY control_id;
 1. **Canonical control library first.** The library was drafted before any mapping, so that frameworks are compared against a neutral set of controls and not against each other.
 2. **Verification of each framework.** For every framework, the current version, status, and official URL were checked on the publisher's site, and the retrieval date was recorded. Where a primary source could not be read, the requirement is marked `secondary` or `unverified`.
 3. **Drafting.** Requirements and mappings were drafted by AI research agents, one per framework or small group of frameworks, working to [`docs/MAPPING_GUIDE.md`](docs/MAPPING_GUIDE.md).
-4. **Independent review.** Separate AI reviewers that did not draft the mappings challenged the relationship type and confidence of each one. Every disagreement is logged in [`review/disputed.md`](review/disputed.md) and flagged in the explorer, including any analyst mapping that contradicts an official mapping. Disputes are adjudicated by the maintainer and are never resolved silently.
-5. **Validation.** `npm run validate` checks every file against its JSON Schema, flags orphan and duplicate identifiers, and confirms that every mapping has a rationale and resolves to a source with a retrieval date. It runs in CI.
+4. **Independent review.** Separate AI reviewers that did not draft the mappings challenged the relationship type and confidence of each one. Every disagreement is logged in [`review/disputed.md`](review/disputed.md), including any analyst mapping that contradicts an official mapping.
+5. **Adjudication.** Disputes are never resolved silently. On 19 December 2026 the maintainer delegated adjudication to a third AI agent that had neither drafted nor reviewed any mapping. It first settled five rules of method, then decided all 186 entries, and recorded each decision with its reason in [`review/decisions.yaml`](review/decisions.yaml). The rules and the reasoning are in [`docs/DECISIONS.md`](docs/DECISIONS.md), and each entry in `review/disputed.md` shows what was drafted, what the reviewer proposed, and what is in the data now. No human has yet checked the decisions one by one, and any of them can be overturned by editing the record and rerunning one script.
+6. **Validation.** `npm run validate` checks every file against its JSON Schema, flags orphan and duplicate identifiers, and confirms that every mapping has a rationale and resolves to a source with a retrieval date. It runs in CI.
 
 **Copyright.** Summaries are paraphrased, with links to the source, and quote at most a short phrase. ISO/IEC 42001 is a paid standard, so the dataset stores only clause and control identifiers, short titles, and our own one-line summaries.
 
-**Coverage and gap analysis.** A framework's coverage of a control is the strength of its strongest mapping: `equivalent` and `broader` count as full, `partial` and `narrower` count as partial, and `related` does not count. The gap analysis takes each requirement of the target framework and checks whether the baseline framework covers the controls it maps to. These figures are indicative: frameworks differ in granularity, and coverage of a control is not compliance.
+**Coverage and gap analysis.** A framework's coverage of a control is the strength of its strongest mapping: `equivalent` and `broader` count as full, `partial` and `narrower` count as partial, and `related` does not count. The gap analysis takes each requirement of the target framework and checks whether the baseline framework covers the controls it maps to. A requirement counts as covered only if it asks for no more than those controls, that is, it is `equivalent` or `narrower` to each. These figures are indicative: frameworks differ in granularity, and coverage of a control is not compliance.
 
 **Known limitations.** Mappings are judgement calls. AI-assisted drafting can contain errors, including in clause references. Frameworks are amended and replaced. The explorer's methodology page lists the limitations in full.
 
@@ -187,35 +190,49 @@ Ground rules: no employer, client, or confidential information; synthetic exampl
 
 ## Design decisions
 
-_This section is for the maintainer to complete._
+Each heading below has a factual record of what was decided and where the reasoning is kept, followed by a placeholder for the maintainer's own commentary. The records were written by the AI adjudicator on 19 December 2026. They describe the build, and they are not the maintainer's opinions.
 
 ### Why a canonical control library instead of pairwise mappings
 
-_To be written._
+**Record.** Every framework is mapped to one library of 69 controls in 13 domains, and frameworks are compared through it. With 14 frameworks, pairwise mapping would need 91 separate crosswalks, and each new framework would add one per existing framework. The hub design needs one mapping file per framework, and it gives a consuming application a stable list of controls to key on. The cost is that every comparison between two frameworks passes through two judgement calls, which is why the gap analysis is labelled indicative.
+
+**Maintainer's commentary.** _To be written._
 
 ### How the canonical controls and domains were chosen
 
-_To be written._
+**Record.** The library was drafted before any mapping. No control has been added, changed, or removed since, including in adjudication, because the library is a contract with a consuming application. Thirteen themes that had no good home are listed in [`review/open-questions.md`](review/open-questions.md), and [`docs/DECISIONS.md`](docs/DECISIONS.md) names the candidates for a later version.
+
+**Maintainer's commentary.** _To be written._
 
 ### Choice of relationship types and confidence levels
 
-_To be written._
+**Record.** Five relationship types, each with a test, and three confidence levels, defined in [`docs/MAPPING_GUIDE.md`](docs/MAPPING_GUIDE.md). Adjudication added five rules for applying the tests (one topic at a time, parents and children, risk descriptions, limited population, and graded wording) and restricted `high` confidence to requirements checked against the primary source. Where the text was silent, the weaker claim was preferred.
+
+**Maintainer's commentary.** _To be written._
 
 ### Requirement granularity for each framework
 
-_To be written._
+**Record.** Requirements are set at the level a practitioner would cite, and each framework file says what that level is. Two consequences are documented: MindForge Considerations and Practices are both modelled, with the parent judged on its own statement, and NIST AI 600-1 is modelled as its 12 risks, which is why all of its mappings are `related` and it shows no coverage.
+
+**Maintainer's commentary.** _To be written._
 
 ### Use of AI agents for drafting and review, and how disputes are adjudicated
 
-_To be written._
+**Record.** Three separate roles, all AI agents: drafters, reviewers that saw only the stored rationale, and an adjudicator that did neither. The reviewers disputed 177 of 1,100 items and logged 9 contradictions with official mappings. The adjudicator accepted the reviewer on 175 entries, kept one mapping as drafted, changed one differently from both, decided the 9 contradictions individually, and added 28 mappings the reviewers had proposed. Every decision is recorded with its reason and can be overturned.
+
+**Maintainer's commentary.** _To be written._
 
 ### Handling of paywalled and copyrighted sources
 
-_To be written._
+**Record.** All summaries are paraphrased and link to the source. For ISO/IEC 42001 the data holds only clause and control identifiers, short titles, and one-line summaries written for this project. The validator enforces the length limit for that framework.
+
+**Maintainer's commentary.** _To be written._
 
 ### What was left out of scope, and why
 
-_To be written._
+**Record.** Frameworks outside the 14 listed, the suggested actions of NIST AI 600-1, preliminary papers that state they create no requirements, and the 13 control themes noted above. Nothing here is legal advice, and coverage of a control is not compliance.
+
+**Maintainer's commentary.** _To be written._
 
 ## Licence
 

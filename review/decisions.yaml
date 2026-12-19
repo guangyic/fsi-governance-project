@@ -1,0 +1,2415 @@
+# Adjudication record. Edit a decision here, then run: npx tsx scripts/apply-review.ts
+decided_on: 2026-12-19
+decided_by: An AI agent acting as adjudicator, under a delegation from the maintainer given on 19 December 2026. The adjudicator neither drafted nor reviewed any mapping. Every decision is open to revision by the maintainer.
+note: This file is the record of adjudication. scripts/apply-review.ts applies it to the data and writes the Decision lines in review/disputed.md. The rules cited are set out in docs/DECISIONS.md and docs/MAPPING_GUIDE.md.
+decisions:
+  - id: D-mas-mindforge-M-C1--CC-GOV-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: broader
+      confidence: high
+      rationale: Sets the operating model and roles across the enterprise and adds board, senior management, and effectiveness measures that the control does not cover.
+    result:
+      relationship: partial
+      confidence: high
+    rationale: Sets the operating model and roles across the enterprise and adds board, senior management, and effectiveness measures. The control's named accountable owner for every use case is not in C1; it comes from C7 P1.
+  - id: D-mas-mindforge-M-C1-P1--CC-GOV-01
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both place AI risk accountability on the board and senior management, including keeping the board informed.
+    result:
+      relationship: partial
+      confidence: high
+    rationale: Both place AI risk accountability on the board and senior management. The Practice adds board endorsement of governance documents and AI skills, and does not state tone setting or regular reporting on the AI portfolio beyond keeping the board informed.
+  - id: D-mas-mindforge-M-C1-P2--CC-GOV-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-mindforge-M-C2--CC-GOV-03
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: equivalent
+      confidence: high
+    result:
+      relationship: equivalent
+      confidence: medium
+  - id: D-mas-mindforge-M-C2-P1--CC-INV-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: "Accept reviewer. The drafter's rationale misread the source. I checked the Operationalisation Handbook text: it names a final authority or forum for applying the definition and measures against shadow AI. The Practice covers the control and adds AI principles, which is broader."
+    drafted:
+      relationship: partial
+      confidence: high
+      rationale: Calls for an AI definition and identification framework with rules and responsibilities, but does not specify an arbiter or unsanctioned use.
+    result:
+      relationship: broader
+      confidence: high
+    rationale: Calls for an AI definition and identification framework with rules and responsibilities, a final authority or forum to apply the definition, and measures to limit unsanctioned AI and to catch AI embedded in third-party products. It adds AI principles.
+  - id: D-mas-mindforge-M-C3-P3--CC-INC-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-M-C4-P2--CC-TPA-03
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-M-C5-P1--CC-RISK-03
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-mindforge-M-C5-P2--CC-RISK-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-mindforge-M-C5-P4--CC-RISK-04
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both select and assign controls in proportion to the tier and specific risks of the use case.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: The Practice builds a control library and assigns controls in proportion to AI type, risk, and tier. Bringing residual risk within appetite or accepting it sits under C5 P3.
+  - id: D-mas-mindforge-M-C5-P5--CC-ROB-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both define a pre-deployment challenge by a party with autonomy from the use case, with depth scaled to materiality.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: The Practice defines the method for a pre-deployment review by a party whose autonomy from the use case varies with materiality. Carrying out the review is C12 P2.
+  - id: D-mas-mindforge-M-C7-P1--CC-GOV-07
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-M-C9-P1--CC-DATA-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-M-C9-P2--CC-FAIR-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both require the use of personal attributes to be identified, justified, and documented.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: The Practice requires the use of personal attributes to be identified, justified, and documented. Proxies and approval are not covered.
+  - id: D-mas-mindforge-M-C9-P3--CC-DATA-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both require data sources, metadata, and lineage to be recorded so that datasets can be traced and audited.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: The Practice requires data sources, metadata, and lineage to be recorded where feasible so that datasets can be traced and audited. Labelling is not covered.
+  - id: D-mas-mindforge-M-C9-P6--CC-FAIR-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-M-C10--CC-ROB-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-M-C13-P1--CC-MON-05
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-M-C13-P4--CC-RISK-05
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-mindforge-M-C14-P1--CC-INC-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-M-C14-P6--CC-HUM-03
+    outcome: accept_reviewer
+    rules:
+      - M5
+    reason: Accept reviewer (rule M5). The text is qualified and lacks a named element of the control, so meeting it would not meet the control, while meeting the control would meet it.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both give affected people channels to enquire, give feedback, contest outcomes, and request human review.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: Where applicable, affected people are given channels to enquire, give feedback, contest outcomes, and request human review. Submitting corrected information is not covered.
+  - id: D-mas-mindforge-M-C14-P7--CC-SEC-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-mindforge-M-C14-P7--CC-SEC-05
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-M-C15--CC-ROB-05
+    outcome: accept_reviewer
+    rules:
+      - M5
+    reason: Accept reviewer (rule M5). The text only mentions the measure as an optional means or example, so it does not itself call for the control.
+    drafted:
+      relationship: partial
+      confidence: medium
+      rationale: The handbook suggests version control of models, data, and parameters for traceability, as a means and not a requirement.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: The handbook says version control of models, data, and parameters can be used for traceability. It is offered as a means, and the Consideration does not itself call for it.
+  - id: D-mas-mindforge-M-C16--CC-GOV-05
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: broader
+      confidence: high
+    result:
+      relationship: broader
+      confidence: medium
+  - id: D-mas-mindforge-M-C16-P3--CC-GOV-06
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-M-C17--CC-GOV-09
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-mindforge-M-C17--CC-SEC-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-mindforge-C-C3
+    outcome: other
+    rules:
+      - F1
+      - F2
+      - F3
+    reason: Leave the difference visible (rulings F1 and F2). The analyst mappings follow the text of Consideration 3, and the official link is made at a higher level. No analyst mapping is added to force agreement, and the official link is imported as printed.
+  - id: D-mas-mindforge-C-C5
+    outcome: other
+    rules:
+      - F1
+      - F2
+      - F3
+    reason: Leave the difference visible (rulings F1 and F2). Principles 3 and 4 are reflected through CC-MON-04. Principle 5 is not, because the control library has no use-case-level check against the firm's values; this is recorded as a known limit of the library and no control is added in this release.
+  - id: D-mas-mindforge-C-C7
+    outcome: other
+    rules:
+      - F1
+      - F2
+      - F3
+    reason: Partly closed on the evidence, not to force agreement (ruling F1). C7-P1 to CC-FAIR-01 is added because the handbook text supports it, which reflects Principle 1. The Principle 5 half stays open for the same reason as under Consideration 5.
+  - id: D-mas-mindforge-C-C8
+    outcome: other
+    rules:
+      - F1
+      - F2
+      - F3
+    reason: Keep the analyst mappings and import the official link as printed (rulings F2 and F3). The justification of personal attributes sits under C9 P2 in the handbook, so no C8 mapping to CC-FAIR-02 is added. An analyst note on the link records that the row may be misaligned in the source.
+  - id: D-mas-mindforge-C-C9
+    outcome: other
+    rules:
+      - F1
+      - F2
+      - F3
+    reason: Keep the analyst mapping (ruling F2). C9-P2 to CC-FAIR-02 stands, now as narrower, because the Practice text supports it. The tension is inside the source, which credits Principle 2 to Consideration 8.
+  - id: D-mas-mindforge-C-C10
+    outcome: other
+    rules:
+      - F1
+      - F2
+      - F3
+    reason: Keep the analyst mappings and import the official links as printed (rulings F2 and F3). Consideration 10 is third-party due diligence and its text does not call for disclosure. An analyst note on the links records that the transparency content sits under C11 P4.
+  - id: D-mas-mindforge-C-C11
+    outcome: other
+    rules:
+      - F1
+      - F2
+      - F3
+    reason: Keep the analyst mappings (ruling F2). The overlap with the transparency principles is real on the Practice text, and C11-P4 to CC-TRAN-03 is added on the same evidence. The official statement that no principle corresponds directly is shown as published.
+  - id: D-mas-mindforge-C-C12
+    outcome: other
+    rules:
+      - F1
+      - F2
+      - F3
+    reason: Partly closed on the evidence (ruling F1). C12-P1 to CC-FAIR-03 is added because the handbook text supports it, which carries the bias element of Principle 3. The mapping of mas-feat:P3 to CC-ROB-03 stays related.
+  - id: D-mas-mindforge-C-C13
+    outcome: other
+    rules:
+      - F1
+      - F2
+      - F3
+    reason: "No change. The overlap with Principle 7 is a difference of level: MindForge places approval authority under Consideration 1, and C13 P4 is a specific deployment gate. Both readings are defensible and both stay visible."
+  - id: D-mas-mindforge-R-MF-ETH-03--CC-TRAN-01
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The control bears on the risk indirectly, so the lower level is the honest one. The link is kept because it is still useful to a reader.
+    drafted:
+      confidence: medium
+    result:
+      confidence: low
+  - id: D-mas-mindforge-R-MF-ACC-04--CC-HUM-04
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The risk definition and the control match on the face of both texts.
+    drafted:
+      confidence: medium
+    result:
+      confidence: high
+  - id: D-mas-mindforge-R-MF-TRAN-03--CC-TRAN-03
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The control bears on the risk indirectly, so the lower level is the honest one. The link is kept because it is still useful to a reader.
+    drafted:
+      confidence: medium
+    result:
+      confidence: low
+  - id: D-mas-mindforge-R-MF-LEG-01--CC-GOV-07
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The control bears on the risk indirectly, so the lower level is the honest one. The link is kept because it is still useful to a reader.
+    drafted:
+      confidence: high
+    result:
+      confidence: medium
+  - id: D-mas-mindforge-R-MF-LEG-06--CC-GOV-07
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The control bears on the risk indirectly, so the lower level is the honest one. The link is kept because it is still useful to a reader.
+    drafted:
+      confidence: medium
+    result:
+      confidence: low
+  - id: D-mas-mindforge-R-MF-ROB-02--CC-TRAN-02
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The control bears on the risk indirectly, so the lower level is the honest one. The link is kept because it is still useful to a reader.
+    drafted:
+      confidence: medium
+    result:
+      confidence: low
+  - id: D-mas-mindforge-R-MF-ROB-05--CC-DATA-02
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The control bears on the risk indirectly, so the lower level is the honest one. The link is kept because it is still useful to a reader.
+    drafted:
+      confidence: medium
+    result:
+      confidence: low
+  - id: D-mas-mindforge-R-MF-ROB-08--CC-MON-01
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The control bears on the risk indirectly, so the lower level is the honest one. The link is kept because it is still useful to a reader.
+    drafted:
+      confidence: high
+    result:
+      confidence: medium
+  - id: D-mas-mindforge-R-MF-ROB-11--CC-ROB-05
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The control bears on the risk indirectly, so the lower level is the honest one. The link is kept because it is still useful to a reader.
+    drafted:
+      confidence: high
+    result:
+      confidence: medium
+  - id: D-mas-feat-M-P3--CC-FAIR-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-feat-M-P3--CC-DATA-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-feat-M-P4--CC-MON-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-feat-M-P6--CC-GOV-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-mas-feat-M-P7--CC-GOV-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-veritas-M-G9-G10--CC-DATA-04
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The source text expressly calls for part of the control, so related understates the link.
+    drafted:
+      relationship: related
+      confidence: medium
+      rationale: G9 asks for representativeness to be documented, while the examination of datasets for bias sits in fairness questions F4 and F5.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: G9 asks for the representativeness of the data to be documented, which is part of the control. The examination of datasets for bias sits in fairness questions F4 and F5.
+  - id: D-mas-veritas-M-F3--CC-FAIR-03
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-veritas-M-F6-F8--CC-FAIR-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Both require personal attributes and their proxies to be identified and their use justified; the checklist asks for documented justification rather than explicit approval, and adds a link to ethical objectives.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: Both require personal attributes and their proxies to be identified and their use justified. The checklist asks for documented justification and not approval, and adds a link to ethical objectives and to measured performance and fairness.
+  - id: D-mas-veritas-M-T12-T13--CC-ROB-03
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: narrower
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-airg-M-2-5-b-c-e--CC-GOV-06
+    outcome: accept_reviewer
+    rules:
+      - M4
+    reason: Accept reviewer (rule M4). The content matches the control but applies to a limited population or case, so meeting it does not meet the control.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Stated permitted and prohibited uses, an approved tool list with an approval process, and regular compliance checks together match the control's boundaries and checking.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: Stated permitted and prohibited uses, an approved tool list with an approval process, and regular compliance checks match the control, but para 2.5 applies only to institutions that take the basic route under para 2.3.
+  - id: D-mas-airg-M-3-5-g--CC-GOV-05
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-airg-M-3-5-g--CC-GOV-09
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-airg-M-4-5-4-9--CC-INV-01
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: equivalent
+      confidence: high
+    result:
+      relationship: equivalent
+      confidence: medium
+  - id: D-mas-airg-M-4-10-4-12-4-13--CC-RISK-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-airg-M-5-3--CC-HUM-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-airg-M-5-5-5-6--CC-TRAN-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-airg-M-5-5-5-6--CC-TRAN-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-airg-M-5-5-5-6--CC-TRAN-03
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-airg-M-5-7-5-8--CC-FAIR-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-airg-M-5-9--CC-HUM-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-airg-M-5-11-c-5-11-e--CC-TPA-04
+    outcome: accept_reviewer
+    rules:
+      - M5
+    reason: Accept reviewer (rule M5). The text is qualified and lacks a named element of the control, so meeting it would not meet the control, while meeting the control would meet it.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Both address concentration on key AI providers and contingency for failure or vendor withdrawal for material use cases, though the requirement frames them as considerations.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: The paragraphs ask institutions to consider concentration on key AI providers and whether contingency plans exist, particularly for high risk materiality use cases. They do not call for exit or substitution arrangements.
+  - id: D-mas-airg-M-5-14--CC-ROB-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-mas-airg-M-5-15--CC-AGT-08
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-airg-M-5-23-a--CC-AGT-08
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-airg-M-5-23-b--CC-INC-01
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Both require a defined process to report, track, escalate, and resolve AI incidents and issues, though the requirement does not mention classification criteria.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: The paragraph covers reporting, tracking, escalating, and resolving issues that arise from monitoring breaches or anomalies. Classification, investigation, near misses, and the link to existing incident management are not covered.
+  - id: D-mas-airg-M-5-23-b--CC-HUM-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-mas-airg-M-5-25--CC-MON-03
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: broader
+      confidence: high
+    result:
+      relationship: broader
+      confidence: medium
+  - id: D-mas-airg-M-5-25--CC-ROB-05
+    outcome: accept_reviewer
+    rules:
+      - M5
+    reason: Accept reviewer (rule M5). The text only mentions the measure as an optional means or example, so it does not itself call for the control.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-imda-mgf-2e-M-3-7-2-a--CC-GOV-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-imda-mgf-2e-M-3-7-2-a--CC-DATA-01
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The match is explicit in the source text, so the higher level is justified.
+    drafted:
+      relationship: narrower
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-imda-mgf-2e-M-3-23-b--CC-DATA-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-imda-mgf-2e-M-3-30--CC-ROB-05
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+      rationale: Both aim at consistent, repeatable results, but the framework asks for repeatability assessments and exception handling, while the control centres on versioning of models, data, and code.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: Both aim at consistent, repeatable results, but the framework asks for repeatability assessments and exception handling and does not call for versioning of models, data, or code.
+  - id: D-imda-mgf-2e-M-3-31-3-33--CC-ROB-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both ask for testing of behaviour under erroneous and unexpected input, and the framework's definition of robustness matches the control's scope.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: Paragraph 3.32 asks for scenario-based testing of behaviour under foreseeable erroneous input, with adversarial testing as a risk-based option. Testing under changing conditions and graceful failure sits in paragraph 3.35.
+  - id: D-imda-mgf-2e-M-3-36-3-38--CC-MON-02
+    outcome: accept_reviewer
+    rules:
+      - M5
+    reason: Accept reviewer (rule M5). The text is qualified and lacks a named element of the control, so meeting it would not meet the control, while meeting the control would meet it.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both require decisions, inputs, and key events to be recorded in an audit trail and retained so that outcomes can be investigated.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: Paragraph 3.37 lists an audit trail, an input recorder, and retention as practices to consider, for the features the organisation selects, so that outcomes can be investigated.
+  - id: D-imda-mgf-2e-M-3-41-3-44--CC-DATA-02
+    outcome: accept_reviewer
+    rules:
+      - M5
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met. Confidence follows the reviewer.
+    drafted:
+      relationship: broader
+      confidence: high
+      rationale: The comprehensive record of data provenance, procurement, pre-processing, and lineage fully covers the control and also extends to storage, security, and qualitative data issues.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: The record of data provenance, procurement, pre-processing, and lineage is offered as something organisations can consider, for a risk-based subset of features, and does not name labelling. It also extends to storage and security.
+  - id: D-imda-mgf-2e-M-3-46-3-47--CC-TRAN-01
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The requirement covers the control and adds elements the control lacks, so meeting the control would not meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both ask organisations to tell people when AI is used in products, services, and decisions about them, with the chatbot disclosure given as the framework's own example.
+    result:
+      relationship: broader
+      confidence: high
+    rationale: The paragraphs ask organisations to tell people when AI is used in products, services, and decisions about them, and add disclosure of risk mitigation steps, the role of AI in the decision, its effect on the individual, and whether it is reversible.
+  - id: D-imda-mgf-2e-M-3-59-3-61--CC-TPA-05
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-imda-mgf-2e-M-3-62--CC-GOV-08
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-imda-mgf-genai-M-tdd-1--CC-ROB-04
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: partial
+      confidence: medium
+  - id: D-imda-mgf-genai-M-tdd-2--CC-TPA-05
+    outcome: accept_reviewer
+    rules:
+      - M5
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met. Confidence follows the reviewer.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both ask providers of models and applications to give downstream users information on data, evaluation results, safety measures, risks and limitations, and intended use so that they can use the model responsibly.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: The dimension asks providers to disclose information on data, evaluation results, safety measures, risks and limitations, and intended use, as a list that may be reduced to protect proprietary information. It adds training infrastructure and a standardised format.
+  - id: D-imda-mgf-genai-M-inc-2--CC-INC-02
+    outcome: accept_reviewer
+    rules:
+      - M5
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Both call for serious AI incidents to be notified to authorities and the public where warranted, with a defined severity threshold, although the framework leaves timelines to local regimes.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: The framework calls for serious AI incidents to be notified, which could include authorities and the public depending on impact, and leaves thresholds and timelines to be defined. It adds reporting to information-sharing bodies.
+  - id: D-imda-mgf-genai-M-sec-2--CC-SEC-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: Input moderation that detects unsafe prompts is one defence against prompt-based attacks, while the control also covers poisoning, evasion, and model extraction.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: Input moderation that detects unsafe prompts is named as a tool that has to be developed. That is a call for ecosystem tooling and not for each organisation to deploy defences.
+  - id: D-imda-mgf-genai-M-sec-2--CC-SEC-05
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: Input filters correspond to the input validation part of the control, and the requirement says nothing on output handling or resource limits.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: Input filters correspond to the input validation part of the control, but the framework names them as tools to be developed and not as a practice asked of organisations.
+  - id: D-imda-mgf-genai-M-prov-1--CC-TRAN-05
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-imda-mgf-agentic-M-2-1-2-limits-access--CC-AGT-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both require agents to have only the minimum tools and data access their task needs, enforced through technical access controls, although the framework places regular review of permissions under identity management.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: The framework asks for agents to have only the minimum tools and data access their task needs, enforced through technical access controls. Regular review of permissions sits under identity management.
+  - id: D-imda-mgf-agentic-M-2-2-1-internal-roles--CC-GOV-06
+    outcome: accept_reviewer
+    rules:
+      - M5
+    reason: Accept reviewer (rule M5). The text only mentions the measure as an optional means or example, so it does not itself call for the control.
+    drafted:
+      relationship: partial
+      confidence: medium
+      rationale: Key decision makers are expected to define the permitted use cases for agents and limits on data access, which overlaps with the control, but checking that staff keep within those boundaries is not covered.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: Defining permitted use cases for agents and limits on data access is given as an example of what key decision makers can be responsible for. The section allocates responsibilities and does not itself call for a statement of permitted and prohibited uses.
+  - id: D-imda-mgf-agentic-M-2-3-3-change-management--CC-MON-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: narrower
+      confidence: high
+      rationale: Defined triggers for change review and risk-scaled review depth apply the control to agentic systems, without spelling out the testing and recording of each change.
+    result:
+      relationship: partial
+      confidence: high
+    rationale: Defined triggers for change review and risk-scaled review depth overlap the control. The framework adds triggers from the environment, performance, and regulation, and does not spell out the testing, approval, and recording of each change.
+  - id: D-imda-mgf-agentic-M-2-4-3-user-training--CC-HUM-05
+    outcome: accept_reviewer
+    rules:
+      - M4
+    reason: Accept reviewer (rule M4). The content matches the control but applies to a limited population or case, so meeting it does not meet the control.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both require users to be trained on proper use, limitations and failure modes, and their own oversight role, with the framework applying this to agents and adding refreshers and feedback loops.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: Users who work with agents are to be trained on proper use, limitations and failure modes, and their own oversight role, which applies the control to agentic systems.
+  - id: D-ai-verify-M-1-1-1-7--CC-TRAN-05
+    outcome: other
+    rules:
+      - M5
+    reason: Accept the reviewer's type, at medium confidence and not high. The process and the control are both limited to where appropriate and both accept labelling, so each meets the other. The match rests on one process inside a grouped requirement and on qualified wording, and rule M5 caps an equivalent that rests on qualified text at medium.
+    drafted:
+      relationship: partial
+      confidence: high
+      rationale: Process 1.1.3 asks for labelling or disclaimers so users understand content lineage and origin, but only where possible and appropriate and without requiring machine-detectable provenance.
+    result:
+      relationship: equivalent
+      confidence: medium
+    rationale: Process 1.1.3 asks for labels or disclaimers, with labelling and watermarks named as evidence, so that users understand the origin of content, where possible and appropriate. The control is likewise limited to where appropriate and accepts labelling or detectable marking.
+  - id: D-ai-verify-M-1-2-1-4--CC-HUM-05
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-ai-verify-M-2-1-2-2--CC-TRAN-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The requirement covers the control and adds elements the control lacks, so meeting the control would not meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both ask the organisation to apply suitable explainability methods to each model and to document the rationale and trade-offs where a less explainable approach is used.
+    result:
+      relationship: broader
+      confidence: high
+    rationale: Outcome 2.1 asks for explainability methods suited to each model, which covers the control. Outcome 2.2 adds a preference for explainable or interpretable models and a documented rationale where a less explainable approach is used.
+  - id: D-ai-verify-M-4-5-4-6--CC-ROB-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-ai-verify-M-5-3-5-7--CC-SEC-04
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: equivalent
+      confidence: high
+    result:
+      relationship: equivalent
+      confidence: medium
+  - id: D-ai-verify-M-5-9-5-12--CC-MON-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-ai-verify-M-5-8-5-13-5-14--CC-INC-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-ai-verify-M-5-8-5-13-5-14--CC-HUM-03
+    outcome: accept_reviewer
+    rules: []
+    reason: Accept reviewer. The link shares only a general idea with the control, and the guide says not to pad with weak related links.
+    drafted:
+      relationship: related
+      confidence: low
+      rationale: The vulnerability disclosure process is a user feedback channel, but its purpose is to surface security weaknesses and not to give recourse on decisions.
+    result:
+      remove: true
+  - id: D-ai-verify-M-6-1-6-3-6-7--CC-ROB-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-ai-verify-M-7-6-7-7--CC-FAIR-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-ai-verify-M-7-4-7-9-7-10--CC-FAIR-04
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: The outcomes monitor fairness metrics across the lifecycle and for threshold violations after deployment so that practitioners can act to mitigate bias, matching the control.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: The outcomes monitor fairness metrics across the lifecycle and flag threshold violations after deployment, which is the control's ongoing review element. Mitigation of identified bias sits in Outcome 7.11.
+  - id: D-ai-verify-M-9-1--CC-HUM-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The source text expressly calls for part of the control, so related understates the link.
+    drafted:
+      relationship: related
+      confidence: low
+      rationale: The policy process mentions implementing mechanisms for recourse and compiling violations and take-down requests, without describing the channels.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: Process 9.1.1 lists mechanisms for recourse as a step of the policy and asks for violations and take-down requests to be compiled, without describing the channels the control names.
+  - id: D-ai-verify-M-9-5--CC-GOV-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Outcome 9.5 establishes clear roles and responsibilities through adapted structures such as three lines of defence and a cross-functional AI governance committee.
+    result:
+      relationship: partial
+      confidence: high
+    rationale: Outcome 9.5 establishes clear roles and responsibilities through structures such as three lines of defence, and adds a cross-functional AI governance committee. It does not ask for a named accountable owner for every use case or for escalation paths.
+  - id: D-ai-verify-M-9-5--CC-GOV-05
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-ai-verify-M-9-6-9-8--CC-SEC-03
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-ai-verify-M-9-6-9-8--CC-MON-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-ai-verify-M-9-6-9-8--CC-ROB-05
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-ai-verify-M-10-3-10-6--CC-HUM-04
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-rmf-M-GOVERN-1-3--CC-GOV-04
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+      rationale: The subcategory relies on a defined risk tolerance to drive effort, which overlaps the control's appetite and tolerances, but it does not ask for key risk indicators or escalation.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: The subcategory relies on an existing risk tolerance to scale risk management effort. It does not itself call for an appetite or tolerances to be set; MAP 1.5 does.
+  - id: D-nist-ai-rmf-M-GOVERN-1-7--CC-MON-06
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement. Confidence follows the reviewer.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both require a defined, controlled process for retiring AI systems safely; the control only spells out the items such a process would cover.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: The subcategory requires processes for retiring AI systems safely. It does not state the items the control lists, such as data and model disposal, dependencies, and inventory updates.
+  - id: D-nist-ai-rmf-M-GOVERN-2-3--CC-GOV-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-nist-ai-rmf-M-GOVERN-3-2--CC-GOV-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: Defining oversight and human-AI roles is one specific part of the wider set of AI roles and responsibilities that the control requires.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: Defining oversight and human-AI roles overlaps the control's AI roles and responsibilities. The control says nothing on roles within human-AI configurations, and the subcategory does not ask for named owners or escalation paths.
+  - id: D-nist-ai-rmf-M-MAP-1-1--CC-RISK-01
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: partial
+      confidence: medium
+  - id: D-nist-ai-rmf-M-MAP-1-1--CC-GOV-07
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The source text expressly calls for part of the control, so related understates the link.
+    drafted:
+      relationship: related
+      confidence: medium
+      rationale: Context-specific laws are to be understood as part of framing the system, but the subcategory does not require screening against regulatory classifications or tracking obligations.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: The subcategory requires the context-specific laws that apply to the system to be understood and documented, which is the control's per use-case screening, as one item in a wider statement of context. It does not require regulatory classification or tracking of obligations to closure.
+  - id: D-nist-ai-rmf-M-MAP-1-5--CC-GOV-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-nist-ai-rmf-M-MAP-2-2--CC-TRAN-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-nist-ai-rmf-M-MAP-2-3--CC-DATA-01
+    outcome: accept_reviewer
+    rules:
+      - M5
+    reason: Accept reviewer (rule M5). The text only mentions the measure as an optional means or example, so it does not itself call for the control.
+    drafted:
+      relationship: partial
+      confidence: medium
+      rationale: The subcategory covers the suitability and availability of data selected for the system, which overlaps data fitness for purpose, but it does not require ongoing data governance or quality checks.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: The subcategory asks for test and evaluation considerations to be documented and cites data suitability as an example. It does not itself call for data to be governed or checked.
+  - id: D-nist-ai-rmf-M-MEASURE-2-1--CC-ROB-01
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: narrower
+      confidence: high
+      rationale: The subcategory covers only the documentation of test sets, metrics, and tools, a subset of the control's evaluation against thresholds before deployment.
+    result:
+      relationship: partial
+      confidence: high
+    rationale: The subcategory covers documentation of test sets, metrics, and tools. The control requires documented metrics and thresholds before deployment, but not documentation of test sets or tools.
+  - id: D-nist-ai-rmf-M-MEASURE-2-3--CC-ROB-01
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Both require performance to be measured against documented criteria that reflect the intended setting; the control's explicit thresholds and pre-deployment timing are implied but not stated in the subcategory.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: The subcategory requires performance to be measured against documented criteria that reflect the intended setting. Explicit acceptance thresholds and pre-deployment timing are not stated.
+  - id: D-nist-ai-rmf-M-MEASURE-2-5--CC-TRAN-04
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: Documenting generalisability limits supplies the limitations element of the fuller system documentation that the control requires.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: Documenting generalisability limits supplies the limitations element of the control's system documentation. The subcategory also requires the system to be demonstrated valid and reliable, which the control does not.
+  - id: D-nist-ai-rmf-M-MEASURE-2-10--CC-DATA-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related. Confidence follows the reviewer.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-rmf-M-MEASURE-2-11--CC-FAIR-03
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-nist-ai-rmf-M-MANAGE-4-1--CC-HUM-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The source text expressly calls for part of the control, so related understates the link.
+    drafted:
+      relationship: related
+      confidence: medium
+      rationale: Appeal is listed as a mechanism within the monitoring plan, but the subcategory does not describe channels for affected people or how requests are handled.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: The subcategory requires the monitoring plan to include mechanisms for appeal, which is part of the control, among other mechanisms. It does not describe channels for affected people or how requests are handled.
+  - id: D-nist-ai-rmf-M-MANAGE-4-1--CC-MON-06
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The source text expressly calls for part of the control, so related understates the link.
+    drafted:
+      relationship: related
+      confidence: medium
+      rationale: Decommissioning is listed as a mechanism within the monitoring plan, but the subcategory does not set out a retirement process.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: The subcategory requires the monitoring plan to include decommissioning mechanisms, which is part of the control, among other mechanisms. It does not set out what a retirement process covers.
+  - id: D-nist-ai-600-1-M-risk-2-2--CC-ROB-04
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: Inaccurate and fabricated output is one of the output types the control's guardrails target, and the profile's actions on verification and output monitoring sit within that control.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: Inaccurate and fabricated output is one of the output types the control's guardrails target. Section 2.2 describes the risk and prescribes nothing.
+  - id: D-nist-ai-600-1-M-risk-2-3--CC-ROB-04
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: Harmful output is one of the categories the control's guardrails reduce, and the profile's moderation and filtering actions for this risk fall within it.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: Harmful output is one of the categories the control's guardrails reduce. Section 2.3 describes the risk and does not call for guardrails.
+  - id: D-nist-ai-600-1-M-risk-2-4--CC-DATA-03
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-600-1-M-risk-2-6--CC-FAIR-03
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-600-1-M-risk-2-6--CC-DATA-04
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-600-1-M-risk-2-7--CC-HUM-02
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-600-1-M-risk-2-7--CC-HUM-05
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-600-1-M-risk-2-8--CC-TRAN-05
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-600-1-M-risk-2-9--CC-SEC-02
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-600-1-M-risk-2-9--CC-SEC-01
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-600-1-M-risk-2-10--CC-DATA-05
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: The risk covers intellectual property infringement in generative AI training data and outputs, a specific case of the control's wider management of rights to data, models, and generated content.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: The risk covers intellectual property questions in generative AI training data and outputs, which the control helps to manage. Section 2.10 describes the risk and sets no obligation.
+  - id: D-nist-ai-600-1-M-risk-2-11--CC-ROB-04
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: Blocking obscene and abusive output is one application of the control's guardrails against harmful generative output.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: Blocking obscene and abusive output is one use of the control's guardrails. Section 2.11 describes the harm and does not call for output filtering.
+  - id: D-nist-ai-600-1-M-risk-2-11--CC-DATA-01
+    outcome: accept_reviewer
+    rules: []
+    reason: Accept reviewer. The link is to the general topic only, and the guide says not to pad with weak related links.
+    drafted:
+      relationship: related
+      confidence: medium
+      rationale: The profile suggests assessing training data for such material, which touches data governance, but the control concerns quality and fitness for purpose and not illegal content.
+    result:
+      remove: true
+  - id: D-nist-ai-600-1-M-risk-2-12--CC-TPA-01
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-nist-ai-600-1-M-risk-2-12--CC-SEC-04
+    outcome: accept_reviewer
+    rules:
+      - M3
+    reason: Accept reviewer (rule M3). Section 2 of the profile describes the risk and prescribes nothing; the suggested actions sit in Section 3, are optional, and are tagged to several risks. A risk description maps as related to the control that mitigates it.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-iso-42001-M-6-1-4--CC-RISK-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Both call for a documented assessment of the consequences of an AI system for individuals, groups, and society, in its context of use.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: The clause calls for a defined process to assess the consequences of an AI system for individuals, groups, and society, with results fed into risk assessment. It does not set the control's timing, before deployment and on change.
+  - id: D-iso-42001-M-8-4--CC-RISK-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: The clause covers only the performance, timing, and record of impact assessments, which is the execution part of the control.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: The clause covers the performance and record of impact assessments at planned intervals, and does not require assessment before deployment.
+  - id: D-iso-42001-M-9-2--CC-GOV-08
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Both require objective, independent assessment of whether the AI governance arrangements are properly designed and working, with results reported to management.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: The clause requires internal audits of the management system at planned intervals. Tracking findings to closure sits with clause 10.2, and the control does not require an audit programme.
+  - id: D-iso-42001-M-A-2-2--CC-GOV-03
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-iso-42001-M-A-2-3--CC-GOV-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: Consistency between the AI policy and neighbouring policies is one specific aspect of maintaining approved AI policies and standards.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: Keeping the AI policy consistent with neighbouring policies overlaps maintaining approved AI policies and standards. The control has no element on consistency with other policies, and A.2.3 covers nothing else in the control.
+  - id: D-iso-42001-M-A-3-2--CC-GOV-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-iso-42001-M-A-4-3--CC-GOV-09
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: narrower
+      confidence: medium
+      rationale: Data is one of the resource types that the canonical control expects to be identified.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: A.4.3 concerns the documentation of data resources, while the control's resources are people, tooling, compute, and platforms. The data record is mapped to CC-DATA-02.
+  - id: D-iso-42001-M-A-6-2-3--CC-TRAN-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-iso-42001-M-A-6-2-8--CC-MON-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-iso-42001-M-A-7-3--CC-DATA-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-iso-42001-M-A-7-6--CC-DATA-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The source text expressly calls for part of the control, so related understates the link.
+    drafted:
+      relationship: related
+      confidence: low
+      rationale: Recorded preparation methods contribute to the transformation history in data lineage, but the Annex A control is not a lineage requirement.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: A record of the data preparation methods used is the transformation element of the control's lineage record.
+  - id: D-iso-42001-M-A-8-2--CC-TRAN-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-iso-42001-M-A-10-2--CC-TPA-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-eu-ai-act-M-annex-III-5--CC-GOV-07
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: narrower
+      confidence: high
+      rationale: The credit scoring and life and health insurance entries are specific high-risk categories that the control's regulatory screening must test each use case against.
+    result:
+      relationship: related
+      confidence: high
+    rationale: The credit scoring and life and health insurance entries define high-risk categories that regulatory screening must test each use case against. The entry imposes no duty of its own; the duty to classify sits in Article 6.
+  - id: D-eu-ai-act-M-art-9--CC-ROB-01
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-eu-ai-act-M-art-10--CC-FAIR-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-eu-ai-act-M-art-12--CC-MON-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-eu-ai-act-M-art-13--CC-TRAN-04
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-eu-ai-act-M-art-14--CC-HUM-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-eu-ai-act-M-art-15--CC-SEC-02
+    outcome: accept_reviewer
+    rules:
+      - M4
+    reason: Accept reviewer (rule M4). The content matches the control but applies to a limited population or case, so meeting it does not meet the control.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Article 15 requires measures to prevent, detect, and respond to data poisoning, model poisoning, adversarial examples, and confidentiality attacks, matching the control for high-risk systems.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: Article 15(5) requires measures, where appropriate, to prevent, detect, and respond to data poisoning, model poisoning, adversarial examples, and confidentiality attacks, for high-risk systems only.
+  - id: D-eu-ai-act-M-art-16--CC-GOV-07
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+      rationale: Article 16 is the catalogue of provider obligations that follow from high-risk classification and must be tracked to closure, but it does not itself require screening.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: Article 16 lists the provider obligations that follow from high-risk classification, which is the content the control would track. It requires neither screening nor tracking.
+  - id: D-eu-ai-act-M-art-17--CC-GOV-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-eu-ai-act-M-art-17--CC-MON-03
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+  - id: D-eu-ai-act-M-art-26--CC-HUM-02
+    outcome: accept_reviewer
+    rules:
+      - M1
+    reason: Accept reviewer (rule M1). On the part of the requirement that addresses this control, it asks for less than the control and adds nothing; what else the requirement asks is carried by its other mappings.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+  - id: D-eu-ai-act-M-art-27--CC-RISK-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: narrower
+      confidence: high
+      rationale: Article 27 requires a documented pre-deployment impact assessment, updated on change, but only on fundamental rights and only for listed deployers such as credit scorers and life and health insurers.
+    result:
+      relationship: partial
+      confidence: high
+    rationale: Article 27 requires a documented pre-deployment impact assessment, updated on change, but only on fundamental rights and only for listed deployers such as credit scorers and life and health insurers. It adds notification of the results to the market surveillance authority and prescribed content on oversight and complaints.
+  - id: D-eu-ai-act-M-art-50--CC-TRAN-05
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: equivalent
+      confidence: high
+    result:
+      relationship: equivalent
+      confidence: medium
+  - id: D-eu-ai-act-M-art-86--CC-TRAN-03
+    outcome: keep_as_drafted
+    rules:
+      - M4
+    reason: Keep as drafted, with a clearer rationale. The reviewer allowed for this outcome. Article 86 requires an explanation of the AI system's role in the decision-making procedure, which the control does not name, and the control requires the data used, which the article does not. Each side has an element the other lacks, so rule M4 gives partial and not narrower.
+    drafted:
+      relationship: partial
+      confidence: high
+      rationale: Article 86 gives affected persons a right to an explanation of the AI system's role and the main elements of the decision, but does not specify the data used and is limited to Annex III systems.
+    result:
+      relationship: partial
+      confidence: high
+    rationale: Article 86 gives affected persons a right to an explanation of the AI system's role in the decision-making procedure and the main elements of the decision. The role in the procedure is not an element of the control, and the article does not specify the data used and is limited to Annex III systems.
+  - id: D-owasp-llm-top10-M-LLM04--CC-SEC-04
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The requirement covers the control and adds elements the control lacks, so meeting the control would not meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Vetting suppliers and sources, scanning components, verifying provenance by signing and hashes, and keeping a signed inventory of models and datasets cover the same vet-before-use and track-afterwards scope.
+    result:
+      relationship: broader
+      confidence: medium
+    rationale: Vetting suppliers and sources, scanning components, verifying provenance by signing and hashes, and keeping a signed inventory of models and datasets cover the control. The entry adds supplier terms and licence tracking, evaluation of third-party models, and protection of edge deployments.
+  - id: D-owasp-llm-top10-M-LLM07--CC-HUM-02
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+      rationale: The entry names overreliance as a key factor and recommends calibrating human trust by separating verified facts from assumptions, which overlaps with guarding against automation bias but not with reviewer authority or competence.
+    result:
+      relationship: related
+      confidence: medium
+    rationale: The entry names overreliance as a key factor and recommends separating verified facts from assumptions in outputs. It does not call for overseers with competence, time, and authority.
+  - id: D-hkma-ai-M-art-4--CC-RISK-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Both require a consistent framework that assigns materiality and risk to each use case and drives the level of scrutiny, though the principle speaks of control function challenge and not tier approval as such.
+    result:
+      relationship: partial
+      confidence: medium
+    rationale: Both require a consistent framework that assigns materiality and risk to each use case and drives the level of scrutiny. The principle asks for challenge by control and audit functions and not approval of the tier, and adds regular refresh of the assessment.
+  - id: D-hkma-ai-M-art-4-testing--CC-ROB-03
+    outcome: accept_reviewer
+    rules:
+      - M4
+    reason: Accept reviewer (rule M4). The content matches the control but applies to a limited population or case, so meeting it does not meet the control.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Independent validation is required for material or higher-risk use cases, which matches independent challenge scaled to tier, although lower-tier cases are left to general review.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: Independent validation is expected only for material or higher-risk use cases, while the control applies independent challenge to use cases generally, with depth scaled to tier.
+  - id: D-hkma-ai-M-art-4-monitoring--CC-MON-01
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Each side has an element the other lacks, so neither the equivalent, broader, nor narrower test is met.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: The monitoring plan must set indicators, escalation thresholds, response actions, and review frequency and watch for drift and emerging risks, matching the control apart from user feedback.
+    result:
+      relationship: partial
+      confidence: high
+    rationale: The monitoring plan must set indicators, escalation thresholds, response actions, and review frequency and watch for drift and emerging risks. It does not name user feedback, and it adds corroborating checks on AI that monitors AI.
+  - id: D-hkma-ai-M-art-4-response--CC-MON-05
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Both require fallback and recovery arrangements for AI failure, including third-party failure, although the guidance asks for credible, resourced arrangements and does not state that they be tested.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: The guidance asks for credible, resourced fallback and recovery arrangements for AI failure, including third-party failure, but does not state that they be tested.
+  - id: D-hkma-ai-M-art-8--CC-TRAN-02
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: equivalent
+      confidence: high
+    result:
+      relationship: equivalent
+      confidence: medium
+  - id: D-hkma-ai-M-art-9--CC-FAIR-04
+    outcome: accept_reviewer
+    rules:
+      - confidence
+    reason: Accept reviewer on confidence. The link rests on interpretation or on qualified text, so the lower level is the honest one.
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: partial
+      confidence: medium
+  - id: D-hkma-ai-M-art-9--CC-FAIR-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-hkma-ai-M-art-9--CC-HUM-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: medium
+      rationale: Affected parties must be able to seek clarification, review, or re-assessment, with reviewers empowered to correct outcomes, which matches the control apart from feedback and corrected-information channels.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: Affected parties must be able to seek clarification, review, or re-assessment, with reviewers empowered to correct outcomes. Channels for feedback and for submitting corrected information are not covered.
+  - id: D-hkma-ai-M-art-9--CC-TRAN-01
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The requirement covers the control and adds elements the control lacks, so meeting the control would not meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+    result:
+      relationship: broader
+      confidence: high
+  - id: D-hkma-ai-M-bdai-2--CC-FAIR-01
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The cited text shares the control's topic but does not itself call for the control, which is the guide's test for related.
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: related
+      confidence: medium
+  - id: D-hkma-ai-M-bdai-3--CC-TRAN-01
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The requirement covers the control and adds elements the control lacks, so meeting the control would not meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+    result:
+      relationship: broader
+      confidence: high
+  - id: D-hkma-ai-M-bdai-3--CC-HUM-03
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. Meeting the requirement would not meet the control in full, so the stronger type fails its test; meeting the control would meet the requirement.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both require a mechanism for customers to enquire about and request review of AI-driven decisions, with accessible and fair complaint handling and redress.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: The circular requires a mechanism for customers to enquire about and request review of AI-driven decisions, with accessible and fair complaint handling and redress. It gives no channel to submit corrected information.
+  - id: D-hkma-ai-M-genai-3--CC-TRAN-01
+    outcome: accept_reviewer
+    rules:
+      - M4
+    reason: Accept reviewer (rule M4). The content matches the control but applies to a limited population or case, so meeting it does not meet the control.
+    drafted:
+      relationship: equivalent
+      confidence: high
+      rationale: Both require clear disclosure to customers that generative AI is being used.
+    result:
+      relationship: narrower
+      confidence: high
+    rationale: The circular requires clear disclosure to customers that generative AI is being used, which applies the control to customer-facing generative AI only.
+  - id: D-hkma-ai-M-genai-4--CC-DATA-06
+    outcome: accept_reviewer
+    rules:
+      - guide
+    reason: Accept reviewer. The source text expressly calls for part of the control, so related understates the link.
+    drafted:
+      relationship: related
+      confidence: low
+      rationale: The general duty to safeguard customer data in GenAI applications touches data security, but the circular names no access, retention, or leakage controls.
+    result:
+      relationship: narrower
+      confidence: medium
+    rationale: The circular requires effective protection measures to safeguard customer data in generative AI applications, in general terms, without naming access, retention, or leakage controls.
+additions:
+  - requirement_id: ai-verify:1.2-1.4
+    control_id: CC-TRAN-04
+    relationship: narrower
+    confidence: medium
+    rationale: Outcome 1.2 gives end users information on the purpose, intended use, and intended response of the AI system, with model and data cards as evidence, which is the user information element of the control.
+  - requirement_id: ai-verify:4.5-4.6
+    control_id: CC-TPA-04
+    relationship: narrower
+    confidence: medium
+    rationale: Process 4.5.2 calls for contingency processes for failures of, and over-reliance on, third-party data or AI systems, which is the contingency element of the control. Concentration and exit arrangements are not covered.
+  - requirement_id: ai-verify:9.2_9.10-9.12
+    control_id: CC-GOV-07
+    relationship: narrower
+    confidence: medium
+    rationale: Outcome 9.2 requires the laws, norms, and expectations specific to the deployment context to be understood and documented, which is the identification step of the control. Regulatory classification and tracking to closure are not covered.
+  - requirement_id: eu-ai-act:art-9
+    control_id: CC-RISK-02
+    relationship: partial
+    confidence: medium
+    rationale: Article 9(2)(a) and 9(9) require risks to health, safety, and fundamental rights to be identified and analysed, including for minors and other vulnerable groups, before market placement and under review. The article is limited to high-risk systems, omits societal impact, and adds a full risk management system.
+  - requirement_id: eu-ai-act:art-55
+    control_id: CC-ROB-01
+    relationship: partial
+    confidence: medium
+    rationale: Article 55(1)(a) requires model evaluation under standardised, state-of-the-art protocols, which overlaps evaluation against documented metrics before release. It sets no thresholds tied to an intended use, and it applies to general-purpose models with systemic risk.
+  - requirement_id: hkma-ai:art-4-testing
+    control_id: CC-RISK-04
+    relationship: narrower
+    confidence: high
+    rationale: Material findings from testing must be remediated or mitigated, and residual risk documented and accepted by the approving authority before deployment or continued use, which is the residual risk acceptance element of the control.
+  - requirement_id: hkma-ai:art-4-testing
+    control_id: CC-FAIR-03
+    relationship: narrower
+    confidence: medium
+    rationale: Pre-deployment testing against defined acceptance criteria is expected to cover fairness among the key metrics. The guidance does not name the metrics or groups to be tested.
+  - requirement_id: imda-mgf-2e:3.5-3.7(1)
+    control_id: CC-GOV-05
+    relationship: narrower
+    confidence: high
+    rationale: Paragraph 3.7(1)(b) says people and departments with AI governance functions should be properly trained and aware of their roles, which is the competence element of the control for governance roles.
+  - requirement_id: imda-mgf-2e:3.7(2)(a)
+    control_id: CC-RISK-02
+    relationship: narrower
+    confidence: medium
+    rationale: Paragraph 3.7(1)(c)(i) asks organisations to assess adverse impact on individuals, including who is most vulnerable, the scale of the impact, and feedback from those affected. Societal impact and the control's timing are not covered.
+  - requirement_id: imda-mgf-agentic:2.4.2-user-transparency
+    control_id: CC-HUM-05
+    relationship: narrower
+    confidence: medium
+    rationale: The section asks organisations to define users' responsibilities clearly, such as checking information the agent provides, which is the control's element on users' own responsibility for outputs.
+  - requirement_id: imda-mgf-agentic:2.3.2-testing
+    control_id: CC-ROB-01
+    relationship: narrower
+    confidence: medium
+    rationale: The section expects testing before deployment of whether agents complete tasks accurately, using representative datasets and suitable metrics, which applies the control to agentic systems.
+  - requirement_id: mas-airg:5.23(b)
+    control_id: CC-INC-03
+    relationship: narrower
+    confidence: medium
+    rationale: Para 5.23(b) expects monitoring breaches to be resolved through actions such as retraining, redevelopment, or decommissioning, and user feedback to support continuous improvement, which is the corrective action element of the control.
+  - requirement_id: mas-mindforge:C7-P1
+    control_id: CC-FAIR-01
+    relationship: narrower
+    confidence: medium
+    rationale: The handbook text for this Practice asks who could be systematically disadvantaged by the use case and suggests outlining fairness objectives and metrics, which is the core of the control. It is the basis for MindForge's own link from C7 to FEAT Principle 1.
+  - requirement_id: mas-mindforge:C7-P1
+    control_id: CC-RISK-02
+    relationship: narrower
+    confidence: medium
+    rationale: The preliminary assessment identifies stakeholders at risk and documents potential harms and benefits to them at the design stage, which is a lighter form of the control's impact assessment.
+  - requirement_id: mas-mindforge:C7-P2
+    control_id: CC-RISK-01
+    relationship: narrower
+    confidence: high
+    rationale: The handbook says this assessment identifies the discrete AI risks of the use case as well as its tier, and is revisited when scope or risk profile changes.
+  - requirement_id: mas-mindforge:C9-P4
+    control_id: CC-SEC-03
+    relationship: narrower
+    confidence: medium
+    rationale: The handbook extends access management beyond data to pipelines, configuration files, and model versions, which is the access control element of the control.
+  - requirement_id: mas-mindforge:C9-P5
+    control_id: CC-DATA-06
+    relationship: partial
+    confidence: medium
+    rationale: Ownership of derived data such as feature marts and vector indexes is established so that access, security, sanitisation, and destruction are managed, which is the control's subject. The Practice adds ownership and does not set the measures themselves.
+  - requirement_id: mas-mindforge:C11-P4
+    control_id: CC-TRAN-03
+    relationship: narrower
+    confidence: medium
+    rationale: The handbook text covers customer-facing explanations of the data a system used and how it affected the outcome, where the institution chooses to give them, and sharing policies on explanation, appeal, and recourse. That is the control in optional form.
+  - requirement_id: mas-mindforge:C12-P1
+    control_id: CC-FAIR-03
+    relationship: narrower
+    confidence: medium
+    rationale: The handbook singles out fairness in self-checks, including defining protected attributes or proxies and testing for unfair treatment along them before deployment.
+  - requirement_id: mas-mindforge:C12-P1
+    control_id: CC-ROB-04
+    relationship: narrower
+    confidence: medium
+    rationale: The Practice statement includes testing the effectiveness of guardrails before deployment, which is the measurement element of the control.
+  - requirement_id: mas-mindforge:C12-P2
+    control_id: CC-RISK-05
+    relationship: partial
+    confidence: medium
+    rationale: The handbook says review findings go to the relevant approval body so that key issues are dealt with before the use case is approved for deployment. The Practice supplies an input to the approval gate and does not define the gate itself.
+  - requirement_id: mas-mindforge:C13-P1
+    control_id: CC-HUM-04
+    relationship: narrower
+    confidence: medium
+    rationale: The safeguards named are rollback to a stable version and a kill switch to deactivate the use case, with staff given authority to execute them. Testing of the mechanism is raised as an option only.
+  - requirement_id: mas-mindforge:C13-P4
+    control_id: CC-SEC-01
+    relationship: narrower
+    confidence: medium
+    rationale: The Practice requires appropriate security practices to be applied before production, which the handbook describes as applying existing technology and security deployment practices to AI.
+  - requirement_id: mas-mindforge:C13-P4
+    control_id: CC-MON-02
+    relationship: narrower
+    confidence: medium
+    rationale: The handbook asks that logging is in place before go-live and that key information on the use case is retained so that it stays auditable and traceable.
+  - requirement_id: mas-mindforge:C14-P1
+    control_id: CC-MON-02
+    relationship: narrower
+    confidence: medium
+    rationale: The handbook says monitoring results, incidents, and escalations should be logged, and that AI inputs and outputs may also be logged, for root cause analysis and auditability.
+  - requirement_id: nist-ai-rmf:MANAGE-4.1
+    control_id: CC-HUM-04
+    relationship: partial
+    confidence: medium
+    rationale: The subcategory names override as a mechanism the monitoring plan must include, which overlaps the control's intervention and override mechanism, among other mechanisms. It does not require prompt action or testing.
+  - requirement_id: owasp-llm-top10:LLM05
+    control_id: CC-ROB-05
+    relationship: narrower
+    confidence: medium
+    rationale: Mitigation 8 asks for data version control that tracks dataset changes, keeps version history, and enables rollback, which applies the control's versioning and rollback to datasets.
+  - requirement_id: owasp-llm-top10:LLM07
+    control_id: CC-ROB-06
+    relationship: narrower
+    confidence: medium
+    rationale: Mitigation 10 asks for regular adversarial evaluation of workflows against misleading scenarios, which is one application of the control.
+consequential:
+  - requirement_id: mas-mindforge:C4
+    control_id: CC-TPA-02
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C4
+    control_id: CC-TPA-03
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C5
+    control_id: CC-RISK-01
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C5
+    control_id: CC-RISK-04
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C7
+    control_id: CC-RISK-03
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C7
+    control_id: CC-GOV-07
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C11
+    control_id: CC-RISK-04
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C11
+    control_id: CC-ROB-01
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: medium
+    result:
+      relationship: narrower
+      confidence: medium
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C12
+    control_id: CC-ROB-01
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C12
+    control_id: CC-ROB-03
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C13
+    control_id: CC-MON-01
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.
+  - requirement_id: mas-mindforge:C13
+    control_id: CC-MON-05
+    rules:
+      - M1
+      - M2
+    drafted:
+      relationship: partial
+      confidence: high
+    result:
+      relationship: narrower
+      confidence: high
+    reason: The reviewer agreed this mapping but noted that it should follow the ruling on rule M1. Its rationale names only what the Consideration's own statement lacks, so it is retyped narrower, in line with the Practice-level mappings.

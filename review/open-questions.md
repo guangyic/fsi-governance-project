@@ -1,6 +1,8 @@
 # Open questions for the maintainer
 
-These are cross-cutting points raised by the drafting and review agents. They are questions of method or scope, not individual disputes, and none has been decided. Individual disputes are in [`disputed.md`](disputed.md).
+These are cross-cutting points raised by the drafting and review agents. They are questions of method or scope, not individual disputes. Individual disputes are in [`disputed.md`](disputed.md).
+
+**Status, 19 December 2026.** Questions 1 to 8 were decided in adjudication, and the decision and reasoning for each are in [`docs/DECISIONS.md`](../docs/DECISIONS.md) (rules M1 to M5 for questions 1 to 5, and F1 to F4 for questions 6 to 8). Question 9 records a fact and needed no decision. The gaps in the control library were considered and no control was added in this release. The questions are kept below as they were raised.
 
 ## Questions of method
 
@@ -35,7 +37,7 @@ Requirements that had no good home, by theme. No control was added or changed, b
 - **Stakeholder engagement beyond individual recourse, consumer education, and financial inclusion:** NIST AI RMF and HKMA.
 - **Loss of staff skills as agents take over tasks, and "AI overseeing AI":** the IMDA agentic AI framework and HKMA.
 
-Controls with little or no MindForge coverage, although the reviewer found handbook text that touches them: CC-RISK-02, CC-FAIR-03, CC-TRAN-03, CC-HUM-04, CC-SEC-03, and CC-MON-02. No agentic control is used in the MindForge mappings or taxonomy.
+Controls that had little or no MindForge coverage when reviewed, although the reviewer found handbook text that touches them: CC-RISK-02, CC-FAIR-03, CC-TRAN-03, CC-HUM-04, CC-SEC-03, and CC-MON-02. Mappings to all six were added in adjudication. No agentic control is used in the MindForge mappings or taxonomy.
 
 ## Sources to recheck
 

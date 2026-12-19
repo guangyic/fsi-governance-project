@@ -42,9 +42,18 @@ export function LinkItem({ link, direction }: { link: LinkRow; direction: "out" 
         </p>
         <MappingBadges mapping={link} />
       </div>
+      {link.target_scope !== "requirement" ? (
+        <p className="mt-2 text-sm text-muted" data-testid="link-scope">
+          {link.target_scope === "section"
+            ? "Section-level link. The source names the section as a whole, not the individual paragraphs listed here."
+            : "Framework-level link. The source names the framework as a whole, not the individual requirements listed here."}
+        </p>
+      ) : null}
       {link.targets.length > 0 ? (
         <p className="mt-2 text-sm">
-          <span className="font-medium">{direction === "out" ? "Requirements under that reference:" : "Requirements on this page:"}</span>{" "}
+          <span className="font-medium">
+            {link.target_scope !== "requirement" ? "Requirements that fall under it:" : direction === "out" ? "Requirements under that reference:" : "Requirements on this page:"}
+          </span>{" "}
           {link.targets.map((t, i) => (
             <span key={t.id}>
               {i > 0 ? ", " : ""}
