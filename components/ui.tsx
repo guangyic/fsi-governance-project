@@ -274,7 +274,21 @@ export function PageHelp({
 // Pages use these shared pieces rather than building parallel versions.
 // The client-side ones live in ui-client.tsx and are re-exported here.
 
-export { ExpandAll, FilterDrawer, HashOpener, type FilterChip } from "./ui-client";
+export { ExpandAll, FilterDrawer, HashOpener, SearchBox, type FilterChip } from "./ui-client";
+
+/**
+ * CloseMatchNote: the extra sentence of a list's count line when SearchBox found nothing exact and the list
+ * shows close spellings instead (searchItems mode "close"). Put it inside the line's `role="status"` element,
+ * after the "Showing n of m" text, and only while the list has at least one row.
+ */
+export function CloseMatchNote({ query }: { query: string }) {
+  return (
+    <span data-testid="close-match-note">
+      {" "}
+      No exact match. Showing close matches for &ldquo;{query.trim()}&rdquo;.
+    </span>
+  );
+}
 
 /** A down-pointing chevron for disclosure summaries. Pass a `group-open/<name>:rotate-180` class to turn it. */
 export function Chevron({ className = "" }: { className?: string }) {

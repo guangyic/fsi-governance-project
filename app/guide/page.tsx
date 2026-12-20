@@ -356,7 +356,8 @@ export default function GuidePage() {
               <Reading id="read-frameworks" title="Frameworks" more={{ href: "/methodology/#verification", label: "Verification levels" }}>
                 <p>
                   A framework&rsquo;s page groups its requirements by the framework&rsquo;s own sections. Each row shows
-                  the reference, title, and mapped controls. Use the search box to find a requirement or control.
+                  the reference, title, and mapped controls. Use the search box to find a requirement or control. When
+                  nothing matches exactly, it finds close spellings.
                 </p>
                 <p>
                   Select a row for the summary, the source, and each mapping&rsquo;s labels and rationale. &ldquo;Expand

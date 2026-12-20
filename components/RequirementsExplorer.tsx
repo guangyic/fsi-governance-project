@@ -1,17 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { CoverageLegend, ExceptionBadges, VERIFICATION_TEXT } from "@/components/Badges";
 import { LinkItem, type LinkRow } from "@/components/LinkItem";
 import { ControlChips, MappingDetail, MappingDetailList } from "@/components/MappingDetail";
-import { CheckToggle, Disclosure, ExpandAll, ExpandableRow, ExternalLink, inputClass } from "@/components/ui";
+import { CheckToggle, CloseMatchNote, Disclosure, ExpandAll, ExpandableRow, ExternalLink, SearchBox } from "@/components/ui";
 import {
   anchorId,
+  buildSearchIndex,
   coverageCell,
   groupRequirementsBySection,
-  matchesQuery,
+  matchesClose,
+  matchesExact,
   plural,
+  searchItems,
+  type SearchIndex,
 } from "@/lib/crosswalk";
 import type { Mapping, Requirement } from "@/lib/types";
 
@@ -27,13 +31,6 @@ export interface RequirementRow extends Requirement {
 const OPEN_ALL_SECTIONS_UP_TO = 25;
 
 const LIST_ID = "requirements-list";
-
-/**
- * Hyphens count as spaces, so "third-party" finds "Third Party" and the reverse. Control ids such as
- * CC-GOV-01 still match, because both sides are treated the same way.
- */
-const loosen = (s: string | undefined) => s?.replace(/[-\u2010-\u2013]/g, " ");
-const matches = (query: string, fields: (string | undefined)[]) => matchesQuery(loosen(query) ?? "", fields.map(loosen));
 
 /** The text a row shows while it is closed: what the reader can already see without opening it. */
 function atRestFields(r: RequirementRow): (string | undefined)[] {
@@ -144,18 +141,28 @@ export default function RequirementsExplorer({
 }) {
   const [text, setText] = useState("");
   const [showLinks, setShowLinks] = useState(false);
-  const inputId = useId();
   const linkCount = useMemo(() => requirements.reduce((n, r) => n + r.links.length, 0), [requirements]);
   const searching = text.trim() !== "";
 
-  const visible = useMemo(
-    () =>
-      requirements
-        .filter((r) => matches(text, allFields(r, showLinks)))
-        // While searching, a row whose match is only in its closed detail says so; it stays closed until selected.
-        .map((r) => ({ r, matchInDetails: searching && !matches(text, atRestFields(r)) })),
-    [requirements, text, showLinks, searching],
+  // Built once per requirement (and, for the full text, per links state), never per keystroke.
+  const atRestIndex = useMemo(
+    () => new Map<RequirementRow, SearchIndex>(requirements.map((r) => [r, buildSearchIndex(atRestFields(r))])),
+    [requirements],
   );
+  const allIndex = useMemo(
+    () => new Map<RequirementRow, SearchIndex>(requirements.map((r) => [r, buildSearchIndex(allFields(r, showLinks))])),
+    [requirements, showLinks],
+  );
+
+  const { visible, mode } = useMemo(() => {
+    const found = searchItems(requirements, text, (r) => allIndex.get(r)!);
+    const atRestMatches = found.mode === "close" ? matchesClose : matchesExact;
+    return {
+      mode: found.mode,
+      // While searching, a row whose match is only in its closed detail says so; it stays closed until selected.
+      visible: found.items.map((r) => ({ r, matchInDetails: found.mode !== "all" && !atRestMatches(text, atRestIndex.get(r)!) })),
+    };
+  }, [requirements, text, allIndex, atRestIndex]);
   const sections = groupRequirementsBySection(visible.map((v) => ({ ...v, section: v.r.section })));
   const allOpen = requirements.length <= OPEN_ALL_SECTIONS_UP_TO;
 
@@ -167,27 +174,17 @@ export default function RequirementsExplorer({
         </h2>
         <p role="status" aria-live="polite" className="text-sm text-muted" data-testid="requirement-count">
           Showing {visible.length} of {plural(requirements.length, "requirement")}.
+          {mode === "close" && visible.length > 0 ? <CloseMatchNote query={text} /> : null}
         </p>
       </div>
       <div className="mb-2 mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-3">
-        <div className="w-full sm:flex sm:w-auto sm:items-center sm:gap-3">
-          <label htmlFor={inputId} className="block shrink-0 text-sm font-medium max-sm:sr-only">
-            Search requirements
-          </label>
-          <input
-            id={inputId}
-            type="search"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Search, for example: third-party, CC-GOV"
-            className={`${inputClass} py-1.5 sm:w-80`}
-            autoComplete="off"
-            aria-describedby={`${inputId}-hint`}
-          />
-          <span id={`${inputId}-hint`} className="sr-only">
-            Searches summaries, notes, and rationales too, and marks the rows that match there.
-          </span>
-        </div>
+        <SearchBox
+          label="Search requirements"
+          value={text}
+          onChange={setText}
+          placeholder={`Search ${plural(requirements.length, "requirement")} by keyword or ID`}
+          hint="Searches summaries, notes, and rationales too, and marks the rows that match there. Finds close spellings when nothing matches exactly."
+        />
         <div className="flex w-full flex-wrap items-center gap-2 sm:contents">
           {linkCount > 0 ? (
             <CheckToggle checked={showLinks} onChange={setShowLinks} testId="links-toggle" ariaLabel="Show links to other frameworks">

@@ -625,6 +625,145 @@ export function searchRequirements<R extends Pick<Requirement, "ref" | "title" |
   return requirements.filter((r) => matchesQuery(query, [r.ref, r.title, r.summary, r.section]));
 }
 
+/**
+ * Hyphens and dashes count as spaces, so "third-party" finds "Third Party" and ids such as
+ * CC-GOV-01 still match, as long as both the query and the fields are loosened the same way.
+ */
+export function loosenText(value: string): string {
+  return value.replace(/[-\u2010-\u2013]/g, " ");
+}
+
+/** A searchable item prepared once: normalised, loosened haystack plus its distinct words. */
+export interface SearchIndex {
+  text: string;
+  words: readonly string[];
+}
+
+/** Words shorter than this are left out of the index used for close matching. */
+const MIN_INDEX_WORD = 3;
+/** Query terms shorter than this, or with a digit in them, must match exactly. */
+const MIN_CLOSE_TERM = 4;
+
+export function buildSearchIndex(fields: readonly (string | undefined)[]): SearchIndex {
+  const text = loosenText(normaliseText(fields.filter(Boolean).join(" \n ")));
+  const words = new Set<string>();
+  for (const word of text.match(/[\p{L}\p{N}]+/gu) ?? []) {
+    if (word.length >= MIN_INDEX_WORD) words.add(word);
+  }
+  return { text, words: [...words] };
+}
+
+function queryTerms(query: string): string[] {
+  return loosenText(normaliseText(query)).split(/\s+/).filter(Boolean);
+}
+
+/** Edits allowed for a term that may match closely: 1 for 4 to 7 characters, 2 for 8 or more. */
+function editBudget(term: string): number {
+  return term.length >= 8 ? 2 : 1;
+}
+
+function closeEligible(term: string): boolean {
+  return term.length >= MIN_CLOSE_TERM && !/\d/.test(term);
+}
+
+/**
+ * True when the optimal string alignment distance (insert, delete, substitute, or swap two
+ * adjacent characters) between a and b is at most max. Only cells within max of the diagonal
+ * are computed, and the loop stops as soon as a whole row is over the limit.
+ */
+function withinEditDistance(a: string, b: string, max: number): boolean {
+  const n = a.length;
+  const m = b.length;
+  if (Math.abs(n - m) > max) return false;
+  if (a === b) return true;
+  const over = max + 1;
+  let before = new Array<number>(m + 1).fill(over);
+  let prev = new Array<number>(m + 1);
+  let cur = new Array<number>(m + 1);
+  for (let j = 0; j <= m; j++) prev[j] = j <= max ? j : over;
+  for (let i = 1; i <= n; i++) {
+    cur.fill(over);
+    cur[0] = i <= max ? i : over;
+    let rowMin = cur[0];
+    const lo = Math.max(1, i - max);
+    const hi = Math.min(m, i + max);
+    const ai = a.charCodeAt(i - 1);
+    for (let j = lo; j <= hi; j++) {
+      const bj = b.charCodeAt(j - 1);
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ai === bj ? 0 : 1));
+      if (i > 1 && j > 1 && ai === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === bj) {
+        v = Math.min(v, before[j - 2] + 1);
+      }
+      if (v > over) v = over;
+      cur[j] = v;
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > max) return false;
+    const spare = before;
+    before = prev;
+    prev = cur;
+    cur = spare;
+  }
+  return prev[m] <= max;
+}
+
+/**
+ * True when the term is within its edit budget of the word, or of the start of the word
+ * (the term's length, plus or minus one), so a typo in a word still being typed matches.
+ * The first characters must be equal.
+ */
+function closeToWord(term: string, word: string, budget: number): boolean {
+  if (term.charCodeAt(0) !== word.charCodeAt(0)) return false;
+  if (withinEditDistance(term, word, budget)) return true;
+  const len = term.length;
+  for (let p = len - 1; p <= len + 1; p++) {
+    if (p < word.length && withinEditDistance(term, word.slice(0, p), budget)) return true;
+  }
+  return false;
+}
+
+function termMatchesClose(term: string, index: SearchIndex): boolean {
+  if (index.text.includes(term)) return true;
+  if (!closeEligible(term)) return false;
+  const budget = editBudget(term);
+  return index.words.some((word) => closeToWord(term, word, budget));
+}
+
+/** Exact: every term is a substring of index.text (today's behaviour, with hyphens loosened on both sides). */
+export function matchesExact(query: string, index: SearchIndex): boolean {
+  return queryTerms(query).every((t) => index.text.includes(t));
+}
+
+/** Close: every term matches exactly OR is within the edit-distance budget of a word (or of a word's prefix). */
+export function matchesClose(query: string, index: SearchIndex): boolean {
+  return queryTerms(query).every((t) => termMatchesClose(t, index));
+}
+
+export type SearchMode = "all" | "exact" | "close";
+
+/**
+ * "all" for a blank query (returns every item). Otherwise the exact matches with mode "exact";
+ * only if there are none, the close matches with mode "close" (possibly empty). Input order is kept.
+ */
+export function searchItems<T>(
+  items: readonly T[],
+  query: string,
+  indexOf: (item: T) => SearchIndex,
+): { items: T[]; mode: SearchMode } {
+  const terms = queryTerms(query);
+  if (terms.length === 0) return { items: [...items], mode: "all" };
+  const exact = items.filter((item) => {
+    const index = indexOf(item);
+    return terms.every((t) => index.text.includes(t));
+  });
+  if (exact.length > 0) return { items: exact, mode: "exact" };
+  const close = items.filter((item) => {
+    const index = indexOf(item);
+    return terms.every((t) => termMatchesClose(t, index));
+  });
+  return { items: close, mode: "close" };
+}
+
 // ---------------------------------------------------------------- Formatting
 
 const MONTHS = [

@@ -3,7 +3,7 @@
 // The client-side primitives of the restructure. Import them from "@/components/ui", which re-exports
 // them; this file imports nothing from ui.tsx, so the two never form a cycle.
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 const FOCUSABLE = "a[href], button, input, select, textarea, summary, [tabindex]";
 
@@ -208,6 +208,70 @@ export function ExpandAll({
     >
       {allOpen ? closeLabel : openLabel}
     </button>
+  );
+}
+
+/**
+ * SearchBox: the one search field of a list page (the control library and each framework's requirements).
+ * A magnifier sits inside its left edge, it has the strong border, and the placeholder says what it searches,
+ * for example "Search 69 controls by keyword or ID". It is 40px tall (44px on touch) like the other toolbar
+ * controls. Put it first in its toolbar, a `flex flex-wrap` row: it takes the full width on phones, and from
+ * sm up it starts at 20rem and grows into the row's spare room, up to 32rem. The row wraps as if it were
+ * 20rem wide, so it never pushes the other controls onto a new line. On phones the placeholder is 14px, so
+ * it fits the field; typed text stays 16px, so phones do not zoom in.
+ *
+ * Accessibility: a native `type="search"` input named by a visually hidden `<label>` (`label`). `hint`
+ * becomes a visually hidden description, linked with `aria-describedby`. The icon is decorative.
+ */
+export function SearchBox({
+  label,
+  value,
+  onChange,
+  placeholder,
+  hint,
+}: {
+  /** The accessible name, for example "Search controls". */
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  /** What the search covers and how it matches, read by screen readers after the name. */
+  hint?: string;
+}) {
+  const id = useId();
+  const hintId = `${id}-hint`;
+  return (
+    <div className="relative w-full sm:w-auto sm:max-w-lg sm:flex-[1_1_20rem]">
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      >
+        <circle cx="7" cy="7" r="4.25" />
+        <path d="M10.25 10.25L13.5 13.5" />
+      </svg>
+      <input
+        id={id}
+        type="search"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        autoComplete="off"
+        aria-describedby={hint ? hintId : undefined}
+        className="block min-h-10 w-full rounded-md border border-line-strong bg-page py-1.5 pl-9 pr-3 text-base text-ellipsis text-ink placeholder:text-muted pointer-coarse:min-h-11 max-sm:placeholder:text-sm"
+      />
+      {hint ? (
+        <span id={hintId} className="sr-only">
+          {hint}
+        </span>
+      ) : null}
+    </div>
   );
 }
 
