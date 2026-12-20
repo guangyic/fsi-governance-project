@@ -1,4 +1,4 @@
-# FSI AI Governance Crosswalk Explorer
+# AI Governance Crosswalk for Financial Institutions
 
 An open crosswalk of AI governance frameworks relevant to Singapore financial services. It has two parts:
 
@@ -42,7 +42,7 @@ This project puts that comparison in the open, in a form that can be queried, ch
 
 The version, status (final, consultation, or superseded), official URL, and retrieval date of each framework are recorded in its file under `data/frameworks/` and shown in the explorer. Frameworks change, so treat the retrieval date as the limit of what the data knows.
 
-The **FSI lens** preset filters the explorer to Project MindForge, MAS FEAT, MAS AIRG, NIST AI RMF, and ISO/IEC 42001. MindForge is the anchor of the lens and is listed first.
+The **Singapore core 5** preset filters the explorer to Project MindForge, MAS FEAT, MAS AIRG, NIST AI RMF, and ISO/IEC 42001. MindForge is the anchor of the preset and is listed first.
 
 ## Repository layout
 
@@ -243,6 +243,6 @@ Each heading below has a factual record of what was decided and where the reason
 - **Code** (the explorer, scripts, and tests): MIT. See [`LICENSE`](LICENSE).
 - **Data** (everything under `data/`, `dist/`, `schema/`, `review/`, and `fixtures/`): Creative Commons Attribution 4.0 International (CC BY 4.0). See [`LICENSE-DATA`](LICENSE-DATA).
 
-Copyright (c) 2026 Guang Yi Chua. If you reuse the data, a suitable credit is: "Guang Yi Chua, FSI AI Governance Crosswalk, https://github.com/guangyic/fsi-governance-project, licensed under CC BY 4.0."
+Copyright (c) 2026 Guang Yi Chua. If you reuse the data, a suitable credit is: "Guang Yi Chua, AI Governance Crosswalk for Financial Institutions, https://github.com/guangyic/fsi-governance-project, licensed under CC BY 4.0."
 
 The framework documents themselves belong to their publishers. This dataset holds only paraphrased summaries, identifiers, and short titles, with links to the sources.
