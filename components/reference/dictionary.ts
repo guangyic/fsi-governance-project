@@ -81,7 +81,7 @@ const MAPPINGS: Docs<typeof MAPPINGS_COLUMNS> = {
     values: ENUMS.relationship,
   },
   confidence: { type: "STRING", text: "How firmly the source supports the relationship.", values: ENUMS.confidence },
-  review_status: { type: "STRING", text: "Outcome of the independent review.", values: ENUMS.review_status },
+  review_status: { type: "STRING", text: "Outcome of the review.", values: ENUMS.review_status },
   rationale: { type: "STRING", text: "One sentence, 20 to 400 characters, that says why the relationship type fits." },
   requirement_verification: {
     type: "STRING",
@@ -95,7 +95,7 @@ const MAPPINGS: Docs<typeof MAPPINGS_COLUMNS> = {
   retrieved_on: { type: "DATE", text: "Date the framework's source was last retrieved and checked." },
   mapping_origin: {
     type: "STRING",
-    text: "Who made the mapping: the framework's own authors (official) or this project (analyst).",
+    text: "Who made the mapping: the framework's own authors (official) or the project (analyst).",
     values: ENUMS.mapping_origin,
   },
 };
@@ -162,7 +162,7 @@ const REQUIREMENTS: Docs<typeof REQUIREMENTS_COLUMNS> = {
   title: { type: "STRING", text: "Short title of the requirement." },
   summary: {
     type: "STRING",
-    text: "This project's paraphrase of the requirement. For a paywalled source, a one-line summary only.",
+    text: "The project's paraphrase of the requirement. For a paywalled source, a one-line summary only.",
   },
   verification: { type: "STRING", text: "How the requirement was checked.", values: ENUMS.verification },
   source_url: { type: "STRING", text: "Deep link to the requirement where one exists, otherwise the framework's source." },
@@ -196,7 +196,7 @@ const REQUIREMENT_LINKS: Docs<typeof REQUIREMENT_LINKS_COLUMNS> = {
   },
   confidence: { type: "STRING", text: "Confidence level, where one is recorded. Often empty.", values: ENUMS.confidence },
   mapping_origin: { type: "STRING", text: "Who made the link.", values: ENUMS.mapping_origin },
-  review_status: { type: "STRING", text: "Outcome of the independent review.", values: ENUMS.review_status },
+  review_status: { type: "STRING", text: "Outcome of the review.", values: ENUMS.review_status },
   rationale: { type: "STRING", text: "Reason for the link, where one is recorded." },
   note: {
     type: "STRING",
@@ -213,7 +213,7 @@ const RISKS: Docs<typeof RISKS_COLUMNS> = {
   dimension_id: { type: "STRING", text: "Id of the taxonomy's dimension that the risk belongs to." },
   dimension_name: { type: "STRING", text: "Name of that dimension, as the source gives it." },
   title: { type: "STRING", text: "Short title of the risk." },
-  summary: { type: "STRING", text: "This project's paraphrase of the risk." },
+  summary: { type: "STRING", text: "The project's paraphrase of the risk." },
   lifecycle_stages: { type: "STRING", text: "Ids of the lifecycle stages the source tags the risk with.", multi: true },
   abs_top_risk: {
     type: "BOOL",
@@ -234,7 +234,7 @@ const RISK_CONTROL_MAPPINGS: Docs<typeof RISK_CONTROL_MAPPINGS_COLUMNS> = {
   rationale: { type: "STRING", text: "One sentence on why the control mitigates the risk." },
   confidence: { type: "STRING", text: "How firmly the source supports the link.", values: ENUMS.confidence },
   mapping_origin: { type: "STRING", text: "Who made the link.", values: ENUMS.mapping_origin },
-  review_status: { type: "STRING", text: "Outcome of the independent review.", values: ENUMS.review_status },
+  review_status: { type: "STRING", text: "Outcome of the review.", values: ENUMS.review_status },
 };
 
 export interface CsvFileDoc {

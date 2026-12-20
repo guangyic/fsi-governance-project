@@ -51,9 +51,14 @@ async function openAllDetails(page: Page) {
   await page.locator("main details").evaluateAll((els) => els.forEach((el) => el.setAttribute("open", "")));
 }
 
-/** The h2 ids in the content column, in order. */
+/**
+ * The top-level sections of the content column, in order: visible sections (an h2 with the id) and
+ * collapsed sections (a Disclosure whose <details> carries the id and whose summary holds the h2).
+ */
 async function sectionIds(page: Page) {
-  return page.locator("main section > h2[id]").evaluateAll((els) => els.map((el) => el.id));
+  return page
+    .locator("main section > h2[id], main details[id]:has(> summary h2), main p[id]")
+    .evaluateAll((els) => els.map((el) => el.id));
 }
 
 /** The targets of the "On this page" links, in order. */
@@ -70,16 +75,19 @@ test.describe("downloads reference", () => {
     await expectPageBasics(page);
     await expect(page.getByTestId("in-short")).toBeVisible();
     const ids = await sectionIds(page);
-    for (const id of ["in-short", "files", "keys", "dictionary", "bigquery", "sheets", "schema", "changes", "licence"]) {
-      expect(ids).toContain(id);
-    }
+    expect(ids).toEqual(["in-short", "files", "keys", "dictionary", "bigquery", "sheets", "schema", "changes", "licence"]);
     expect(await railTargets(page)).toEqual(ids);
+    // Files and licence are visible; the reference detail is collapsed until opened.
+    for (const id of ["keys", "dictionary", "bigquery", "sheets", "schema", "changes"]) {
+      await expect(page.locator(`details#${id}`), id).not.toHaveAttribute("open", "");
+    }
     await openAllDetails(page);
     await expectNoHorizontalOverflow(page);
   });
 
   test("the data dictionary describes every column of every file, in order", async ({ page }) => {
     await page.goto("/downloads/");
+    await page.locator("details#dictionary > summary").click();
     for (const f of CSV_FILES) {
       const block = page.getByTestId(`dictionary-${f.table}`);
       await block.locator("summary").click();
@@ -121,6 +129,7 @@ test.describe("downloads reference", () => {
 
   test("the BigQuery examples use the published columns, and the expected result matches the data", async ({ page }) => {
     await page.goto("/downloads/");
+    await page.locator("details#bigquery > summary").click();
     const load = await page.getByTestId("bq-load-example").innerText();
     expect(load).toContain("--skip_leading_rows=1");
     for (const c of header("mappings.csv")) expect(load).toContain(`${c}:`);
@@ -163,6 +172,8 @@ test.describe("downloads reference", () => {
 
   test("states the schema version and lists every version in the changelog", async ({ page }) => {
     await page.goto("/downloads/");
+    await page.locator("details#schema > summary").click();
+    await page.locator("details#changes > summary").click();
     await expect(page.getByTestId("schema-version")).toHaveText(crosswalk.schema_version);
     const changelog = readFileSync(join(process.cwd(), "schema", "CHANGELOG.md"), "utf8");
     const versions = [...changelog.matchAll(/^##\s+(\d+\.\d+\.\d+)/gm)].map((m) => m[1]);
@@ -185,6 +196,9 @@ test.describe("methodology reference", () => {
     await expectPageBasics(page);
     await expect(page.getByTestId("in-short")).toBeVisible();
     const ids = await sectionIds(page);
+    expect(await railTargets(page)).toEqual(ids);
+    // Every old anchor still exists, as a visible section or as a collapsed one inside "Label definitions" or "Process detail".
+    const present = new Set(await page.locator("main [id]").evaluateAll((els) => els.map((el) => el.id)));
     for (const id of [
       "in-short",
       "how",
@@ -208,9 +222,8 @@ test.describe("methodology reference", () => {
       "report",
       "disclaimer",
     ]) {
-      expect(ids).toContain(id);
+      expect(present.has(id), id).toBe(true);
     }
-    expect(await railTargets(page)).toEqual(ids);
     await openAllDetails(page);
     await expectNoHorizontalOverflow(page);
   });
@@ -243,8 +256,9 @@ test.describe("methodology reference", () => {
     }
     const fmt = (x: number) => x.toLocaleString("en-GB");
 
-    await page.goto("/methodology/");
+    await page.goto("/methodology/#adjudication");
     const facts = page.getByTestId("adjudication-facts");
+    await expect(facts).toBeVisible();
     const values = await facts.locator("dd").allInnerTexts();
     expect(values).toEqual([reviewed, disputed, contradictions, record.decisions.length, record.additions.length].map(fmt));
     // Every entry in the dispute log has a decision.
@@ -264,20 +278,23 @@ test.describe("methodology reference", () => {
     const text = readFileSync(join(process.cwd(), "review", "open-questions.md"), "utf8");
     const section = text.split(/^## Gaps in the canonical control library/m)[1].split(/^Controls that had little/m)[0];
     const bullets = section.split("\n").filter((l) => l.startsWith("- **")).length;
-    await page.goto("/methodology/");
+    await page.goto("/methodology/#open-questions");
+    await expect(page.locator("details#open-questions")).toHaveAttribute("open", "");
     const gaps = page.getByTestId("control-gaps");
     await gaps.locator("summary").click();
     await expect(gaps.locator("tbody tr")).toHaveCount(bullets);
   });
 
-  test("derives its counts from the data and links to the issue tracker", async ({ page }) => {
+  test("derives its counts from the data and sends error reports to the About page", async ({ page }) => {
     await page.goto("/methodology/");
     const decisions = page.getByTestId("design-decisions");
     await expect(decisions).toContainText(`${crosswalk.controls.length} controls in ${crosswalk.domains.length} domains`);
     const n = crosswalk.frameworks.length;
     await expect(decisions).toContainText(`With ${n} frameworks, pairwise mapping would need ${((n * (n - 1)) / 2).toLocaleString("en-GB")}`);
+    await expect(page.getByTestId("report").getByRole("link")).toHaveAttribute("href", "/about/#contribute");
+    await expect(page.getByTestId("report")).toContainText("requirement ID, the control ID");
+    await page.goto("/about/");
     await expect(page.getByTestId("report-issue-link")).toHaveAttribute("href", `${REPO_URL}/issues/new`);
-    await expect(page.getByTestId("report")).toContainText("requirement id and the control id");
   });
 
   test("is accessible with every block open", async ({ page }) => {

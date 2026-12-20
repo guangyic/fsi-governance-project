@@ -1,11 +1,12 @@
-// Building blocks shared by the two reference pages, /methodology/ and /downloads/.
+// Building blocks shared by the reading pages: /guide/, /about/, /methodology/, and /downloads/.
+// Collapsed sections use the shared Disclosure primitive from components/ui.tsx.
 import type { ReactNode } from "react";
-import { JumpNav, disclosureClass } from "@/components/ui";
+import { JumpNav } from "@/components/ui";
+import { CopyButton } from "./CopyButton";
 
 /**
- * The sticky "On this page" rail. It is the same JumpNav that the About page and the guide use: a row of
- * chips that scrolls sideways below lg, so that a long list does not push the content below the fold on a
- * phone, and a vertical side rail from lg up.
+ * The "On this page" rail. It is the shared JumpNav: a row of chips that scrolls sideways below lg, so
+ * that a long list does not push the content below the fold on a phone, and a sticky side rail from lg up.
  */
 export function OnThisPage({ items }: { items: readonly (readonly [string, string])[] }) {
   return (
@@ -19,9 +20,10 @@ export function OnThisPage({ items }: { items: readonly (readonly [string, strin
   );
 }
 
-/** The two-column grid of a reference page: the rail on the left, the content on the right. */
+/** The two-column grid of a reading page: the rail on the left, the content on the right. */
 export const referenceGridClass = "grid grid-cols-1 gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12";
 
+/** A visible page section with an h2. */
 export function Section({
   id,
   title,
@@ -35,7 +37,7 @@ export function Section({
 }) {
   return (
     <section aria-labelledby={id} className="mt-12 first:mt-0" data-testid={testId}>
-      <h2 id={id} className="scroll-mt-4 text-2xl font-semibold tracking-tight">
+      <h2 id={id} className="scroll-mt-24 text-2xl font-semibold tracking-tight">
         {title}
       </h2>
       <div className="prose-block mt-3">{children}</div>
@@ -43,11 +45,13 @@ export function Section({
   );
 }
 
-export function SubHeading({ id, children }: { id?: string; children: ReactNode }) {
+/** A heading inside a section or a Disclosure. `level` keeps the page outline in order. */
+export function SubHeading({ id, level = 3, children }: { id?: string; level?: 3 | 4; children: ReactNode }) {
+  const H = `h${level}` as const;
   return (
-    <h3 id={id} className="pt-2 text-lg font-semibold">
+    <H id={id} className={`scroll-mt-24 pt-2 font-semibold ${level === 3 ? "text-lg" : "text-base"}`}>
       {children}
-    </h3>
+    </H>
   );
 }
 
@@ -85,7 +89,7 @@ export function DefTable({
         <thead className="bg-surface">
           <tr>
             {head.map((h, i) => (
-              <th key={h} scope="col" className={`px-3 py-2 font-semibold ${align(i)}`}>
+              <th key={h || i} scope="col" className={`px-3 py-2 font-semibold ${align(i)}`}>
                 {h}
               </th>
             ))}
@@ -113,18 +117,24 @@ export function DefTable({
   );
 }
 
-/** A block of code or commands that scrolls sideways inside its own frame on a narrow screen. */
+/** A block of code or commands that scrolls sideways inside its own frame, with a copy button. */
 export function CodeBlock({ label, code, testId }: { label: string; code: string; testId?: string }) {
   return (
-    <pre
-      tabIndex={0}
-      role="region"
-      aria-label={label}
-      className="overflow-x-auto rounded-lg border border-line bg-surface p-4 font-mono text-sm leading-relaxed"
-      data-testid={testId}
-    >
-      <code>{code}</code>
-    </pre>
+    <div className="min-w-0">
+      <div className="mb-1 flex min-h-9 items-center justify-between gap-3">
+        <p className="text-sm font-medium text-muted">{label}</p>
+        <CopyButton text={code} label={label} />
+      </div>
+      <pre
+        tabIndex={0}
+        role="region"
+        aria-label={label}
+        className="overflow-x-auto rounded-lg border border-line bg-surface p-4 font-mono text-sm leading-relaxed"
+        data-testid={testId}
+      >
+        <code>{code}</code>
+      </pre>
+    </div>
   );
 }
 
@@ -134,16 +144,6 @@ export function InShort({ children }: { children: ReactNode }) {
     <div className="rounded-lg border border-line bg-surface p-4 sm:p-5" data-testid="in-short">
       <ul className="list-disc space-y-1.5 pl-5">{children}</ul>
     </div>
-  );
-}
-
-/** A collapsed block of detail with a link-styled summary line. */
-export function More({ summary, children, testId }: { summary: ReactNode; children: ReactNode; testId?: string }) {
-  return (
-    <details className="group rounded-lg border border-line px-4 py-2.5" data-testid={testId}>
-      <summary className={disclosureClass}>{summary}</summary>
-      <div className="prose-block mt-3 pb-1.5">{children}</div>
-    </details>
   );
 }
 

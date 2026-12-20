@@ -672,7 +672,8 @@ test.describe("methodology", () => {
       "limitations",
       "disclaimer",
     ]) {
-      await expect(page.locator(`h2#${id}`)).toBeVisible();
+      // Visible sections keep their h2 id; label definitions and process detail are collapsed sections with the id.
+      await expect(page.locator(`#${id}`)).toBeVisible();
     }
     await expect(page.getByTestId("disclaimer")).toContainText("not legal");
     await expect(page.locator("main")).toContainText("review/disputed.md");

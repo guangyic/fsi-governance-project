@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { AUTHOR_LINKEDIN_URL, AUTHOR_NAME, AUTHOR_URL } from "../lib/site";
+import { AUTHOR_LINKEDIN_URL, AUTHOR_NAME, AUTHOR_URL, ISSUES_URL } from "../lib/site";
 import { crosswalk, expectAccessible, expectPageBasics, hydrated } from "./helpers";
 
 test.describe("home page context", () => {
@@ -71,16 +71,16 @@ test.describe("about page", () => {
     await hydrated(page);
     await expectPageBasics(page);
     await expect(page.locator("h1")).toHaveText("About");
-    await expect(page.getByRole("heading", { level: 2, name: "About the project" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "About the author" })).toBeVisible();
-    for (const id of ["why", "scope", "how-made", "licence", "source", "contribute"]) {
-      await expect(page.locator(`h3#${id}`)).toBeVisible();
+    for (const id of ["author", "why", "scope", "how-made", "licence", "contribute"]) {
+      await expect(page.locator(`h2#${id}`)).toBeVisible();
     }
 
-    await expect(page.getByTestId("about-frameworks").locator("tbody tr")).toHaveCount(crosswalk.frameworks.length);
-    await expect(page.getByTestId("about-credit")).toContainText("CC BY 4.0");
+    await expect(page.locator('main a[href="/frameworks/"]')).toHaveCount(1);
+    await expect(page.getByTestId("about-credit-link")).toHaveAttribute("href", "/downloads/#licence");
     await expect(page.locator('main a[href="/methodology/"]').first()).toBeVisible();
-    await expect(page.locator('main a[href$="/issues"]')).toHaveCount(1);
+    await expect(page.getByTestId("report-issue-link")).toHaveAttribute("href", `${ISSUES_URL}/new`);
+    await expect(page.locator("section:has(> h2#contribute)")).toContainText("requirement ID and the control ID");
 
     const author = page.getByTestId("about-author");
     await expect(author).toContainText(AUTHOR_NAME);
