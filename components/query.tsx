@@ -5,6 +5,7 @@
 // exported HTML still has real content.
 import { Suspense, useCallback, useEffect, type ComponentType } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { CheckSquare, toggleBoxClass } from "@/components/ui";
 import { LENS_LABEL, LENS_PARAM, LENS_VALUE } from "@/lib/site";
 
 export interface QueryState {
@@ -80,18 +81,9 @@ export function LensToggle({ query, lensNames, compact = false }: { query: Query
         data-testid="fsi-lens-toggle"
         title={compact ? helper : undefined}
         onClick={() => query.set({ [LENS_PARAM]: on ? null : LENS_VALUE })}
-        className={`inline-flex min-h-10 items-center gap-2 rounded-md border px-3.5 py-2 text-sm font-semibold pointer-coarse:min-h-11 ${
-          on ? "border-accent bg-accent text-accent-ink" : "border-line-strong bg-page text-ink hover:bg-surface"
-        }`}
+        className={toggleBoxClass(on)}
       >
-        <span
-          aria-hidden="true"
-          className={`inline-flex h-4 w-4 items-center justify-center rounded-sm border text-[11px] leading-none ${
-            on ? "border-accent-ink" : "border-line-strong"
-          }`}
-        >
-          {on ? "\u2713" : ""}
-        </span>
+        <CheckSquare on={on} />
         {LENS_LABEL}
       </button>
       <p id="fsi-lens-description" className={compact ? "sr-only" : "text-sm text-muted"}>

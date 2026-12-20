@@ -40,7 +40,7 @@ function listOf(items: string[]): string {
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="mt-14 first:mt-0" data-testid="guide-section">
-      <h2 id={id} className="scroll-mt-28 text-2xl font-semibold tracking-tight lg:scroll-mt-24">
+      <h2 id={id} className="text-2xl font-semibold tracking-tight">
         {title}
       </h2>
       {intro ? <div className="mt-2 max-w-3xl text-muted">{intro}</div> : null}
@@ -80,7 +80,7 @@ function Task({
   links: { href: string; label: string }[];
 }) {
   return (
-    <li className={`${cardClass} flex scroll-mt-28 flex-col gap-3 lg:scroll-mt-24`} data-testid="guide-task" id={id}>
+    <li className={`${cardClass} flex flex-col gap-3`} data-testid="guide-task" id={id}>
       <h3 className="text-base font-semibold leading-snug">{question}</h3>
       <div className="flex flex-wrap gap-2">
         {links.map((l, i) => (
@@ -120,7 +120,7 @@ function Reading({ id, title, more, children }: { id: string; title: string; mor
 
 function Term({ id, term, children, more }: { id: string; term: string; children: ReactNode; more?: { href: string; label: string } }) {
   return (
-    <div id={`term-${id}`} className="break-inside-avoid border-b border-line py-3 scroll-mt-28 lg:scroll-mt-24" data-testid="glossary-term">
+    <div id={`term-${id}`} className="break-inside-avoid border-b border-line py-3" data-testid="glossary-term">
       <dt className="font-semibold">{term}</dt>
       <dd className="mt-0.5 max-w-3xl text-[15px] leading-relaxed">
         {children}
@@ -169,7 +169,7 @@ export default function GuidePage() {
 
       <PageBody className="grid grid-cols-1 gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
         {/* Sticky under the site header: a scrolling row of chips on small screens, a side rail from lg up. */}
-        <div className="sticky top-[57px] z-30 -mx-4 -mt-3 border-b border-line bg-page/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:mt-0 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+        <div data-sticky-subnav="" className="sticky top-[57px] z-30 md:top-[65px] -mx-4 -mt-3 border-b border-line bg-page/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:mt-0 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
           <JumpNav
             label="On this page"
             heading="On this page"
@@ -359,8 +359,9 @@ export default function GuidePage() {
                   the reference, title, and mapped controls. Use the search box to find a requirement or control.
                 </p>
                 <p>
-                  Select a row for the summary, the source, and each mapping&rsquo;s labels and rationale. &ldquo;Show all
-                  rationales&rdquo; opens every row. Tick &ldquo;Show links to other frameworks&rdquo;, where offered, to
+                  Select a row for the summary, the source, and each mapping&rsquo;s labels and rationale. &ldquo;Expand
+                  all&rdquo; opens every section and row. A search match inside a closed row shows &ldquo;Match in
+                  details&rdquo;. Tick &ldquo;Show links to other frameworks&rdquo;, where offered, to
                   add them to each row.
                 </p>
               </Reading>
@@ -379,7 +380,7 @@ export default function GuidePage() {
               <Reading id="read-risks" title="AI risks" more={{ href: "/methodology/#risk-taxonomy", label: "About the risk taxonomy" }}>
                 <p>
                   AI risks lists the risks of the {taxonomy?.name ?? "risk taxonomy"} by dimension. Each row shows the risk,
-                  any ABS top risk tag, a short definition, and the IDs of its controls.
+                  any ABS top risk tag, its controls, and a short definition.
                 </p>
                 <p>
                   Choose a dimension, tick &ldquo;ABS top risks only&rdquo;, or set a stage under &ldquo;Filters&rdquo;.
@@ -560,7 +561,7 @@ export default function GuidePage() {
           {/* ------------------------------------------------------------ Limits */}
           <p
             id="limits"
-            className="mt-12 max-w-3xl scroll-mt-28 rounded-lg border-l-4 border-accent bg-surface p-4 lg:scroll-mt-24"
+            className="mt-12 max-w-3xl rounded-lg border-l-4 border-accent bg-surface p-4"
             data-testid="guide-limits"
           >
             AI agents drafted, reviewed, and adjudicated the mappings, and no human has yet checked each one. Before you

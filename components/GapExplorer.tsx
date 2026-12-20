@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useId, useMemo } from "react";
-import { CoverageBadge, CoverageIcon, GapBadge, MappingFacts } from "@/components/Badges";
+import { CoverageBadge, CoverageIcon, GapBadge } from "@/components/Badges";
+import { MappingDetail, MappingDetailList } from "@/components/MappingDetail";
 import { ControlChipList } from "@/components/compare/GapControlSummary";
 import { LensToggle, lensIsOn, withQuery, type QueryState } from "@/components/query";
-import { ExpandAll, ExpandableRow, buttonClass } from "@/components/ui";
+import { CheckToggle, ExpandAll, ExpandableRow, buttonClass } from "@/components/ui";
 import {
   GAP_STATUS_LABEL,
   anchorId,
@@ -62,7 +63,6 @@ const pickerSelect = "block min-h-10 w-full rounded-md border border-line-strong
 function GapView({ frameworks, controls, requirements, mappings, query }: GapProps & { query: QueryState }) {
   const baselineSelectId = useId();
   const targetSelectId = useId();
-  const showAllId = useId();
 
   const lensOn = lensIsOn(query);
   const options = applyLens(frameworks, lensOn);
@@ -276,18 +276,9 @@ function GapView({ frameworks, controls, requirements, mappings, query }: GapPro
               {showAll ? `All ${target.short_name} requirements` : `${target.short_name} requirements not fully covered`}
             </h2>
             <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <div className="flex items-center gap-2.5">
-                <input
-                  id={showAllId}
-                  type="checkbox"
-                  checked={showAll}
-                  onChange={(e) => query.set({ show: e.target.checked ? "all" : null })}
-                  className="h-5 w-5 accent-(--accent)"
-                />
-                <label htmlFor={showAllId} className="py-1 text-sm">
-                  Show all requirements
-                </label>
-              </div>
+              <CheckToggle checked={showAll} onChange={(on) => query.set({ show: on ? "all" : null })}>
+                Show all requirements
+              </CheckToggle>
               <p role="status" aria-live="polite" className="text-sm text-muted" data-testid="gap-result-count">
                 Showing {visible.length} of {plural(analysis.summary.total, "requirement")}.
               </p>
@@ -345,32 +336,29 @@ function GapView({ frameworks, controls, requirements, mappings, query }: GapPro
                           </span>
                         }
                       >
-                        <p className="max-w-3xl text-sm">{r.summary}</p>
+                        <p className="max-w-4xl">{r.summary}</p>
                         {involved.length > 0 ? (
-                          <ul className="mt-3 space-y-3">
+                          <MappingDetailList className="mt-3" label={`Controls ${r.ref} calls for`}>
                             {involved.map((c) => {
                               const m = targetMapping.get(`${r.id}|${c.control_id}`);
                               return (
-                                <li key={c.control_id} className="rounded-md border border-line bg-surface px-3 py-2 text-sm">
-                                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                                    <Link href={`/controls/${c.control_id}/`} className="link font-medium">
-                                      <span className="font-mono text-xs">{c.control_id}</span> {controlTitle.get(c.control_id)}
-                                    </Link>
-                                    <span className="flex items-center gap-1.5">
+                                <MappingDetail
+                                  key={c.control_id}
+                                  href={`/controls/${c.control_id}/`}
+                                  itemId={c.control_id}
+                                  itemTitle={controlTitle.get(c.control_id)}
+                                  aside={
+                                    <span className="flex items-center gap-1.5" data-testid="baseline-coverage">
                                       <span className="text-xs text-muted">{baseline.short_name}:</span>
                                       <CoverageBadge level={c.baseline.level} />
                                     </span>
-                                  </div>
-                                  {m ? (
-                                    <div className="mt-1.5">
-                                      <MappingFacts mapping={m} />
-                                      {m.rationale ? <p className="mt-1 max-w-3xl">{m.rationale}</p> : null}
-                                    </div>
-                                  ) : null}
-                                </li>
+                                  }
+                                  rationale={m?.rationale}
+                                  mapping={m}
+                                />
                               );
                             })}
-                          </ul>
+                          </MappingDetailList>
                         ) : (
                           <p className="mt-2 text-sm text-muted">
                             {GAP_STATUS_LABEL[status]}: {explain(status, baseline.short_name)}

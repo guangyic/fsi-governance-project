@@ -27,7 +27,7 @@ export function FrameworkStats({
       {facts.map((f) => (
         <div key={f.key} className="flex flex-col-reverse">
           <dt className="text-sm text-muted">{f.label}</dt>
-          <dd className="text-xl font-semibold tabular-nums">{f.value}</dd>
+          <dd className="text-lg font-semibold tabular-nums sm:text-xl">{f.value}</dd>
         </div>
       ))}
     </dl>

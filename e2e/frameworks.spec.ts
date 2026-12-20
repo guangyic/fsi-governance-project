@@ -103,15 +103,15 @@ test.describe("framework page", () => {
     expect(open.every(Boolean)).toBe(true);
   });
 
-  test("show all rationales opens every section and row, and closes them again", async ({ page }) => {
+  test("Expand all opens every section and row, and Collapse all closes them again", async ({ page }) => {
     await page.goto(`/frameworks/${large.id}/`);
     await hydrated(page);
     const button = page.getByTestId("expand-all");
-    await expect(button).toHaveText("Show all rationales");
+    await expect(button).toHaveText("Expand all");
     await expect(button).toHaveAttribute("aria-expanded", "false");
     await button.click();
     await expect(button).toHaveAttribute("aria-expanded", "true");
-    await expect(button).toHaveText("Hide all rationales");
+    await expect(button).toHaveText("Collapse all");
     expect((await openState(page, "#requirements-list details")).every(Boolean)).toBe(true);
     const firstMapping = page.getByTestId("mapping").first();
     await expect(firstMapping).toBeVisible();
@@ -122,7 +122,7 @@ test.describe("framework page", () => {
     expect((await openState(page, "#requirements-list details")).every((o) => !o)).toBe(true);
   });
 
-  test("search finds text inside collapsed rows and reveals them", async ({ page }) => {
+  test("search finds text inside collapsed rows and marks them, and the first click opens the row", async ({ page }) => {
     // A word from a rationale of a requirement in a closed section, absent from the row's at-rest text.
     const sections = sectionsOf(large.id);
     test.skip(sections.length < 2, "needs a closed section");
@@ -144,6 +144,15 @@ test.describe("framework page", () => {
     await expect(row).toBeHidden();
     await page.getByLabel("Search requirements").fill(target!.word);
     await expect(row).toBeVisible();
+    // The row stays closed and says where the match is, so selecting it opens it rather than closing it.
+    await expect(row).not.toHaveAttribute("open", "");
+    await expect(row.locator("> summary").getByTestId("match-hint")).toHaveText(/Match in details/);
+    // A row whose match is in its at-rest text has no hint.
+    const hinted = await page.locator('[data-testid="requirement"]:visible').evaluateAll((els) =>
+      els.filter((el) => el.querySelector(':scope > summary [data-testid="match-hint"]')).length,
+    );
+    expect(hinted).toBeGreaterThan(0);
+    await row.locator("> summary").click();
     await expect(row).toHaveAttribute("open", "");
     await expect(row.getByText(target!.word, { exact: false }).first()).toBeVisible();
     await expect(page.getByTestId("requirement-count")).toContainText(`of ${large.requirement_count}`);

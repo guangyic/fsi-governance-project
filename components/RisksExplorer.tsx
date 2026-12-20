@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useId } from "react";
-import { ExceptionBadges, MappingFacts, VERIFICATION_TEXT } from "@/components/Badges";
-import { ClampWords, PlainChip } from "@/components/controls/parts";
+import { useEffect, useId } from "react";
+import { ExceptionBadges, VERIFICATION_TEXT } from "@/components/Badges";
+import { ControlChips, MappingDetail, MappingDetailList } from "@/components/MappingDetail";
+import { ClampWords } from "@/components/controls/parts";
 import { STAGE_PARAM, StageFilter, selectedStages } from "@/components/Filters";
 import { withQuery, type QueryState } from "@/components/query";
 import {
+  CheckToggle,
   Disclosure,
   ExpandAll,
   ExpandableRow,
@@ -34,6 +36,9 @@ export interface RisksProps {
 }
 
 const ROWS_ID = "risk-rows";
+
+/** On a phone, dimensions start open until they hold at least this many risks; the rest start closed. */
+const FIRST_RISKS_OPEN_ON_PHONE = 3;
 
 /** The taxonomy's description, provenance, source discrepancies, and notes: one closed section at the bottom. */
 function TaxonomySource({ taxonomy: t, frameworkName }: { taxonomy: RiskTaxonomy; frameworkName: Map<string, string> }) {
@@ -129,6 +134,36 @@ function RisksView({ taxonomies, stages, controls, frameworks, query }: RisksPro
   }));
   const shown = filtered.reduce((n, t) => n + t.risks.length, 0);
 
+  // On a phone, only the first dimensions start open (enough to show the first 3 risks), so the page is a few
+  // screens rather than 11. A dimension
+  // that holds the address's #risk-* target stays open (HashOpener then opens the row). Choosing any filter
+  // opens every dimension that is left, so filtered results are never hidden.
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 639px)").matches) return;
+    const root = document.getElementById(ROWS_ID);
+    if (!root) return;
+    let target: HTMLElement | null = null;
+    try {
+      target = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null;
+    } catch {
+      target = null;
+    }
+    let shown = 0;
+    root.querySelectorAll<HTMLDetailsElement>('details[data-testid="risk-dimension"]').forEach((d) => {
+      const keep = shown < FIRST_RISKS_OPEN_ON_PHONE || Boolean(target && d.contains(target));
+      if (shown < FIRST_RISKS_OPEN_ON_PHONE) shown += d.querySelectorAll('[data-testid="risk"]').length;
+      if (!keep) d.open = false;
+    });
+  }, []);
+  const filterKey = `${dimension}|${topOnly}|${stageIds.join(",")}`;
+  useEffect(() => {
+    if (filterKey === "|false|") return;
+    document
+      .getElementById(ROWS_ID)
+      ?.querySelectorAll<HTMLDetailsElement>('details[data-testid="risk-dimension"]')
+      .forEach((d) => (d.open = true));
+  }, [filterKey]);
+
   if (taxonomies.length === 0) {
     return (
       <p className={`${cardClass} bg-surface`} data-testid="no-taxonomies">
@@ -166,22 +201,17 @@ function RisksView({ taxonomies, stages, controls, frameworks, query }: RisksPro
             ))}
           </select>
         </div>
-        <div className="flex min-h-10 items-center gap-2.5">
-          <input
-            id={topOnlyId}
-            type="checkbox"
-            checked={topOnly}
-            aria-describedby={`${topOnlyId}-hint`}
-            onChange={(e) => query.set({ top: e.target.checked ? "1" : null })}
-            className="h-5 w-5 accent-(--accent)"
-          />
-          <label htmlFor={topOnlyId} className="py-1 text-sm" title="Risks that the source tags as top risks of the Association of Banks in Singapore (ABS).">
-            ABS top risks only
-          </label>
-          <span id={`${topOnlyId}-hint`} className="sr-only">
-            Risks that the source tags as top risks of the Association of Banks in Singapore (ABS).
-          </span>
-        </div>
+        <CheckToggle
+          checked={topOnly}
+          onChange={(on) => query.set({ top: on ? "1" : null })}
+          describedBy={`${topOnlyId}-hint`}
+          title="Risks that the source tags as top risks of the Association of Banks in Singapore (ABS)."
+        >
+          ABS top risks only
+        </CheckToggle>
+        <span id={`${topOnlyId}-hint`} className="sr-only">
+          Risks that the source tags as top risks of the Association of Banks in Singapore (ABS).
+        </span>
         {stages.length > 0 ? (
           <FilterDrawer chips={chips}>
             <StageFilter query={query} stages={stages} />
@@ -191,7 +221,7 @@ function RisksView({ taxonomies, stages, controls, frameworks, query }: RisksPro
           <p role="status" aria-live="polite" className="text-sm text-muted xl:ml-auto" data-testid="risk-count">
             Showing {shown} of {plural(total, "risk")}.
           </p>
-          <ExpandAll target={ROWS_ID} scope="rows" />
+          <ExpandAll target={ROWS_ID} />
         </div>
       </div>
       <div className="mt-5">
@@ -209,54 +239,55 @@ function RisksView({ taxonomies, stages, controls, frameworks, query }: RisksPro
                 </p>
               ) : null}
 
-              <div className="mt-2 space-y-6">
+              <div className="mt-1">
                 {groupRisksByDimension(t.dimensions, risks).map(({ dimension: d, risks: list }) => (
-                  <section key={d.id} aria-labelledby={anchorId(`dimension-${t.id}`, d.id)} data-testid="risk-dimension">
-                    <div className="border-b border-line-strong pb-1.5 sm:px-3">
-                      <h3 id={anchorId(`dimension-${t.id}`, d.id)} className="scroll-mt-24 text-lg font-semibold tracking-tight">
-                        {d.name} <span className="text-sm font-normal text-muted">({plural(list.length, "risk")})</span>
-                      </h3>
-                      {d.summary ? <p className="hidden text-sm text-muted sm:block">{d.summary}</p> : null}
-                    </div>
+                  <Disclosure
+                    key={d.id}
+                    variant="plain"
+                    level={3}
+                    headingId={anchorId(`dimension-${t.id}`, d.id)}
+                    title={d.name}
+                    count={list.length}
+                    description={d.summary || undefined}
+                    testId="risk-dimension"
+                    className="[&>div]:pb-3"
+                    data-dimension-id={d.id}
+                    defaultOpen
+                  >
                     <ul className="divide-y divide-line">
                       {list.map((r) => (
                         <li key={r.id}>
                           <ExpandableRow
                             id={anchorId("risk", r.id)}
                             testId="risk"
+                            className="[&>summary]:py-1.5"
                             data-top={r.abs_top_risk ? "true" : "false"}
                             data-dimension={r.dimension}
                             data-stages={r.lifecycle_stages.join(" ")}
                             summary={
-                              <span className="block md:grid md:grid-cols-[minmax(0,1fr)_17.5rem] md:gap-6">
+                              <span className="flex flex-col gap-1">
                                 <span className="block">
-                                  <span className="block">
-                                    <span className="mr-2 font-mono text-sm text-muted">{r.id}</span>
-                                    <span className="mr-2 font-semibold">{r.title}</span>
-                                    <ExceptionBadges abs_top_risk={r.abs_top_risk} />
-                                  </span>
-                                  <span className="mt-0.5 block text-sm text-muted">
-                                    <ClampWords text={r.summary} />
-                                  </span>
+                                  <span className="mr-2 font-mono text-sm text-muted">{r.id}</span>
+                                  <span className="mr-2 font-semibold">{r.title}</span>
+                                  <ExceptionBadges abs_top_risk={r.abs_top_risk} />
                                 </span>
-                                <span className="mt-1 flex flex-wrap items-center gap-1 md:mt-0.5 md:justify-end md:self-start">
-                                  <span className="mr-0.5 text-xs text-muted md:sr-only">Controls</span>
-                                  {r.mitigating_controls.length === 0 ? (
-                                    <span className="text-xs text-muted">none</span>
-                                  ) : (
-                                    r.mitigating_controls.map((c) => (
-                                      <PlainChip key={c.control_id} title={controlTitle.get(c.control_id)}>
-                                        {c.control_id}
-                                      </PlainChip>
-                                    ))
-                                  )}
+                                {r.mitigating_controls.length === 0 ? (
+                                  <span className="text-xs text-muted">No control maps to this risk yet.</span>
+                                ) : (
+                                  <ControlChips
+                                    label="Mitigating controls"
+                                    items={r.mitigating_controls.map((c) => ({ id: c.control_id, title: controlTitle.get(c.control_id) }))}
+                                  />
+                                )}
+                                <span className="block text-sm text-muted">
+                                  <ClampWords text={r.summary} />
                                 </span>
                               </span>
                             }
                           >
                             <div className="max-w-3xl space-y-2 text-sm">
                               {r.abs_top_risk_note ? (
-                                <p className="border-l-4 border-line-strong pl-3" data-testid="top-risk-note">
+                                <p data-testid="top-risk-note">
                                   <span className="font-medium">Note on the top risk tag:</span> {r.abs_top_risk_note}
                                 </p>
                               ) : null}
@@ -271,29 +302,29 @@ function RisksView({ taxonomies, stages, controls, frameworks, query }: RisksPro
                                 . {VERIFICATION_TEXT[r.verification]}. <ExternalLink href={r.source_url}>Source</ExternalLink>
                               </p>
                             </div>
-                            <h4 className="mt-4 text-sm font-semibold">Why these controls</h4>
-                            {r.mitigating_controls.length === 0 ? (
-                              <p className="mt-1 text-sm text-muted">No control maps to this risk yet.</p>
-                            ) : (
-                              <ul className="mt-1.5 max-w-3xl space-y-3">
-                                {r.mitigating_controls.map((c) => (
-                                  <li key={c.control_id} className="border-l-2 border-line-strong pl-3 text-sm" data-testid="risk-control">
-                                    <Link href={`/controls/${c.control_id}/`} className="link font-medium">
-                                      <span className="font-mono text-xs">{c.control_id}</span> {controlTitle.get(c.control_id)}
-                                    </Link>
-                                    <p className="mt-0.5">{c.rationale}</p>
-                                    <div className="mt-0.5">
-                                      <MappingFacts mapping={c} />
-                                    </div>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
+                            {r.mitigating_controls.length > 0 ? (
+                              <>
+                                <h4 className="mt-4 text-sm font-semibold">Why these controls</h4>
+                                <MappingDetailList className="mt-1.5" label={`Controls that mitigate ${r.id}`}>
+                                  {r.mitigating_controls.map((c) => (
+                                    <MappingDetail
+                                      key={c.control_id}
+                                      testId="risk-control"
+                                      href={`/controls/${c.control_id}/`}
+                                      itemId={c.control_id}
+                                      itemTitle={controlTitle.get(c.control_id)}
+                                      rationale={c.rationale}
+                                      mapping={c}
+                                    />
+                                  ))}
+                                </MappingDetailList>
+                              </>
+                            ) : null}
                           </ExpandableRow>
                         </li>
                       ))}
                     </ul>
-                  </section>
+                  </Disclosure>
                 ))}
               </div>
               <div className="mt-8">

@@ -16,15 +16,16 @@ export default function RisksPage() {
         title="AI risks"
         tabs={<SectionTabs section="controls" current="/risks/" />}
         intro="AI risks by dimension, with the controls that mitigate each one. Select a risk for its notes and why each control applies."
-      >
-        <PageHelp guideHref="/guide/#read-risks" guideLabel="reading the risk taxonomy">
-          <ul>
-            <li>Each row shows a risk from the source taxonomy, any ABS top risk tag, and the IDs of its controls.</li>
-            <li>Select a row for the full definition, the lifecycle stages, and why each control applies.</li>
-            <li>Risk-to-control mappings do not count towards the coverage or gap figures.</li>
-          </ul>
-        </PageHelp>
-      </PageHeader>
+        help={
+          <PageHelp guideHref="/guide/#read-risks" guideLabel="reading the risk taxonomy">
+            <ul>
+              <li>Each row shows a risk from the source taxonomy, any ABS top risk tag, and its controls.</li>
+              <li>Select a row for the full definition, the lifecycle stages, and why each control applies.</li>
+              <li>Risk-to-control mappings do not count towards the coverage or gap figures.</li>
+            </ul>
+          </PageHelp>
+        }
+      />
       <PageBody className="pt-5! sm:pt-6!">
         <RisksExplorer
           taxonomies={cw.risk_taxonomies}

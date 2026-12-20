@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
+import { SortControl } from "@/components/SortControl";
 import { AgreementCount } from "@/components/controls/parts";
 import { STAGE_PARAM, StageFilter, selectedStages } from "@/components/Filters";
 import { withQuery, type QueryState } from "@/components/query";
 import { FilterDrawer, JumpNav, cardTitleLinkClass, inputClass, type FilterChip } from "@/components/ui";
 import {
-  CONTROL_SORTS,
   SORT_PARAM,
   filterByStages,
   groupControlsByDomain,
@@ -23,9 +23,6 @@ export type ControlRow = Pick<Control, "id" | "domain" | "title" | "summary" | "
   /** Frameworks that cover the control at Full or Partial level (controlAgreement). */
   covering: number;
 };
-
-const selectClass =
-  "min-h-10 rounded-md border border-line-strong bg-page px-2.5 py-1.5 text-sm text-ink pointer-coarse:min-h-11";
 
 /**
  * One compact row: id and title, how many frameworks cover it, and the statement cut to one line.
@@ -72,7 +69,6 @@ function ControlsView({
 }) {
   const [text, setText] = useState("");
   const inputId = useId();
-  const sortId = useId();
   const sort = parseControlSort(query.get(SORT_PARAM));
   const stageIds = selectedStages(query, stages);
   const visible = filterByStages(searchControls(controls, text), stageIds);
@@ -106,24 +102,7 @@ function ControlsView({
             autoComplete="off"
           />
         </div>
-        <div className="flex items-center gap-2">
-          <label htmlFor={sortId} className="text-sm font-medium">
-            Sort
-          </label>
-          <select
-            id={sortId}
-            value={sort}
-            onChange={(e) => query.set({ [SORT_PARAM]: e.target.value === "library" ? null : e.target.value })}
-            className={selectClass}
-            data-testid="control-sort"
-          >
-            {CONTROL_SORTS.map((s) => (
-              <option key={s.value} value={s.value}>
-                {s.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <SortControl value={sort} onChange={(next) => query.set({ [SORT_PARAM]: next === "library" ? null : next })} />
         {stages.length > 0 ? (
           <FilterDrawer chips={chips}>
             <StageFilter query={query} stages={stages} />
@@ -157,7 +136,7 @@ function ControlsView({
             {groups.map((g) => (
               <section key={g.domain.id} aria-labelledby={`domain-${g.domain.id}`} data-testid="control-domain">
                 <div className="border-b border-line-strong pb-1 sm:px-3 lg:flex lg:items-baseline lg:gap-3">
-                  <h2 id={`domain-${g.domain.id}`} className="scroll-mt-24 text-lg font-semibold tracking-tight lg:shrink-0">
+                  <h2 id={`domain-${g.domain.id}`} className="text-lg font-semibold tracking-tight lg:shrink-0">
                     {g.domain.name}
                   </h2>
                   <p className="text-sm text-muted max-lg:sr-only lg:min-w-0 lg:truncate" title={g.domain.description}>

@@ -118,7 +118,7 @@ const n = (value: number) => value.toLocaleString("en-GB");
 
 function Rule({ id, title, children, why }: { id: string; title: string; children: ReactNode; why?: ReactNode }) {
   return (
-    <li id={id} className="scroll-mt-24">
+    <li id={id}>
       <p>
         <strong>{title}</strong> {children}
       </p>
@@ -1171,7 +1171,7 @@ export default function MethodologyPage() {
           </Section>
 
           {/* ------------------------------------------------------------ Report */}
-          <p id="report" className="mt-12 scroll-mt-24 text-base" data-testid="report">
+          <p id="report" className="mt-12 text-base" data-testid="report">
             Found an error?{" "}
             <Link href="/about/#contribute" className="link">
               Report it

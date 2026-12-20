@@ -7,7 +7,7 @@ import { STAGE_PARAM, selectedStages } from "@/components/Filters";
 import { LENS_LABEL, LENS_PARAM } from "@/lib/site";
 import { LensToggle, lensIsOn, withQuery, type QueryState } from "@/components/query";
 import { Disclosure, ExpandAll, ExpandableRow, FilterDrawer, type FilterChip } from "@/components/ui";
-import { SortControl, nextSort } from "@/components/compare/SortControl";
+import { SortControl, nextSort } from "@/components/SortControl";
 import { StageChips } from "@/components/compare/StageChips";
 import {
   COVERAGE_LABEL,
@@ -407,7 +407,7 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
       </section>
 
       <section aria-labelledby="summary-heading" className="mt-12">
-        <h2 id="summary-heading" className="scroll-mt-24 text-2xl font-semibold tracking-tight">
+        <h2 id="summary-heading" className="text-2xl font-semibold tracking-tight">
           Coverage by framework
         </h2>
         <p className="mb-3 mt-1 max-w-3xl text-sm text-muted">

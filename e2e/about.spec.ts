@@ -9,7 +9,7 @@ test.describe("home page context", () => {
     await expectPageBasics(page);
     const hero = page.getByTestId("home-hero");
     await expect(hero).toContainText(`maps the requirements of ${crosswalk.frameworks.length} AI governance frameworks`);
-    await expect(hero).toContainText("risk, compliance, and data teams in financial institutions");
+    await expect(hero).toContainText("for risk, compliance, and data teams");
 
     const tasks = page.getByTestId("home-task");
     await expect(tasks).toHaveCount(3);

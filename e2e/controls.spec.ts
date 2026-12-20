@@ -62,10 +62,10 @@ test.describe("control library", () => {
     test(`sorts ${sort} first, as a flat list kept in the address`, async ({ page }) => {
       await page.goto("/controls/");
       await hydrated(page, { query: true });
-      await expect(page.getByTestId("control-sort")).toHaveValue("library");
+      await expect(page.getByTestId("sort-control")).toHaveValue("library");
       expect(await rowIds(page)).toEqual(crosswalk.controls.map((c) => c.id));
 
-      await page.getByTestId("control-sort").selectOption(sort);
+      await page.getByTestId("sort-control").selectOption(sort);
       await expect(page).toHaveURL(new RegExp(`[?&]sort=${sort}`));
       await expect(page.getByTestId("control-flat-list")).toBeVisible();
       await expect(page.locator("h2[id^='domain-']")).toHaveCount(0);
@@ -79,7 +79,7 @@ test.describe("control library", () => {
       await hydrated(page, { query: true });
       expect(await rowIds(page)).toEqual(expectedOrder(sort));
 
-      await page.getByTestId("control-sort").selectOption("library");
+      await page.getByTestId("sort-control").selectOption("library");
       await expect(page).not.toHaveURL(/sort=/);
       await expect(page.locator("h2[id^='domain-']").first()).toBeVisible();
       expect(await rowIds(page)).toEqual(crosswalk.controls.map((c) => c.id));
@@ -205,8 +205,8 @@ test.describe("AI risks", () => {
     await expect(source.locator("summary")).toHaveText(
       n > 0 ? `About this taxonomy's source (the sources disagree on ${n} point${n === 1 ? "" : "s"})` : "About this taxonomy's source",
     );
-    // Below the last risk.
-    const lastRisk = (await risks.last().boundingBox())!;
+    // Below the last risk (on a phone its dimension starts closed, so measure the dimension that holds it).
+    const lastRisk = (await page.getByTestId("risk-dimension").last().boundingBox())!;
     expect((await source.boundingBox())!.y).toBeGreaterThan(lastRisk.y);
     await expectAccessible(page);
 
@@ -236,7 +236,10 @@ test.describe("AI risks", () => {
     await page.goto("/risks/");
     await hydrated(page, { query: true });
     const row = page.locator(`#risk-${long!.id}`);
-    const summary = row.locator("summary");
+    // On a phone, later dimensions start closed: open the one that holds the risk.
+    const dimension = page.locator('[data-testid="risk-dimension"]').filter({ has: row });
+    if ((await dimension.getAttribute("open")) === null) await dimension.locator("> summary").click();
+    const summary = row.locator("> summary");
     expect((await summary.innerText()).replace(/\s+/g, " ")).not.toContain(long!.summary);
     await summary.click();
     expect((await summary.innerText()).replace(/\s+/g, " ")).toContain(long!.summary);

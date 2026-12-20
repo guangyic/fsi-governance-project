@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 function Part({ id, title, children, testId }: { id: string; title: string; children: ReactNode; testId?: string }) {
   return (
     <section aria-labelledby={id} className="mt-12 first:mt-0" data-testid={testId}>
-      <h2 id={id} className="scroll-mt-24 text-2xl font-semibold tracking-tight">
+      <h2 id={id} className="text-2xl font-semibold tracking-tight">
         {title}
       </h2>
       <div className="prose-block mt-3">{children}</div>

@@ -65,6 +65,15 @@ export default async function ControlPage({ params }: { params: Promise<Params> 
         ]}
         title={control.title}
         intro={control.summary}
+        help={
+          <PageHelp guideHref="/guide/#read-controls" guideLabel="reading a control">
+            <ul>
+              <li>Each framework row shows its strongest coverage level and the requirements behind it.</li>
+              <li>Select a row for each mapping&rsquo;s summary, rationale, type, and confidence.</li>
+              <li>The risk tiers and lifecycle stages above say where the control normally applies.</li>
+            </ul>
+          </PageHelp>
+        }
       >
         <FactList
           facts={[
@@ -128,16 +137,7 @@ export default async function ControlPage({ params }: { params: Promise<Params> 
               Which frameworks ask for this
             </h2>
             {mappings.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-3">
-                <ExpandAll target={ROWS_ID} scope="rows" />
-                <PageHelp guideHref="/guide/#read-controls" guideLabel="reading a control">
-            <ul>
-              <li>Each framework row shows its strongest coverage level and the requirements behind it.</li>
-              <li>Select a row for each mapping&rsquo;s summary, rationale, type, and confidence.</li>
-              <li>The risk tiers and lifecycle stages above say where the control normally applies.</li>
-            </ul>
-          </PageHelp>
-              </div>
+              <ExpandAll target={ROWS_ID} scope="rows" />
             ) : null}
           </div>
           <p className="mt-1 text-sm text-muted" data-testid="mapping-summary">

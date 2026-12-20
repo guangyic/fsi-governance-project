@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { CoverageBadge, ExceptionBadges, MappingFacts } from "@/components/Badges";
-import { ExpandableRow, ExternalLink } from "@/components/ui";
+import { CoverageBadge, ExceptionBadges } from "@/components/Badges";
+import { MappingDetail, MappingDetailList } from "@/components/MappingDetail";
+import { ExpandableRow } from "@/components/ui";
 import { anchorId, coverageCell } from "@/lib/crosswalk";
 import type { Framework, Mapping, Requirement } from "@/lib/types";
 
@@ -46,36 +46,24 @@ export default function ControlMappings({ groups, listId }: { groups: ControlMap
               }
             >
               <p className="text-sm text-muted">{f.name}</p>
-              <ul className="mt-2 space-y-4">
+              <MappingDetailList className="mt-2" label={`Requirements of ${f.short_name} mapped to this control`}>
                 {list.map((m) => {
                   const r = m.requirement;
                   return (
-                    <li
+                    <MappingDetail
                       key={m.requirement_id}
-                      className="border-l-2 border-line-strong pl-3"
-                      data-testid="mapping"
-                      data-origin={m.mapping_origin}
-                    >
-                      <p className="font-medium">
-                        <Link href={`/frameworks/${f.id}/#${anchorId("req", m.requirement_id)}`} className="link">
-                          <span className="mr-1.5 font-mono text-sm">{r?.ref ?? m.requirement_id}</span>
-                          {r?.title}
-                        </Link>
-                      </p>
-                      {r ? <p className="mt-1 max-w-3xl text-sm">{r.summary}</p> : null}
-                      <p className="mt-1.5 max-w-3xl text-sm">
-                        <span className="font-medium">Rationale:</span> {m.rationale}
-                      </p>
-                      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
-                        <MappingFacts mapping={m} verification={r?.verification} />
-                        <span className="text-sm">
-                          <ExternalLink href={m.source_url}>Source</ExternalLink>
-                        </span>
-                      </div>
-                    </li>
+                      href={`/frameworks/${f.id}/#${anchorId("req", m.requirement_id)}`}
+                      itemId={r?.ref ?? m.requirement_id}
+                      itemTitle={r?.title}
+                      summary={r?.summary}
+                      rationale={m.rationale}
+                      mapping={m}
+                      verification={r?.verification}
+                      sourceUrl={m.source_url}
+                    />
                   );
                 })}
-              </ul>
+              </MappingDetailList>
             </ExpandableRow>
           </li>
         );

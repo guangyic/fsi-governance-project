@@ -37,7 +37,7 @@ export function Section({
 }) {
   return (
     <section aria-labelledby={id} className="mt-12 first:mt-0" data-testid={testId}>
-      <h2 id={id} className="scroll-mt-24 text-2xl font-semibold tracking-tight">
+      <h2 id={id} className="text-2xl font-semibold tracking-tight">
         {title}
       </h2>
       <div className="prose-block mt-3">{children}</div>
@@ -49,7 +49,7 @@ export function Section({
 export function SubHeading({ id, level = 3, children }: { id?: string; level?: 3 | 4; children: ReactNode }) {
   const H = `h${level}` as const;
   return (
-    <H id={id} className={`scroll-mt-24 pt-2 font-semibold ${level === 3 ? "text-lg" : "text-base"}`}>
+    <H id={id} className={`pt-2 font-semibold ${level === 3 ? "text-lg" : "text-base"}`}>
       {children}
     </H>
   );

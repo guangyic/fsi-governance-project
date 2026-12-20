@@ -1,6 +1,5 @@
 // Small display pieces shared by the control library, the control pages, and the AI risks page.
 // Server-safe: no hooks, so both server and client components can use them.
-import type { ReactNode } from "react";
 
 /**
  * "Covered by N of M frameworks", with a thin bar for scanning a long list. The bar is decorative;
@@ -39,18 +38,6 @@ export function ClampWords({ text, words = 25 }: { text: string; words?: number 
         {/[,;:]$/.test(parts[words - 1]) ? parts[words - 1].slice(-1) : ""} {tail}
       </span>
     </>
-  );
-}
-
-/** A plain-text chip for a summary line: no link, so the whole row stays one toggle. */
-export function PlainChip({ children, title }: { children: ReactNode; title?: string }) {
-  return (
-    <span
-      title={title}
-      className="inline-flex items-center rounded border border-line-strong px-1.5 font-mono text-xs leading-5 text-ink"
-    >
-      {children}
-    </span>
   );
 }
 

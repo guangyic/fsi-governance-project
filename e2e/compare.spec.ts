@@ -73,19 +73,21 @@ test.describe("matrix: the Frameworks column and its sort", () => {
     }
   });
 
-  test("one click sorts by agreement, the order is kept in the address, and sorted views list flat", async ({ page }) => {
+  test("the sort select orders by agreement, the order is kept in the address, and sorted views list flat", async ({ page }) => {
     await page.goto("/matrix/?view=grid");
     await hydrated(page, { query: true });
-    // Narrow screens keep the sort in the Filters drawer.
-    const sortButton = (label: string) => page.getByTestId("sort-control").getByRole("button", { name: label, exact: true });
-    if (!(await page.getByTestId("sort-control").isVisible())) await page.getByTestId("filter-drawer-toggle").click();
+    // The same labelled select as the control library. Narrow screens keep it in the Filters drawer.
+    const sort = page.getByTestId("sort-control");
+    if (!(await sort.isVisible())) await page.getByTestId("filter-drawer-toggle").click();
+    await expect(page.getByLabel("Sort", { exact: true })).toHaveCount(1);
+    expect(await sort.locator("option").allTextContents()).toEqual(["Library order", "Most agreed first", "Least covered first"]);
     const table = page.getByTestId("matrix-table");
-    await expect(sortButton("Library order")).toHaveAttribute("aria-pressed", "true");
+    await expect(sort).toHaveValue("library");
     await expect(table.locator('tbody th[scope="rowgroup"]')).toHaveCount(new Set(crosswalk.controls.map((c) => c.domain)).size);
 
-    await sortButton("Most agreed first").click();
+    await sort.selectOption({ label: "Most agreed first" });
     await expect(page).toHaveURL(/[?&]sort=most-agreed/);
-    await expect(sortButton("Most agreed first")).toHaveAttribute("aria-pressed", "true");
+    await expect(sort).toHaveValue("most-agreed");
     await expect(table.locator('tbody th[scope="rowgroup"]')).toHaveCount(0);
     await expect(page.getByTestId("matrix-count")).toContainText("most agreed first, without domain groups");
     let order = (await agreementColumn(page)).map((r) => r.covering);
@@ -99,14 +101,14 @@ test.describe("matrix: the Frameworks column and its sort", () => {
       if (order[i] === order[i - 1]) expect(libraryIndex.get(ids[i])!).toBeGreaterThan(libraryIndex.get(ids[i - 1])!);
     }
 
-    await sortButton("Least covered first").click();
+    await sort.selectOption({ label: "Least covered first" });
     await expect(page).toHaveURL(/[?&]sort=least-covered/);
     await expect(table.locator("thead th[aria-sort]")).toHaveAttribute("aria-sort", "ascending");
     order = (await agreementColumn(page)).map((r) => r.covering);
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(order[0]).toBe(Math.min(...crosswalk.controls.map((c) => covering(allIds, c.id))));
 
-    await sortButton("Library order").click();
+    await sort.selectOption({ label: "Library order" });
     await expect(page).not.toHaveURL(/sort=/);
     expect((await agreementColumn(page)).map((r) => r.id)).toEqual(crosswalk.controls.map((c) => c.id));
 

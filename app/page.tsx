@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { ArrowIcon, containerClass, primaryButtonClass, secondaryButtonClass } from "@/components/ui";
 import { buildCoverageIndex, frameworkCoverage, fsiLensFrameworks } from "@/lib/crosswalk";
 import { getCrosswalk } from "@/lib/data";
@@ -7,37 +6,26 @@ import { ABOUT_PATH, AUTHOR_NAME, LENS_LABEL } from "@/lib/site";
 
 const fmt = (n: number) => n.toLocaleString("en-GB");
 
-/** One box of the diagram that shows how frameworks, requirements, and controls fit together. */
-function FlowNode({ value, label, testId, children }: { value: number; label: string; testId: string; children: ReactNode }) {
+/** One count of the compact diagram: the number and what it counts. */
+function FlowNode({ value, label, testId }: { value: number; label: string; testId: string }) {
   return (
-    <div className="rounded-lg border border-line bg-page p-4">
-      <p className="flex items-baseline gap-2">
-        <span className="text-3xl font-semibold tabular-nums tracking-tight" data-testid={testId}>
-          {fmt(value)}
-        </span>
-        <span className="font-semibold">{label}</span>
-      </p>
-      <p className="mt-1 text-sm text-muted">{children}</p>
-    </div>
+    <li className="flex flex-wrap items-baseline gap-x-1.5 rounded-lg border border-line bg-page px-3 py-2.5 sm:px-4 sm:py-3 lg:py-5">
+      <span className="text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl lg:text-4xl" data-testid={testId}>
+        {fmt(value)}
+      </span>
+      <span className="font-semibold">{label}</span>
+    </li>
   );
 }
 
-/** The link between two boxes of the diagram: an arrow and a short label, down on narrow screens and across on wide ones. */
-function FlowLink({ children }: { children: ReactNode }) {
+/** The arrow between two counts. Decorative: the list order carries the meaning. */
+function FlowArrow() {
   return (
-    <div className="flex items-center gap-2 py-1 pl-5 text-sm font-medium text-muted lg:flex-col lg:justify-center lg:gap-1 lg:py-0 lg:pl-0 lg:text-center">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 16 16"
-        className="h-5 w-5 shrink-0 rotate-90 text-accent lg:rotate-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-      >
+    <li aria-hidden="true" className="hidden items-center justify-center text-accent lg:flex">
+      <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75">
         <path d="M3 8h10M9 4l4 4-4 4" />
       </svg>
-      <span className="lg:max-w-[8rem]">{children}</span>
-    </div>
+    </li>
   );
 }
 
@@ -48,68 +36,64 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* First screen: who made it, what it is, who it is for, and three ways in. */}
-      <section aria-labelledby="home-heading" className="border-b border-line bg-surface" data-testid="home-hero">
-        <div className={`${containerClass} py-8 sm:py-10`}>
-          <p className="mb-3 text-sm font-medium text-muted" data-testid="home-byline">
-            Open data and tools by{" "}
-            <Link href={`${ABOUT_PATH}#author`} className="link">
-              {AUTHOR_NAME}
-            </Link>
-          </p>
-          <h1 id="home-heading" className="max-w-5xl text-3xl font-semibold tracking-tight sm:text-[2.5rem] sm:leading-[1.15]">
-            AI governance frameworks for financial institutions in Singapore, mapped to one control library
-          </h1>
-          <p className="mt-4 max-w-3xl text-lg text-muted">
-            This free, open crosswalk maps the requirements of {cw.frameworks.length} AI governance frameworks to one
-            control library. It shows where the frameworks agree, where they differ, and what a move from one to another
-            would involve.
-          </p>
-          <p className="mt-2 max-w-3xl text-muted">It serves risk, compliance, and data teams in financial institutions.</p>
-          <div className="mt-6 flex flex-wrap items-center gap-3" data-testid="home-tasks">
-            <Link href="/matrix/" className={primaryButtonClass} data-testid="home-task">
-              Compare all frameworks
-            </Link>
-            <Link href="/gap/" className={secondaryButtonClass} data-testid="home-task">
-              See what one framework adds to another
-            </Link>
-            <Link href="/controls/" className={secondaryButtonClass} data-testid="home-task">
-              Look up a control
-            </Link>
-            <Link href="/downloads/" className="link ml-1 inline-flex min-h-11 items-center font-medium">
-              Download the data
-            </Link>
+      {/* First screen: who made it, what it is, who it is for, three ways in, and the compact diagram. From lg up
+          the band fills the first screen, so the coverage table starts below it. */}
+      <div className="flex flex-col justify-center border-b border-line bg-surface lg:min-h-[calc(100svh-4rem-1px)]">
+        <section aria-labelledby="home-heading" data-testid="home-hero">
+          <div className={`${containerClass} pt-8 sm:pt-12`}>
+            <p className="mb-3 text-sm font-medium text-muted" data-testid="home-byline">
+              Open data and tools by{" "}
+              <Link href={`${ABOUT_PATH}#author`} className="link">
+                {AUTHOR_NAME}
+              </Link>
+            </p>
+            <h1 id="home-heading" className="max-w-5xl text-3xl font-semibold tracking-tight sm:text-[2.5rem] sm:leading-[1.15]">
+              AI governance frameworks for financial institutions in Singapore, mapped to one control library
+            </h1>
+            <p className="mt-4 max-w-3xl text-lg text-muted">
+              This free, open crosswalk maps the requirements of {cw.frameworks.length} AI governance frameworks to one
+              control library, for risk, compliance, and data teams. It shows where they agree, where they differ, and
+              what moving between them involves.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3" data-testid="home-tasks">
+              <Link href="/matrix/" className={primaryButtonClass} data-testid="home-task">
+                Compare all frameworks
+              </Link>
+              <Link href="/gap/" className={secondaryButtonClass} data-testid="home-task">
+                See what one framework adds to another
+              </Link>
+              <Link href="/controls/" className={secondaryButtonClass} data-testid="home-task">
+                Look up a control
+              </Link>
+              <Link href="/downloads/" className="link ml-1 inline-flex min-h-11 items-center font-medium">
+                Download the data
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <div className={`${containerClass} space-y-10 py-8 sm:py-10`}>
-        <figure className="rounded-lg border border-line bg-surface p-4 sm:p-5" data-testid="home-diagram">
-          <figcaption className="sr-only">How the crosswalk fits together</figcaption>
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4">
-            <FlowNode value={cw.frameworks.length} label={cw.frameworks.length === 1 ? "framework" : "frameworks"} testId="stat-frameworks">
-              Published AI governance principles, guidelines, standards, and regulation.
-            </FlowNode>
-            <FlowLink>have</FlowLink>
+        <figure className={`${containerClass} pb-8 pt-8 sm:pb-12 lg:pb-24 lg:pt-14`} data-testid="home-diagram">
+          <figcaption className="sr-only">
+            How the crosswalk fits together: frameworks have requirements, and mappings link the requirements to the
+            controls.
+          </figcaption>
+          <ol className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-[repeat(3,minmax(0,1fr)_auto)_minmax(0,1fr)]">
+            <FlowNode value={cw.frameworks.length} label={cw.frameworks.length === 1 ? "framework" : "frameworks"} testId="stat-frameworks" />
+            <FlowArrow />
             <FlowNode
               value={cw.requirements.length}
               label={cw.requirements.length === 1 ? "requirement" : "requirements"}
               testId="stat-requirements"
-            >
-              What each framework asks for, clause by clause.
-            </FlowNode>
-            <FlowLink>
-              <span className="tabular-nums" data-testid="stat-mappings">
-                {fmt(cw.mappings.length)}
-              </span>{" "}
-              {cw.mappings.length === 1 ? "mapping links" : "mappings link"} them to
-            </FlowLink>
-            <FlowNode value={cw.controls.length} label={cw.controls.length === 1 ? "control" : "controls"} testId="stat-canonical-controls">
-              One library in {cw.domains.length} domains. The crosswalk compares every framework against it.
-            </FlowNode>
-          </div>
+            />
+            <FlowArrow />
+            <FlowNode value={cw.mappings.length} label={cw.mappings.length === 1 ? "mapping" : "mappings"} testId="stat-mappings" />
+            <FlowArrow />
+            <FlowNode value={cw.controls.length} label={cw.controls.length === 1 ? "control" : "controls"} testId="stat-canonical-controls" />
+          </ol>
         </figure>
+      </div>
 
+      <div className={`${containerClass} space-y-10 py-8 sm:py-10`}>
         {lens.length > 0 ? (
           <section aria-labelledby="home-coverage" data-testid="home-coverage" className="max-w-3xl">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">

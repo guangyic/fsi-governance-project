@@ -32,14 +32,14 @@ export function ClampedText({ text, className = "", footer }: { text: string; cl
       <p id={id} ref={ref} className={`max-w-3xl ${open ? "" : "line-clamp-2 sm:line-clamp-3"}`} data-testid="framework-description">
         {text}
       </p>
-      <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+      <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted sm:gap-x-1">
         {overflows || open ? (
           <button
             type="button"
             aria-expanded={open}
             aria-controls={id}
             onClick={() => setOpen((v) => !v)}
-            className="link inline-flex min-h-8 items-center text-sm font-medium pointer-coarse:min-h-11"
+            className="link inline-flex min-h-8 items-center text-sm font-medium pointer-coarse:min-h-11 sm:mr-3"
           >
             {open ? "Show less" : "Read more"}
           </button>

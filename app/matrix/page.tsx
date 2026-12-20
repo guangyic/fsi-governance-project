@@ -15,22 +15,18 @@ export default function MatrixPage() {
       <PageHeader
         title="Compare frameworks"
         tabs={<SectionTabs section="compare" current="/matrix/" />}
-        intro={
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <p>See how strongly each framework calls for each control.</p>
-            <div className="text-ink">
-              <PageHelp guideHref="/guide/#read-matrix" guideLabel="reading the matrix">
-                <ul>
-                  <li>Each row is a control and each column a framework. The legend names the cell levels.</li>
-                  <li>
-                    The “Frameworks” column counts the frameworks shown that cover the control in full or in part. Select
-                    its header, or choose a sort order, to rank by it.
-                  </li>
-                  <li>Filters change the controls shown, and so the percentages. Select a cell to see its requirements.</li>
-                </ul>
-              </PageHelp>
-            </div>
-          </div>
+        intro="See how strongly each framework calls for each control."
+        help={
+          <PageHelp guideHref="/guide/#read-matrix" guideLabel="reading the matrix">
+            <ul>
+              <li>Each row is a control and each column a framework. The legend names the cell levels.</li>
+              <li>
+                The “Frameworks” column counts the frameworks shown that cover the control in full or in part. Select its
+                header, or choose a sort order, to rank by it.
+              </li>
+              <li>Filters change the controls shown, and so the percentages. Select a cell to see its requirements.</li>
+            </ul>
+          </PageHelp>
         }
       />
       <div className={`${containerClass} pb-10 pt-4 sm:pt-5`} data-testid="compare-body">

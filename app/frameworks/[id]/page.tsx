@@ -7,7 +7,7 @@ import RequirementsExplorer, { type RequirementRow } from "@/components/Requirem
 import { ClampedText } from "@/components/frameworks/ClampedText";
 import { FrameworkStats } from "@/components/frameworks/FrameworkStats";
 import { FrameworkSwitcher } from "@/components/frameworks/FrameworkSwitcher";
-import { Disclosure, ExternalLink, PageBody, PageHeader, secondaryButtonClass } from "@/components/ui";
+import { Disclosure, ExternalLink, PageBody, PageHeader, buttonClass } from "@/components/ui";
 import {
   buildCoverageIndex,
   formatDate,
@@ -93,13 +93,22 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
   }));
   const coverage = frameworkCoverage(buildCoverageIndex(fwMappings), fw.id, cw.controls);
   const idsOnly = fw.content_policy === "ids-and-titles-only";
+  // On a phone the line splits in two: "Version, status, and sources" joins "Read more", and the official source
+  // with its retrieval date takes the next line whole. From sm up it is one line.
   const sourceLine = (
-    <p className="text-sm text-muted" data-testid="framework-source">
-      <ExternalLink href={fw.source_url}>Official source</ExternalLink> · retrieved{" "}
-      <time dateTime={fw.retrieved_on}>{formatDate(fw.retrieved_on)}</time> ·{" "}
-      <a href="#framework-details" className="link">
-        Version, status, and sources
-      </a>
+    <p className="contents text-sm text-muted" data-testid="framework-source">
+      <span className="max-sm:order-2 max-sm:basis-full">
+        <ExternalLink href={fw.source_url}>Official source</ExternalLink> · retrieved{" "}
+        <time dateTime={fw.retrieved_on}>{formatDate(fw.retrieved_on)}</time>
+      </span>
+      <span className="max-sm:order-1">
+        <span aria-hidden="true" className="max-sm:hidden">
+          ·{" "}
+        </span>
+        <a href="#framework-details" className="link">
+          Version, status, and sources
+        </a>
+      </span>
     </p>
   );
 
@@ -108,6 +117,7 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
       <PageHeader
         breadcrumb={[{ href: "/frameworks/", label: "Frameworks" }, { label: fw.short_name }]}
         title={fw.name}
+        compact
         intro={
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>
@@ -117,23 +127,23 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
           </span>
         }
       >
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 sm:gap-y-3">
           <FrameworkStats
             requirements={rows.length}
             mappings={fwMappings.length}
             covered={`${coverage.covered} of ${coverage.total} (${coverage.percent}%)`}
           />
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-3 lg:ml-auto">
-            <Link href={`/gap/?baseline=${fw.id}`} className={secondaryButtonClass} data-testid="compare-framework">
+          <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto sm:gap-4 lg:ml-auto">
+            <Link href={`/gap/?baseline=${fw.id}`} className={`${buttonClass} shrink-0 max-sm:px-3`} data-testid="compare-framework">
               Compare with another framework
             </Link>
             <FrameworkSwitcher current={fw.id} frameworks={cw.frameworks.map(({ id, short_name }) => ({ id, short_name }))} />
           </div>
         </div>
         {fw.description ? (
-          <ClampedText text={fw.description} className="mt-4" footer={sourceLine} />
+          <ClampedText text={fw.description} className="mt-2 sm:mt-4" footer={sourceLine} />
         ) : (
-          <div className="mt-4">{sourceLine}</div>
+          <div className="mt-3 flex flex-wrap gap-x-1 gap-y-1 text-sm text-muted sm:mt-4">{sourceLine}</div>
         )}
         {idsOnly ? (
           <p className="mt-2 max-w-3xl text-sm" data-testid="content-policy-note">
@@ -144,7 +154,7 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
         ) : null}
       </PageHeader>
 
-      <PageBody className="space-y-10">
+      <PageBody className="space-y-10 pt-4! sm:pt-8!">
         <section aria-labelledby="requirements-heading">
           <RequirementsExplorer requirements={rows} frameworkSourceUrl={fw.source_url} headingId="requirements-heading" />
         </section>

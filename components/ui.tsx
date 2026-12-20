@@ -32,6 +32,8 @@ export function PageHeader({
   eyebrow,
   breadcrumb,
   tabs,
+  help,
+  compact = false,
   children,
 }: {
   title: ReactNode;
@@ -40,16 +42,33 @@ export function PageHeader({
   breadcrumb?: { href?: string; label: string }[];
   /** A SectionTabs strip, shown above the h1 in place of the breadcrumb. */
   tabs?: ReactNode;
+  /**
+   * The page's one "How to read this page" panel (PageHelp). Every page that has one shows it in the same
+   * place: at the end of the intro line, wrapping under the intro when the intro is long.
+   */
+  help?: ReactNode;
+  /** Tighter spacing and a smaller h1 on phones, for tool pages whose first data item must reach the first screen. */
+  compact?: boolean;
   children?: ReactNode;
 }) {
+  const padding = tabs
+    ? "pb-6 pt-3 sm:pb-8 sm:pt-4"
+    : compact
+      ? "pb-4 pt-4 sm:pb-8 sm:pt-6"
+      : "pb-8 pt-6 sm:pb-10 sm:pt-8";
   return (
     <div className="border-b border-line bg-surface">
-      <header className={`${containerClass} ${tabs ? "pb-6 pt-3 sm:pb-8 sm:pt-4" : "pb-8 pt-6 sm:pb-10 sm:pt-8"}`}>
-        {tabs ?? (breadcrumb ? <Breadcrumb items={breadcrumb} /> : <div className="h-2 sm:h-3" aria-hidden="true" />)}
+      <header className={`${containerClass} ${padding}`}>
+        {tabs ?? (breadcrumb ? <Breadcrumb items={breadcrumb} className={compact ? "mb-2 sm:mb-4" : "mb-4"} /> : <div className="h-2 sm:h-3" aria-hidden="true" />)}
         {eyebrow ? <p className="mb-2 text-sm font-medium text-muted">{eyebrow}</p> : null}
-        <h1 className="max-w-4xl text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-        {intro ? <div className="mt-3 max-w-3xl text-base text-muted sm:text-lg">{intro}</div> : null}
-        {children ? <div className="mt-5">{children}</div> : null}
+        <h1 className={`max-w-4xl font-semibold tracking-tight sm:text-4xl ${compact ? "text-2xl" : "text-3xl"}`}>{title}</h1>
+        {intro || help ? (
+          <div className={`${compact ? "mt-2 sm:mt-3" : "mt-3"} flex flex-wrap items-center gap-x-5 gap-y-2`}>
+            {intro ? <div className="max-w-3xl text-base text-muted sm:text-lg">{intro}</div> : null}
+            {help ? <div className="text-ink has-open:basis-full">{help}</div> : null}
+          </div>
+        ) : null}
+        {children ? <div className={compact ? "mt-3 sm:mt-5" : "mt-5"}>{children}</div> : null}
       </header>
     </div>
   );
@@ -74,9 +93,9 @@ export function FactList({ facts }: { facts: { label: string; value: ReactNode }
   );
 }
 
-export function Breadcrumb({ items }: { items: { href?: string; label: string }[] }) {
+export function Breadcrumb({ items, className = "mb-4" }: { items: { href?: string; label: string }[]; className?: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 text-sm">
+    <nav aria-label="Breadcrumb" className={`text-sm ${className}`}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-2">
@@ -341,6 +360,7 @@ export function Disclosure({
   id,
   title,
   count,
+  description,
   level,
   headingId,
   defaultOpen = false,
@@ -353,6 +373,8 @@ export function Disclosure({
   id?: string;
   title: ReactNode;
   count?: number;
+  /** One line of plain text after the title and count, shown from lg up and cut to the line; not a heading. */
+  description?: string;
   level?: 2 | 3 | 4;
   headingId?: string;
   defaultOpen?: boolean;
@@ -370,17 +392,22 @@ export function Disclosure({
       open={defaultOpen || undefined}
       data-expandable="section"
       data-testid={testId}
-      className={`group/disclosure scroll-mt-24 ${boxed ? "rounded-lg border border-line bg-page" : "border-b border-line"} ${className}`}
+      className={`group/disclosure ${boxed ? "rounded-lg border border-line bg-page" : "border-b border-line"} ${className}`}
       {...data}
     >
       <summary
         className={`${summaryBase} min-h-11 ${boxed ? "rounded-lg px-4 py-2.5 hover:bg-surface" : "py-3 hover:text-accent"}`}
       >
-        <Heading id={headingId} className={`${size} scroll-mt-24 font-semibold tracking-tight`}>
+        <Heading id={headingId} className={`${size} font-semibold tracking-tight`}>
           {title}
         </Heading>
         {count !== undefined ? (
           <span className="rounded bg-raised px-1.5 text-sm tabular-nums text-muted">{count.toLocaleString("en-GB")}</span>
+        ) : null}
+        {description ? (
+          <span className="hidden min-w-0 truncate text-sm text-muted lg:block" title={description}>
+            {description}
+          </span>
         ) : null}
         <Chevron className="ml-auto group-open/disclosure:rotate-180" />
       </summary>
@@ -427,7 +454,7 @@ export function ExpandableRow({
       open={defaultOpen || undefined}
       data-expandable="row"
       data-testid={testId}
-      className={`group/row scroll-mt-24 ${className}`}
+      className={`group/row ${className}`}
       {...data}
     >
       <summary className={`${summaryBase} items-start rounded-md px-3 py-2.5 hover:bg-surface`}>
@@ -436,5 +463,88 @@ export function ExpandableRow({
       </summary>
       <div className="px-3 pb-4 pt-1">{children}</div>
     </details>
+  );
+}
+
+// ---------------------------------------------------------------- Check box toggles
+
+/**
+ * The one look of every on/off toggle in a toolbar ("Singapore core 5", "ABS top risks only", "Show links
+ * to other frameworks", "Show all requirements"): a bordered box, 40px tall (44px on touch), holding a
+ * square check box and its label. Tinted while on, so the state shows by shape, tick, and colour.
+ */
+export const toggleBoxClass = (on: boolean) =>
+  `inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium pointer-coarse:min-h-11 ${
+    on ? "border-accent bg-accent-soft text-accent-soft-ink" : "border-line-strong bg-page text-ink hover:bg-raised"
+  }`;
+
+const checkSquare =
+  "h-4 w-4 shrink-0 rounded-[3px] border border-line-strong bg-page";
+
+/** The tick inside a checked square. Decorative. */
+function Tick({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className={`pointer-events-none h-4 w-4 text-accent-ink ${className}`} fill="none" stroke="currentColor" strokeWidth="2.25">
+      <path d="M3.5 8.5l3 3 6-7" />
+    </svg>
+  );
+}
+
+/**
+ * The drawn square for a toggle that is a pressed button rather than a check box (the "Singapore core 5"
+ * toggle keeps `aria-pressed`). It looks the same as CheckToggle's check box.
+ */
+export function CheckSquare({ on }: { on: boolean }) {
+  return (
+    <span aria-hidden="true" className={`relative inline-flex ${checkSquare} ${on ? "border-accent bg-accent" : ""}`}>
+      {on ? <Tick className="absolute -inset-px" /> : null}
+    </span>
+  );
+}
+
+/**
+ * CheckToggle: a real check box with its label, in the shared toggle look (toggleBoxClass). Use it for every
+ * on/off filter or display option in a toolbar.
+ *
+ * Accessibility: a native check box inside its `<label>`, so the whole box is the hit area and the label
+ * names the input. `describedBy` points at a hint; `title` shows the hint as a tooltip.
+ */
+export function CheckToggle({
+  checked,
+  onChange,
+  children,
+  id,
+  testId,
+  describedBy,
+  title,
+  ariaLabel,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  children: ReactNode;
+  id?: string;
+  testId?: string;
+  describedBy?: string;
+  title?: string;
+  /** Only when the visible label is shortened on small screens: the full label, which contains the visible text. */
+  ariaLabel?: string;
+}) {
+  return (
+    <label className={toggleBoxClass(checked)} title={title}>
+      <span className="relative inline-flex h-4 w-4 shrink-0">
+        <input
+          id={id}
+          type="checkbox"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+          aria-describedby={describedBy}
+          aria-label={ariaLabel}
+          data-testid={testId}
+          className={`peer m-0 cursor-pointer appearance-none ${checkSquare} checked:border-accent checked:bg-accent`}
+        />
+        <Tick className="absolute inset-0 hidden peer-checked:block" />
+      </span>
+      {children}
+    </label>
   );
 }

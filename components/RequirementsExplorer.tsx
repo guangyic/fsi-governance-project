@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
-import { CoverageIcon, CoverageLegend, ExceptionBadges, MappingFacts, VERIFICATION_TEXT } from "@/components/Badges";
+import { CoverageLegend, ExceptionBadges, VERIFICATION_TEXT } from "@/components/Badges";
 import { LinkItem, type LinkRow } from "@/components/LinkItem";
-import { Disclosure, ExpandAll, ExpandableRow, ExternalLink, inputClass } from "@/components/ui";
+import { ControlChips, MappingDetail, MappingDetailList } from "@/components/MappingDetail";
+import { CheckToggle, Disclosure, ExpandAll, ExpandableRow, ExternalLink, inputClass } from "@/components/ui";
 import {
-  COVERAGE_LABEL,
   anchorId,
   coverageCell,
   groupRequirementsBySection,
@@ -52,12 +52,12 @@ function allFields(r: RequirementRow, withLinks: boolean): (string | undefined)[
   ];
 }
 
-function RowSummary({ r }: { r: RequirementRow }) {
+function RowSummary({ r, matchInDetails }: { r: RequirementRow; matchInDetails: boolean }) {
   const lowConfidence = r.mappings.some((m) => m.confidence === "low");
   const disputed = r.mappings.some((m) => m.review_status === "disputed");
   return (
-    <div className="flex flex-col gap-1.5">
-      <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+    <div className="flex flex-col gap-1">
+      <p className="[&>*]:mr-2">
         <span className="font-mono text-sm text-muted">{r.ref}</span>
         <span className="font-medium">{r.title}</span>
         <ExceptionBadges
@@ -66,27 +66,17 @@ function RowSummary({ r }: { r: RequirementRow }) {
           verification={r.verification}
           unmapped={r.mappings.length === 0}
         />
+        {matchInDetails ? (
+          <span className="text-xs font-medium text-accent" data-testid="match-hint">
+            <span aria-hidden="true">{"\u2193"} </span>Match in details
+          </span>
+        ) : null}
       </p>
-      {r.mappings.length > 0 ? (
-        // Plain text at rest: the same controls are links in the row's body (spec section 8).
-        <ul className="flex flex-wrap gap-1.5" aria-label="Mapped controls" data-testid="control-chips">
-          {r.mappings.map((m) => {
-            const level = coverageCell([m]).level;
-            return (
-              <li
-                key={m.control_id}
-                title={COVERAGE_LABEL[level]}
-                className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded border border-line bg-page px-1.5 py-0.5 text-xs leading-5 text-ink"
-              >
-                <CoverageIcon level={level} className="h-3 w-3 text-accent" />
-                <span className="sr-only">{COVERAGE_LABEL[level]}:</span>
-                <span className="shrink-0 whitespace-nowrap font-mono">{m.control_id}</span>
-                <span className="min-w-0 truncate text-muted">{m.control_title}</span>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
+      {/* Plain text at rest: the same controls are links in the row's body (spec section 8). */}
+      <ControlChips
+        label="Mapped controls"
+        items={r.mappings.map((m) => ({ id: m.control_id, title: m.control_title, level: coverageCell([m]).level }))}
+      />
     </div>
   );
 }
@@ -107,33 +97,21 @@ function RowDetail({ r, frameworkSourceUrl, showLinks }: { r: RequirementRow; fr
       </p>
 
       {r.mappings.length > 0 ? (
-        <ul className="space-y-2" aria-label={`Controls mapped to ${r.ref}`}>
+        <MappingDetailList label={`Controls mapped to ${r.ref}`}>
           {r.mappings.map((m) => (
-            <li
+            <MappingDetail
               key={m.control_id}
-              className="rounded-md border border-line bg-surface p-3"
-              data-testid="mapping"
-              data-origin={m.mapping_origin}
-            >
-              <Link href={`/controls/${m.control_id}/`} className="link font-medium">
-                <span className="font-mono text-sm">{m.control_id}</span> {m.control_title}
-              </Link>
-              <div className="mt-1">
-                <MappingFacts mapping={m} />
-              </div>
-              <p className="mt-1.5">
-                <span className="font-medium">Rationale:</span> {m.rationale}
-              </p>
-              {m.source_url !== r.source_url ? (
-                <p className="mt-1">
-                  <ExternalLink href={m.source_url}>Source</ExternalLink>
-                </p>
-              ) : null}
-            </li>
+              href={`/controls/${m.control_id}/`}
+              itemId={m.control_id}
+              itemTitle={m.control_title}
+              rationale={m.rationale}
+              mapping={m}
+              sourceUrl={m.source_url !== r.source_url ? m.source_url : undefined}
+            />
           ))}
-        </ul>
+        </MappingDetailList>
       ) : (
-        <p className="rounded-md border border-dashed border-line-strong p-3" data-testid="unmapped">
+        <p className="border-l-2 border-dashed border-line-strong pl-3" data-testid="unmapped">
           <span className="font-medium">Not mapped to a control.</span>{" "}
           {r.unmapped_reason ? `Reason: ${r.unmapped_reason}` : "No control maps to this requirement."}
         </p>
@@ -142,7 +120,7 @@ function RowDetail({ r, frameworkSourceUrl, showLinks }: { r: RequirementRow; fr
       {showLinks && r.links.length > 0 ? (
         <div data-testid="cross-references">
           <p className="font-semibold">{plural(r.links.length, "link to another framework", "links to other frameworks")}</p>
-          <ul className="mt-1.5 space-y-2">
+          <ul className="mt-1.5 space-y-3">
             {r.links.map((l) => (
               <LinkItem key={`${l.target_framework_id}|${l.target_ref}`} link={l} direction="out" />
             ))}
@@ -167,7 +145,6 @@ export default function RequirementsExplorer({
   const [text, setText] = useState("");
   const [showLinks, setShowLinks] = useState(false);
   const inputId = useId();
-  const linksId = useId();
   const linkCount = useMemo(() => requirements.reduce((n, r) => n + r.links.length, 0), [requirements]);
   const searching = text.trim() !== "";
 
@@ -175,8 +152,8 @@ export default function RequirementsExplorer({
     () =>
       requirements
         .filter((r) => matches(text, allFields(r, showLinks)))
-        // While searching, a row opens when the match is in text that is hidden while it is closed.
-        .map((r) => ({ r, reveal: searching && !matches(text, atRestFields(r)) })),
+        // While searching, a row whose match is only in its closed detail says so; it stays closed until selected.
+        .map((r) => ({ r, matchInDetails: searching && !matches(text, atRestFields(r)) })),
     [requirements, text, showLinks, searching],
   );
   const sections = groupRequirementsBySection(visible.map((v) => ({ ...v, section: v.r.section })));
@@ -184,12 +161,17 @@ export default function RequirementsExplorer({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <h2 id={headingId} className="mr-2 w-full scroll-mt-24 text-2xl font-semibold tracking-tight sm:w-auto">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h2 id={headingId} className="text-xl font-semibold tracking-tight sm:text-2xl">
           Requirements
         </h2>
+        <p role="status" aria-live="polite" className="text-sm text-muted" data-testid="requirement-count">
+          Showing {visible.length} of {plural(requirements.length, "requirement")}.
+        </p>
+      </div>
+      <div className="mb-2 mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-3">
         <div className="w-full sm:flex sm:w-auto sm:items-center sm:gap-3">
-          <label htmlFor={inputId} className="mb-1 block shrink-0 text-sm font-medium sm:mb-0">
+          <label htmlFor={inputId} className="block shrink-0 text-sm font-medium max-sm:sr-only">
             Search requirements
           </label>
           <input
@@ -197,43 +179,33 @@ export default function RequirementsExplorer({
             type="search"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="For example: third-party, CC-GOV"
-            className={`${inputClass} sm:w-80`}
+            placeholder="Search, for example: third-party, CC-GOV"
+            className={`${inputClass} py-1.5 sm:w-80`}
             autoComplete="off"
             aria-describedby={`${inputId}-hint`}
           />
           <span id={`${inputId}-hint`} className="sr-only">
-            Searches summaries, notes, and rationales too, and opens the rows that match there.
+            Searches summaries, notes, and rationales too, and marks the rows that match there.
           </span>
         </div>
-        {linkCount > 0 ? (
-          <label
-            htmlFor={linksId}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium pointer-coarse:min-h-11"
-          >
-            <input
-              id={linksId}
-              type="checkbox"
-              checked={showLinks}
-              onChange={(e) => setShowLinks(e.target.checked)}
-              className="h-4 w-4 accent-[var(--accent)]"
-              data-testid="links-toggle"
-            />
-            Show links to other frameworks
-          </label>
-        ) : null}
-        <ExpandAll target={LIST_ID} openLabel="Show all rationales" closeLabel="Hide all rationales" className="sm:ml-auto" />
-      </div>
-
-      <div className="mb-3 mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-        <p role="status" aria-live="polite" className="font-medium" data-testid="requirement-count">
-          Showing {visible.length} of {plural(requirements.length, "requirement")}.
-        </p>
-        <CoverageLegend />
-        <span className="text-muted">Coverage is not compliance.</span>
-        <Link href="/guide/#labels" className="link">
-          What the labels mean
-        </Link>
+        <div className="flex w-full flex-wrap items-center gap-2 sm:contents">
+          {linkCount > 0 ? (
+            <CheckToggle checked={showLinks} onChange={setShowLinks} testId="links-toggle" ariaLabel="Show links to other frameworks">
+              <span className="max-sm:hidden">Show links to other frameworks</span>
+              <span className="sm:hidden">Links to other frameworks</span>
+            </CheckToggle>
+          ) : null}
+          <ExpandAll target={LIST_ID} className="sm:ml-auto" />
+          {/* On a phone these join the toolbar's flex row, so they share a line with "Expand all" when there is no
+              links toggle; from sm up they take a line of their own under the search box. */}
+          <div className="contents text-sm sm:flex sm:basis-full sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1">
+            <CoverageLegend />
+            <span className="text-muted">Coverage is not compliance.</span>
+            <Link href="/guide/#labels" className="link">
+              What the labels mean
+            </Link>
+          </div>
+        </div>
       </div>
 
       {visible.length === 0 ? <p>No requirements match this search. Clear the search box to see them all.</p> : null}
@@ -243,21 +215,20 @@ export default function RequirementsExplorer({
           <Disclosure
             key={group.section}
             id={anchorId("section", group.section)}
-            title={<span className="text-base sm:text-lg">{group.section}</span>}
+            title={<span className="text-base leading-snug sm:text-lg">{group.section}</span>}
             count={group.requirements.length}
             level={3}
             defaultOpen={allOpen || i === 0 || searching}
             testId="requirement-section"
           >
             <ul className="-mx-3 -my-2 divide-y divide-line">
-              {group.requirements.map(({ r, reveal }) => (
+              {group.requirements.map(({ r, matchInDetails }) => (
                 <li key={r.id}>
                   <ExpandableRow
                     id={anchorId("req", r.id)}
                     testId="requirement"
                     data-requirement-id={r.id}
-                    defaultOpen={reveal}
-                    summary={<RowSummary r={r} />}
+                    summary={<RowSummary r={r} matchInDetails={matchInDetails} />}
                   >
                     <RowDetail r={r} frameworkSourceUrl={frameworkSourceUrl} showLinks={showLinks} />
                   </ExpandableRow>

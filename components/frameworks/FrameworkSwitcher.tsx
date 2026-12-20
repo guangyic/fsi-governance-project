@@ -11,15 +11,15 @@ export function FrameworkSwitcher({ current, frameworks }: { current: string; fr
   const router = useRouter();
   const id = useId();
   return (
-    <div className="flex items-center gap-2" data-testid="framework-switcher">
-      <label htmlFor={id} className="text-sm font-medium text-muted">
+    <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none" data-testid="framework-switcher">
+      <label htmlFor={id} className="shrink-0 text-sm font-medium text-muted max-sm:sr-only">
         Switch framework
       </label>
       <select
         id={id}
         value={current}
         onChange={(e) => router.push(`/frameworks/${e.target.value}/`)}
-        className="min-h-10 rounded-md border border-line-strong bg-page px-2.5 py-1.5 text-sm font-medium text-ink pointer-coarse:min-h-11"
+        className="min-h-10 w-full min-w-0 rounded-md border sm:w-auto border-line-strong bg-page px-2.5 py-1.5 text-sm font-medium text-ink pointer-coarse:min-h-11"
       >
         {frameworks.map((f) => (
           <option key={f.id} value={f.id}>
