@@ -328,7 +328,7 @@ const REVIEW_TEXT: Record<ReviewStatus, string> = { agreed: "agreed", unreviewed
 
 /**
  * MappingFacts: the labels of a mapping or link as plain text for the expanded detail, never badges:
- * "Type: narrower", "Confidence: medium", "Review: agreed", "Origin: analyst", and optionally the
+ * "Type: narrower", "Confidence: medium", "Origin: analyst", "Review: agreed", and optionally the
  * verification sentence. A disputed review keeps its warning symbol.
  *
  * Accessibility: a list of short "Label: value" items, read in order.
@@ -343,6 +343,8 @@ export function MappingFacts({
   const facts: { key: string; text: ReactNode }[] = [];
   if (mapping.relationship) facts.push({ key: "type", text: `Type: ${mapping.relationship}` });
   if (mapping.confidence) facts.push({ key: "confidence", text: `Confidence: ${mapping.confidence}` });
+  facts.push({ key: "origin", text: `Origin: ${mapping.mapping_origin}` });
+  if (verification) facts.push({ key: "verification", text: VERIFICATION_TEXT[verification] });
   facts.push({
     key: "review",
     text:
@@ -354,8 +356,6 @@ export function MappingFacts({
         `Review: ${REVIEW_TEXT[mapping.review_status]}`
       ),
   });
-  facts.push({ key: "origin", text: `Origin: ${mapping.mapping_origin}` });
-  if (verification) facts.push({ key: "verification", text: VERIFICATION_TEXT[verification] });
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-0.5 text-sm text-muted" data-testid="mapping-facts">
       {facts.map((f) => (

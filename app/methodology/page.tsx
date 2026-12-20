@@ -943,7 +943,7 @@ export default function MethodologyPage() {
 
               <Block id="risk-taxonomy" title="Risk taxonomy">
                 <p>
-                  <Link href="/risks/" className="link">
+                  <Link href="/risks/#taxonomy-source-mindforge" className="link">
                     AI risks
                   </Link>{" "}
                   lists the risks that a framework itself sets out, grouped by the framework&apos;s own dimensions.
