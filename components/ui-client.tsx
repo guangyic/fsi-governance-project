@@ -3,7 +3,7 @@
 // The client-side primitives of the restructure. Import them from "@/components/ui", which re-exports
 // them; this file imports nothing from ui.tsx, so the two never form a cycle.
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 const FOCUSABLE = "a[href], button, input, select, textarea, summary, [tabindex]";
 
@@ -210,6 +210,13 @@ export function FilterDrawer({
   const button = useRef<HTMLButtonElement>(null);
   const n = count ?? chips.length;
   const panelId = `${id}-panel`;
+  // Escape closes an open drawer from its button or from inside the panel, and returns focus to the button.
+  const closeOnEscape = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key !== "Escape" || !open) return;
+    e.stopPropagation();
+    setOpen(false);
+    button.current?.focus();
+  };
   return (
     <Fragment>
       <button
@@ -218,6 +225,7 @@ export function FilterDrawer({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
+        onKeyDown={closeOnEscape}
         data-testid="filter-drawer-toggle"
         className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium pointer-coarse:min-h-11 ${
           n > 0 ? "border-accent bg-accent-soft text-accent-soft-ink" : "border-line-strong bg-page text-ink hover:bg-raised"
@@ -254,6 +262,7 @@ export function FilterDrawer({
       <div
         id={panelId}
         hidden={!open}
+        onKeyDown={closeOnEscape}
         data-testid="filter-drawer-panel"
         className="w-full basis-full rounded-lg border border-line bg-page p-4"
       >

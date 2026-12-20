@@ -148,15 +148,15 @@ function RisksView({ taxonomies, stages, controls, frameworks, query }: RisksPro
   return (
     <div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <div className="flex items-center gap-2">
-          <label htmlFor={dimensionSelectId} className="text-sm font-medium">
+        <div className="flex min-w-0 max-w-full items-center gap-2">
+          <label htmlFor={dimensionSelectId} className="shrink-0 text-sm font-medium">
             Risk dimension
           </label>
           <select
             id={dimensionSelectId}
             value={dimension}
             onChange={(e) => query.set({ dimension: e.target.value || null })}
-            className="rounded-md border border-line-strong bg-page px-2.5 py-2 text-sm text-ink pointer-coarse:min-h-11"
+            className="min-h-10 min-w-0 rounded-md border border-line-strong bg-page px-2.5 py-1.5 text-sm text-ink pointer-coarse:min-h-11"
           >
             <option value="">All dimensions</option>
             {dimensions.map((d) => (

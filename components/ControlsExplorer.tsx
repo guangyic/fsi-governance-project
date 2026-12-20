@@ -25,7 +25,7 @@ export type ControlRow = Pick<Control, "id" | "domain" | "title" | "summary" | "
 };
 
 const selectClass =
-  "rounded-md border border-line-strong bg-page px-2.5 py-2 text-sm text-ink pointer-coarse:min-h-11";
+  "min-h-10 rounded-md border border-line-strong bg-page px-2.5 py-1.5 text-sm text-ink pointer-coarse:min-h-11";
 
 /**
  * One compact row: id and title, how many frameworks cover it, and the statement cut to one line.

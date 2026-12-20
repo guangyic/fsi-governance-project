@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { crosswalk, expectAccessible, expectPageBasics, hydrated, lensFrameworks, sampleControl, sampleFramework } from "./helpers";
+import { crosswalk, expectAccessible, expectPageBasics, hydrated, lensFrameworks, sampleControl } from "./helpers";
 
 // The "How to use" guide and the help panel on every tool page. Data-agnostic: links are read from the
 // built page, and expectations come from dist/crosswalk.json.

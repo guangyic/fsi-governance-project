@@ -148,29 +148,6 @@ export function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-/** The heading block that opens a section of a long page: an optional eyebrow, the h2, and a lede. */
-export function SectionHeading({
-  id,
-  eyebrow,
-  title,
-  children,
-}: {
-  id: string;
-  eyebrow?: ReactNode;
-  title: ReactNode;
-  children?: ReactNode;
-}) {
-  return (
-    <div className="max-w-3xl">
-      {eyebrow ? <p className="mb-1.5 text-sm font-semibold text-accent">{eyebrow}</p> : null}
-      <h2 id={id} className="scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
-        {title}
-      </h2>
-      {children ? <div className="mt-3 text-base text-muted sm:text-lg">{children}</div> : null}
-    </div>
-  );
-}
-
 export function ExternalLink({ href, children, className = "link" }: { href: string; children: ReactNode; className?: string }) {
   return (
     <a href={href} rel="noopener noreferrer" className={className}>
@@ -184,8 +161,6 @@ export function ExternalLink({ href, children, className = "link" }: { href: str
 export const inputClass =
   "block w-full rounded-md border border-line-strong bg-page px-3 py-2 text-base text-ink placeholder:text-muted";
 
-export const labelClass = "mb-1.5 block text-sm font-medium";
-
 export const buttonClass =
   "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-line-strong bg-page px-3.5 py-2 text-sm font-medium text-ink hover:bg-raised";
 
@@ -197,16 +172,9 @@ export const secondaryButtonClass =
 
 export const cardClass = "rounded-lg border border-line bg-page p-4 sm:p-5";
 
-/** The panel that holds the filters of an explorer, so that every page's controls sit in the same place. */
-export const toolbarClass = "rounded-lg border border-line bg-surface p-4 sm:p-5";
-
 /** Title link of a card whose whole area is clickable: no underline at rest, underlined on hover and focus. */
 export const cardTitleLinkClass =
   "text-ink decoration-1 underline-offset-[0.18em] after:absolute after:inset-0 after:content-[''] group-hover:underline group-focus-within:underline";
-
-/** The summary line of a details element: looks and behaves like an in-page link. */
-export const disclosureClass =
-  "inline-block cursor-pointer py-0.5 text-accent underline decoration-1 underline-offset-[0.18em] hover:decoration-2";
 
 /** Counts the words of the text inside a React tree. Used to hold PageHelp to its limit. */
 export function countWords(node: ReactNode): number {
@@ -284,8 +252,8 @@ export function PageHelp({
 }
 
 // ---------------------------------------------------------------- Restructure primitives
-// Page teams use these and do not build parallel versions. PRIMITIVES.md in the restructure notes
-// documents each one. The client-side ones live in ui-client.tsx and are re-exported here.
+// Pages use these shared pieces rather than building parallel versions.
+// The client-side ones live in ui-client.tsx and are re-exported here.
 
 export { ExpandAll, FilterDrawer, HashOpener, type FilterChip } from "./ui-client";
 

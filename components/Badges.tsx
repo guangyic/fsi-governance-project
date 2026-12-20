@@ -5,11 +5,9 @@ import type {
   Confidence,
   FrameworkNature,
   FrameworkStatus,
-  LifecycleStage,
   MappingOrigin,
   Relationship,
   ReviewStatus,
-  RiskTier,
   Verification,
 } from "@/lib/types";
 import { COVERAGE_LABEL, GAP_STATUS_LABEL, type CoverageLevel, type GapStatus } from "@/lib/crosswalk";
@@ -66,10 +64,6 @@ export const NATURE_LABEL: Record<FrameworkNature, string> = {
   standard: "Standard",
   "industry-guidance": "Industry guidance",
 };
-
-export function NatureBadge({ nature }: { nature: FrameworkNature }) {
-  return <Badge>{NATURE_LABEL[nature]}</Badge>;
-}
 
 export const RELATIONSHIP_LABEL: Record<Relationship, string> = {
   equivalent: "Equivalent",
@@ -189,30 +183,6 @@ export function GapBadge({ status }: { status: GapStatus }) {
   );
 }
 
-const TIERS: RiskTier[] = ["low", "medium", "high"];
-
-/** Shows all three tiers and says, in text, which ones the control applies to. */
-export function RiskTiers({ tiers }: { tiers: RiskTier[] }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5">
-      {TIERS.map((t) => {
-        const applies = tiers.includes(t);
-        return (
-          <li key={t}>
-            <Badge tone={applies ? "info" : "neutral"}>
-              <Symbol>{applies ? "\u2713" : "\u2715"}</Symbol>
-              <span className={applies ? "" : "line-through"}>
-                <span className="capitalize">{t}</span>
-              </span>
-              <span className="sr-only">{applies ? " tier: applies" : " tier: does not apply"}</span>
-            </Badge>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 const ORIGIN: Record<MappingOrigin, { tone: Tone; label: string; symbol: string; title: string }> = {
   official: {
     tone: "info",
@@ -244,28 +214,6 @@ export function TopRiskBadge() {
       <Symbol>{"\u25B2"}</Symbol>
       ABS top risk
     </Badge>
-  );
-}
-
-/** Lifecycle stage tags. An item with no tags is shown as "Not stage specific". */
-export function StageTags({ stages }: { stages: Pick<LifecycleStage, "id" | "number" | "name">[] }) {
-  if (stages.length === 0) {
-    return <span className="text-sm text-muted">Not stage specific</span>;
-  }
-  return (
-    <ul className="flex flex-wrap gap-1.5" aria-label="Lifecycle stages">
-      {stages.map((s) => (
-        <li key={s.id}>
-          <span className="inline-flex items-center gap-1.5 rounded border border-line-strong px-2 py-0.5 text-xs font-medium leading-5">
-            <span className="tabular-nums">
-              <span className="sr-only">Stage </span>
-              {s.number}
-            </span>
-            {s.name}
-          </span>
-        </li>
-      ))}
-    </ul>
   );
 }
 

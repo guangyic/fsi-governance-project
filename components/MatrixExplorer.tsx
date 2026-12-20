@@ -271,7 +271,7 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {view === "grid" ? <CoverageLegend /> : null}
           <a href="#summary-heading" className="link inline-block py-1 text-sm">
-            Totals by framework
+            Coverage by framework
           </a>
           {view === "list" && !sorted && groups.length > 1 ? (
             <ExpandAll

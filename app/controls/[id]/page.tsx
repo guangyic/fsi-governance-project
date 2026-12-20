@@ -7,6 +7,8 @@ import { linkChipClass } from "@/components/controls/parts";
 import { ExpandAll, FactList, PageBody, PageHeader, PageHelp } from "@/components/ui";
 import {
   anchorId,
+  buildCoverageIndex,
+  controlAgreement,
   getControl,
   groupMappingsByFramework,
   mappingsForControl,
@@ -42,6 +44,8 @@ export default async function ControlPage({ params }: { params: Promise<Params> 
   const domain = cw.domains.find((d) => d.id === control.domain);
   const mappings = mappingsForControl(cw.mappings, control.id);
   const groups = groupMappingsByFramework(cw.frameworks, mappings);
+  // The same count as the control library and the matrix: frameworks that cover the control in full or in part.
+  const agreement = controlAgreement(buildCoverageIndex(mappings), cw.frameworks, control.id);
   const mappedIds = new Set(groups.map((g) => g.framework.id));
   const notMapped = cw.frameworks.filter((f) => !mappedIds.has(f.id));
   const requirement = new Map(cw.requirements.map((r) => [r.id, r]));
@@ -65,7 +69,7 @@ export default async function ControlPage({ params }: { params: Promise<Params> 
         <FactList
           facts={[
             { label: mappings.length === 1 ? "Mapping" : "Mappings", value: mappings.length },
-            { label: groups.length === 1 ? "Framework" : "Frameworks", value: `${groups.length} of ${cw.frameworks.length}` },
+            { label: "Frameworks covering it", value: `${agreement.covering} of ${agreement.total}` },
             ...(risks.length > 0 ? [{ label: risks.length === 1 ? "Risk mitigated" : "Risks mitigated", value: risks.length }] : []),
           ]}
         />

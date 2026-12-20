@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { DISCLAIMER, SITE_NAME, SITE_SHORT_NAME } from "../lib/site";
-import { crosswalk, expectAccessible, expectPageBasics, hydrated, sampleControl, sampleFramework } from "./helpers";
+import { crosswalk, hydrated, sampleControl, sampleFramework } from "./helpers";
 
 // The shared shell and primitives of the restructure: navigation, tab strips, footer, HashOpener,
 // ExpandAll, and FilterDrawer. The page specs exercise the primitives on real pages.
