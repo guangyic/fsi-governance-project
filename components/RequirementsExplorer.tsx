@@ -5,18 +5,16 @@ import { useMemo, useState } from "react";
 import { CoverageLegend, ExceptionBadges, VERIFICATION_TEXT } from "@/components/Badges";
 import { LinkItem, type LinkRow } from "@/components/LinkItem";
 import { ControlChips, MappingDetail, MappingDetailList } from "@/components/MappingDetail";
-import { CheckToggle, CloseMatchNote, Disclosure, ExpandAll, ExpandableRow, ExternalLink, SearchBox } from "@/components/ui";
+import { CheckToggle, Disclosure, ExpandAll, ExpandableRow, ExternalLink, SearchBox, SearchMatchNote } from "@/components/ui";
 import {
   anchorId,
   buildSearchIndex,
   coverageCell,
   groupRequirementsBySection,
-  matchesClose,
-  matchesExact,
   plural,
-  searchItems,
   type SearchIndex,
 } from "@/lib/crosswalk";
+import { matchesInMode, searchWithSynonyms } from "@/lib/search";
 import type { Mapping, Requirement } from "@/lib/types";
 
 export interface RequirementRow extends Requirement {
@@ -154,13 +152,16 @@ export default function RequirementsExplorer({
     [requirements, showLinks],
   );
 
-  const { visible, mode } = useMemo(() => {
-    const found = searchItems(requirements, text, (r) => allIndex.get(r)!);
-    const atRestMatches = found.mode === "close" ? matchesClose : matchesExact;
+  const { visible, mode, related } = useMemo(() => {
+    const found = searchWithSynonyms(requirements, text, (r) => allIndex.get(r)!);
     return {
       mode: found.mode,
+      related: found.related,
       // While searching, a row whose match is only in its closed detail says so; it stays closed until selected.
-      visible: found.items.map((r) => ({ r, matchInDetails: found.mode !== "all" && !atRestMatches(text, atRestIndex.get(r)!) })),
+      visible: found.items.map((r) => ({
+        r,
+        matchInDetails: found.mode !== "all" && !matchesInMode(found.mode, text, atRestIndex.get(r)!),
+      })),
     };
   }, [requirements, text, allIndex, atRestIndex]);
   const sections = groupRequirementsBySection(visible.map((v) => ({ ...v, section: v.r.section })));
@@ -174,7 +175,7 @@ export default function RequirementsExplorer({
         </h2>
         <p role="status" aria-live="polite" className="text-sm text-muted" data-testid="requirement-count">
           Showing {visible.length} of {plural(requirements.length, "requirement")}.
-          {mode === "close" && visible.length > 0 ? <CloseMatchNote query={text} /> : null}
+          {visible.length > 0 ? <SearchMatchNote query={text} mode={mode} related={related} /> : null}
         </p>
       </div>
       <div className="mb-2 mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-3">
@@ -183,7 +184,7 @@ export default function RequirementsExplorer({
           value={text}
           onChange={setText}
           placeholder={`Search ${plural(requirements.length, "requirement")} by keyword or ID`}
-          hint="Searches summaries, notes, and rationales too, and marks the rows that match there. Finds close spellings when nothing matches exactly."
+          hint="Searches summaries, notes, and rationales too, and marks the rows that match there. When nothing matches exactly, finds related terms, then close spellings."
         />
         <div className="flex w-full flex-wrap items-center gap-2 sm:contents">
           {linkCount > 0 ? (

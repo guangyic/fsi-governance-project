@@ -6,7 +6,7 @@ import { SortControl } from "@/components/SortControl";
 import { AgreementCount } from "@/components/controls/parts";
 import { STAGE_PARAM, StageFilter, selectedStages } from "@/components/Filters";
 import { withQuery, type QueryState } from "@/components/query";
-import { CloseMatchNote, FilterDrawer, JumpNav, SearchBox, cardTitleLinkClass, type FilterChip } from "@/components/ui";
+import { FilterDrawer, JumpNav, SearchBox, SearchMatchNote, cardTitleLinkClass, type FilterChip } from "@/components/ui";
 import {
   SORT_PARAM,
   buildSearchIndex,
@@ -14,11 +14,10 @@ import {
   groupControlsByDomain,
   parseControlSort,
   plural,
-  searchItems,
   toggleStage,
   type ControlSort,
 } from "@/lib/crosswalk";
-import { preferHyphenatedPhrases } from "@/lib/search";
+import { preferHyphenatedPhrases, searchWithSynonyms } from "@/lib/search";
 import type { Control, Domain, LifecycleStage } from "@/lib/types";
 
 export type ControlRow = Pick<Control, "id" | "domain" | "title" | "summary" | "lifecycle_stages"> & {
@@ -75,7 +74,7 @@ function ControlsView({
   const stageIds = selectedStages(query, stages);
   const found = useMemo(() => {
     const indexOf = (c: ControlRow) => indexes.get(c)!;
-    const result = searchItems(controls, text, indexOf);
+    const result = searchWithSynonyms(controls, text, indexOf);
     // An id such as CC-GOV-01 finds that one control, not every control that holds "gov" and "01" apart.
     return result.mode === "exact" ? { ...result, items: preferHyphenatedPhrases(result.items, text, indexOf) } : result;
   }, [controls, text, indexes]);
@@ -101,7 +100,7 @@ function ControlsView({
           value={text}
           onChange={setText}
           placeholder={`Search ${plural(controls.length, "control")} by keyword or ID`}
-          hint="Finds close spellings when nothing matches exactly."
+          hint="When nothing matches exactly, finds related terms, then close spellings."
         />
         <SortControl value={sort} onChange={(next) => query.set({ [SORT_PARAM]: next === "library" ? null : next })} />
         {stages.length > 0 ? (
@@ -113,7 +112,7 @@ function ControlsView({
       <p role="status" aria-live="polite" className="mt-3 text-sm text-muted" data-testid="control-count">
         Showing {visible.length} of {plural(controls.length, "control")}
         {sort === "library" ? "." : `, ${sort === "most-agreed" ? "most agreed" : "least covered"} first, without domain groups.`}
-        {found.mode === "close" && visible.length > 0 ? <CloseMatchNote query={text} /> : null}
+        {visible.length > 0 ? <SearchMatchNote query={text} mode={found.mode} related={found.related} /> : null}
       </p>
 
       {visible.length === 0 ? (
