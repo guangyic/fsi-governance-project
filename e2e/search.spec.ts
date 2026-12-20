@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { anchorId, buildSearchIndex, matchesClose, matchesExact, searchItems } from "../lib/crosswalk";
-import { matchesInMode, quoteList, searchWithSynonyms } from "../lib/search";
+import { anchorId, buildSearchIndex, filterByStages, matchesClose, matchesExact, searchItems } from "../lib/crosswalk";
+import { matchesInMode, quoteList, relatedTermsWithSynonyms, searchWithSynonyms } from "../lib/search";
 import { SYNONYM_GROUPS } from "../lib/search-synonyms";
 import { crosswalk, expectAccessible, hydrated } from "./helpers";
 
@@ -165,6 +165,30 @@ test.describe("related terms", () => {
     await expect(count).toContainText(/^Showing \d+ of \d+ controls\.$/);
     await expect(note).toHaveCount(0);
     await expect(page.getByTestId("close-match-note")).toHaveCount(0);
+  });
+
+  test("with a stage selected, the control library names only the related terms its visible rows hold", async ({ page }) => {
+    // The first phrase and stage for which the stage hides every row that holds one of the related terms.
+    const pick = SYNONYM_GROUPS.flat()
+      .map((phrase) => ({ phrase, found: searchWithSynonyms(crosswalk.controls, phrase, controlIndex) }))
+      .filter(({ found }) => found.mode === "related")
+      .flatMap(({ phrase, found }) =>
+        crosswalk.lifecycle_stages.map((stage) => {
+          const visible = filterByStages(found.items, [stage.id]);
+          return { phrase, stage, visible, all: found.related!, shown: relatedTermsWithSynonyms(phrase, visible, controlIndex) };
+        }),
+      )
+      .find((x) => x.visible.length > 0 && x.shown.length > 0 && x.shown.length < x.all.length);
+    test.skip(!pick, "no stage hides a related term in this dataset");
+    const { phrase, stage, visible, all, shown } = pick!;
+
+    await page.goto(`/controls/?stage=${stage.id}`);
+    await hydrated(page, { query: true });
+    await page.getByLabel("Search controls").fill(phrase);
+    await expect(page.getByTestId("control")).toHaveCount(visible.length);
+    const note = page.getByTestId("related-match-note");
+    await expect(note).toHaveText(`No exact match. Showing related terms: ${quoteList(shown.slice(0, 3))}.`);
+    for (const hidden of all.filter((t) => !shown.includes(t))) await expect(note).not.toContainText(`\u201c${hidden}\u201d`);
   });
 
   test("a framework's requirements find related terms, and say so", async ({ page }) => {

@@ -37,7 +37,17 @@ function Result({ e }: { e: SiteSearchEntry }) {
   );
 }
 
-function Group({ group, showAll, onShowAll }: { group: SiteSearchGroup; showAll: boolean; onShowAll: () => void }) {
+function Group({
+  group,
+  query,
+  showAll,
+  onShowAll,
+}: {
+  group: SiteSearchGroup;
+  query: string;
+  showAll: boolean;
+  onShowAll: () => void;
+}) {
   const headingId = `search-group-${group.kind}`;
   const shown = showAll ? group.items : group.items.slice(0, GROUP_LIMIT);
   const hidden = group.items.length - shown.length;
@@ -46,6 +56,11 @@ function Group({ group, showAll, onShowAll }: { group: SiteSearchGroup; showAll:
       <h2 id={headingId} className="border-b border-line-strong pb-1 text-lg font-semibold tracking-tight sm:px-3">
         {group.label} <span className="font-normal text-muted tabular-nums">{group.items.length}</span>
       </h2>
+      {group.related ? (
+        <p className="mt-1.5 px-2 text-sm text-muted sm:px-3">
+          <SearchMatchNote query={query} mode="related" related={group.related} />
+        </p>
+      ) : null}
       <ul className="mt-1 divide-y divide-line">
         {shown.map((e) => (
           <Result key={e.key} e={e} />
@@ -154,6 +169,7 @@ function SearchView({ source, query }: { source: SitePoolSource; query: QuerySta
               <Group
                 key={g.kind}
                 group={g}
+                query={text}
                 showAll={expandedKinds.includes(g.kind)}
                 onShowAll={() => {
                   focusFirstRevealed.current = g.kind;

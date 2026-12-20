@@ -923,6 +923,21 @@ export function searchItems<T>(
   return { items: close, mode: "close" };
 }
 
+/**
+ * The related phrases, in SearchResult.related order, that at least one of the given items holds. A list that
+ * filters search results further (by lifecycle stage, say) passes the rows it still shows, so its note never names
+ * a term that only hidden rows hold. Empty when the query holds no synonym phrase.
+ */
+export function relatedTermsIn<T>(
+  query: string,
+  items: readonly T[],
+  indexOf: (item: T) => SearchIndex,
+  groups: SynonymGroups,
+): string[] {
+  const plan = planRelated(queryTerms(query), groups);
+  return plan ? relatedPhrases(plan, items, indexOf, groups) : [];
+}
+
 function relatedPhrases<T>(
   plan: RelatedPlan,
   items: readonly T[],

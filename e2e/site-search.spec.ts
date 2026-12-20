@@ -220,6 +220,25 @@ test.describe("search page", () => {
     await expectAccessible(page);
   });
 
+  test("a phrase with exact matches in one kind still shows related matches in a kind with none", async ({ page }) => {
+    const query = "role based access";
+    const found = search(query);
+    const controls = found.groups.find((g) => g.kind === "controls")!;
+    expect(found.mode).toBe("exact");
+    expect(controls.related!.length).toBeGreaterThan(0);
+    await open(page, query);
+    // The status line counts everything shown and carries no note; the note sits under the Controls heading.
+    await expect(page.getByTestId("search-count")).toHaveText(`${plural(found.total, "result")} for \u201c${query}\u201d.`);
+    await expect(group(page, "controls").getByTestId("related-match-note")).toHaveText(
+      `No exact match. Showing related terms: ${quoteList(controls.related!.slice(0, 3))}.`,
+    );
+    await expect(group(page, "controls").locator('a[href="/controls/CC-SEC-03/"]')).toBeVisible();
+    await expect(group(page, "requirements").getByTestId("search-result").first()).toBeVisible();
+    await expect(group(page, "requirements").getByTestId("related-match-note")).toHaveCount(0);
+    await expect(page.getByTestId("related-match-note")).toHaveCount(found.groups.filter((g) => g.related).length);
+    await expectAccessible(page);
+  });
+
   test("a typo shows close matches, and says so", async ({ page }) => {
     const t = typo();
     test.skip(!t, "no control title has a word long enough for a typo");

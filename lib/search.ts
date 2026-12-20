@@ -4,6 +4,7 @@ import {
   matchesExact,
   matchesRelated,
   normaliseText,
+  relatedTermsIn,
   searchItems,
   type SearchIndex,
   type SearchMode,
@@ -25,6 +26,11 @@ export function matchesInMode(mode: SearchMode, query: string, index: SearchInde
   if (mode === "related") return matchesRelated(query, index, SYNONYM_GROUPS);
   if (mode === "close") return matchesClose(query, index);
   return true;
+}
+
+/** The related phrases from the project's synonym list that at least one of the items holds (see relatedTermsIn). */
+export function relatedTermsWithSynonyms<T>(query: string, items: readonly T[], indexOf: (item: T) => SearchIndex): string[] {
+  return relatedTermsIn(query, items, indexOf, SYNONYM_GROUPS);
 }
 
 /** “a”; “a” and “b”; “a”, “b”, and “c”: each term in curly quotes, joined with the Oxford comma. */

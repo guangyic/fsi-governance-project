@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { anchorId, buildSearchIndex } from "@/lib/crosswalk";
+import { anchorId, buildSearchIndex, matchesExact } from "@/lib/crosswalk";
 import { searchHref } from "@/lib/site";
 import {
   SITE_SEARCH_GROUPS,
   buildSitePool,
   createSiteSearch,
   primaryMatchesFirst,
+  searchFields,
   sitePoolSource,
   type SiteSearchEntry,
 } from "@/lib/site-search";
@@ -116,6 +117,49 @@ describe("createSiteSearch", () => {
       const firstSummaryOnly = inName.indexOf(false);
       if (firstSummaryOnly >= 0) expect(inName.slice(firstSummaryOnly).every((x) => !x), g.kind).toBe(true);
     }
+  });
+
+  it("adds related matches for a kind with no exact match, beside the exact matches of the others", () => {
+    const found = search("role based access");
+    expect(found.mode).toBe("exact");
+    const controls = found.groups.find((g) => g.kind === "controls")!;
+    const requirements = found.groups.find((g) => g.kind === "requirements")!;
+    expect(controls.items.map((e) => e.code)).toContain("CC-SEC-03");
+    expect(controls.related).toContain("access control");
+    expect(controls.related).not.toContain("role based access");
+    // The requirements that hold the phrase exactly stay exact, with no related ones mixed in.
+    expect(requirements.related).toBeUndefined();
+    expect(requirements.items.length).toBeGreaterThan(0);
+    expect(requirements.items.every((e) => matchesExact("role based access", buildSearchIndex(searchFields(e))))).toBe(true);
+    expect(found.total).toBe(found.groups.reduce((n, g) => n + g.items.length, 0));
+  });
+
+  it("keeps one global mode when nothing matches exactly, and adds no notes to exact results", () => {
+    const rbac = search("rbac");
+    expect(rbac.mode).toBe("related");
+    expect(rbac.groups.every((g) => g.related === undefined)).toBe(true);
+    expect(rbac.groups.map((g) => g.kind)).toEqual(["controls", "requirements"]);
+    expect(rbac.total).toBe(16);
+    const fairness = search("fairness");
+    expect(fairness.mode).toBe("exact");
+    expect(fairness.groups.every((g) => g.related === undefined)).toBe(true);
+  });
+
+  it("never mixes tiers inside a kind and never adds close spellings", () => {
+    const tiny = createSiteSearch([
+      { kind: "controls", key: "c1", code: "C1", title: "Access control", summary: "", href: "/c1/" },
+      { kind: "controls", key: "c2", code: "C2", title: "RBAC roles", summary: "", href: "/c2/" },
+      { kind: "requirements", key: "r1", code: "R1", title: "Least privilege", summary: "", href: "/r1/" },
+      { kind: "risks", key: "k1", code: "K1", title: "Rbca typo", summary: "", href: "/k1/" },
+    ]);
+    const found = tiny("rbac");
+    expect(found.mode).toBe("exact");
+    // Controls: only the exact hit, though C1 is a related match. Requirements: related. Risks: no close spelling.
+    expect(found.groups.map((g) => [g.kind, g.items.map((e) => e.key), g.related])).toEqual([
+      ["controls", ["c2"], undefined],
+      ["requirements", ["r1"], ["least privilege"]],
+    ]);
+    expect(found.total).toBe(2);
   });
 
   it("shows nothing for nonsense", () => {

@@ -124,11 +124,19 @@ export interface SiteSearchGroup {
   kind: SiteSearchKind;
   label: string;
   items: SiteSearchEntry[];
+  /**
+   * Set when the page as a whole has exact matches but this kind has none, so it shows its related-term matches
+   * instead: the related phrases that matched this kind's items.
+   */
+  related?: string[];
 }
 
 export interface SiteSearchResult {
+  /** The page's mode. In mode "exact", a group with `related` set holds related matches. */
   mode: SearchMode;
+  /** Mode "related" only: the related phrases that matched, for the status line's note. */
   related?: string[];
+  /** Every result shown, in all groups. */
   total: number;
   /** Non-empty groups only, in SITE_SEARCH_GROUPS order. */
   groups: SiteSearchGroup[];
@@ -136,11 +144,17 @@ export interface SiteSearchResult {
 
 /**
  * Builds the indexes of a pool once and returns the search function. A blank query returns no results (the page
- * shows a prompt instead of everything). The whole pool is searched in one pass, so the page has one mode.
+ * shows a prompt instead of everything).
+ *
+ * The whole pool is searched first. With no exact match anywhere, the page has one mode: related terms, then close
+ * spellings, as on the list pages. With exact matches, each kind shows its exact matches; a kind with none shows its
+ * related-term matches instead, when the query holds a synonym phrase and the kind has any. A kind never mixes exact
+ * and related matches, and close spellings are never added this way.
  */
 export function createSiteSearch(pool: readonly SiteSearchEntry[]): (query: string) => SiteSearchResult {
   const all = new Map(pool.map((e) => [e, buildSearchIndex(searchFields(e))]));
   const primary = new Map(pool.map((e) => [e, buildSearchIndex(primaryFields(e))]));
+  const byKind = new Map(SITE_SEARCH_GROUPS.map(({ kind }) => [kind, pool.filter((e) => e.kind === kind)]));
   const indexOf = (e: SiteSearchEntry) => all.get(e)!;
   const primaryIndexOf = (e: SiteSearchEntry) => primary.get(e)!;
   return (query) => {
@@ -148,16 +162,25 @@ export function createSiteSearch(pool: readonly SiteSearchEntry[]): (query: stri
     if (found.mode === "all") return { mode: "all", total: 0, groups: [] };
     // An id such as CC-GOV-01 finds that control, not every item that holds "gov" and "01" apart.
     const items = found.mode === "exact" ? preferHyphenatedPhrases(found.items, query, indexOf) : found.items;
-    const groups = SITE_SEARCH_GROUPS.map(({ kind, label }) => ({
-      kind,
-      label,
-      items: primaryMatchesFirst(
-        items.filter((e) => e.kind === kind),
-        query,
-        found.mode,
-        primaryIndexOf,
-      ),
-    })).filter((g) => g.items.length > 0);
-    return { mode: found.mode, related: found.related, total: items.length, groups };
+    const groups: SiteSearchGroup[] = [];
+    for (const { kind, label } of SITE_SEARCH_GROUPS) {
+      const own = items.filter((e) => e.kind === kind);
+      if (own.length > 0) {
+        groups.push({ kind, label, items: primaryMatchesFirst(own, query, found.mode, primaryIndexOf) });
+      } else if (found.mode === "exact") {
+        // No exact match in this kind: its related-term matches, if the query names a synonym phrase.
+        const fallback = searchWithSynonyms(byKind.get(kind)!, query, indexOf);
+        if (fallback.mode === "related" && fallback.items.length > 0) {
+          groups.push({
+            kind,
+            label,
+            items: primaryMatchesFirst(fallback.items, query, "related", primaryIndexOf),
+            related: fallback.related ?? [],
+          });
+        }
+      }
+    }
+    const total = groups.reduce((n, g) => n + g.items.length, 0);
+    return { mode: found.mode, related: found.related, total, groups };
   };
 }

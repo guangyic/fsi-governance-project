@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildSearchIndex, matchesRelated, searchItems, type SynonymGroups } from "@/lib/crosswalk";
 import { matchesInMode, preferHyphenatedPhrases, quoteList } from "@/lib/search";
+import { relatedTermsIn } from "@/lib/crosswalk";
 
 const items = [
   { id: "CC-GOV-01", text: "Board accountability" },
@@ -136,6 +137,14 @@ describe("related search", () => {
     expect(search("rbac", null)).toEqual({ ids: ["typo"], mode: "close", related: undefined });
     expect(search("retrieval augmented generation", null)).toEqual({ ids: [], mode: "close", related: undefined });
     expect(search("access control", null)).toEqual({ ids: ["acl"], mode: "exact", related: undefined });
+  });
+  it("names only the related terms that the given rows hold", () => {
+    const byId = (id: string) => docs.find((d) => d.id === id)!;
+    expect(relatedTermsIn("rbac", docs, indexOf, groups)).toEqual(["access control", "least privilege"]);
+    // A filter that hides the "lp" row leaves only the term the "acl" row holds.
+    expect(relatedTermsIn("rbac", [byId("acl")], indexOf, groups)).toEqual(["access control"]);
+    expect(relatedTermsIn("rbac", [], indexOf, groups)).toEqual([]);
+    expect(relatedTermsIn("board", docs, indexOf, groups)).toEqual([]);
   });
   it("tells which rows match in each mode", () => {
     expect(matchesInMode("all", "anything", ix("Board"))).toBe(true);

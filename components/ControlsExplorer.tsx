@@ -17,7 +17,7 @@ import {
   toggleStage,
   type ControlSort,
 } from "@/lib/crosswalk";
-import { preferHyphenatedPhrases, searchWithSynonyms } from "@/lib/search";
+import { preferHyphenatedPhrases, relatedTermsWithSynonyms, searchWithSynonyms } from "@/lib/search";
 import type { Control, Domain, LifecycleStage } from "@/lib/types";
 
 export type ControlRow = Pick<Control, "id" | "domain" | "title" | "summary" | "lifecycle_stages"> & {
@@ -79,6 +79,8 @@ function ControlsView({
     return result.mode === "exact" ? { ...result, items: preferHyphenatedPhrases(result.items, text, indexOf) } : result;
   }, [controls, text, indexes]);
   const visible = filterByStages(found.items, stageIds);
+  // The note names only terms that a row still shown holds, not terms that only rows hidden by a stage hold.
+  const related = found.mode === "related" ? relatedTermsWithSynonyms(text, visible, (c) => indexes.get(c)!) : undefined;
   const groups = groupControlsByDomain(domains, visible);
   const shown = new Set(visible.map((c) => c.id));
   const byId = new Map(controls.map((c) => [c.id, c]));
@@ -112,7 +114,7 @@ function ControlsView({
       <p role="status" aria-live="polite" className="mt-3 text-sm text-muted" data-testid="control-count">
         Showing {visible.length} of {plural(controls.length, "control")}
         {sort === "library" ? "." : `, ${sort === "most-agreed" ? "most agreed" : "least covered"} first, without domain groups.`}
-        {visible.length > 0 ? <SearchMatchNote query={text} mode={found.mode} related={found.related} /> : null}
+        {visible.length > 0 ? <SearchMatchNote query={text} mode={found.mode} related={related} /> : null}
       </p>
 
       {visible.length === 0 ? (
