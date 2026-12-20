@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { DISCLAIMER, SITE_NAME, SITE_SHORT_NAME } from "../lib/site";
-import { crosswalk, hydrated, sampleControl, sampleFramework } from "./helpers";
+import { allRisks, crosswalk, hydrated, sampleControl, sampleFramework } from "./helpers";
 
 // The shared shell and primitives of the restructure: navigation, tab strips, footer, HashOpener,
 // ExpandAll, and FilterDrawer. The page specs exercise the primitives on real pages.
@@ -134,5 +134,49 @@ test.describe("copy", () => {
       expect(text, path).not.toMatch(/\bFSI\b/);
       expect(await page.title(), path).not.toMatch(/\bFSI\b/);
     }
+  });
+});
+
+// A page built with withQuery shows its static copy first, then swaps in the live copy. The swap replaces
+// every row with a new, closed element. On a slow device HashOpener opens the static row before the swap,
+// so it has to open the row again afterwards. A slowed CPU makes that order of events reliable here.
+test.describe("HashOpener on a slow device", () => {
+  const risk = allRisks[Math.floor(allRisks.length / 2)];
+
+  async function loadSlowly(page: Page) {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
+    // Leave the page first, so the anchor is a fresh load.
+    await page.goto("about:blank");
+    await page.goto(`/risks/#risk-${risk.id}`);
+    await hydrated(page, { query: true });
+    await cdp.detach();
+  }
+
+  test("a deep link into AI risks still ends on an open, focused row", async ({ page }) => {
+    test.skip(allRisks.length === 0, "no risks in this dataset");
+    test.slow();
+    const row = page.locator(`#risk-${risk.id}`);
+    // Several loads: without the second reveal, about 4 loads in 5 end on a closed row at this speed.
+    for (let load = 0; load < 5; load++) {
+      await loadSlowly(page);
+      await expect(row, `load ${load + 1}`).toHaveAttribute("open", "");
+      await expect(row.locator("summary")).toBeFocused();
+      await expect(row.locator("summary")).toBeInViewport();
+      await expect(page.locator('[data-testid="risk"][open]')).toHaveCount(1);
+    }
+  });
+
+  test("the reader can close the row straight away, and it stays closed", async ({ page }) => {
+    test.skip(allRisks.length === 0, "no risks in this dataset");
+    test.slow();
+    await loadSlowly(page);
+    const row = page.locator(`#risk-${risk.id}`);
+    await expect(row).toHaveAttribute("open", "");
+    await row.locator("summary").click();
+    await expect(row).not.toHaveAttribute("open", "");
+    // Longer than HashOpener's watch, so a late reopen would show.
+    await page.waitForTimeout(2500);
+    await expect(row).not.toHaveAttribute("open", "");
   });
 });
