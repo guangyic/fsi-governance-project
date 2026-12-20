@@ -391,8 +391,9 @@ export default function GuidePage() {
                     mapping.
                   </>,
                   <>
-                    Narrow the view with the Domain filter, or turn on the <a href="#term-fsi-lens" className="link">FSI lens</a>{" "}
-                    to keep only the core frameworks for Singapore financial services.
+                    Narrow the view with the Domain filter, or turn on{" "}
+                    <a href="#term-fsi-lens" className="link">Singapore core 5</a> to keep only the core frameworks for
+                    financial institutions in Singapore.
                   </>,
                   <>
                     For a count per control, use the control library: each control says how many frameworks map to it, and
@@ -400,7 +401,7 @@ export default function GuidePage() {
                   </>,
                 ]}
                 links={[
-                  { href: lensMatrixHref, label: lens.length > 0 ? "Open the matrix with the FSI lens on" : "Open the matrix" },
+                  { href: lensMatrixHref, label: lens.length > 0 ? "Open the matrix with Singapore core 5 on" : "Open the matrix" },
                   ...(domain ? [{ href: `/matrix/?domain=${domain.id}`, label: `${domain.name} only` }] : []),
                 ]}
               />
@@ -569,7 +570,7 @@ export default function GuidePage() {
                 },
                 {
                   label: "Filters",
-                  text: "Domain, lifecycle stage, and the FSI lens narrow the view. Your choices are kept in the address bar, so you can bookmark or share exactly what you see.",
+                  text: "Domain, lifecycle stage, and Singapore core 5 narrow the view. Your choices are kept in the address bar, so you can bookmark or share exactly what you see.",
                 },
               ]}
             />
@@ -623,7 +624,7 @@ export default function GuidePage() {
                 },
                 {
                   label: "What is listed",
-                  text: "By default only gaps and partly covered requirements are listed. Tick the box to see every requirement. Swap reverses the comparison, and the FSI lens limits the choice of frameworks.",
+                  text: "By default only gaps and partly covered requirements are listed. Tick the box to see every requirement. Swap reverses the comparison, and Singapore core 5 limits the choice of frameworks.",
                 },
               ]}
             />
@@ -895,9 +896,9 @@ export default function GuidePage() {
                 official source, and the date the source was checked.
               </Term>
               {lens.length > 0 ? (
-                <Term id="fsi-lens" term="FSI lens">
+                <Term id="fsi-lens" term="Singapore core 5">
                   A one-click preset that narrows the matrix, the gap analysis, and the frameworks list to the core frameworks
-                  for Singapore financial services: {listOf(lensNames)}. Press the button again to show every framework.
+                  for financial institutions in Singapore: {listOf(lensNames)}. Press the button again to show every framework.
                 </Term>
               ) : null}
               <Term id="lifecycle-stage" term="Lifecycle stage" more={{ href: "/methodology/#lifecycle", label: "Lifecycle stages" }}>

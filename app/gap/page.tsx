@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import GapExplorer from "@/components/GapExplorer";
-import { PageBody, PageHeader, PageHelp } from "@/components/ui";
+import { PageBody, PageHeader, PageHelp, SectionTabs } from "@/components/ui";
 import { getCrosswalk } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Gap analysis",
+  title: "Compare two frameworks",
   description: "Pick a baseline framework and a target framework, and see which target requirements the baseline does not cover.",
 };
 
@@ -13,7 +13,8 @@ export default function GapPage() {
   return (
     <>
       <PageHeader
-        title="Gap analysis"
+        title="Compare two frameworks"
+        tabs={<SectionTabs section="compare" current="/gap/" />}
         intro="If you already meet one framework, what would another ask of you in addition? Pick a baseline and a target. The address of this page updates with your selection, so you can share the result."
       >
         <PageHelp guideHref="/guide/#read-gap" guideLabel="reading the gap analysis">

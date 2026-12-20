@@ -33,28 +33,40 @@ test.describe("home", () => {
     await expect(page.getByTestId("stat-requirements")).toHaveText(crosswalk.requirements.length.toLocaleString("en-GB"));
     await expect(page.getByTestId("stat-canonical-controls")).toHaveText(crosswalk.controls.length.toLocaleString("en-GB"));
     await expect(page.getByTestId("stat-mappings")).toHaveText(crosswalk.mappings.length.toLocaleString("en-GB"));
-    await expect(page.locator(`main time[datetime="${crosswalk.data_as_of}"]`)).toBeVisible();
+    // "Data as of" lives in the footer only.
+    await expect(page.locator(`footer time[datetime="${crosswalk.data_as_of}"]`)).toBeVisible();
+    await expect(page.locator("main")).not.toContainText("Data as of");
     const main = page.locator("main");
-    for (const href of ["/frameworks/", "/matrix/", "/gap/", "/controls/", "/risks/", "/downloads/", "/methodology/"]) {
+    for (const href of ["/matrix/", "/gap/", "/controls/", "/downloads/", "/methodology/#limitations"]) {
       await expect(main.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
     await expectAccessible(page);
   });
 
-  test("the FSI lens call to action opens the matrix with the lens on", async ({ page }) => {
-    test.skip(lensFrameworks.length === 0, "no framework is flagged for the FSI lens");
+  test("the Singapore core 5 coverage on the home page matches the matrix with the lens on", async ({ page }) => {
+    test.skip(lensFrameworks.length === 0, "no framework is flagged for the Singapore core 5");
     await page.goto("/");
-    await hydrated(page);
-    await page.getByTestId("fsi-lens-cta").click();
-    await expect(page).toHaveURL(/\/matrix\/\?lens=fsi$/);
+    const homeRows = page.getByTestId("home-coverage").locator("tbody tr");
+    await expect(homeRows).toHaveCount(lensFrameworks.length);
+    // Lens frameworks keep the order of the dataset.
+    expect(await homeRows.evaluateAll((els) => els.map((el) => el.getAttribute("data-framework-id")))).toEqual(
+      lensFrameworks.map((f) => f.id),
+    );
+    const homeCells = await homeRows.evaluateAll((els) => els.map((el) => el.querySelectorAll("td")[0]?.textContent?.trim()));
+    await expect(page.getByTestId("home-coverage")).toContainText("Coverage is not compliance");
+
+    await page.goto("/matrix/?lens=fsi");
     await hydrated(page, { query: true });
     await expect(page.getByTestId("fsi-lens-toggle")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("fsi-lens-toggle")).toContainText("Singapore core 5");
     const rows = page.getByTestId("coverage-summary").locator("tbody tr");
     await expect(rows).toHaveCount(lensFrameworks.length);
-    // Lens frameworks keep the order of the dataset.
     expect(await rows.evaluateAll((els) => els.map((el) => el.getAttribute("data-framework-id")))).toEqual(
       lensFrameworks.map((f) => f.id),
     );
+    // With every control shown, the matrix's "Controls covered" equals the home page figure.
+    const matrixCells = await rows.evaluateAll((els) => els.map((el) => el.querySelectorAll("td")[0]?.textContent?.trim()));
+    expect(matrixCells).toEqual(homeCells);
   });
 });
 
@@ -66,17 +78,23 @@ test.describe("navigation", () => {
     const menu = page.getByRole("button", { name: "Menu" });
     if (isMobile) {
       await expect(menu).toHaveAttribute("aria-expanded", "false");
-      await expect(nav.getByRole("link", { name: "Methodology" })).toBeHidden();
+      await expect(nav.getByRole("link", { name: "About" })).toBeHidden();
       await menu.click();
       await expect(menu).toHaveAttribute("aria-expanded", "true");
       await expectAccessible(page);
     } else {
       await expect(menu).toBeHidden();
     }
-    await nav.getByRole("link", { name: "Methodology" }).click();
+    await nav.getByRole("link", { name: "About" }).click();
+    await expect(page).toHaveURL(/\/about\/$/);
+    await expect(page.locator("h1")).toHaveText("About");
+    await expect(page.getByRole("navigation", { name: "Primary" }).locator('[aria-current="page"]')).toHaveCount(1);
+
+    // Methodology and the data page sit in the footer; no navigation item is current there.
+    await page.getByRole("contentinfo").getByRole("link", { name: "Methodology", exact: true }).click();
     await expect(page).toHaveURL(/\/methodology\/$/);
     await expect(page.locator("h1")).toHaveText("Methodology");
-    await expect(page.getByRole("navigation", { name: "Primary" }).locator('[aria-current="page"]')).toHaveCount(1);
+    await expect(page.getByRole("navigation", { name: "Primary" }).locator('[aria-current="page"]')).toHaveCount(0);
   });
 
   test("the skip link moves focus to the main content", async ({ page }) => {
@@ -112,8 +130,8 @@ test.describe("frameworks list", () => {
     await expectAccessible(page);
   });
 
-  test("the FSI lens toggle filters the frameworks and is linkable", async ({ page }) => {
-    test.skip(lensFrameworks.length === 0, "no framework is flagged for the FSI lens");
+  test("the Singapore core 5 toggle filters the frameworks and is linkable", async ({ page }) => {
+    test.skip(lensFrameworks.length === 0, "no framework is flagged for the Singapore core 5");
     await page.goto("/frameworks/");
     await hydrated(page, { query: true });
     const toggle = page.getByTestId("fsi-lens-toggle");
@@ -321,7 +339,7 @@ test.describe("matrix", () => {
     await expect(page.getByTestId("mapping").first()).toBeVisible();
   });
 
-  test("the FSI lens, the domain filter, and the stage filter narrow the matrix", async ({ page }) => {
+  test("the Singapore core 5 toggle, the domain filter, and the stage filter narrow the matrix", async ({ page }) => {
     await page.goto("/matrix/?view=grid");
     await hydrated(page, { query: true });
     const table = page.getByTestId("matrix-table");
@@ -409,8 +427,8 @@ test.describe("gap analysis", () => {
     await expect(page.getByTestId("target-select")).toHaveValue(baseline.id);
   });
 
-  test("the FSI lens limits the frameworks on offer", async ({ page }) => {
-    test.skip(lensFrameworks.length === 0, "no framework is flagged for the FSI lens");
+  test("the Singapore core 5 toggle limits the frameworks on offer", async ({ page }) => {
+    test.skip(lensFrameworks.length === 0, "no framework is flagged for the Singapore core 5");
     await page.goto("/gap/?lens=fsi");
     await hydrated(page, { query: true });
     await expect(page.getByTestId("fsi-lens-toggle")).toHaveAttribute("aria-pressed", "true");
@@ -555,7 +573,7 @@ test.describe("risk taxonomy", () => {
     await page.goto("/risks/");
     await hydrated(page, { query: true });
     await expectPageBasics(page);
-    await expect(page.locator("h1")).toHaveText("Risk taxonomy");
+    await expect(page.locator("h1")).toHaveText("AI risks");
 
     if (crosswalk.risk_taxonomies.length === 0) {
       await expect(page.getByTestId("no-taxonomies")).toBeVisible();

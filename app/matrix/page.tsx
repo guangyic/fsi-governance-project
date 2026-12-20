@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import MatrixExplorer from "@/components/MatrixExplorer";
-import { PageBody, PageHeader, PageHelp } from "@/components/ui";
+import { PageBody, PageHeader, PageHelp, SectionTabs } from "@/components/ui";
 import { getCrosswalk } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Coverage matrix",
+  title: "Compare frameworks",
   description: "Canonical controls by frameworks: which frameworks cover which controls, with coverage percentages.",
 };
 
@@ -13,7 +13,8 @@ export default function MatrixPage() {
   return (
     <>
       <PageHeader
-        title="Coverage matrix"
+        title="Compare frameworks"
+        tabs={<SectionTabs section="compare" current="/matrix/" />}
         intro="Canonical controls against frameworks. Each cell shows the strongest mapping from that framework to the control."
       >
         <PageHelp guideHref="/guide/#read-matrix" guideLabel="reading the matrix">

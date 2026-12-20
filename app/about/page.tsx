@@ -18,7 +18,7 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Why the FSI AI Governance Crosswalk exists, what it covers, how it was made, how it is licensed, how to report an error, and who made it.",
+    "Why the crosswalk exists, what it covers, how it was made, how it is licensed, how to report an error, and who made it.",
 };
 
 const CONTENTS = [

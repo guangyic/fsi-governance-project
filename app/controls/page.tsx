@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import ControlsExplorer from "@/components/ControlsExplorer";
-import { PageBody, PageHeader, PageHelp } from "@/components/ui";
+import { PageBody, PageHeader, PageHelp, SectionTabs } from "@/components/ui";
 import { mappingsForControl } from "@/lib/crosswalk";
 import { getCrosswalk } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Canonical controls",
+  title: "Control library",
   description: "The canonical control library, grouped by domain, with risk tier applicability and mapping counts.",
 };
 
@@ -27,7 +27,8 @@ export default function ControlsPage() {
   return (
     <>
       <PageHeader
-        title="Canonical controls"
+        title="Control library"
+        tabs={<SectionTabs section="controls" current="/controls/" />}
         intro={`The ${cw.controls.length} controls that every framework requirement is mapped to, in ${cw.domains.length} domains. Select a control to see its evidence examples and all of its mappings.`}
       >
         <PageHelp guideHref="/guide/#read-controls" guideLabel="reading a control">

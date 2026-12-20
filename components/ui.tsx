@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { COMPARE_TABS, CONTROLS_TABS, type SectionTab } from "@/lib/site";
 
 /** The one content width used by the header, every page, and the footer. */
 export const containerClass = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -30,18 +31,21 @@ export function PageHeader({
   intro,
   eyebrow,
   breadcrumb,
+  tabs,
   children,
 }: {
   title: ReactNode;
   intro?: ReactNode;
   eyebrow?: ReactNode;
   breadcrumb?: { href?: string; label: string }[];
+  /** A SectionTabs strip, shown above the h1 in place of the breadcrumb. */
+  tabs?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <div className="border-b border-line bg-surface">
-      <header className={`${containerClass} pb-8 pt-6 sm:pb-10 sm:pt-8`}>
-        {breadcrumb ? <Breadcrumb items={breadcrumb} /> : <div className="h-2 sm:h-3" aria-hidden="true" />}
+      <header className={`${containerClass} ${tabs ? "pb-6 pt-3 sm:pb-8 sm:pt-4" : "pb-8 pt-6 sm:pb-10 sm:pt-8"}`}>
+        {tabs ?? (breadcrumb ? <Breadcrumb items={breadcrumb} /> : <div className="h-2 sm:h-3" aria-hidden="true" />)}
         {eyebrow ? <p className="mb-2 text-sm font-medium text-muted">{eyebrow}</p> : null}
         <h1 className="max-w-4xl text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
         {intro ? <div className="mt-3 max-w-3xl text-base text-muted sm:text-lg">{intro}</div> : null}
@@ -96,6 +100,10 @@ export function Breadcrumb({ items }: { items: { href?: string; label: string }[
 /**
  * In-page navigation for long pages. Below the lg breakpoint it is a row of chips that scrolls
  * sideways; from lg up it is a vertical list meant for a sticky side rail.
+ *
+ * It marks no "current section". An earlier version drew a bar on hover that read as a current-section
+ * marker and pointed at the wrong section; a wrong highlight is worse than none. Hover underlines the
+ * link text instead, and keyboard focus shows the standard focus ring.
  */
 export function JumpNav({
   label,
@@ -119,7 +127,7 @@ export function JumpNav({
           <li key={item.key} className="shrink-0">
             <a
               href={item.href}
-              className="flex min-h-9 items-center justify-between gap-3 whitespace-nowrap rounded-md border border-line-strong bg-page px-2.5 py-1 text-sm font-medium hover:bg-surface lg:-ml-px lg:min-h-0 lg:whitespace-normal lg:rounded-none lg:border-0 lg:border-l-2 lg:border-transparent lg:bg-transparent lg:py-1.5 lg:pl-3 lg:pr-1 lg:font-normal lg:text-muted lg:hover:border-line-strong lg:hover:bg-transparent lg:hover:text-ink"
+              className="flex min-h-9 items-center justify-between gap-3 whitespace-nowrap rounded-md border border-line-strong bg-page px-2.5 py-1 text-sm font-medium hover:bg-surface lg:min-h-0 lg:whitespace-normal lg:rounded-none lg:border-0 lg:bg-transparent lg:py-1.5 lg:pl-3 lg:pr-1 lg:font-normal lg:text-muted lg:hover:bg-transparent lg:hover:text-ink lg:hover:underline lg:underline-offset-[0.18em]"
             >
               <span>{item.label}</span>
               {item.count !== undefined ? <span className="tabular-nums text-muted">{item.count}</span> : null}
@@ -200,9 +208,28 @@ export const cardTitleLinkClass =
 export const disclosureClass =
   "inline-block cursor-pointer py-0.5 text-accent underline decoration-1 underline-offset-[0.18em] hover:decoration-2";
 
+/** Counts the words of the text inside a React tree. Used to hold PageHelp to its limit. */
+export function countWords(node: ReactNode): number {
+  if (node === null || node === undefined || typeof node === "boolean") return 0;
+  if (typeof node === "string" || typeof node === "number") return String(node).split(/\s+/).filter(Boolean).length;
+  if (Array.isArray(node)) return node.reduce<number>((n, child) => n + countWords(child), 0);
+  if (typeof node === "object" && "props" in node) {
+    return countWords((node as { props: { children?: ReactNode } }).props.children);
+  }
+  return 0;
+}
+
+const warnedHelp = new Set<string>();
+
+/** The most words PageHelp may hold (spec rule 1). */
+export const PAGE_HELP_WORD_LIMIT = 60;
+
 /**
- * The "How to read this page" panel at the top of every tool page: collapsed by default, a few lines
- * of plain-language help, and links to the matching section of the guide and to its glossary.
+ * The "How to read this page" panel: collapsed by default, a few lines of plain-language help, and
+ * links to the matching section of the guide and to its glossary.
+ *
+ * Limits (spec rule 1): at most one per page, at most 60 words, and never a restated glossary
+ * definition (link to the glossary instead). Over the limit, the build logs a warning naming the page.
  */
 export function PageHelp({
   guideHref,
@@ -215,6 +242,11 @@ export function PageHelp({
   guideLabel: string;
   children: ReactNode;
 }) {
+  const words = countWords(children);
+  if (words > PAGE_HELP_WORD_LIMIT && !warnedHelp.has(guideHref)) {
+    warnedHelp.add(guideHref);
+    console.warn(`PageHelp for ${guideHref} has ${words} words; the limit is ${PAGE_HELP_WORD_LIMIT}.`);
+  }
   return (
     <details className="group max-w-3xl" data-testid="page-help">
       <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-md border border-line-strong bg-page px-3 py-2 text-sm font-medium text-ink hover:bg-raised [&::-webkit-details-marker]:hidden">
@@ -243,10 +275,198 @@ export function PageHelp({
             Guide: {guideLabel}
           </Link>
           <Link href="/guide/#glossary" className="link inline-block py-1">
-            Glossary of terms
+            Glossary
           </Link>
         </p>
       </div>
+    </details>
+  );
+}
+
+// ---------------------------------------------------------------- Restructure primitives
+// Page teams use these and do not build parallel versions. PRIMITIVES.md in the restructure notes
+// documents each one. The client-side ones live in ui-client.tsx and are re-exported here.
+
+export { ExpandAll, FilterDrawer, HashOpener, type FilterChip } from "./ui-client";
+
+/** A down-pointing chevron for disclosure summaries. Pass a `group-open/<name>:rotate-180` class to turn it. */
+export function Chevron({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className={`h-4 w-4 shrink-0 text-muted transition-transform ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+    >
+      <path d="M4 6l4 4 4-4" />
+    </svg>
+  );
+}
+
+const SECTION_TABS: Record<"compare" | "controls", { label: string; tabs: readonly SectionTab[] }> = {
+  compare: { label: "Compare", tabs: COMPARE_TABS },
+  controls: { label: "Controls", tabs: CONTROLS_TABS },
+};
+
+/**
+ * SectionTabs: the tab strip that joins the pages of one navigation section (spec section 3).
+ * Compare: "All frameworks" (/matrix/) and "One against another" (/gap/). Controls: "By domain"
+ * (/controls/) and "By AI risk" (/risks/). Pass it to PageHeader's `tabs` prop so it sits above the h1.
+ *
+ * Accessibility: a `nav` named "<Section> pages" holding ordinary links; the current page's link has
+ * `aria-current="page"` and a 3px bar, so the state shows by shape as well as colour. These are links,
+ * not ARIA tabs: each one loads a page. Links are 44px tall for touch.
+ */
+export function SectionTabs({ section, current }: { section: "compare" | "controls"; current: string }) {
+  const { label, tabs } = SECTION_TABS[section];
+  return (
+    <nav aria-label={`${label} pages`} data-testid="section-tabs" className="-mx-4 mb-3 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <ul className="flex gap-1 border-b border-line">
+        {tabs.map((tab) => {
+          const on = tab.href === current;
+          return (
+            <li key={tab.href}>
+              <Link
+                href={tab.href}
+                aria-current={on ? "page" : undefined}
+                className={`-mb-px inline-flex min-h-11 items-center whitespace-nowrap border-b-[3px] px-3 text-sm ${
+                  on
+                    ? "border-accent font-semibold text-ink"
+                    : "border-transparent font-medium text-muted hover:text-ink hover:underline hover:underline-offset-[0.18em]"
+                }`}
+              >
+                {tab.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+/** Spread onto a primitive to pass `data-*` attributes through, for example `data-control-id`. */
+type DataAttributes = { [key: `data-${string}`]: string | number | boolean | undefined };
+
+/** The shared summary-line behaviour: no marker, pointer, 44px tall on touch, visible focus ring inside the box. */
+const summaryBase =
+  "flex cursor-pointer list-none items-center gap-3 focus-visible:outline-offset-[-3px] pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden";
+
+/**
+ * Disclosure: a collapsible page section built on `<details>` (spec section 3). The summary is one line:
+ * the title (as a heading when `level` is set), an optional count, and a chevron.
+ *
+ * - `id` goes on the `<details>`, so a link to `#id` opens it (HashOpener does this on every page).
+ * - `headingId` goes on the heading, for pages whose existing links or tests target the heading.
+ * - `level` makes the title an h2, h3, or h4, so the page outline keeps its order; omit it for a
+ *   plain title.
+ * - `variant="boxed"` (default) draws a bordered card; `variant="plain"` draws only a rule under
+ *   the summary, for stacks of sections.
+ * - ExpandAll opens and closes it (it carries `data-expandable="section"`).
+ *
+ * Accessibility: native `<details>`, so the summary is a keyboard-operable button with its
+ * expanded state announced. The focus ring shows inside the box; the summary is 44px tall on touch.
+ */
+export function Disclosure({
+  id,
+  title,
+  count,
+  level,
+  headingId,
+  defaultOpen = false,
+  variant = "boxed",
+  className = "",
+  testId,
+  children,
+  ...data
+}: {
+  id?: string;
+  title: ReactNode;
+  count?: number;
+  level?: 2 | 3 | 4;
+  headingId?: string;
+  defaultOpen?: boolean;
+  variant?: "boxed" | "plain";
+  className?: string;
+  testId?: string;
+  children: ReactNode;
+} & DataAttributes) {
+  const Heading = level ? (`h${level}` as const) : "span";
+  const size = level === 2 ? "text-xl" : level === 3 ? "text-lg" : "text-base";
+  const boxed = variant === "boxed";
+  return (
+    <details
+      id={id}
+      open={defaultOpen || undefined}
+      data-expandable="section"
+      data-testid={testId}
+      className={`group/disclosure scroll-mt-24 ${boxed ? "rounded-lg border border-line bg-page" : "border-b border-line"} ${className}`}
+      {...data}
+    >
+      <summary
+        className={`${summaryBase} min-h-11 ${boxed ? "rounded-lg px-4 py-2.5 hover:bg-surface" : "py-3 hover:text-accent"}`}
+      >
+        <Heading id={headingId} className={`${size} scroll-mt-24 font-semibold tracking-tight`}>
+          {title}
+        </Heading>
+        {count !== undefined ? (
+          <span className="rounded bg-raised px-1.5 text-sm tabular-nums text-muted">{count.toLocaleString("en-GB")}</span>
+        ) : null}
+        <Chevron className="ml-auto group-open/disclosure:rotate-180" />
+      </summary>
+      <div className={boxed ? "border-t border-line px-4 py-4" : "pb-5 pt-1"}>{children}</div>
+    </details>
+  );
+}
+
+/**
+ * ExpandableRow: one row of a list, built on `<details>` (spec section 3, rule 3). `summary` is the
+ * at-rest content, at most 4 things: the id and title as one unit, one strength or status indicator,
+ * one chip group or count, and an optional summary of 25 words or fewer. `children` is the detail
+ * that opens on click.
+ *
+ * - `id` lands `#req-*`, `#risk-*`, `#fw-*`, and similar anchors on the row; HashOpener opens it.
+ * - Wrap rows in `<ul>`/`<li>` yourself where they form a list.
+ * - `data-*` attributes and `testId` pass through to the `<details>`.
+ * - ExpandAll opens and closes it (it carries `data-expandable="row"`).
+ *
+ * Accessibility: native `<details>`; the whole summary line is the toggle. Keep links out of
+ * `summary` where you can: a link inside a toggle is hard to use on touch and confusing for screen
+ * readers. Put links in the body, or in the row next to the `<details>`. The focus ring shows
+ * inside the row; the summary is 44px tall on touch.
+ */
+export function ExpandableRow({
+  id,
+  summary,
+  defaultOpen = false,
+  className = "",
+  testId,
+  children,
+  ...data
+}: {
+  id?: string;
+  summary: ReactNode;
+  defaultOpen?: boolean;
+  className?: string;
+  testId?: string;
+  children: ReactNode;
+} & DataAttributes) {
+  return (
+    <details
+      id={id}
+      open={defaultOpen || undefined}
+      data-expandable="row"
+      data-testid={testId}
+      className={`group/row scroll-mt-24 ${className}`}
+      {...data}
+    >
+      <summary className={`${summaryBase} items-start rounded-md px-3 py-2.5 hover:bg-surface`}>
+        <div className="min-w-0 flex-1">{summary}</div>
+        <Chevron className="mt-1 group-open/row:rotate-180" />
+      </summary>
+      <div className="px-3 pb-4 pt-1">{children}</div>
     </details>
   );
 }

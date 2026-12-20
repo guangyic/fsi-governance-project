@@ -23,7 +23,7 @@ export default function FrameworksPage() {
               is, and the date its source was last checked.
             </li>
             <li>Open a framework to read its requirements and the canonical controls each one maps to.</li>
-            <li>The FSI lens narrows the list to the core frameworks for Singapore financial services.</li>
+            <li>Singapore core 5 narrows the list to the core frameworks for financial institutions in Singapore.</li>
           </ul>
         </PageHelp>
       </PageHeader>

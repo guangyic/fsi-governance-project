@@ -144,7 +144,7 @@ const FRAMEWORKS: Docs<typeof FRAMEWORKS_COLUMNS> = {
     text: "How much of the source the dataset holds: paraphrased summaries, or only ids, short titles, and one-line summaries for a paywalled source.",
     values: ENUMS.content_policy,
   },
-  fsi_lens: { type: "BOOL", text: "true if the framework is part of the FSI lens preset." },
+  fsi_lens: { type: "BOOL", text: "true if the framework is part of the Singapore core 5 preset." },
   requirement_count: { type: "INT64", text: "Number of requirements modelled for the framework." },
   mapping_count: { type: "INT64", text: "Number of mappings from its requirements to canonical controls." },
   source_url: { type: "STRING", text: "Official source of the framework." },

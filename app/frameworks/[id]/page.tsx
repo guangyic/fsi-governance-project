@@ -106,7 +106,7 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
           <NatureBadge nature={fw.nature} />
           {fw.fsi_lens ? (
             <span className="inline-flex items-center rounded border border-line-strong px-2 py-0.5 text-xs font-medium leading-5">
-              FSI lens
+              Singapore core 5
             </span>
           ) : null}
         </div>

@@ -3,32 +3,47 @@ import { AUTHOR_LINKEDIN_URL, AUTHOR_NAME, AUTHOR_URL } from "../lib/site";
 import { crosswalk, expectAccessible, expectPageBasics, hydrated } from "./helpers";
 
 test.describe("home page context", () => {
-  test("explains what this is, how to use it, and who made it", async ({ page }) => {
+  test("explains what this is, who it is for, and offers three tasks in the first screen", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     await expectPageBasics(page);
+    const hero = page.getByTestId("home-hero");
+    await expect(hero).toContainText(`maps the requirements of ${crosswalk.frameworks.length} AI governance frameworks`);
+    await expect(hero).toContainText("risk, compliance, and data teams in financial institutions");
 
-    const what = page.getByTestId("home-what");
-    await expect(what.getByRole("heading", { level: 2, name: "What this is" })).toBeVisible();
-    for (const term of ["Crosswalk", "Requirement", "Canonical control", "Mapping", "Coverage"]) {
-      await expect(what.locator("dt", { hasText: new RegExp(`^${term}$`) })).toBeVisible();
-    }
-    await expect(what).toContainText("Not legal advice");
+    const tasks = page.getByTestId("home-task");
+    await expect(tasks).toHaveCount(3);
+    expect(await tasks.allInnerTexts()).toEqual([
+      "Compare all frameworks",
+      "See what one framework adds to another",
+      "Look up a control",
+    ]);
+    expect(await tasks.evaluateAll((els) => els.map((el) => el.getAttribute("href")))).toEqual(["/matrix/", "/gap/", "/controls/"]);
+    for (const task of await tasks.all()) await expect(task).toBeInViewport();
+    await expect(hero.getByRole("link", { name: "Download the data" })).toHaveAttribute("href", "/downloads/");
 
-    const how = page.getByTestId("home-how-to-use");
-    await expect(how.getByRole("heading", { level: 2, name: "How to use it" })).toBeVisible();
-    const steps = how.getByTestId("home-step");
-    await expect(steps).toHaveCount(4);
-    const stepLinks = await steps.locator("h3 a").evaluateAll((els) => els.map((el) => el.getAttribute("href")));
-    expect(stepLinks).toEqual(["/matrix/", "/gap/", "/frameworks/", "/controls/"]);
-    await expect(how.getByTestId("guide-link")).toHaveAttribute("href", "/guide/");
+    // At most 90 words of prose above the diagram (spec section 4, Home).
+    const words = (await hero.innerText()).split(/\s+/).filter(Boolean).length;
+    expect(words, `${words} words above the diagram`).toBeLessThanOrEqual(90);
+    const diagram = page.getByTestId("home-diagram");
+    const heroBox = await hero.boundingBox();
+    const diagramBox = await diagram.boundingBox();
+    expect(diagramBox!.y).toBeGreaterThanOrEqual(heroBox!.y + heroBox!.height);
 
-    const about = page.getByTestId("home-about");
-    await expect(about.getByRole("heading", { level: 2, name: "About the author" })).toBeVisible();
-    await expect(about).toContainText(AUTHOR_NAME);
-    await expect(about).toContainText("no employer or client information");
-    await expect(about.locator(`a[href="${AUTHOR_URL}"]`)).toHaveCount(1);
-    await expect(about.locator(`a[href="${AUTHOR_LINKEDIN_URL}"]`)).toHaveCount(1);
+    // The h1 is at most 2 lines at 1440px.
+    const h1 = page.locator("h1");
+    const lineHeight = await h1.evaluate((el) => parseFloat(getComputedStyle(el).lineHeight));
+    expect((await h1.boundingBox())!.height).toBeLessThanOrEqual(lineHeight * 2 + 2);
 
+    // The whole page is about 2 screens.
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    expect(height / 900, `home is ${(height / 900).toFixed(1)} screens`).toBeLessThanOrEqual(2.2);
+
+    // One trust line with the accurate AI wording, linking to the known limitations.
+    const trust = page.getByTestId("home-trust");
+    await expect(trust).toContainText("AI agents drafted, reviewed, and adjudicated these mappings. No human has yet checked each one.");
+    await expect(trust.getByRole("link")).toHaveAttribute("href", "/methodology/#limitations");
+    await expect(page.locator("main")).not.toContainText("with AI assistance");
     await expectAccessible(page);
   });
 
@@ -40,16 +55,13 @@ test.describe("home page context", () => {
     await expect(byline.getByRole("link", { name: AUTHOR_NAME })).toHaveAttribute("href", "/about/#author");
   });
 
-  test("the in-page links and the About link work", async ({ page }) => {
+  test("the byline leads to the author on the About page", async ({ page }) => {
     await page.goto("/");
     await hydrated(page);
-    await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "How to use" }).click();
-    await expect(page).toHaveURL(/#how-to-use$/);
-    await expect(page.locator("#how-to-use")).toBeInViewport();
-
-    await page.getByTestId("about-link").click();
-    await expect(page).toHaveURL(/\/about\/$/);
+    await page.getByTestId("home-byline").getByRole("link", { name: AUTHOR_NAME }).click();
+    await expect(page).toHaveURL(/\/about\/#author$/);
     await expect(page.locator("h1")).toHaveText("About");
+    await expect(page.locator("#author")).toBeInViewport();
   });
 });
 
@@ -89,11 +101,10 @@ test.describe("about page", () => {
     await hydrated(page);
     const nav = page.getByRole("navigation", { name: "Primary" });
     if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
-    await expect(nav.getByRole("link", { name: "How to use" })).toHaveAttribute("href", "/guide/");
-    // Tools come before the help and reference pages, with the matrix first.
+    await expect(nav.getByRole("link", { name: "Guide" })).toHaveAttribute("href", "/guide/");
+    // Five items, in this order.
     const labels = await nav.getByRole("link").allInnerTexts();
-    expect(labels[0]).toBe("Matrix");
-    expect(labels.indexOf("How to use")).toBeGreaterThan(labels.indexOf("Risks"));
+    expect(labels).toEqual(["Compare", "Frameworks", "Controls", "Guide", "About"]);
 
     const footer = page.getByRole("contentinfo");
     await expect(footer.locator('a[href="/guide/"]')).toHaveCount(1);

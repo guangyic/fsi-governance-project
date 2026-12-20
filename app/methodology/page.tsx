@@ -1064,7 +1064,7 @@ export default function MethodologyPage() {
             <p>
               Requirements on {CONTROL_GAPS.length} themes had no good home in the control library. No control was added,
               because the library is a shared contract. Two themes are the strongest candidates for a later version, because
-              several frameworks in the FSI lens raise them: environmental impact and sustainability, and AI strategy and the
+              several of the Singapore core 5 frameworks raise them: environmental impact and sustainability, and AI strategy and the
               case for using AI at all. A use-case-level check against the firm&apos;s own values (FEAT Principle 5) is a
               third.
             </p>
