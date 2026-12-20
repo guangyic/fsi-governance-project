@@ -10,7 +10,7 @@ mappings:
   - requirement_id: owasp-llm-top10:LLM01
     control_id: CC-SEC-05
     relationship: partial
-    rationale: Validating responses against a strict schema and filtering every input modality overlap with input and output handling, but the entry does not cover resource limits and adds privilege and approval measures.
+    rationale: Validating responses against a strict schema and filtering every input modality overlap with input and output handling. The entry does not cover resource limits and adds privilege and approval measures.
     confidence: medium
     review_status: agreed
   - requirement_id: owasp-llm-top10:LLM01
@@ -28,7 +28,7 @@ mappings:
   - requirement_id: owasp-llm-top10:LLM02
     control_id: CC-DATA-06
     relationship: partial
-    rationale: Classification, authorisation before retrieval, log scrubbing, and erasure across prompts, embeddings, and logs match the control's leakage focus, while the entry adds inference-time side channels and lacks a retention policy element.
+    rationale: Classification, authorisation before retrieval, log scrubbing, and erasure across prompts, embeddings, and logs match the control's leakage focus. The entry adds inference-time side channels and lacks a retention policy element.
     confidence: high
     review_status: agreed
   - requirement_id: owasp-llm-top10:LLM02
@@ -40,7 +40,7 @@ mappings:
   - requirement_id: owasp-llm-top10:LLM02
     control_id: CC-SEC-03
     relationship: partial
-    rationale: Keeping secrets out of system prompts and protecting weights and vector stores overlap with protecting AI assets from exposing confidential information, although the entry centres on data disclosure, not asset configuration.
+    rationale: Keeping secrets out of system prompts and protecting weights and vector stores overlap with protecting AI assets from exposing confidential information. The entry, however, centres on data disclosure, not asset configuration.
     confidence: medium
     review_status: agreed
   - requirement_id: owasp-llm-top10:LLM02
@@ -52,7 +52,7 @@ mappings:
   - requirement_id: owasp-llm-top10:LLM03
     control_id: CC-AGT-02
     relationship: partial
-    rationale: Minimising tools, tool functions, and tool permissions, and running tools in the user's context, are least privilege measures, but the entry has no regular access review and adds approval and monitoring measures.
+    rationale: Minimising tools, tool functions, and tool permissions, and running tools in the user's context, are least privilege measures. The entry has no regular access review and adds approval and monitoring measures.
     confidence: high
     review_status: agreed
   - requirement_id: owasp-llm-top10:LLM03
@@ -64,7 +64,7 @@ mappings:
   - requirement_id: owasp-llm-top10:LLM03
     control_id: CC-AGT-01
     relationship: partial
-    rationale: Avoiding open-ended tools and trimming functionality bound what an agent can do, but the entry works at the tool level and does not call for a risk-based statement of delegated tasks or non-delegable actions.
+    rationale: Avoiding open-ended tools and trimming functionality bound what an agent can do. The entry works at the tool level and does not call for a risk-based statement of delegated tasks or non-delegable actions.
     confidence: medium
     review_status: agreed
   - requirement_id: owasp-llm-top10:LLM03
@@ -204,6 +204,6 @@ mappings:
   - requirement_id: owasp-llm-top10:LLM10
     control_id: CC-SEC-05
     relationship: narrower
-    rationale: Validating, sanitising, and encoding model output before it reaches browsers, databases, or backend functions is the output half of the control, with input handling and consumption limits left to other entries.
+    rationale: Validating, sanitising, and encoding model output before it reaches browsers, databases, or backend functions is the output half of the control. Other entries cover input handling and consumption limits.
     confidence: high
     review_status: agreed

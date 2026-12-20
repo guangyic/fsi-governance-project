@@ -37,7 +37,7 @@ mappings:
   - requirement_id: mas-airg:2.5(b)-(c)-(e)
     control_id: CC-GOV-06
     relationship: narrower
-    rationale: Stated permitted and prohibited uses, an approved tool list with an approval process, and regular compliance checks match the control, but para 2.5 applies only to institutions that take the basic route under para 2.3.
+    rationale: Stated permitted and prohibited uses, an approved tool list with an approval process, and regular compliance checks match the control. Para 2.5, however, applies only to institutions that take the basic route under para 2.3.
     confidence: high
     review_status: agreed
   - requirement_id: mas-airg:2.5(b)-(c)-(e)
@@ -111,7 +111,7 @@ mappings:
   - requirement_id: mas-airg:3.5(a)-(c)
     control_id: CC-GOV-01
     relationship: partial
-    rationale: Senior management's duty to implement and review the framework is part of the control's accountability, but the requirement omits the board and adds life cycle control strategy.
+    rationale: Senior management's duty to implement and review the framework is part of the control's accountability, but the requirement omits the board and adds lifecycle control strategy.
     confidence: medium
     review_status: agreed
   - requirement_id: mas-airg:3.5(a)-(c)
@@ -221,7 +221,7 @@ mappings:
   - requirement_id: mas-airg:4.11
     control_id: CC-RISK-01
     relationship: partial
-    rationale: Both assess each use case on an inherent and residual basis with regular review, but the requirement produces a materiality rating and not a full documented identification of the use case's risks.
+    rationale: Both assess each use case on an inherent and residual basis with regular review. The requirement produces a materiality rating, not a full documented identification of the use case's risks.
     confidence: medium
     review_status: agreed
   - requirement_id: mas-airg:4.11
@@ -247,7 +247,7 @@ mappings:
   - requirement_id: mas-airg:5.3
     control_id: CC-MON-05
     relationship: narrower
-    rationale: The requirement expects tested contingency and fallback plans only for use cases assessed as high risk, whereas the control expects arrangements more widely with testing for material use cases.
+    rationale: The requirement expects tested contingency and fallback plans only for use cases assessed as high risk, while the control expects arrangements more widely with testing for material use cases.
     confidence: high
     review_status: agreed
   - requirement_id: mas-airg:5.3
@@ -259,7 +259,7 @@ mappings:
   - requirement_id: mas-airg:5.4_5.4(a)_5.4(c)
     control_id: CC-DATA-01
     relationship: equivalent
-    rationale: Both require governed data that is checked for quality, relevance, and fitness for the intended purpose across the AI life cycle.
+    rationale: Both require governed data that is checked for quality, relevance, and fitness for the intended purpose across the AI lifecycle.
     confidence: high
     review_status: agreed
   - requirement_id: mas-airg:5.4_5.4(a)_5.4(c)
@@ -277,7 +277,7 @@ mappings:
   - requirement_id: mas-airg:5.4(d)-(e)
     control_id: CC-DATA-06
     relationship: equivalent
-    rationale: Classification, secure life cycle handling with timely destruction, encryption, and securing of AI inputs and outputs match the control's classification, access, retention, disposal, and leakage scope.
+    rationale: Classification, secure lifecycle handling with timely destruction, encryption, and securing of AI inputs and outputs match the control's classification, access, retention, disposal, and leakage scope.
     confidence: medium
     review_status: agreed
   - requirement_id: mas-airg:5.4(f)
@@ -339,7 +339,7 @@ mappings:
   - requirement_id: mas-airg:5.7-5.8
     control_id: CC-FAIR-04
     relationship: equivalent
-    rationale: Controls to identify and mitigate harmful bias across the whole life cycle, with mitigation documented, match the control's mitigation and ongoing review.
+    rationale: Controls to identify and mitigate harmful bias across the whole lifecycle, with mitigation documented, match the control's mitigation and ongoing review.
     confidence: medium
     review_status: agreed
   - requirement_id: mas-airg:5.7-5.8
@@ -407,7 +407,7 @@ mappings:
   - requirement_id: mas-airg:5.11(a)
     control_id: CC-TPA-05
     relationship: related
-    rationale: The requirement depends on provider disclosures but places the duty on the institution as deployer, whereas the control is an obligation on providers.
+    rationale: The requirement depends on provider disclosures but places the duty on the institution as deployer, while the control is an obligation on providers.
     confidence: high
     review_status: agreed
   - requirement_id: mas-airg:5.11(b)
@@ -541,13 +541,13 @@ mappings:
   - requirement_id: mas-airg:5.18-5.21
     control_id: CC-RISK-05
     relationship: partial
-    rationale: Review findings and conditions go to an approval body that ensures action, which implies a gate, but the text does not expressly require sign-off before go-live or scale the authority by tier.
+    rationale: Review findings and conditions go to an approval body that ensures action, which implies a gate. The text does not expressly require sign-off before go-live or scale the authority by tier.
     confidence: medium
     review_status: agreed
   - requirement_id: mas-airg:5.22
     control_id: CC-SEC-01
     relationship: partial
-    rationale: A pre-deployment security review of AI architecture and controls overlaps with the security assessment, but it is a go-live review and not a life cycle threat assessment.
+    rationale: A pre-deployment security review of AI architecture and controls overlaps with the security assessment, but it is a go-live review and not a lifecycle threat assessment.
     confidence: high
     review_status: agreed
   - requirement_id: mas-airg:5.22
@@ -609,7 +609,7 @@ mappings:
   - requirement_id: mas-airg:5.23(b)
     control_id: CC-INC-03
     relationship: narrower
-    rationale: Para 5.23(b) expects monitoring breaches to be resolved through actions such as retraining, redevelopment, or decommissioning, and user feedback to support continuous improvement, which is the corrective action element of the control.
+    rationale: Para 5.23(b) expects monitoring breaches to be resolved through actions such as retraining, redevelopment, or decommissioning, and user feedback to support continuous improvement. This is the corrective action element of the control.
     confidence: medium
     mapping_origin: analyst
     review_status: agreed

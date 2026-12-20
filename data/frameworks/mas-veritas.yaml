@@ -45,20 +45,20 @@ framework:
   content_policy: paraphrase
   fsi_lens: false
   description: >-
-    A voluntary methodology for assessing AI and data analytics (AIDA) systems against the 14 MAS FEAT
-    principles. Its citable core is a checklist of 51 questions in Document 3, Appendix A: generic (G1 to G13),
-    fairness (F0 to F12), ethics and accountability (EA1 to EA8), and transparency (T1 to T17). The questions
-    follow five steps: a one-off foundational set-up (Step 0), then system context and design, data
-    preparation, build and validate, and deploy and monitor. Documents 3A, 3B, and 3C give the detailed
-    guidance behind each family. Requirements here group related checklist questions.
+    A voluntary methodology for assessing AI and data analytics (AIDA) systems against the 14 MAS FEAT principles. Its
+    citable core is a checklist of 51 questions in Document 3, Appendix A: generic (G1 to G13), fairness (F0 to F12),
+    ethics and accountability (EA1 to EA8), and transparency (T1 to T17). The questions follow 5 steps: a one-off
+    foundational set-up (Step 0), then system context and design, data preparation, build and validate, and deploy and
+    monitor. Documents 3A, 3B, and 3C give the detailed guidance behind each family. Each requirement here groups
+    related checklist questions.
   change_notes:
-    - When checked on 19 December 2026, the Veritas Toolkit GitHub organisation stated that its repositories are no longer publicly accessible and are not actively maintained, that existing releases remain on PyPI, and that access to the source code is by request. The MAS Veritas page still links to the organisation.
+    - When the project checked on 19 December 2026, the Veritas Toolkit GitHub organisation stated that its repositories are no longer publicly accessible and are not actively maintained. It also stated that existing releases remain on PyPI and that access to the source code is by request. The MAS Veritas page still links to the organisation.
     - Veritas operationalises the MAS FEAT Principles (2018). It adds no principles of its own, and each checklist family traces back to FEAT principles. See the mas-feat framework in this dataset.
-    - Phase 1 (concluded 6 January 2021) published Documents 1 and 2 on fairness only. Phase 2 (concluded 4 February 2022) extended the methodology to all four FEAT areas in Documents 3, 3A, 3B, 3C, and 4, with Toolkit version 1. Document 3A carries forward and renumbers the Phase 1 fairness questions.
-    - Phase 3 (concluded 26 June 2023) released Veritas Toolkit 2.0, which adds ethics, accountability, and transparency assessments to the fairness assessment in version 1, plus Document 5 (integration lessons from seven financial institutions) and Document 6 (case studies). The Phase 2 checklist remains the reference methodology.
-    - "Numbering discrepancy in the source: Document 3, Appendix A prints fairness questions F6 to F8 with the same text as F9 to F11. Documents 3A and 5 show F6 to F8 as the personal attribute questions. This dataset follows Documents 3A and 5."
-    - Project MindForge is a separate MAS-led consortium. Its AI Risk Management Handbooks (Executive Handbook, cover date November 2025; Operationalisation Handbook and Implementation Examples, cover date January 2026, announced by MAS on 20 March 2026) cover AI risk management more broadly, including generative and agentic AI, and were written against the proposed MAS Guidelines on AI Risk Management (consultation paper of 13 November 2025; final Guidelines issued 7 October 2026). The MAS pages checked do not say that MindForge replaces Veritas, and the Guidelines say FEAT continues to apply.
-    - The methodology predates generative and agentic AI and is written for predictive models used in decisions about customers.
+    - Phase 1 (concluded 6 January 2021) published Documents 1 and 2 on fairness only. Phase 2 (concluded 4 February 2022) extended the methodology to all 4 FEAT areas in Documents 3, 3A, 3B, 3C, and 4, with Toolkit version 1. Document 3A carries forward and renumbers the Phase 1 fairness questions.
+    - Phase 3 (concluded 26 June 2023) released Veritas Toolkit 2.0, which adds ethics, accountability, and transparency assessments to the fairness assessment in version 1. It also released Document 5 (integration lessons from 7 financial institutions) and Document 6 (case studies). The Phase 2 checklist remains the reference methodology.
+    - "Numbering discrepancy in the source: Document 3, Appendix A prints fairness questions F6 to F8 with the same text as F9 to F11. Documents 3A and 5 show F6 to F8 as the personal attribute questions. The dataset follows Documents 3A and 5."
+    - "Project MindForge is a separate MAS-led consortium. Its AI Risk Management Handbooks cover AI risk management more broadly, including generative and agentic AI: the Executive Handbook (cover date November 2025), and the Operationalisation Handbook and Implementation Examples (cover date January 2026, announced by MAS on 20 March 2026). The consortium wrote them against the proposed MAS Guidelines on AI Risk Management (consultation paper of 13 November 2025; final Guidelines issued 7 October 2026). The MAS pages the project checked do not say that MindForge replaces Veritas, and the Guidelines say FEAT continues to apply."
+    - The methodology predates generative and agentic AI, and its authors wrote it for predictive models used in decisions about customers.
   timeline:
     - date: "2021-01-06"
       event: Phase 1 concludes with Documents 1 and 2 (fairness methodology and case studies)
@@ -85,10 +85,10 @@ requirements:
     ref: Doc 3, Appendix A, G3 and G8 (see also section 3.2.2)
     section: "Document 3: Generic checklist (Steps 0 and 1)"
     title: Materiality framework and use-case materiality rating
-    summary: The firm should have a materiality framework with clearly defined levels, and should determine the materiality of each use case with that framework.
+    summary: The firm should have a materiality framework with clearly defined levels, and should use it to determine the materiality of each use case.
     source_url: *doc3
     verification: primary
-    notes: Covers G3 and G8 only, not G4 to G7. Document 3 also recommends risk-based governance, with assessment depth scaled to materiality.
+    notes: The requirement covers G3 and G8 only, not G4 to G7. Document 3 also recommends risk-based governance, with assessment depth scaled to materiality.
   - id: mas-veritas:G4
     ref: Doc 3, Appendix A, G4
     section: "Document 3: Generic checklist (Step 0, foundational)"
@@ -100,35 +100,35 @@ requirements:
     ref: Doc 3, Appendix A, G5 to G7
     section: "Document 3: Generic checklist (Step 1, system context and design)"
     title: Document objectives, scope, and justification for using AIDA
-    summary: For each system, document its commercial objectives and how they are measured, how AIDA helps achieve them, the boundaries of its scope, and why AIDA is justified for the purpose, including limits of alternatives, data adequacy, and a valid legal basis.
+    summary: For each system, the firm is to document its commercial objectives and how they are measured, how AIDA helps achieve them, and the boundaries of the system's scope. It is also to document why AIDA is justified for the purpose, including limits of alternatives, data adequacy, and a valid legal basis.
     source_url: *doc3
     verification: primary
   - id: mas-veritas:G9-G10
     ref: Doc 3, Appendix A, G9 and G10
     section: "Document 3: Generic checklist (Step 2, prepare input data)"
     title: Document data, provenance, quality, and pre-processing
-    summary: Document the data the system uses, including its source, meaning, time period, quality profile, representativeness, and consent basis, with a data protection impact assessment for personal data, and document the pre-processing and feature engineering applied.
+    summary: The firm is to document the data the system uses, including its source, meaning, time period, quality profile, representativeness, and consent basis, with a data protection impact assessment for personal data. It is also to document the pre-processing and feature engineering applied.
     source_url: *doc3
     verification: primary
   - id: mas-veritas:G11
     ref: Doc 3, Appendix A, G11
     section: "Document 3: Generic checklist (Step 3, build and validate)"
     title: Document system composition and performance estimates
-    summary: Define how each component of the system, including models, business rules, and human judgement, contributes to its objectives, and document performance estimates together with their uncertainty.
+    summary: The firm is to define how each component of the system, including models, business rules, and human judgement, contributes to its objectives, and document performance estimates together with their uncertainty.
     source_url: *doc3
     verification: primary
   - id: mas-veritas:G12
     ref: Doc 3, Appendix A, G12
     section: "Document 3: Generic checklist (Step 4, deploy and monitor)"
     title: Monitoring designed to detect abnormal operation
-    summary: The system's monitoring and review regime should be designed to detect abnormal operation, such as significant model or data drift.
+    summary: The firm should design the system's monitoring and review regime to detect abnormal operation, such as significant model or data drift.
     source_url: *doc3
     verification: primary
   - id: mas-veritas:G13
     ref: Doc 3, Appendix A, G13
     section: "Document 3: Generic checklist (Step 4, deploy and monitor)"
     title: Fallback and mitigation plans
-    summary: Fallback or mitigation plans should be in place for when the monitoring and review regime raises a trigger.
+    summary: The firm should have fallback or mitigation plans in place for when the monitoring and review regime raises a trigger.
     source_url: *doc3
     verification: primary
   # Fairness checklist (Document 3A)
@@ -143,28 +143,28 @@ requirements:
     ref: Doc 3A, F1 and F2
     section: "Document 3A: Fairness checklist (Step 1, system context and design)"
     title: Identify at-risk individuals and groups, and harms and benefits
-    summary: For each system, identify and document who is at risk of being systematically disadvantaged, and the potential harms and benefits of the system that bear on that risk.
+    summary: For each system, the firm is to identify and document who is at risk of being systematically disadvantaged, and the potential harms and benefits of the system that bear on that risk.
     source_url: *doc3a
     verification: primary
   - id: mas-veritas:F3
     ref: Doc 3A, F3
     section: "Document 3A: Fairness checklist (Step 1, system context and design)"
     title: Fairness objectives and metrics
-    summary: Document the system's fairness objectives and the fairness metrics tied to them, for the at-risk groups and the harms and benefits already identified.
+    summary: The firm is to document the system's fairness objectives and the fairness metrics tied to them, for the at-risk groups and the harms and benefits already identified.
     source_url: *doc3a
     verification: primary
   - id: mas-veritas:F4-F5
     ref: Doc 3A, F4 and F5
     section: "Document 3A: Fairness checklist (Step 2, prepare input data)"
     title: Data errors and biases, and their mitigation
-    summary: Document the main errors, biases, and properties of the data that could affect the system's fairness, and how those effects are being mitigated.
+    summary: The firm is to document the main errors, biases, and properties of the data that could affect the system's fairness, and how those effects are being mitigated.
     source_url: *doc3a
     verification: primary
   - id: mas-veritas:F6-F8
     ref: Doc 3A, F6 to F8
     section: "Document 3A: Fairness checklist (Step 2, prepare input data)"
     title: Identify and justify personal attributes and proxies
-    summary: Record the personal attributes used in the system or in its fairness assessment, check that their identification considers ethical objectives and at-risk people, and justify the inclusion of every personal attribute and potential proxy against the system's objectives, data, and measured performance and fairness.
+    summary: The firm is to record the personal attributes used in the system or in its fairness assessment, and check that their identification considers ethical objectives and at-risk people. It is also to justify the inclusion of every personal attribute and potential proxy against the system's objectives, data, and measured performance and fairness.
     source_url: *doc3a
     verification: primary
     notes: Document 3, Appendix A prints different text under F6 to F8. Documents 3A and 5 confirm these are the personal attribute questions.
@@ -172,14 +172,14 @@ requirements:
     ref: Doc 3A, F9 to F11
     section: "Document 3A: Fairness checklist (Step 3, build and validate)"
     title: Measure fairness, assess trade-offs, and justify outcomes
-    summary: Estimate quantitatively how the system performs against its fairness objectives, with the uncertainty in those estimates, assess the achievable trade-offs between fairness and other objectives, and justify the final fairness outcome against the alternatives.
+    summary: The firm is to estimate quantitatively how the system performs against its fairness objectives, with the uncertainty in those estimates. It is also to assess the achievable trade-offs between fairness and other objectives, and justify the final fairness outcome against the alternatives.
     source_url: *doc3a
     verification: primary
   - id: mas-veritas:F12
     ref: Doc 3A, F12
     section: "Document 3A: Fairness checklist (Step 4, deploy and monitor)"
     title: Fairness in ongoing monitoring
-    summary: The monitoring and review regime should confirm that the system's impacts stay aligned with its commercial and fairness objectives after deployment.
+    summary: After deployment, the monitoring and review regime should confirm that the system's impacts stay aligned with its commercial and fairness objectives.
     source_url: *doc3a
     verification: primary
   # Ethics and accountability checklist (Document 3B)
@@ -187,35 +187,35 @@ requirements:
     ref: Doc 3B, EA1 to EA3
     section: "Document 3B: Ethics and accountability checklist (Step 0, foundational)"
     title: Organisational values, ethical AI principles, and core concepts
-    summary: The organisation should define and describe its values, its principles for the ethical use of AI, and the core concepts relevant to its context. These questions are answered before the rest of the assessment.
+    summary: The firm should define and describe its values, its principles for the ethical use of AI, and the core concepts relevant to its context. It answers these questions before the rest of the assessment.
     source_url: *doc3b
     verification: primary
   - id: mas-veritas:EA4
     ref: Doc 3B, EA4
     section: "Document 3B: Ethics and accountability checklist (Step 0, foundational)"
-    title: Workforce training on values-based decision making
-    summary: The workforce should be trained in values-based decision making, or a pilot should be planned.
+    title: Workforce training on values-based decision-making
+    summary: The firm should train its workforce in values-based decision-making, or should plan a pilot.
     source_url: *doc3b
     verification: primary
   - id: mas-veritas:EA5-EA6
     ref: Doc 3B, EA5 and EA6
     section: "Document 3B: Ethics and accountability checklist (Step 1, system context and design)"
     title: Use-case ethical commitments, owners, and priorities
-    summary: Each use case should have a written statement of the relevant values, principles, commitments, and specifications, naming the owners of each commitment and the stakeholders who hold them to account, with relative priorities recorded.
+    summary: Each use case should have a written statement of the relevant values, principles, commitments, and specifications. The statement should name the owners of each commitment and the stakeholders who hold them to account, and record relative priorities.
     source_url: *doc3b
     verification: primary
   - id: mas-veritas:EA7
     ref: Doc 3B, EA7
     section: "Document 3B: Ethics and accountability checklist (Step 4, deploy and monitor)"
     title: Recourse mechanisms in use and monitored
-    summary: The firm should check that data subjects are actually using the recourse mechanisms provided, and be able to explain usage that is unusually high or low.
+    summary: The firm should check that data subjects are actually using the recourse mechanisms provided, and should be able to explain usage that is unusually high or low.
     source_url: *doc3b
     verification: primary
   - id: mas-veritas:EA8
     ref: Doc 3B, EA8
     section: "Document 3B: Ethics and accountability checklist (Step 4, deploy and monitor)"
     title: Revisit and recalibrate commitments
-    summary: Controls should exist to revisit and recalibrate the use case's commitments and specifications, so that they keep encouraging the right decisions and measure progress accurately.
+    summary: The firm should have controls to revisit and recalibrate the use case's commitments and specifications, so that they keep encouraging the right decisions and measure progress accurately.
     source_url: *doc3b
     verification: primary
   # Transparency checklist (Document 3C)
@@ -223,7 +223,7 @@ requirements:
     ref: Doc 3C, T1, T2, T6, and T7
     section: "Document 3C: Transparency checklist (Steps 0 and 1)"
     title: Decide the need for customer-facing transparency and plan communications
-    summary: The firm should define the factors that decide whether a use case needs customer-facing transparency, apply them to each use case, and plan the proactive and reactive communications needed at each stage of the customer lifecycle, with standard templates.
+    summary: The firm should define the factors that decide whether a use case needs customer-facing transparency, and apply them to each use case. It should plan the proactive and reactive communications needed at each stage of the customer lifecycle, with standard templates.
     source_url: *doc3c
     verification: primary
   - id: mas-veritas:T-INT
@@ -237,20 +237,20 @@ requirements:
     ref: Doc 3C, T4, T5, T9, and T10
     section: "Document 3C: Transparency checklist (Steps 0 and 1)"
     title: Approved explanation methods and accuracy standards
-    summary: The firm should approve a set of explanation methods and minimum accuracy standards for them, which may vary by use case type or materiality, and each use case should pick a suitable method from that set and confirm it meets the accuracy standard.
+    summary: The firm should approve a set of explanation methods and minimum accuracy standards for them, which may vary by use case type or materiality. Each use case should pick a suitable method from that set and confirm it meets the accuracy standard.
     source_url: *doc3c
     verification: primary
   - id: mas-veritas:T12-T13
     ref: Doc 3C, T12 and T13
     section: "Document 3C: Transparency checklist (Step 3, build and validate)"
     title: Control function review of explanations, with mitigation
-    summary: First and second line control teams, including model validation where relevant, should review and approve the explanation outputs. Where explanations fall short, the firm should act, for example by using a simpler model, dropping hard-to-explain features, or adding human oversight.
+    summary: First-line and second-line control teams, including model validation where relevant, should review and approve the explanation outputs. Where explanations fall short, the firm should act, for example by using a simpler model, dropping hard-to-explain features, or adding human oversight.
     source_url: *doc3c
     verification: primary
   - id: mas-veritas:T14-T17
     ref: Doc 3C, T14 to T17
     section: "Document 3C: Transparency checklist (Step 3, build and validate)"
     title: Implement and sustain customer transparency
-    summary: Build and test the system functions needed for the agreed customer transparency, adapt customer service and complaint handling and train the staff involved, update customer terms and conditions, and keep internal and external explanations available throughout the system's life.
+    summary: The firm is to build and test the system functions needed for the agreed customer transparency, adapt customer service and complaint handling, and train the staff involved. It is also to update customer terms and conditions, and keep internal and external explanations available throughout the system's life.
     source_url: *doc3c
     verification: primary

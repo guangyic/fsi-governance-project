@@ -7,7 +7,7 @@ schema_version: "1.2.0"
 domains:
   - id: governance
     name: Governance and accountability
-    description: Who is accountable for AI, how decisions are made, and the policies, risk appetite, skills, and resources that sit around every AI use case.
+    description: Who is accountable for AI, how the organisation makes decisions about it, and the policies, risk appetite, skills, and resources that sit around every AI use case.
   - id: inventory-risk
     name: Inventory and risk tiering
     description: Knowing where AI is used, assessing the risk of each use case, and scaling controls to its materiality.
@@ -25,7 +25,7 @@ domains:
     description: Meaningful human control over AI, the ability to intervene, and recourse for people affected by AI outcomes.
   - id: robustness
     name: Robustness, security, and testing
-    description: Evidence that AI performs as intended, withstands misuse and attack, and has been independently challenged before use.
+    description: Evidence that AI performs as intended, withstands misuse and attack, and has faced independent challenge before use.
   - id: third-party
     name: Third-party AI
     description: Due diligence, contracts, and ongoing management of AI models, systems, and services sourced from others.
@@ -37,7 +37,7 @@ domains:
     description: Additional controls for AI systems that plan and take actions through tools with a degree of autonomy.
 
 # Lifecycle stages follow the MindForge AI Risk Management Handbook. Stage tags on controls are
-# our own analyst judgement. Enterprise-level controls that are not tied to a stage carry no tag.
+# the project's own analyst judgement. Enterprise-level controls that are not tied to a stage carry no tag.
 lifecycle_stages:
   - id: context-design
     number: 1
@@ -69,7 +69,7 @@ controls:
   - id: CC-GOV-02
     domain: governance
     title: AI governance operating model and roles
-    summary: Roles and responsibilities for AI are defined across business owners, builders, control functions, and audit, with a named accountable owner for every AI use case and clear escalation paths.
+    summary: The organisation defines roles and responsibilities for AI across business owners, builders, control functions, and audit, with a named accountable owner for every AI use case and clear escalation paths.
     risk_tier_applicability: [low, medium, high]
     evidence_examples:
       - RACI matrix covering use-case owners, model developers, risk, compliance, and internal audit
@@ -78,7 +78,7 @@ controls:
   - id: CC-GOV-03
     domain: governance
     title: AI policy, principles, and standards
-    summary: Approved policies and standards define what counts as AI, the organisation's responsible AI and ethical principles, and the processes each AI use case must follow, and they are reviewed on a set cycle.
+    summary: Approved policies and standards define what counts as AI, the organisation's responsible AI and ethical principles, and the processes each AI use case must follow. The organisation reviews them on a set cycle.
     risk_tier_applicability: [low, medium, high]
     evidence_examples:
       - Approved AI policy with version history and next review date
@@ -87,11 +87,11 @@ controls:
   - id: CC-GOV-04
     domain: governance
     title: AI risk appetite and key risk indicators
-    summary: AI risk is integrated into the enterprise risk framework, with a stated risk appetite, tolerances, and key risk indicators that are tracked and escalated when breached.
+    summary: The organisation integrates AI risk into the enterprise risk framework, with a stated risk appetite, tolerances, and key risk indicators that it tracks and escalates when breached.
     risk_tier_applicability: [low, medium, high]
     evidence_examples:
       - Risk appetite statement with AI-specific tolerances
-      - KRI dashboard, for example overdue reviews and unregistered AI detected
+      - KRI dashboard tracking, for example, overdue reviews and detected unregistered AI
       - Record of a KRI breach escalation and the response
   - id: CC-GOV-05
     domain: governance
@@ -114,7 +114,7 @@ controls:
   - id: CC-GOV-07
     domain: governance
     title: Legal and regulatory compliance screening
-    summary: Each AI use case is screened against applicable laws, regulations, and regulatory classifications, including prohibited and high-risk categories, and obligations are tracked to closure.
+    summary: The organisation screens each AI use case against applicable laws, regulations, and regulatory classifications, including prohibited and high-risk categories, and tracks obligations to closure.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [context-design]
     evidence_examples:
@@ -124,7 +124,7 @@ controls:
   - id: CC-GOV-08
     domain: governance
     title: Independent assurance of the AI framework
-    summary: The design and operating effectiveness of the AI governance framework are independently assessed, for example by internal audit or an external assessor, and findings are tracked to closure.
+    summary: An independent party, for example internal audit or an external assessor, assesses the design and operating effectiveness of the AI governance framework, and the organisation tracks findings to closure.
     risk_tier_applicability: [medium, high]
     evidence_examples:
       - Internal audit report on AI risk management
@@ -133,7 +133,7 @@ controls:
   - id: CC-GOV-09
     domain: governance
     title: AI resources and infrastructure
-    summary: The people, tooling, compute, and platforms needed to develop, deploy, and control AI safely are identified, provided, and kept fit for purpose.
+    summary: The organisation identifies, provides, and keeps fit for purpose the people, tooling, compute, and platforms needed to develop, deploy, and control AI safely.
     risk_tier_applicability: [medium, high]
     evidence_examples:
       - Resource plan for the AI risk function
@@ -164,7 +164,7 @@ controls:
   - id: CC-RISK-01
     domain: inventory-risk
     title: Use-case risk identification and assessment
-    summary: The risks of each AI use case are identified, analysed, and documented in its context of use, on an inherent and residual basis, and refreshed when the use case changes.
+    summary: The organisation identifies, analyses, and documents the risks of each AI use case in its context of use, on an inherent and residual basis, and refreshes the assessment when the use case changes.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [context-design, build-review, monitoring-change]
     evidence_examples:
@@ -174,7 +174,7 @@ controls:
   - id: CC-RISK-02
     domain: inventory-risk
     title: Impact assessment for individuals and society
-    summary: The potential impact of the AI use case on individuals, groups, and society, including on rights, safety, and wellbeing, is assessed and documented before deployment and when circumstances change.
+    summary: The organisation assesses and documents the potential impact of the AI use case on individuals, groups, and society, including on rights, safety, and wellbeing, before deployment and when circumstances change.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [context-design]
     evidence_examples:
@@ -184,7 +184,7 @@ controls:
   - id: CC-RISK-03
     domain: inventory-risk
     title: Materiality assessment and risk tiering
-    summary: Each AI use case is assigned a materiality or risk tier using a consistent method, for example based on impact, complexity, and reliance, and the tier is approved by a control function.
+    summary: The organisation assigns each AI use case a materiality or risk tier using a consistent method, for example based on impact, complexity, and reliance, and a control function approves the tier.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [context-design]
     evidence_examples:
@@ -194,7 +194,7 @@ controls:
   - id: CC-RISK-04
     domain: inventory-risk
     title: Proportionate risk treatment
-    summary: Controls and risk treatments are selected in proportion to the tier and specific risks of the use case, and residual risk is brought within appetite or formally accepted.
+    summary: The organisation selects controls and risk treatments in proportion to the tier and specific risks of the use case, and brings residual risk within appetite or formally accepts it.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [context-design, build-review]
     evidence_examples:
@@ -216,7 +216,7 @@ controls:
   - id: CC-DATA-01
     domain: data
     title: Data quality and fitness for purpose
-    summary: Data used to train, tune, test, ground, and operate AI is governed and checked for quality, relevance, and fitness for the intended purpose.
+    summary: The organisation governs the data used to train, tune, test, ground, and operate AI, and checks it for quality, relevance, and fitness for the intended purpose.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [data]
     evidence_examples:
@@ -226,7 +226,7 @@ controls:
   - id: CC-DATA-02
     domain: data
     title: Data provenance and lineage
-    summary: The origin, acquisition, transformation, and labelling of data used for AI are recorded so that datasets can be traced and audited.
+    summary: The organisation records the origin, acquisition, transformation, and labelling of data used for AI, so that datasets can be traced and audited.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [data]
     evidence_examples:
@@ -236,7 +236,7 @@ controls:
   - id: CC-DATA-03
     domain: data
     title: Personal data protection and lawful use
-    summary: Personal data in AI is collected, used, and shared lawfully and in line with privacy obligations, with data minimisation and privacy-preserving measures applied where appropriate.
+    summary: The organisation collects, uses, and shares personal data in AI lawfully and in line with privacy obligations, and applies data minimisation and privacy-preserving measures where appropriate.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [data]
     evidence_examples:
@@ -246,7 +246,7 @@ controls:
   - id: CC-DATA-04
     domain: data
     title: Dataset representativeness and bias checks
-    summary: Datasets are examined for gaps, under-representation, and embedded bias relative to the population the AI will affect, and issues found are addressed or documented.
+    summary: The organisation examines datasets for gaps, under-representation, and embedded bias relative to the population the AI will affect, and addresses or documents the issues it finds.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [data]
     evidence_examples:
@@ -256,7 +256,7 @@ controls:
   - id: CC-DATA-05
     domain: data
     title: Intellectual property and data licensing
-    summary: Rights to use data, models, and generated content are confirmed, and risks of infringing intellectual property or breaching licence terms are managed.
+    summary: The organisation confirms its rights to use data, models, and generated content, and manages the risks of infringing intellectual property or breaching licence terms.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [data]
     evidence_examples:
@@ -266,7 +266,7 @@ controls:
   - id: CC-DATA-06
     domain: data
     title: Data security, access, and retention
-    summary: Data used by AI, including prompts, outputs, embeddings, and logs, is classified, access-controlled, retained, and disposed of in line with policy, with controls against leakage.
+    summary: The organisation classifies, controls access to, retains, and disposes of data used by AI, including prompts, outputs, embeddings, and logs, in line with policy and with controls against leakage.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [data, monitoring-change]
     evidence_examples:
@@ -288,7 +288,7 @@ controls:
   - id: CC-FAIR-02
     domain: fairness
     title: Justified use of personal attributes
-    summary: The use of personal attributes and their proxies as inputs to AI-driven decisions is identified, justified, and approved.
+    summary: The organisation identifies, justifies, and approves the use of personal attributes and their proxies as inputs to AI-driven decisions.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [data]
     evidence_examples:
@@ -298,7 +298,7 @@ controls:
   - id: CC-FAIR-03
     domain: fairness
     title: Fairness measurement and bias testing
-    summary: Models and outputs are tested for unfair bias using suitable metrics and methods before deployment, with results assessed against defined thresholds.
+    summary: The organisation tests models and outputs for unfair bias before deployment, using suitable metrics and methods, and assesses the results against defined thresholds.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [build-review]
     evidence_examples:
@@ -308,7 +308,7 @@ controls:
   - id: CC-FAIR-04
     domain: fairness
     title: Bias mitigation and ongoing fairness review
-    summary: Identified bias is mitigated, and fairness outcomes are reviewed on an ongoing basis after deployment so that the model continues to behave as designed.
+    summary: The organisation mitigates identified bias and reviews fairness outcomes on an ongoing basis after deployment, so that the model continues to behave as designed.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [build-review, monitoring-change]
     evidence_examples:
@@ -320,7 +320,7 @@ controls:
   - id: CC-TRAN-01
     domain: transparency
     title: Disclosure of AI use
-    summary: People are told when they are interacting with AI or are subject to AI-driven decisions, in a clear and timely way that suits the context.
+    summary: The organisation tells people when they are interacting with AI or are subject to AI-driven decisions, in a clear and timely way that suits the context.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [deployment, monitoring-change]
     evidence_examples:
@@ -340,7 +340,7 @@ controls:
   - id: CC-TRAN-03
     domain: transparency
     title: Explanations to affected individuals
-    summary: On request or where required, affected individuals receive a clear explanation of what data was used in an AI-driven decision, how it affected the outcome, and the consequences for them.
+    summary: On request or where required, the organisation gives affected individuals a clear explanation of what data an AI-driven decision used, how that data affected the outcome, and the consequences for them.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [monitoring-change]
     evidence_examples:
@@ -350,7 +350,7 @@ controls:
   - id: CC-TRAN-04
     domain: transparency
     title: AI system documentation and user information
-    summary: Each AI system has documentation, scaled to its tier, covering purpose, design, data, performance, and limitations, and deployers and users receive the information they need to use it properly.
+    summary: Each AI system has documentation, scaled to its tier, that covers purpose, design, data, performance, and limitations. Deployers and users receive the information they need to use the system properly.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [build-review, deployment]
     evidence_examples:
@@ -360,7 +360,7 @@ controls:
   - id: CC-TRAN-05
     domain: transparency
     title: AI-generated content labelling and provenance
-    summary: AI-generated or manipulated content is labelled or made detectable where appropriate, using measures such as watermarking or provenance metadata.
+    summary: The organisation labels AI-generated or manipulated content, or makes it detectable, where appropriate, using measures such as watermarking or provenance metadata.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [build-review, monitoring-change]
     evidence_examples:
@@ -372,7 +372,7 @@ controls:
   - id: CC-HUM-01
     domain: oversight
     title: Human oversight design
-    summary: The level and form of human involvement, for example in the loop, over the loop, or out of the loop, is deliberately chosen for each use case in proportion to its risk and built into the process.
+    summary: For each use case, the organisation deliberately chooses the level and form of human involvement, for example in the loop, over the loop, or out of the loop, in proportion to its risk, and builds it into the process.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [context-design]
     evidence_examples:
@@ -402,7 +402,7 @@ controls:
   - id: CC-HUM-04
     domain: oversight
     title: Intervention, override, and stop mechanisms
-    summary: Authorised people can intervene in, override, pause, or stop the AI system promptly, and the mechanism is tested.
+    summary: Authorised people can promptly intervene in, override, pause, or stop the AI system, and the organisation tests the mechanism.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [deployment, monitoring-change]
     evidence_examples:
@@ -412,7 +412,7 @@ controls:
   - id: CC-HUM-05
     domain: oversight
     title: User guidance and responsible use
-    summary: Users of AI systems are trained and guided on proper use, limitations, and their own responsibility for checking outputs.
+    summary: The organisation trains and guides users of AI systems on proper use, limitations, and their own responsibility for checking outputs.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [deployment]
     evidence_examples:
@@ -424,17 +424,17 @@ controls:
   - id: CC-ROB-01
     domain: robustness
     title: Performance evaluation against defined metrics
-    summary: AI is evaluated before deployment against documented metrics and acceptance thresholds that reflect its intended use, using suitable test data.
+    summary: Before deployment, the organisation evaluates AI against documented metrics and acceptance thresholds that reflect its intended use, using suitable test data.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [build-review]
     evidence_examples:
       - Evaluation plan with metrics and acceptance thresholds
       - Test report on a held-out dataset
-      - Subject matter expert scoring of generative outputs
+      - Subject-matter expert scoring of generative outputs
   - id: CC-ROB-02
     domain: robustness
     title: Robustness and resilience testing
-    summary: AI is tested for stable behaviour under unusual inputs, stress, changing conditions, and errors, and for the ability to fail safely.
+    summary: The organisation tests AI for stable behaviour under unusual inputs, stress, changing conditions, and errors, and for the ability to fail safely.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [build-review]
     evidence_examples:
@@ -454,7 +454,7 @@ controls:
   - id: CC-ROB-04
     domain: robustness
     title: Output safeguards for generative AI
-    summary: Guardrails reduce inaccurate, fabricated, harmful, or off-topic generative outputs, for example through grounding, filtering, and constrained prompts, and their effectiveness is measured.
+    summary: Guardrails, for example grounding, filtering, and constrained prompts, reduce inaccurate, fabricated, harmful, or off-topic generative outputs, and the organisation measures their effectiveness.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [build-review, monitoring-change]
     evidence_examples:
@@ -464,7 +464,7 @@ controls:
   - id: CC-ROB-05
     domain: robustness
     title: Reproducibility and version control
-    summary: Models, prompts, data, code, and configurations are versioned so that results can be reproduced, traced, and rolled back.
+    summary: The organisation versions models, prompts, data, code, and configurations, so that results can be reproduced, traced, and rolled back.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [build-review]
     evidence_examples:
@@ -474,17 +474,17 @@ controls:
   - id: CC-ROB-06
     domain: robustness
     title: Adversarial testing and red teaming
-    summary: AI systems are probed through structured adversarial testing or red teaming to find safety and security weaknesses before and after deployment.
+    summary: The organisation probes AI systems through structured adversarial testing or red teaming to find safety and security weaknesses before and after deployment.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [build-review, monitoring-change]
     evidence_examples:
-      - Red team report with attack scenarios and success rates
-      - Remediation plan for red team findings
+      - Red-team report with attack scenarios and success rates
+      - Remediation plan for red-team findings
       - Schedule of recurring adversarial tests
   - id: CC-SEC-01
     domain: robustness
     title: AI security risk assessment
-    summary: Security threats specific to the AI system are assessed across its lifecycle, and AI is integrated into the organisation's existing technology and cyber risk management.
+    summary: The organisation assesses the security threats specific to the AI system across its lifecycle, and integrates AI into its existing technology and cyber risk management.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [context-design, build-review]
     evidence_examples:
@@ -504,7 +504,7 @@ controls:
   - id: CC-SEC-03
     domain: robustness
     title: Access control and protection of AI assets
-    summary: Models, weights, system prompts, and AI pipelines are protected by access control and secure configuration, and are prevented from exposing confidential information.
+    summary: Access control and secure configuration protect models, weights, system prompts, and AI pipelines, and prevent them from exposing confidential information.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [build-review, monitoring-change]
     evidence_examples:
@@ -514,7 +514,7 @@ controls:
   - id: CC-SEC-04
     domain: robustness
     title: AI supply chain security
-    summary: Models, datasets, libraries, and plugins from external sources are vetted for integrity and vulnerabilities before use and tracked afterwards.
+    summary: The organisation vets models, datasets, libraries, and plugins from external sources for integrity and vulnerabilities before use, and tracks them afterwards.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [build-review]
     evidence_examples:
@@ -524,7 +524,7 @@ controls:
   - id: CC-SEC-05
     domain: robustness
     title: Input and output handling
-    summary: Inputs to and outputs from AI are validated, sanitised, and bounded before being passed to people or downstream systems, including limits on resource consumption.
+    summary: The organisation validates, sanitises, and bounds inputs to and outputs from AI before passing them to people or downstream systems, including through limits on resource consumption.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [build-review]
     evidence_examples:
@@ -536,7 +536,7 @@ controls:
   - id: CC-TPA-01
     domain: third-party
     title: Third-party AI due diligence
-    summary: Before onboarding, third-party AI models, systems, and services are assessed for risk, transparency, and fitness for the intended use, with depth scaled to materiality.
+    summary: Before onboarding, the organisation assesses third-party AI models, systems, and services for risk, transparency, and fitness for the intended use, with depth scaled to materiality.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [build-review]
     evidence_examples:
@@ -546,7 +546,7 @@ controls:
   - id: CC-TPA-02
     domain: third-party
     title: Contracts and allocation of responsibilities
-    summary: Agreements allocate responsibilities between the organisation and its AI suppliers, partners, and customers, covering matters such as data use, audit rights, incident duties, and liability, while the organisation keeps its own accountability.
+    summary: Agreements allocate responsibilities between the organisation and its AI suppliers, partners, and customers, covering matters such as data use, audit rights, incident duties, and liability. The organisation keeps its own accountability.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [build-review]
     evidence_examples:
@@ -556,7 +556,7 @@ controls:
   - id: CC-TPA-03
     domain: third-party
     title: Ongoing third-party monitoring and change notification
-    summary: Third-party AI is monitored after onboarding, including for model updates, newly added AI features, and changes in provider performance or terms.
+    summary: The organisation monitors third-party AI after onboarding, including for model updates, newly added AI features, and changes in provider performance or terms.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [monitoring-change]
     evidence_examples:
@@ -566,7 +566,7 @@ controls:
   - id: CC-TPA-04
     domain: third-party
     title: Concentration, exit, and substitution planning
-    summary: Dependence on individual AI providers is understood, and exit, substitution, and contingency arrangements exist for material third-party AI.
+    summary: The organisation understands its dependence on individual AI providers and has exit, substitution, and contingency arrangements for material third-party AI.
     risk_tier_applicability: [high]
     lifecycle_stages: [deployment, monitoring-change]
     evidence_examples:
@@ -588,7 +588,7 @@ controls:
   - id: CC-MON-01
     domain: monitoring
     title: Ongoing performance monitoring
-    summary: Deployed AI is monitored against defined metrics and thresholds for performance, drift, and emerging risks, with user feedback collected and alerts acted on.
+    summary: The organisation monitors deployed AI against defined metrics and thresholds for performance, drift, and emerging risks, collects user feedback, and acts on alerts.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [monitoring-change]
     evidence_examples:
@@ -598,7 +598,7 @@ controls:
   - id: CC-MON-02
     domain: monitoring
     title: Logging and traceability
-    summary: AI inputs, outputs, decisions, and key events are logged and retained so that outcomes can be traced, investigated, and audited.
+    summary: The organisation logs and retains AI inputs, outputs, decisions, and key events, so that outcomes can be traced, investigated, and audited.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [monitoring-change]
     evidence_examples:
@@ -608,7 +608,7 @@ controls:
   - id: CC-MON-03
     domain: monitoring
     title: AI change management
-    summary: Changes to AI models, data, prompts, and scope are assessed, tested, approved, and recorded in proportion to their significance before release.
+    summary: Before release, the organisation assesses, tests, approves, and records changes to AI models, data, prompts, and scope in proportion to their significance.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [monitoring-change]
     evidence_examples:
@@ -618,7 +618,7 @@ controls:
   - id: CC-MON-04
     domain: monitoring
     title: Periodic review and revalidation
-    summary: Each AI use case is reviewed and, where needed, revalidated at a frequency set by its tier to confirm it remains fit for purpose and within appetite.
+    summary: The organisation reviews each AI use case, and revalidates it where needed, at a frequency set by its tier, to confirm it remains fit for purpose and within appetite.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [monitoring-change]
     evidence_examples:
@@ -628,7 +628,7 @@ controls:
   - id: CC-MON-05
     domain: monitoring
     title: Contingency and fallback planning
-    summary: Contingency, fallback, and business continuity arrangements exist for AI failure or withdrawal, and are tested for material use cases.
+    summary: The organisation has contingency, fallback, and business continuity arrangements for AI failure or withdrawal, and tests them for material use cases.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [deployment]
     evidence_examples:
@@ -638,7 +638,7 @@ controls:
   - id: CC-MON-06
     domain: monitoring
     title: Decommissioning and retirement
-    summary: AI systems are retired in a controlled way, covering data and model disposal, dependencies, and inventory updates.
+    summary: The organisation retires AI systems in a controlled way, covering data and model disposal, dependencies, and inventory updates.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [monitoring-change]
     evidence_examples:
@@ -648,7 +648,7 @@ controls:
   - id: CC-INC-01
     domain: monitoring
     title: AI incident management
-    summary: AI incidents and near misses are detected, classified, escalated, investigated, and resolved through a defined process linked to existing incident management.
+    summary: The organisation detects, classifies, escalates, investigates, and resolves AI incidents and near misses through a defined process linked to existing incident management.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [monitoring-change]
     evidence_examples:
@@ -658,7 +658,7 @@ controls:
   - id: CC-INC-02
     domain: monitoring
     title: External incident reporting and communication
-    summary: Serious AI incidents are reported to regulators and communicated to affected parties as required, within set timelines.
+    summary: The organisation reports serious AI incidents to regulators and communicates them to affected parties as required, within set timelines.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [monitoring-change]
     evidence_examples:
@@ -680,7 +680,7 @@ controls:
   - id: CC-AGT-01
     domain: agentic
     title: Bounded autonomy and delegated scope
-    summary: The tasks, decisions, and actions an agent may perform are defined and limited upfront according to risk, including actions that must never be delegated to an agent.
+    summary: The organisation defines and limits upfront, according to risk, the tasks, decisions, and actions an agent may perform, including actions it must never delegate to an agent.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [context-design]
     evidence_examples:
@@ -690,7 +690,7 @@ controls:
   - id: CC-AGT-02
     domain: agentic
     title: Least-privilege tool and data access
-    summary: Agents receive only the tools, permissions, and data access needed for their task, enforced by technical controls and reviewed regularly.
+    summary: Agents receive only the tools, permissions, and data access their task needs. Technical controls enforce these limits, and the organisation reviews them regularly.
     risk_tier_applicability: [low, medium, high]
     lifecycle_stages: [build-review]
     evidence_examples:
@@ -720,7 +720,7 @@ controls:
   - id: CC-AGT-05
     domain: agentic
     title: Agent action traceability
-    summary: An agent's plans, reasoning steps, tool calls, and results are logged so that actions can be reconstructed back to their origin.
+    summary: The organisation logs an agent's plans, reasoning steps, tool calls, and results, so that actions can be reconstructed back to their origin.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [monitoring-change]
     evidence_examples:
@@ -730,7 +730,7 @@ controls:
   - id: CC-AGT-06
     domain: agentic
     title: Agent interruption and rollback
-    summary: Agents can be interrupted, timed out, or shut down, and their actions can be reversed or contained where possible.
+    summary: The organisation can interrupt, time out, or shut down agents, and can reverse or contain their actions where possible.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [deployment, monitoring-change]
     evidence_examples:
@@ -740,7 +740,7 @@ controls:
   - id: CC-AGT-07
     domain: agentic
     title: Multi-agent and connected system safeguards
-    summary: Interactions between agents and with connected systems are controlled, including screening of handoffs and inbound content, to limit cascading errors and disruption.
+    summary: The organisation controls interactions between agents and with connected systems, including by screening handoffs and inbound content, to limit cascading errors and disruption.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [build-review]
     evidence_examples:
@@ -750,7 +750,7 @@ controls:
   - id: CC-AGT-08
     domain: agentic
     title: Agent-specific testing and monitoring
-    summary: Agents are tested and monitored for task execution, tool use, policy adherence, and anomalous behaviour, in realistic environments and through phased rollout.
+    summary: The organisation tests and monitors agents for task execution, tool use, policy adherence, and anomalous behaviour, in realistic environments and through phased rollout.
     risk_tier_applicability: [medium, high]
     lifecycle_stages: [build-review, monitoring-change]
     evidence_examples:

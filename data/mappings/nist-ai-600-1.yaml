@@ -47,13 +47,13 @@ mappings:
   - requirement_id: nist-ai-600-1:risk-2.3
     control_id: CC-GOV-06
     relationship: related
-    rationale: The profile suggests acceptable use policies that address illegal and harmful uses, which is the same topic as permitted and prohibited uses, though aimed at users of a generative AI service.
+    rationale: The profile suggests acceptable use policies that address illegal and harmful uses, which is the same topic as permitted and prohibited uses. The policies, however, are aimed at users of a generative AI service.
     confidence: medium
     review_status: agreed
   - requirement_id: nist-ai-600-1:risk-2.4
     control_id: CC-DATA-03
     relationship: related
-    rationale: The profile's actions for this risk address lawful and transparent use of personal data in generative AI, overlapping the control, but they also cover memorisation and inference harms that the control does not name.
+    rationale: The profile's actions for this risk address lawful and transparent use of personal data in generative AI, overlapping the control. They also cover memorisation and inference harms that the control does not name.
     confidence: medium
     review_status: agreed
   - requirement_id: nist-ai-600-1:risk-2.4
@@ -131,7 +131,7 @@ mappings:
   - requirement_id: nist-ai-600-1:risk-2.9
     control_id: CC-SEC-01
     relationship: related
-    rationale: The profile asks for generative AI attack points to be identified and for existing cyber practices to adapt, which overlaps the control, but the risk entry is a threat description and sets no assessment process.
+    rationale: The profile asks organisations to identify generative AI attack points and adapt existing cyber practices, which overlaps the control. The risk entry, however, is a threat description and sets no assessment process.
     confidence: medium
     review_status: agreed
   - requirement_id: nist-ai-600-1:risk-2.9

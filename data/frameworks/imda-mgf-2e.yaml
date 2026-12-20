@@ -8,11 +8,11 @@ framework:
   version: Second Edition
   status: final
   status_note: >-
-    Released on 21 January 2020 and still current for traditional (predictive) AI. It has not been superseded.
-    The later Model AI Governance Framework for Generative AI (2024) and Model AI Governance Framework for
-    Agentic AI sit alongside it. The agentic framework (version 1.5, May 2026) states that it builds on the
-    practices in the 2020 framework and cites the Second Edition directly. Paragraph 3.63 says the PDPC aims
-    to update the framework periodically, but no third edition was found on 18 December 2026.
+    The framework was released on 21 January 2020 and remains current for traditional (predictive) AI. Nothing has
+    superseded it. The later Model AI Governance Framework for Generative AI (2024) and Model AI Governance Framework
+    for Agentic AI sit alongside it. The agentic framework (version 1.5, May 2026) states that it builds on the
+    practices in the 2020 framework and cites the Second Edition directly. Paragraph 3.63 says the PDPC aims to update
+    the framework periodically, but the project found no third edition on 18 December 2026.
   nature: voluntary-framework
   published_on: "2020-01-21"
   source_url: https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/ai/sgmodelaigovframework2.pdf
@@ -27,20 +27,20 @@ framework:
   content_policy: paraphrase
   fsi_lens: false
   description: >-
-    A voluntary, sector-agnostic framework that turns common AI ethics principles into practices for
-    organisations that deploy AI at scale. It rests on two guiding principles (AI-assisted decisions should be
-    explainable, transparent, and fair, and AI solutions should be human-centric) and gives guidance in four
-    areas: internal governance structures and measures, the level of human involvement in AI-augmented
-    decision-making, operations management, and stakeholder interaction and communication. It is the source of
-    the human-in-the-loop, human-over-the-loop, and human-out-of-the-loop taxonomy.
+    A voluntary, sector-agnostic framework that turns common AI ethics principles into practices for organisations
+    that deploy AI at scale. It rests on 2 guiding principles: AI-assisted decisions should be explainable,
+    transparent, and fair, and AI solutions should be human-centric. It gives guidance in 4 areas: internal governance
+    structures and measures, the level of human involvement in AI-augmented decision-making, operations management,
+    and stakeholder interaction and communication. It is the source of the human-in-the-loop, human-over-the-loop, and
+    human-out-of-the-loop taxonomy.
   change_notes:
     - The first edition was released on 23 January 2019 at the World Economic Forum annual meeting. The Second Edition (January 2020) added industry illustrations, clarified the human-over-the-loop approach, and added measures such as robustness, reproducibility, and auditability.
-    - The PDPC announcement of January 2020 that this file first cited no longer resolves (checked 19 December 2026). The release dates are now taken from the PDPC page Singapore's Approach to AI Governance.
-    - Companion documents are the Implementation and Self-Assessment Guide for Organisations (ISAGO) and a two-volume Compendium of Use Cases. They are not mapped here.
-    - Requirements are grouped at the level of the framework's sub-topics. Paragraph groupings and titles are ours. All guidance is voluntary and uses "may", "can", and "are encouraged to" wording, so the summaries describe recommended practices, not obligations.
+    - The PDPC announcement of January 2020 that this file first cited no longer resolves (checked 19 December 2026). The release dates now come from the PDPC page Singapore's Approach to AI Governance.
+    - The companion documents are the Implementation and Self-Assessment Guide for Organisations (ISAGO) and a 2-volume Compendium of Use Cases. The project does not map them.
+    - Requirements sit at the level of the framework's sub-topics. The paragraph groupings and titles are the project's own. All guidance is voluntary and uses “may”, “can”, and “are encouraged to” wording, so the summaries describe recommended practices, not obligations.
   timeline:
     - date: "2020-01-21"
-      event: Second Edition released at the World Economic Forum annual meeting in Davos. The document itself is dated January 2020, and the exact day is stated on the PDPC page Singapore's Approach to AI Governance.
+      event: Second Edition released at the World Economic Forum annual meeting in Davos. The document itself is dated January 2020, and the PDPC page Singapore's Approach to AI Governance states the exact day.
       source_url: https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance
       verification: primary
 requirements:
@@ -49,70 +49,70 @@ requirements:
     section: Internal governance structures and measures
     title: Governance structures, top-management sponsorship, and clear roles
     summary: >-
-      Organisations adapt existing governance structures, or set up new ones, to oversee their use of AI, for
-      example through enterprise risk management and ethics review bodies. The board and top management sponsor
-      and take part in AI governance. Responsibility for each stage of AI deployment is allocated to named
-      people or departments, with a coordinating body where useful, and those people are given training,
-      resources, and guidance.
+      The organisation adapts existing governance structures, or sets up new ones, to oversee its use of AI, for
+      example through enterprise risk management and ethics review bodies. The board and top management sponsor and
+      take part in AI governance. The organisation allocates responsibility for each stage of AI deployment to named
+      people or departments, with a coordinating body where useful, and gives those people training, resources, and
+      guidance.
     verification: primary
   - id: imda-mgf-2e:3.7(1)(c)(iv)
     ref: "para 3.7(1)(c)(iv)"
     section: Internal governance structures and measures
     title: Staff training on AI
     summary: >-
-      Staff who work directly with AI models are trained to interpret outputs and to detect and manage bias in
-      data. Other staff who deal with the AI system, such as customer-facing officers, are trained to be aware
-      of its benefits, risks, and limitations so that they know when to alert subject-matter experts.
+      The organisation trains staff who work directly with AI models to interpret outputs and to detect and manage
+      bias in data. It trains other staff who deal with the AI system, such as customer-facing officers, to be aware
+      of its benefits, risks, and limitations, so that they know when to alert subject-matter experts.
     verification: primary
   - id: imda-mgf-2e:3.7(2)(a)
     ref: "paras 3.7(1)(c)(i) and 3.7(2)(a) to (b)(i)"
     section: Internal governance structures and measures
     title: Risk management and internal controls for AI deployment
     summary: >-
-      Organisations use their existing risk management framework and a sound system of internal controls to
-      assess and manage the risks of deploying the chosen AI model, including adverse impact on individuals.
-      This includes reasonable efforts to confirm that training datasets are adequate for the purpose, and to
-      manage inaccuracy and bias risk.
+      The organisation uses its existing risk management framework and a sound system of internal controls to assess
+      and manage the risks of deploying the chosen AI model, including adverse impact on individuals. This includes
+      reasonable efforts to confirm that training datasets are adequate for the purpose, and to manage inaccuracy and
+      bias risk.
     verification: primary
   - id: imda-mgf-2e:3.7(2)(b)(ii)
     ref: "paras 3.7(1)(c)(ii) and 3.7(2)(b)(ii)"
     section: Internal governance structures and measures
     title: Monitoring and reporting of deployed AI to management
     summary: >-
-      Monitoring and reporting systems keep the appropriate level of management aware of the performance of,
-      and issues with, deployed AI. Deployed models are maintained, documented, and reviewed, with remediation
-      where needed. Monitoring may be automated to scale human oversight, for example by having systems report
-      their confidence levels.
+      Monitoring and reporting systems keep the appropriate level of management aware of the performance of, and
+      issues with, deployed AI. The organisation maintains, documents, and reviews deployed models, with remediation
+      where needed. It may automate monitoring to scale human oversight, for example by having systems report their
+      confidence levels.
     verification: primary
   - id: imda-mgf-2e:3.7(2)(b)(iii-v)
     ref: "para 3.7(2)(b)(iii) to (v)"
     section: Internal governance structures and measures
     title: Knowledge transfer and periodic review of governance arrangements
     summary: >-
-      Knowledge is handed over when key AI personnel change. The internal governance structure and measures
-      are reviewed periodically, and when the organisation or its key personnel change significantly, to
-      confirm they remain relevant and effective.
+      The organisation hands over knowledge when key AI personnel change. It reviews its internal governance structure
+      and measures periodically, and when the organisation or its key personnel change significantly, to confirm they
+      remain relevant and effective.
     verification: primary
   - id: imda-mgf-2e:3.9-3.13
     ref: "paras 3.9 to 3.13"
     section: Determining the level of human involvement in AI-augmented decision-making
     title: Weighing objectives against risks through a risk impact assessment
     summary: >-
-      Before deploying AI, organisations set out their commercial objectives and weigh them against the risks
-      of using AI in decisions, guided by corporate values and local societal norms, and including risks that
-      appear only at group level. Risks are identified, reviewed, and mitigated on a continuing basis, a
-      response plan covers failed mitigation, and the process is documented in a periodically reviewed risk
-      impact assessment.
+      Before deploying AI, the organisation sets out its commercial objectives and weighs them against the risks of
+      using AI in decisions. Corporate values and local societal norms guide this, and it includes risks that appear
+      only at group level. The organisation identifies, reviews, and mitigates risks on a continuing basis, keeps a
+      response plan for failed mitigation, and documents the process in a periodically reviewed risk impact
+      assessment.
     verification: primary
   - id: imda-mgf-2e:3.14-3.17
     ref: "paras 3.14 to 3.17"
     section: Determining the level of human involvement in AI-augmented decision-making
     title: Choosing human-in-the-loop, human-over-the-loop, or human-out-of-the-loop
     summary: >-
-      The framework describes three degrees of human oversight: in the loop (a human makes the final decision),
-      over the loop (a human supervises and can take over), and out of the loop (no human override). It offers
-      a matrix of probability and severity of harm to help choose between them, and notes other factors such as
-      the nature and reversibility of harm and operational feasibility.
+      The framework describes 3 degrees of human oversight: in the loop (a human makes the final decision), over the
+      loop (a human supervises and can take over), and out of the loop (no human override). It offers a matrix of
+      probability and severity of harm to help choose between them, and notes other factors such as the nature and
+      reversibility of harm and operational feasibility.
     verification: primary
   - id: imda-mgf-2e:3.18
     ref: "para 3.18"
@@ -120,16 +120,16 @@ requirements:
     title: Human takeover or safe shutdown for safety-critical systems
     summary: >-
       For safety-critical systems, a person should be able to assume control, with the AI system giving enough
-      information to make meaningful decisions, or the system should be able to shut down safely where human
-      control is not possible.
+      information to make meaningful decisions. Where human control is not possible, the system should be able to shut
+      down safely.
     verification: primary
   - id: imda-mgf-2e:3.23(a)
     ref: "para 3.23(a)"
     section: Operations management
     title: Understanding data lineage
     summary: >-
-      Organisations know where data came from, how it was collected, curated, and moved, and how its accuracy
-      is maintained over time. A data provenance record helps to judge data quality from its origin and later
+      The organisation knows where data came from, how it was collected, curated, and moved, and how its accuracy is
+      maintained over time. A data provenance record helps to judge data quality from its origin and later
       transformations, to trace sources of error, and to attribute data to its source.
     verification: primary
   - id: imda-mgf-2e:3.23(b)
@@ -137,88 +137,86 @@ requirements:
     section: Operations management
     title: Ensuring data quality
     summary: >-
-      Organisations understand and address the factors that affect data quality, such as accuracy,
-      completeness, veracity, recency, relevance, integrity, usability, and the effect of human filtering or
-      labelling.
+      The organisation understands and addresses the factors that affect data quality, such as accuracy, completeness,
+      veracity, recency, relevance, integrity, usability, and the effect of human filtering or labelling.
     verification: primary
   - id: imda-mgf-2e:3.23(c)
     ref: "para 3.23(c)"
     section: Operations management
     title: Minimising inherent bias in datasets
     summary: >-
-      Organisations are aware that datasets can carry inherent bias, in particular selection bias and
-      measurement bias, and take steps to mitigate it, for example by drawing on varied data sources and
-      checking that the data represents the population concerned.
+      The organisation is aware that datasets can carry inherent bias, in particular selection bias and measurement
+      bias, and takes steps to mitigate it. Examples are drawing on varied data sources and checking that the data
+      represents the population concerned.
     verification: primary
   - id: imda-mgf-2e:3.23(d-e)
     ref: "para 3.23(d) to (e)"
     section: Operations management
     title: Separate training, testing, and validation data, and periodic dataset review
     summary: >-
-      Different datasets are used for training, testing, and validation, and the model is checked for
-      systematic bias by testing it on different demographic groups. Datasets are reviewed periodically for
-      accuracy, quality, currency, relevance, and reliability, and updated with care to avoid reinforcement
-      bias from data that has already passed through the model.
+      The organisation uses different datasets for training, testing, and validation, and checks the model for
+      systematic bias by testing it on different demographic groups. It reviews datasets periodically for accuracy,
+      quality, currency, relevance, and reliability. It updates them with care, to avoid reinforcement bias from data
+      that has already passed through the model.
     verification: primary
   - id: imda-mgf-2e:3.25
     ref: "para 3.25"
     section: Operations management
     title: Risk-based selection of algorithm and model measures
     summary: >-
-      Because it may not be feasible to apply every measure to every algorithm, organisations take a risk-based
-      approach. They identify the features with the greatest impact on stakeholders and choose which measures
-      (explainability, repeatability, robustness, regular tuning, reproducibility, traceability, and
-      auditability) will best build trust.
+      Because it may not be feasible to apply every measure to every algorithm, the organisation takes a risk-based
+      approach. It identifies the features with the greatest impact on stakeholders and chooses which measures
+      (explainability, repeatability, robustness, regular tuning, reproducibility, traceability, and auditability)
+      will best build trust.
     verification: primary
   - id: imda-mgf-2e:3.26-3.29
     ref: "paras 3.26 to 3.29"
     section: Operations management
     title: Explainability
     summary: >-
-      Organisations can explain how a deployed model works and how its predictions feed into decisions. They
-      document model training and selection and the reasons for design choices, describe expected behaviour in
-      product and technical documentation, and use supplementary explanation tools for less interpretable
-      models. Counterfactuals and comparisons may serve lay audiences better, and some information may
-      reasonably be withheld, for example for fraud detection models.
+      The organisation can explain how a deployed model works and how its predictions feed into decisions. It
+      documents model training and selection and the reasons for design choices, describes expected behaviour in
+      product and technical documentation, and uses supplementary explanation tools for less interpretable models.
+      Counterfactuals and comparisons may serve lay audiences better, and the organisation may reasonably withhold
+      some information, for example for fraud detection models.
     verification: primary
   - id: imda-mgf-2e:3.30
     ref: "para 3.30"
     section: Operations management
     title: Repeatability
     summary: >-
-      Where explainability is not practicable, organisations document that the model produces consistent
-      results in the same scenario. Practices include repeatability assessments in live environments,
-      counterfactual fairness testing, handling of exceptions where results are not repeatable, and accounting
-      for changes over time in time-sensitive data.
+      Where explainability is not practicable, the organisation documents that the model produces consistent results
+      in the same scenario. Practices include repeatability assessments in live environments, counterfactual fairness
+      testing, handling of exceptions where results are not repeatable, and accounting for changes over time in
+      time-sensitive data.
     verification: primary
   - id: imda-mgf-2e:3.31-3.33
     ref: "paras 3.31 to 3.33"
     section: Operations management
     title: Robustness
     summary: >-
-      Models are tested for their ability to cope with errors and unexpected input, through scenario-based
-      testing and, on a risk basis, adversarial testing with AI developers, especially for public-facing
-      systems. Organisations that use continual learning are aware of the risk of unpredictable behaviour.
+      The organisation tests models for their ability to cope with errors and unexpected input. It uses scenario-based
+      testing and, on a risk basis, adversarial testing with AI developers, especially for public-facing systems. An
+      organisation that uses continual learning is aware of the risk of unpredictable behaviour.
     verification: primary
   - id: imda-mgf-2e:3.34-3.35
     ref: "paras 3.34 to 3.35"
     section: Operations management
     title: Regular tuning, realistic testing, and active monitoring
     summary: >-
-      An internal policy and process provide for regular model tuning as customer behaviour, objectives,
-      risks, or values change. Testing reflects the planned production environment and checks that the solution
-      generalises well and fails gracefully. Once deployed, models are actively monitored, reviewed, and tuned.
+      An internal policy and process provide for regular model tuning as customer behaviour, objectives, risks, or
+      values change. Testing reflects the planned production environment and checks that the solution generalises well
+      and fails gracefully. Once models are deployed, the organisation actively monitors, reviews, and tunes them.
     verification: primary
   - id: imda-mgf-2e:3.36-3.38
     ref: "paras 3.36 to 3.38"
     section: Operations management
     title: Traceability
     summary: >-
-      A model's decisions, and the datasets and processes that produced them, are documented in an
-      understandable way. Practices include an audit trail of model training and AI-augmented decisions,
-      recording of input data streams, and secure storage and retention of traceability data. The depth of
-      traceability is scaled to the probability and severity of harm, prior use of the model, and regulatory
-      needs.
+      The organisation documents a model's decisions, and the datasets and processes that produced them, in an
+      understandable way. Practices include an audit trail of model training and AI-augmented decisions, recording of
+      input data streams, and secure storage and retention of traceability data. The organisation scales the depth of
+      traceability to the probability and severity of harm, prior use of the model, and regulatory needs.
     verification: primary
   - id: imda-mgf-2e:3.39-3.40
     ref: "paras 3.39 to 3.40"
@@ -227,37 +225,36 @@ requirements:
     summary: >-
       An independent verification team should be able to produce the same results using the organisation's
       documentation. Practices include verification methods, replication files that capture each step of model
-      development, and checking with the provider of an off-the-shelf system whether its results are
-      reproducible. The framework treats this as resource-intensive and suited to a risk-based subset of
-      features.
+      development, and checking with the provider of an off-the-shelf system whether its results are reproducible. The
+      framework treats this as resource-intensive and suited to a risk-based subset of features.
     verification: primary
   - id: imda-mgf-2e:3.41-3.44
     ref: "paras 3.41 to 3.44"
     section: Operations management
     title: Auditability
     summary: >-
-      An AI system is ready to have its algorithms, data, and design processes assessed by internal or external
-      auditors. Organisations keep a comprehensive record of data provenance, procurement, pre-processing,
-      lineage, storage, and security, and may centralise it in a process log. This is applied on a risk basis
-      or where regulation or industry practice calls for it.
+      An AI system is ready for internal or external auditors to assess its algorithms, data, and design processes.
+      The organisation keeps a comprehensive record of data provenance, procurement, pre-processing, lineage, storage,
+      and security, and may centralise it in a process log. The organisation applies this on a risk basis or where
+      regulation or industry practice calls for it.
     verification: primary
   - id: imda-mgf-2e:3.46-3.47
     ref: "paras 3.46 to 3.47"
     section: Stakeholder interaction and communication
     title: General disclosure of AI use
     summary: >-
-      Organisations give general information on whether AI is used in their products and services, how it is
-      used in decisions about consumers, its role and extent, and the steps taken to mitigate risk. They may
-      also disclose how an AI decision can affect an individual and whether it is reversible.
+      The organisation gives general information on whether its products and services use AI, how AI is used in
+      decisions about consumers, its role and extent, and the steps taken to mitigate risk. It may also disclose how
+      an AI decision can affect an individual and whether the decision is reversible.
     verification: primary
   - id: imda-mgf-2e:3.48
     ref: "para 3.48"
     section: Stakeholder interaction and communication
     title: Policy for explanation
     summary: >-
-      Organisations develop a policy on what explanations to give individuals and when, covering how AI works
-      in the decision process, how a specific decision was reached, and its impact and consequences.
-      Explanations may be general or given on request for a specific decision, to the same standard of
+      The organisation develops a policy on what explanations to give individuals and when. The policy covers how AI
+      works in the decision process, how the organisation reached a specific decision, and its impact and
+      consequences. Explanations may be general or given on request for a specific decision, to the same standard of
       disclosure as for human decisions.
     verification: primary
   - id: imda-mgf-2e:3.49-3.51
@@ -265,28 +262,28 @@ requirements:
     section: Stakeholder interaction and communication
     title: Meeting the information needs of consumers and other stakeholders
     summary: >-
-      Organisations identify their audiences and tailor communication to each. Along the consumer journey they
-      make clear that a product is AI-enabled, describe how AI features are expected to behave, explain why a
-      feature behaved or a decision was made as it was, offer preference settings where possible, and give a
-      channel to contest certain decisions. Stakeholder strategies are tested and reviewed for effectiveness.
+      The organisation identifies its audiences and tailors communication to each. Along the consumer journey, it
+      makes clear that a product is AI-enabled, describes how AI features are expected to behave, and explains why a
+      feature behaved or a decision came out as it did. It offers preference settings where possible, and a channel to
+      contest certain decisions. It tests and reviews its stakeholder strategies for effectiveness.
     verification: primary
   - id: imda-mgf-2e:3.52-3.54
     ref: "paras 3.52 to 3.54"
     section: Stakeholder interaction and communication
     title: Opt-out, feedback channels, and decision review
     summary: >-
-      Organisations decide whether to offer an opt-out from the AI product or service, weighing factors such
-      as risk of harm, reversibility, and the cost of alternatives, and consider other recourse where no
-      opt-out is given. They provide a feedback channel, which can also be used to correct personal data, and
-      an avenue for individuals to ask for a human review of material AI decisions that affect them.
+      The organisation decides whether to offer an opt-out from the AI product or service, weighing factors such as
+      risk of harm, reversibility, and the cost of alternatives. Where it gives no opt-out, it considers other
+      recourse. It provides a feedback channel, which can also serve to correct personal data, and an avenue for
+      individuals to ask for a human review of material AI decisions that affect them.
     verification: primary
   - id: imda-mgf-2e:3.55-3.56
     ref: "paras 3.55 to 3.56"
     section: Stakeholder interaction and communication
     title: User interface testing and easy-to-understand communication
     summary: >-
-      User interfaces are tested and usability problems fixed before deployment. Individuals are told if their
-      responses will be used to train the system. Communication is written to be easily understood, with
+      The organisation tests user interfaces and fixes usability problems before deployment. It tells individuals if
+      it will use their responses to train the system. It writes communication to be easily understood, with
       readability tools and visual aids where helpful, particularly for higher-impact decisions.
     verification: primary
   - id: imda-mgf-2e:3.57-3.58
@@ -294,26 +291,25 @@ requirements:
     section: Stakeholder interaction and communication
     title: Acceptable use policies for users of AI systems
     summary: >-
-      Where a solution also learns from real-life user input, organisations may set acceptable use policies
-      that bound how individuals interact with it, for example by restricting attempts to manipulate, reverse
-      engineer, disable, or disrupt the AI-powered service.
+      Where a solution also learns from real-life user input, the organisation may set acceptable use policies that
+      bound how individuals interact with it. An example is restricting attempts to manipulate, reverse engineer,
+      disable, or disrupt the AI-powered service.
     verification: primary
   - id: imda-mgf-2e:3.59-3.61
     ref: "paras 3.59 to 3.61"
     section: Stakeholder interaction and communication
     title: Obtaining information and support from AI solution providers
     summary: >-
-      Organisations that procure AI obtain enough information and support from the solution provider to meet
-      their own objectives and align with the framework. Topics include training data, model training and
-      selection, human involvement, inferences, where algorithms are used, and bias safeguards. The provider
-      may also need to help with regulator queries.
+      An organisation that procures AI obtains enough information and support from the solution provider to meet its
+      own objectives and align with the framework. Topics include training data, model training and selection, human
+      involvement, inferences, where algorithms are used, and bias safeguards. The provider may also need to help with
+      regulator queries.
     verification: primary
   - id: imda-mgf-2e:3.62
     ref: "para 3.62"
     section: Stakeholder interaction and communication
     title: Ethical evaluation against evolving standards
     summary: >-
-      As ethical standards for AI evolve, organisations evaluate whether their AI governance practices and
-      processes are in line with them, and make the outcome of that evaluation available to relevant
-      stakeholders.
+      As ethical standards for AI evolve, the organisation evaluates whether its AI governance practices and processes
+      are in line with them, and makes the outcome of that evaluation available to relevant stakeholders.
     verification: primary

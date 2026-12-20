@@ -7,7 +7,7 @@ framework:
   jurisdiction: International
   version: "2026"
   status: final
-  status_note: Published 2026 edition, current as at the retrieval date. The project repository gives the release date as 4 August 2026, while the publication page on genai.owasp.org is dated 3 August 2026. The source content is licensed CC BY-SA 4.0, and the summaries here are our own paraphrases.
+  status_note: Published 2026 edition, current as at the retrieval date. The project repository gives the release date as 4 August 2026. The publication page on genai.owasp.org is dated 3 August 2026. The source content is licensed CC BY-SA 4.0, and the summaries here are the project's own paraphrases.
   nature: industry-guidance
   published_on: "2026-08-04"
   source_url: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
@@ -24,89 +24,89 @@ framework:
   retrieved_on: "2026-12-18"
   content_policy: paraphrase
   fsi_lens: false
-  description: A community-ranked list of the ten most critical security risks for applications built on large language models, each with example attack scenarios and recommended prevention and mitigation measures. The entries are risks, not obligations, so mappings here reflect how far each entry's recommended mitigations line up with a canonical control. The same project publishes a separate OWASP Top 10 for Agentic Applications (ASI entries), which the 2026 LLM list cross-refers to for agent-specific risks. That list is not mapped here.
+  description: A community-ranked list of the 10 most critical security risks for applications built on large language models, each with example attack scenarios and recommended prevention and mitigation measures. The entries are risks, not obligations, so mappings here reflect how far each entry's recommended mitigations line up with a canonical control. The same project publishes a separate OWASP Top 10 for Agentic Applications (ASI entries), which the 2026 LLM list cross-refers to for agent-specific risks. The project does not map that list.
   change_notes:
     - The 2026 edition replaces the 2025 edition (published November 2024). The 2025 list was LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, and LLM10 Unbounded Consumption.
     - The 2026 edition keeps LLM01 and LLM02 in place and renumbers the rest. Excessive Agency moves from LLM06 to LLM03, Supply Chain from LLM03 to LLM04, Data and Model Poisoning from LLM04 to LLM05, Unbounded Consumption from LLM10 to LLM06, Misinformation from LLM09 to LLM07, Vector and Embedding Weaknesses from LLM08 to LLM09, and Improper Output Handling from LLM05 to LLM10.
     - The 2025 entry System Prompt Leakage (LLM07) has no entry of that name in 2026. Its subject matter sits within the new and wider LLM08:2026 Hidden Context Exposure, which also covers developer instructions, retrieved policy text, and tool schemas. The preface to the 2026 edition states that System Prompt Leakage is now Hidden Context Exposure, a broader treatment of the same failure.
-    - Entry identifiers carry the edition year (for example LLM03:2026), so the same number means a different risk in the 2025 and 2026 editions. Always cite the year.
+    - Entry IDs carry the edition year (for example LLM03:2026), so the same number means a different risk in the 2025 and 2026 editions. Always cite the year.
     - The project began as the OWASP Top 10 for Large Language Model Applications (versions 1.0 and 1.1 in 2023) and now sits under the OWASP GenAI Security Project at genai.owasp.org.
 requirements:
   - id: owasp-llm-top10:LLM01
     ref: "LLM01:2026"
     section: OWASP Top 10 for LLM Applications 2026
     title: Prompt Injection
-    summary: Input reaching the model, whether typed by a user or carried in retrieved content, tool output, images, audio, or stored memory, can change its behaviour in ways the developer did not intend, because models do not separate instructions from data. The entry treats full prevention as unavailable today and recommends layered defences, such as validating outputs against a strict schema in trusted code, filtering every modality, keeping credentials and privileges outside the model, human confirmation before privileged or irreversible actions, and testing against adaptive attackers.
+    summary: "Input that reaches the model, whether typed by a user or carried in retrieved content, tool output, images, audio, or stored memory, can change its behaviour in ways the developer did not intend. This happens because models do not separate instructions from data. The entry treats full prevention as unavailable today and recommends layered defences: validating outputs against a strict schema in trusted code, filtering every modality, keeping credentials and privileges outside the model, human confirmation before privileged or irreversible actions, and testing against adaptive attackers."
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM01_PromptInjection.md
     verification: primary
   - id: owasp-llm-top10:LLM02
     ref: "LLM02:2026"
     section: OWASP Top 10 for LLM Applications 2026
     title: Sensitive Information Disclosure
-    summary: An LLM system can expose confidential, regulated, or proprietary data through its answers and through other channels such as tool-call arguments, reasoning traces, logs, embeddings, and timing signals. Recommended measures are tiered and include governing and classifying corpora, scrubbing personal data at ingest, sending providers only the fields a task needs, authorising access before retrieval, keeping secrets out of system prompts, restricting and scrubbing logs, differential privacy, verifiable erasure, and disclosure-focused red teaming as a release gate.
+    summary: "An LLM system can expose confidential, regulated, or proprietary data through its answers and through other channels such as tool-call arguments, reasoning traces, logs, embeddings, and timing signals. Recommended measures are tiered and include governing and classifying corpora, scrubbing personal data at ingest, sending providers only the fields a task needs, authorising access before retrieval, keeping secrets out of system prompts, restricting and scrubbing logs, differential privacy, verifiable erasure, and disclosure-focused red teaming as a release gate."
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM02_SensitiveInformationDisclosure.md
     verification: primary
   - id: owasp-llm-top10:LLM03
     ref: "LLM03:2026"
     section: OWASP Top 10 for LLM Applications 2026
     title: Excessive Agency
-    summary: Damaging actions can follow from unexpected, ambiguous, or manipulated model output when an LLM system has more functionality, permissions, or autonomy than its task needs. Recommended measures are to minimise the tools offered, their functions, and their permissions, to avoid open-ended tools, to run tools in the requesting user's security context, to require human approval for high-impact actions, to enforce authorisation in code outside the model, and to limit damage through tool-use monitoring, rate limits, and circuit breakers.
+    summary: "Damaging actions can follow from unexpected, ambiguous, or manipulated model output when an LLM system has more functionality, permissions, or autonomy than its task needs. Recommended measures are to minimise the tools offered, their functions, and their permissions, to avoid open-ended tools, and to run tools in the requesting user's security context. Further recommended measures are to require human approval for high-impact actions, to enforce authorisation in code outside the model, and to limit damage through tool-use monitoring, rate limits, and circuit breakers."
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM03_ExcessiveAgency.md
     verification: primary
-    notes: Was LLM06 in the 2025 edition. Agent-specific variants are covered by the separate OWASP Top 10 for Agentic Applications.
+    notes: The 2025 edition numbered this entry LLM06. The separate OWASP Top 10 for Agentic Applications covers agent-specific variants.
   - id: owasp-llm-top10:LLM04
     ref: "LLM04:2026"
     section: OWASP Top 10 for LLM Applications 2026
     title: Supply Chain
-    summary: Third-party models, adapters, datasets, conversion and merge pipelines, and deployment platforms can be tampered with, poisoned, or swapped for malicious artefacts. Recommended measures include vetting data sources and suppliers, vulnerability and patch management for components, red teaming and evaluation of third-party models at selection and in production, a signed inventory of components that extends bills of materials to models and datasets, provenance and integrity checks such as signing and hashes, and integrity protection for models deployed at the edge.
+    summary: "Third-party models, adapters, datasets, conversion and merge pipelines, and deployment platforms can be tampered with, poisoned, or swapped for malicious artefacts. Recommended measures include vetting data sources and suppliers, vulnerability and patch management for components, and red teaming and evaluation of third-party models at selection and in production. They also include a signed inventory of components that extends bills of materials to models and datasets, provenance and integrity checks such as signing and hashes, and integrity protection for models deployed at the edge."
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM04_SupplyChain.md
     verification: primary
-    notes: Was LLM03 in the 2025 edition.
+    notes: The 2025 edition numbered this entry LLM03.
   - id: owasp-llm-top10:LLM05
     ref: "LLM05:2026"
     section: OWASP Top 10 for LLM Applications 2026
     title: Data and Model Poisoning
-    summary: An adversary, or an unsafe process, can manipulate data or model artefacts at pre-training, fine-tuning, embedding, retrieval, or distribution so that the system carries backdoors, bias, or exploitable weaknesses while still appearing to work. Recommended measures include lineage tracking with signing and verification, strict validation of incoming data, trust boundaries and filtering for retrieved content, sandboxing, anomaly detection across pipelines, data version control with rollback, controlled retraining loops, and red teaming for hidden backdoors.
+    summary: "An adversary, or an unsafe process, can manipulate data or model artefacts at pre-training, fine-tuning, embedding, retrieval, or distribution, so that the system carries backdoors, bias, or exploitable weaknesses while still appearing to work. Recommended measures include lineage tracking with signing and verification, strict validation of incoming data, trust boundaries and filtering for retrieved content, sandboxing, anomaly detection across pipelines, data version control with rollback, controlled retraining loops, and red teaming for hidden backdoors."
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM05_DataModelPoisoning.md
     verification: primary
-    notes: Was LLM04 in the 2025 edition.
+    notes: The 2025 edition numbered this entry LLM04.
   - id: owasp-llm-top10:LLM06
     ref: "LLM06:2026"
     section: OWASP Top 10 for LLM Applications 2026
     title: Unbounded Consumption
-    summary: Without controls on how inference resources are used, attackers can degrade availability, run up unsustainable costs, or clone a model through high-volume querying. Recommended measures include token-aware rate limits and input size checks, hard spending caps that halt inference, resource allocation management, sandboxing of network access, graceful degradation, limits on queued actions, detection of runaway tool interactions, agent circuit breakers such as step, time, and cost ceilings, and hardening of inference infrastructure.
+    summary: "Without controls on how inference resources are used, attackers can degrade availability, run up unsustainable costs, or clone a model through high-volume querying. Recommended measures include token-aware rate limits and input size checks, hard spending caps that halt inference, resource allocation management, sandboxing of network access, graceful degradation, limits on queued actions, detection of runaway tool interactions, agent circuit breakers such as step, time, and cost ceilings, and hardening of inference infrastructure."
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM06_UnboundedConsumption.md
     verification: primary
-    notes: Was LLM10 in the 2025 edition.
+    notes: The 2025 edition numbered this entry LLM10.
   - id: owasp-llm-top10:LLM07
     ref: "LLM07:2026"
     section: OWASP Top 10 for LLM Applications 2026
     title: Misinformation
-    summary: A model can produce incorrect, incomplete, unsupported, or misleading output that looks credible enough to drive a human decision, an automated workflow, or an agent action, with overreliance as a key factor. Recommended measures include grounding claims in authoritative and current sources, separating generation from execution and verifying claims before acting, validating tool calls, approval workflows for high-impact actions, structured outputs that expose omissions, limiting blast radius, calibrating human and system trust, and continuous adversarial evaluation.
+    summary: "A model can produce incorrect, incomplete, unsupported, or misleading output that looks credible enough to drive a human decision, an automated workflow, or an agent action, with overreliance as a key factor. Recommended measures include grounding claims in authoritative and current sources, separating generation from execution, verifying claims before acting, validating tool calls, approval workflows for high-impact actions, structured outputs that expose omissions, limiting blast radius, calibrating human and system trust, and continuous adversarial evaluation."
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM07_Misinformation.md
     verification: primary
-    notes: Was LLM09 in the 2025 edition.
+    notes: The 2025 edition numbered this entry LLM09.
   - id: owasp-llm-top10:LLM08
     ref: "LLM08:2026"
     section: OWASP Top 10 for LLM Applications 2026
     title: Hidden Context Exposure
-    summary: System prompts, developer instructions, retrieved policy text, tool schemas, and other material assembled into the model's context but not meant for users can be extracted, inferred, or reconstructed. The entry advises designing on the assumption that hidden context is discoverable. Keep credentials and other secrets out of it, do not rely on it as the main way to control behaviour, use deterministic guardrails instead, and enforce authorisation and privilege separation outside the model.
+    summary: "System prompts, developer instructions, retrieved policy text, tool schemas, and other material assembled into the model's context but not meant for users can be extracted, inferred, or reconstructed. The entry advises designing on the assumption that hidden context is discoverable: keeping credentials and other secrets out of it, not relying on it as the main way to control behaviour, using deterministic guardrails instead, and enforcing authorisation and privilege separation outside the model."
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM08_HiddenContextExposure.md
     verification: primary
-    notes: Renamed and widened in 2026. The edition's preface states that the 2025 entry LLM07 System Prompt Leakage is now Hidden Context Exposure, covering all hidden context.
+    notes: OWASP renamed and widened the entry in 2026. The edition's preface states that the 2025 entry LLM07 System Prompt Leakage is now Hidden Context Exposure, covering all hidden context.
   - id: owasp-llm-top10:LLM09
     ref: "LLM09:2026"
     section: OWASP Top 10 for LLM Applications 2026
     title: Vector and Embedding Weaknesses
-    summary: Applications that embed content and use similarity search, including retrieval-augmented generation, vector-backed agent memory, and semantic caches, are exposed to retrieval poisoning, embedding inversion, retrieval jamming, and cross-tenant access failures. Recommended measures include tenant scoping enforced inside the index query, content normalisation and provenance tracking for every embedding, segregating indexes by trust tier, anomaly detection at ingest and retrieval, deletion and encryption lifecycle controls, and immutable retrieval logs.
+    summary: "Applications that embed content and use similarity search, including retrieval-augmented generation, vector-backed agent memory, and semantic caches, are exposed to retrieval poisoning, embedding inversion, retrieval jamming, and cross-tenant access failures. Recommended measures include tenant scoping enforced inside the index query, content normalisation and provenance tracking for every embedding, segregating indexes by trust tier, anomaly detection at ingest and retrieval, deletion and encryption lifecycle controls, and immutable retrieval logs."
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM09_VectorAndEmbeddingWeaknesses.md
     verification: primary
-    notes: Was LLM08 in the 2025 edition.
+    notes: The 2025 edition numbered this entry LLM08.
   - id: owasp-llm-top10:LLM10
     ref: "LLM10:2026"
     section: OWASP Top 10 for LLM Applications 2026
     title: Improper Output Handling
-    summary: Model output passed to browsers, databases, shells, or other downstream components without enough validation and sanitisation can lead to cross-site scripting, request forgery, privilege escalation, or remote code execution. Recommended measures include treating the model as an untrusted user, validating its responses before they reach backend functions, context-aware output encoding, parameterised queries, content security policies, stripping control characters, blocking automatic outbound requests from rendered output, and monitoring outputs for signs of exploitation.
+    summary: "Model output passed to browsers, databases, shells, or other downstream components without enough validation and sanitisation can lead to cross-site scripting, request forgery, privilege escalation, or remote code execution. Recommended measures include treating the model as an untrusted user, validating its responses before they reach backend functions, context-aware output encoding, parameterised queries, content security policies, stripping control characters, blocking automatic outbound requests from rendered output, and monitoring outputs for signs of exploitation."
     source_url: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM10_ImproperOutputHandling.md
     verification: primary
-    notes: Was LLM05 in the 2025 edition.
+    notes: The 2025 edition numbered this entry LLM05.

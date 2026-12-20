@@ -1,5 +1,5 @@
 # Project MindForge: AI Risk Management Handbook (Executive Handbook, Operationalisation Handbook, and Implementation Examples).
-# Summaries and titles are our own paraphrase. See the source documents on mas.gov.sg for the authoritative text.
+# Summaries and titles are the project's own paraphrase. See the source documents on mas.gov.sg for the authoritative text.
 schema_version: "1.2.0"
 framework:
   id: mas-mindforge
@@ -10,14 +10,15 @@ framework:
   version: "Executive Handbook, November 2025; Operationalisation Handbook and Implementation Examples, January 2026"
   status: final
   status_note: >-
-    Published industry guidance, not regulation and not a statement of MAS supervisory expectations. The handbooks describe
-    themselves as a companion guide written by and for the financial industry, call their Considerations recommendations,
-    and say each institution decides which practices are relevant and proportionate. MAS describes Project MindForge as an
-    industry initiative that it leads and a consortium delivers. The Executive Handbook is dated November 2025 and the
-    Operationalisation Handbook and Implementation Examples are dated January 2026 (MAS announced them on 20 March 2026).
-    Both handbooks were written against the proposed MAS Guidelines on AI Risk Management (consultation paper of
-    13 November 2025). As retrieved on 18 December 2026 they had not been reissued to reflect the final Guidelines of
-    7 October 2026, although the consortium states an intention to align them with the final version.
+    Published industry guidance, not regulation and not a statement of MAS supervisory expectations. The handbooks
+    describe themselves as a companion guide written by and for the financial industry, call their Considerations
+    recommendations, and say each institution decides which practices are relevant and proportionate. MAS describes
+    Project MindForge as an industry initiative that it leads and a consortium delivers. The Executive Handbook is
+    dated November 2025, and the Operationalisation Handbook and Implementation Examples are dated January 2026 (MAS
+    announced them on 20 March 2026). The consortium wrote both handbooks against the proposed MAS Guidelines on AI
+    Risk Management (consultation paper of 13 November 2025). When the project retrieved them on 18 December 2026, the
+    consortium had not reissued them to reflect the final Guidelines of 7 October 2026, although it states an
+    intention to align them with the final version.
   nature: industry-guidance
   published_on: "2025-11-13"
   source_url: https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge
@@ -50,33 +51,34 @@ framework:
   content_policy: paraphrase
   fsi_lens: true
   description: >-
-    Industry handbook on AI governance and risk management for financial institutions of all sizes, covering traditional,
-    generative, and agentic AI. It is built from 17 Considerations (C1 to C17) in four sections: Scope and Oversight (C1),
-    AI Risk Management (C2 to C6), AI Lifecycle Management (C7 to C15, across five lifecycle stages), and Enablers (C16
-    and C17). The Considerations carry 60 Practices in total, which the Operationalisation Handbook expands with
-    operationalisation guidance, illustrations, and appendices, including an AI risk taxonomy of 41 risks in seven
-    dimensions (Appendix B) and a mapping of the Considerations to the FEAT Principles and the proposed MAS Guidelines
-    (Appendix D). Sources verified on mas.gov.sg on 18 December 2026: Executive Handbook (November 2025),
-    Operationalisation Handbook (January 2026), Implementation Examples (January 2026), and the Phase 1 white paper
-    (May 2024). This file models the Considerations as requirements, with 57 Practices as child requirements.
+    Industry handbook on AI governance and risk management for financial institutions of all sizes, covering
+    traditional, generative, and agentic AI. It has 17 Considerations (C1 to C17) in 4 sections: Scope and Oversight
+    (C1), AI Risk Management (C2 to C6), AI Lifecycle Management (C7 to C15, across 5 lifecycle stages), and Enablers
+    (C16 and C17). The Considerations carry 60 Practices in total, which the Operationalisation Handbook expands with
+    operationalisation guidance, illustrations, and appendices. The appendices include an AI risk taxonomy of 41 risks
+    in 7 dimensions (Appendix B) and a mapping of the Considerations to the FEAT Principles and the proposed MAS
+    Guidelines (Appendix D). The project verified these sources on mas.gov.sg on 18 December 2026: Executive Handbook
+    (November 2025), Operationalisation Handbook (January 2026), Implementation Examples (January 2026), and the Phase
+    1 white paper (May 2024). This file models the Considerations as requirements, with 57 Practices as child
+    requirements.
   change_notes:
-    - "All four source documents were downloaded from mas.gov.sg and read on 18 December 2026. Executive Handbook: cover date November 2025. Operationalisation Handbook and Implementation Examples: cover date January 2026, announced by MAS on 20 March 2026. Phase 1 white paper: no cover date, executive summary released 15 November 2023 and full paper published May 2024."
-    - "Structure confirmed from both handbooks: 17 Considerations and 60 Practices under four sections. Three Considerations (C10, C15, and C17) have a single Practice that restates the Consideration, so those Practices are folded into the parent. The other 57 Practices are child requirements with ids of the form C5-P1."
-    - "Section 1 is headed 'Scope and Oversight' in the Executive Handbook and in the body of both handbooks. The contents page of the Operationalisation Handbook words it 'Scope & AI Oversight'. Subsection 1.1 (Scope and Application) holds no Consideration."
-    - "Official mapping to FEAT (Operationalisation Handbook, Appendix D, which the Executive Handbook calls indicative): MindForge states that seven Considerations (C6, C9, C11, C13, C15, C16, and C17) do not correspond directly to an existing FEAT Principle, and describes C2 as foundational to implementing all 14 Principles without naming any. No FEAT links have been invented for those seven."
-    - "Official mapping to the MAS Guidelines: Appendix D maps the Considerations, at a high level, to the proposed Guidelines as they appear in the November 2025 consultation paper, using its section numbers (2 AI Oversight, 3 Key AI Risk Management Systems, Policies and Procedures, 4 AI Life Cycle Controls, and 5 AI Capability & Capacity). The final Guidelines of 7 October 2026 inserted a new Section 2 (Application of the Guidelines), so those four sections kept their titles and became Sections 3, 4, 5, and 6. Our requirement_links cite the final sections and keep MindForge's consultation reference in a note."
-    - "The handbooks had not been updated for the final Guidelines when retrieved. Both still refer to the 'proposed' Guidelines, and the consortium says it aims to align the text with the final version. Statements in the handbooks about the Guidelines should be read as describing the consultation draft."
-    - "ABS top risks: both handbooks say the ABS Handbook on Generative AI Guardrails in Banking (May 2025) highlighted ten top risks, and both list the same ten in Subsection 1.1. The taxonomy table in Appendix B of the Operationalisation Handbook tags eleven risks. See data/risk-taxonomies/mindforge.yaml."
-    - "Lifecycle stage 3 is 'Onboarding, Build, and Review' in subsection headings and in Appendix B, but several lifecycle figures in both handbooks label it 'Onboarding, Build & Validation'."
-    - "Three risk dimensions were renamed between the Phase 1 white paper and the handbooks: Ethics and Impact became Ethics, Transparency and Explainability became Transparency, and Monitoring and Stability became Robustness & Stability."
-    - "The Implementation Examples document holds four case studies (DBS, Julius Baer, Prudential, and an unnamed investment firm) and no Considerations of its own, so it contributes no requirements."
+    - "The project downloaded all 4 source documents from mas.gov.sg and read them on 18 December 2026. Executive Handbook: cover date November 2025. Operationalisation Handbook and Implementation Examples: cover date January 2026, announced by MAS on 20 March 2026. Phase 1 white paper: no cover date, executive summary released 15 November 2023, and full paper published May 2024."
+    - "Both handbooks confirm the structure: 17 Considerations and 60 Practices under 4 sections. Of these, C10, C15, and C17 each have a single Practice that restates the Consideration, so the project folds those Practices into the parent. The other 57 Practices are child requirements with IDs of the form C5-P1."
+    - "Section 1 is headed “Scope and Oversight” in the Executive Handbook and in the body of both handbooks. The contents page of the Operationalisation Handbook words it “Scope & AI Oversight”. Subsection 1.1 (Scope and Application) holds no Consideration."
+    - "Official mapping to FEAT (Operationalisation Handbook, Appendix D, which the Executive Handbook calls indicative): MindForge states that 7 Considerations (C6, C9, C11, C13, C15, C16, and C17) do not correspond directly to an existing FEAT Principle. It describes C2 as foundational to implementing all 14 Principles, without naming any. The project has invented no FEAT links for those 7."
+    - "Official mapping to the MAS Guidelines: Appendix D maps the Considerations, at a high level, to the proposed Guidelines in the November 2025 consultation paper. It uses that paper's section numbers (2 AI Oversight, 3 Key AI Risk Management Systems, Policies and Procedures, 4 AI Life Cycle Controls, and 5 AI Capability & Capacity). The final Guidelines of 7 October 2026 inserted a new Section 2 (Application of the Guidelines), so those 4 sections kept their titles and became Sections 3, 4, 5, and 6. The project's requirement_links cite the final sections and keep MindForge's consultation reference in a note."
+    - "When the project retrieved them, the handbooks had not been updated for the final Guidelines. Both still refer to the “proposed” Guidelines, and the consortium says it aims to align the text with the final version. Statements in the handbooks about the Guidelines should be read as describing the consultation draft."
+    - "ABS top risks: both handbooks say the ABS Handbook on Generative AI Guardrails in Banking (May 2025) highlighted 10 top risks, and both list the same 10 in Subsection 1.1. The taxonomy table in Appendix B of the Operationalisation Handbook tags 11 risks. See data/risk-taxonomies/mindforge.yaml."
+    - "Lifecycle stage 3 is “Onboarding, Build, and Review” in subsection headings and in Appendix B, but several lifecycle figures in both handbooks label it “Onboarding, Build & Validation”."
+    - "The handbooks renamed 3 risk dimensions from the Phase 1 white paper: Ethics and Impact became Ethics, Transparency and Explainability became Transparency, and Monitoring and Stability became Robustness & Stability."
+    - "The Implementation Examples document holds 4 case studies (DBS, Julius Baer, Prudential, and an unnamed investment firm) and no Considerations of its own, so it contributes no requirements."
   timeline:
     - date: "2023-11-15"
       event: "Executive summary of the Phase 1 white paper released."
       source_url: https://www.mas.gov.sg/schemes-and-initiatives/project-mindforge
       verification: primary
     - date: "2024-05-24"
-      event: "Full Phase 1 white paper, Emerging Risks and Opportunities of Generative AI for Banks, published in May 2024 per the handbooks. MAS states no day; the date shown is the last-modified date in the PDF metadata."
+      event: "Full Phase 1 white paper, Emerging Risks and Opportunities of Generative AI for Banks, published in May 2024 per the handbooks. MAS states no day. The date shown is the last-modified date in the PDF metadata."
       source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/emerging-risks-and-opportunities-of-generative-ai-for-banks.pdf
       verification: primary
     - date: "2025-11-13"
@@ -94,15 +96,15 @@ requirements:
     ref: "C1"
     section: "1. Scope and Oversight / 1.2 Define Responsibilities for AI Oversight"
     title: "AI governance and risk management operating model"
-    summary: "Define a clear operating model for governing AI by building on existing enterprise functions and uplifting them where needed. It should cover the board, senior management, and operational governance, and be backed by measures that show whether the model is working."
+    summary: "The institution is to define a clear operating model for governing AI by building on existing enterprise functions and uplifting them where needed. The model should cover the board, senior management, and operational governance, and be backed by measures that show whether it is working."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "The handbook says none of its Considerations require a new position or unit. Has 4 Practices."
+    notes: "The handbook says none of its Considerations requires a new position or unit. The Consideration has 4 Practices."
   - id: mas-mindforge:C1-P1
     ref: "C1 P1"
     section: "1. Scope and Oversight / 1.2 Define Responsibilities for AI Oversight"
     title: "Board and senior management responsibilities for AI"
-    summary: "Add AI governance and risk management duties to the relevant board and senior management roles, for example endorsing key AI governance documents, seeing that AI skills exist and AI risks are managed, implementing the framework, and keeping the board informed."
+    summary: "The institution is to add AI governance and risk management duties to the relevant board and senior management roles. Examples are endorsing key AI governance documents, seeing that AI skills exist and AI risks are managed, implementing the framework, and keeping the board informed."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 1 (child of mas-mindforge:C1)."
@@ -110,7 +112,7 @@ requirements:
     ref: "C1 P2"
     section: "1. Scope and Oversight / 1.2 Define Responsibilities for AI Oversight"
     title: "Clear roles for operational governance functions"
-    summary: "Assign clear roles and responsibilities to operational governance functions, such as the three lines of defence or new bodies where needed, so that every AI governance and risk management activity across the enterprise has an owner."
+    summary: "The institution is to assign clear roles and responsibilities to operational governance functions, such as the three lines of defence or new bodies where needed, so that every AI governance and risk management activity across the enterprise has an owner."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 1 (child of mas-mindforge:C1)."
@@ -118,7 +120,7 @@ requirements:
     ref: "C1 P3"
     section: "1. Scope and Oversight / 1.2 Define Responsibilities for AI Oversight"
     title: "Governance processes, forums, and tools updated for AI"
-    summary: "Update existing governance processes, forums, templates, and tools so they can handle AI-specific risks, for example by adding AI questions to existing workflows and questionnaires and widening the mandate of existing forums, or by creating new forums where needed."
+    summary: "The institution is to update existing governance processes, forums, templates, and tools so they can handle AI-specific risks. Examples are adding AI questions to existing workflows and questionnaires, widening the mandate of existing forums, or creating new forums where needed."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 3 of Consideration 1 (child of mas-mindforge:C1)."
@@ -126,7 +128,7 @@ requirements:
     ref: "C1 P4"
     section: "1. Scope and Oversight / 1.2 Define Responsibilities for AI Oversight"
     title: "Operating effectiveness and horizon scanning"
-    summary: "Measure how well the AI governance operating model works through metrics, issue reporting, and feedback, scan for new risks and regulatory developments, and use the results in a periodic improvement exercise."
+    summary: "The institution is to measure how well the AI governance operating model works through metrics, issue reporting, and feedback. It is also to scan for new risks and regulatory developments, and use the results in a periodic improvement exercise."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 4 of Consideration 1 (child of mas-mindforge:C1)."
@@ -135,15 +137,15 @@ requirements:
     ref: "C2"
     section: "2. AI Risk Management / 2.1 Ensure Effective AI-Related Policies, Procedures, and Standards"
     title: "Governance documents that define AI concepts, processes, and responsibilities"
-    summary: "Make sure policies, procedures, and standards define the key AI concepts, processes, and responsibilities, and keep them current and effective in supporting the institution's whole approach to AI governance and risk management."
+    summary: "The institution's policies, procedures, and standards define the key AI concepts, processes, and responsibilities. The institution is to keep them current and effective in supporting its whole approach to AI governance and risk management."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "MindForge's own mapping describes this Consideration as foundational to implementing all 14 FEAT Principles, without naming individual principles. Has 2 Practices."
+    notes: "MindForge's own mapping describes this Consideration as foundational to implementing all 14 FEAT Principles, without naming individual principles. The Consideration has 2 Practices."
   - id: mas-mindforge:C2-P1
     ref: "C2 P1"
     section: "2. AI Risk Management / 2.1 Ensure Effective AI-Related Policies, Procedures, and Standards"
     title: "AI principles, definitions, and AI identification"
-    summary: "Lay the conceptual foundations: set the institution's AI principles, adopt one definition of AI and related governance concepts, and set up an AI identification framework. The framework covers standards for applying the definition, controls that limit unidentified 'shadow AI' (including identification of AI in third-party products and services), clear responsibilities with a designated final authority or forum to settle differences, and documentation. Review all of these periodically."
+    summary: "The institution is to lay the conceptual foundations: set its AI principles, adopt one definition of AI and related governance concepts, and set up an AI identification framework. The framework covers standards for applying the definition, and controls that limit unidentified “shadow AI”, including identification of AI in third-party products and services. It also covers clear responsibilities, with a designated final authority or forum to settle differences, and documentation. The institution is also to review all of these periodically."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 2 (child of mas-mindforge:C2)."
@@ -151,7 +153,7 @@ requirements:
     ref: "C2 P2"
     section: "2. AI Risk Management / 2.1 Ensure Effective AI-Related Policies, Procedures, and Standards"
     title: "AI embedded across governance documents, with periodic review"
-    summary: "Assess the full set of enterprise governance documents for AI gaps, close them by amending or adding documents, communicate the changes to relevant staff, and reassess periodically as AI technology and risks evolve."
+    summary: "The institution is to assess the full set of enterprise governance documents for AI gaps and close them by amending or adding documents. It is also to communicate the changes to relevant staff, and reassess periodically as AI technology and risks evolve."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 2 (child of mas-mindforge:C2)."
@@ -160,15 +162,15 @@ requirements:
     ref: "C3"
     section: "2. AI Risk Management / 2.2 Enhance Organisation-Level Risk Management"
     title: "AI risks in the enterprise risk framework, risk appetite, and KRIs"
-    summary: "Extend the organisational risk framework and risk appetite so that they include AI-specific enterprise risks, strategies, and key risk indicators that track, monitor, and mitigate those risks."
+    summary: "The institution is to extend its organisational risk framework and risk appetite to include AI-specific enterprise risks, strategies, and key risk indicators that track, monitor, and mitigate those risks."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "Has 4 Practices."
+    notes: "The Consideration has 4 Practices."
   - id: mas-mindforge:C3-P1
     ref: "C3 P1"
     section: "2. AI Risk Management / 2.2 Enhance Organisation-Level Risk Management"
     title: "AI-specific risks captured in the enterprise risk taxonomy"
-    summary: "Identify the new or heightened AI risks relevant to the institution, reflect them in the enterprise risk taxonomy (within existing risks or as new ones), assess them by likelihood and materiality, give senior leadership a portfolio view, and review the list periodically."
+    summary: "The institution is to identify the new or heightened AI risks relevant to it and reflect them in the enterprise risk taxonomy, within existing risks or as new ones. It is also to assess them by likelihood and materiality, give senior leadership a portfolio view, and review the list periodically."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 3 (child of mas-mindforge:C3)."
@@ -176,7 +178,7 @@ requirements:
     ref: "C3 P2"
     section: "2. AI Risk Management / 2.2 Enhance Organisation-Level Risk Management"
     title: "Enterprise controls assessed and uplifted for AI"
-    summary: "Assess whether existing organisation-level controls, such as access management, data protection, and incident response, are adequate for AI-specific enterprise risks, strengthen or supplement them where gaps exist, and keep their adequacy under review."
+    summary: "The institution is to assess whether existing organisation-level controls, such as access management, data protection, and incident response, are adequate for AI-specific enterprise risks. It is also to strengthen or supplement them where gaps exist, and keep their adequacy under review."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 3 (child of mas-mindforge:C3)."
@@ -184,7 +186,7 @@ requirements:
     ref: "C3 P3"
     section: "2. AI Risk Management / 2.2 Enhance Organisation-Level Risk Management"
     title: "AI key risk indicators and tracking of incidents and risk events"
-    summary: "Put key risk indicators for AI-specific risks in place with competent owners, track AI risk at organisation or portfolio level, record AI incidents, issues, and risk events by severity, and check that response practices suit AI-specific risks."
+    summary: "The institution is to put key risk indicators for AI-specific risks in place, with competent owners, and track AI risk at organisation or portfolio level. It is also to record AI incidents, issues, and risk events by severity, and check that response practices suit AI-specific risks."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 3 of Consideration 3 (child of mas-mindforge:C3)."
@@ -192,7 +194,7 @@ requirements:
     ref: "C3 P4"
     section: "2. AI Risk Management / 2.2 Enhance Organisation-Level Risk Management"
     title: "Monitoring of AI risk events and KRI threshold breaches"
-    summary: "Monitor AI-specific key risk indicators and risk events against thresholds, to a degree that matches the institution's risk appetite, and make sure there are practices for responding when a threshold is breached."
+    summary: "The institution is to monitor AI-specific key risk indicators and risk events against thresholds, to a degree that matches its risk appetite, and make sure there are practices for responding when a threshold is breached."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 4 of Consideration 3 (child of mas-mindforge:C3)."
@@ -201,15 +203,15 @@ requirements:
     ref: "C4"
     section: "2. AI Risk Management / 2.3 Uplift Practices for Managing Third Party AI Risks"
     title: "Procurement and third-party risk management uplifted for AI"
-    summary: "Strengthen existing procurement and third-party risk management for AI-specific risks. This covers disclosure templates, vendor assessment and procurement, detection and notification of changes, contracting, and access to relevant AI expertise."
+    summary: "The institution is to strengthen existing procurement and third-party risk management for AI-specific risks. This covers disclosure templates, vendor assessment and procurement, detection and notification of changes, contracting, and access to relevant AI expertise."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "The handbook offers an AI Card disclosure template in Appendix E. Has 5 Practices."
+    notes: "The handbook offers an AI Card disclosure template in Appendix E. The Consideration has 5 Practices."
   - id: mas-mindforge:C4-P1
     ref: "C4 P1"
     section: "2. AI Risk Management / 2.3 Uplift Practices for Managing Third Party AI Risks"
     title: "Proportionate disclosure from third-party AI providers"
-    summary: "Set a standard for how much disclosure to seek from providers of AI products and services, in proportion to the AI-specific risks, optionally using a set template, and define how the adequacy of disclosures is judged alongside mitigating factors such as indemnities, attestations, or test results."
+    summary: "The institution is to set a standard for how much disclosure to seek from providers of AI products and services, in proportion to the AI-specific risks, optionally using a set template. It is also to define how it judges the adequacy of disclosures alongside mitigating factors such as indemnities, attestations, or test results."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 4 (child of mas-mindforge:C4)."
@@ -217,7 +219,7 @@ requirements:
     ref: "C4 P2"
     section: "2. AI Risk Management / 2.3 Uplift Practices for Managing Third Party AI Risks"
     title: "AI risk evaluated across procurement, onboarding, and after"
-    summary: "Make sure AI-specific risks are evaluated at the right points in procurement and onboarding and throughout the life of the arrangement, including alignment with the institution's values, continuous monitoring, and reassessment when a product is used beyond its originally assessed purpose."
+    summary: "The institution is to make sure it evaluates AI-specific risks at the right points in procurement and onboarding and throughout the life of the arrangement. This includes alignment with the institution's values, continuous monitoring, and reassessment when a product is used beyond its originally assessed purpose."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 4 (child of mas-mindforge:C4)."
@@ -225,7 +227,7 @@ requirements:
     ref: "C4 P3"
     section: "2. AI Risk Management / 2.3 Uplift Practices for Managing Third Party AI Risks"
     title: "Detection of new or changed AI in existing third-party products"
-    summary: "Find AI components or features that vendors add to or change in products and services the institution already uses, for example through legal assessments, periodic questionnaires, vendor reassessments, or contractual notification terms. The handbook treats this as a route for shadow AI."
+    summary: "The institution is to find AI components or features that vendors add to or change in products and services it already uses, for example through legal assessments, periodic questionnaires, vendor reassessments, or contractual notification terms. The handbook treats this as a route for shadow AI."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 3 of Consideration 4 (child of mas-mindforge:C4)."
@@ -233,7 +235,7 @@ requirements:
     ref: "C4 P4"
     section: "2. AI Risk Management / 2.3 Uplift Practices for Managing Third Party AI Risks"
     title: "Contracts and licences that address AI-specific risks"
-    summary: "Consider whether contracts and licences with AI providers deal adequately with AI-specific matters such as indemnity, data protection, cybersecurity, monitoring, and the introduction of AI, and decide the institution's stance on open-source AI licences."
+    summary: "The institution is to consider whether contracts and licences with AI providers deal adequately with AI-specific matters such as indemnity, data protection, cybersecurity, monitoring, and the introduction of AI. It is also to decide its stance on open-source AI licences."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 4 of Consideration 4 (child of mas-mindforge:C4)."
@@ -241,7 +243,7 @@ requirements:
     ref: "C4 P5"
     section: "2. AI Risk Management / 2.3 Uplift Practices for Managing Third Party AI Risks"
     title: "AI-skilled specialists in third-party risk activities"
-    summary: "Involve people with AI-specific legal, technical, and risk management skills in procurement, contracting, onboarding, and other third-party risk activities where appropriate."
+    summary: "The institution is to involve people with AI-specific legal, technical, and risk management skills in procurement, contracting, onboarding, and other third-party risk activities where appropriate."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 5 of Consideration 4 (child of mas-mindforge:C4)."
@@ -249,16 +251,16 @@ requirements:
   - id: mas-mindforge:C5
     ref: "C5"
     section: "2. AI Risk Management / 2.4 Enhance Use Case-Level AI Risk Management"
-    title: "Use case-level AI risk management framework"
-    summary: "Have a framework for managing the risks of each AI use case. It defines risk materiality, assesses inherent and residual risk, applies controls in proportion to the risks found, and provides for AI-specific reviews before and after deployment."
+    title: "Use-case-level AI risk management framework"
+    summary: "The institution is to have a framework for managing the risks of each AI use case. The framework defines risk materiality, assesses inherent and residual risk, applies controls in proportion to the risks found, and provides for AI-specific reviews before and after deployment."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "Has 6 Practices."
+    notes: "The Consideration has 6 Practices."
   - id: mas-mindforge:C5-P1
     ref: "C5 P1"
     section: "2. AI Risk Management / 2.4 Enhance Use Case-Level AI Risk Management"
     title: "Risk materiality levels for AI use cases"
-    summary: "Define the criteria and discrete tiers used to rate the risk materiality of an AI use case, suited to the institution's context. The handbook suggests dimensions such as impact, complexity, and degree of reliance."
+    summary: "The institution is to define the criteria and discrete tiers it uses to rate the risk materiality of an AI use case, suited to its context. The handbook suggests dimensions such as impact, complexity, and degree of reliance."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 5 (child of mas-mindforge:C5)."
@@ -266,7 +268,7 @@ requirements:
     ref: "C5 P2"
     section: "2. AI Risk Management / 2.4 Enhance Use Case-Level AI Risk Management"
     title: "Inherent risk materiality assessment process"
-    summary: "Define a process and method for assessing the inherent risk materiality of a use case as early as possible in the lifecycle, and before deployment at the latest, starting from the use case's basic characteristics and the specific risks it raises."
+    summary: "The institution is to define a process and method for assessing the inherent risk materiality of a use case as early as possible in the lifecycle, and before deployment at the latest. The assessment starts from the use case's basic characteristics and the specific risks it raises."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 5 (child of mas-mindforge:C5)."
@@ -274,7 +276,7 @@ requirements:
     ref: "C5 P3"
     section: "2. AI Risk Management / 2.4 Enhance Use Case-Level AI Risk Management"
     title: "Residual risk materiality assessment before deployment"
-    summary: "Define a process for assessing residual risk materiality before deployment, once controls and guardrails are in place, by checking the use case against its risk-related metrics and combining the result with the inherent rating."
+    summary: "The institution is to define a process for assessing residual risk materiality before deployment, once controls and guardrails are in place. The process checks the use case against its risk-related metrics and combines the result with the inherent rating."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 3 of Consideration 5 (child of mas-mindforge:C5)."
@@ -282,7 +284,7 @@ requirements:
     ref: "C5 P4"
     section: "2. AI Risk Management / 2.4 Enhance Use Case-Level AI Risk Management"
     title: "Controls matched to use case risks and materiality"
-    summary: "Identify, strengthen, or create controls for AI use cases, and assign them by AI type, risk, and materiality tier, starting from the institution's existing control library."
+    summary: "The institution is to identify, strengthen, or create controls for AI use cases, starting from its existing control library, and assign them by AI type, risk, and materiality tier."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 4 of Consideration 5 (child of mas-mindforge:C5)."
@@ -290,7 +292,7 @@ requirements:
     ref: "C5 P5"
     section: "2. AI Risk Management / 2.4 Enhance Use Case-Level AI Risk Management"
     title: "Approach to pre-deployment AI-specific review"
-    summary: "Define how an AI-specific review is done before deployment by a party with a degree of autonomy from the use case. It confirms the risks identified, the materiality rating, and the adequacy of mitigations, with depth and autonomy varied by materiality."
+    summary: "The institution is to define how a party with a degree of autonomy from the use case carries out an AI-specific review before deployment. The review confirms the risks identified, the materiality rating, and the adequacy of mitigations, with depth and autonomy varied by materiality."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 5 of Consideration 5 (child of mas-mindforge:C5)."
@@ -298,7 +300,7 @@ requirements:
     ref: "C5 P6"
     section: "2. AI Risk Management / 2.4 Enhance Use Case-Level AI Risk Management"
     title: "Periodic post-deployment AI-specific review"
-    summary: "Repeat AI-specific reviews after deployment at a frequency driven by risk materiality and by triggers such as incidents, scope changes, recertification, or changes to the model or system."
+    summary: "The institution is to repeat AI-specific reviews after deployment, at a frequency driven by risk materiality and by triggers such as incidents, scope changes, recertification, or changes to the model or system."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 6 of Consideration 5 (child of mas-mindforge:C5)."
@@ -307,15 +309,15 @@ requirements:
     ref: "C6"
     section: "2. AI Risk Management / 2.5 Ensure AI Inventory Capabilities"
     title: "AI inventory and its maintenance"
-    summary: "Record core AI-specific information about AI use cases in an inventory, and run a process that keeps it accurate as use cases are added, changed, or decommissioned."
+    summary: "The institution is to record core AI-specific information about AI use cases in an inventory, and run a process that keeps it accurate as use cases are added, changed, or decommissioned."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so no FEAT link is recorded. Has 2 Practices."
+    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so the project records no FEAT link. The Consideration has 2 Practices."
   - id: mas-mindforge:C6-P1
     ref: "C6 P1"
     section: "2. AI Risk Management / 2.5 Ensure AI Inventory Capabilities"
     title: "AI inventory capturing core use case information"
-    summary: "Provide AI inventory functions, using existing inventories or new systems, proportionate to the institution. Track each use case's purpose and scope, AI types, data, risks and mitigations, status, and governance, and use the information for enterprise-wide decisions."
+    summary: "The institution is to provide AI inventory functions, using existing inventories or new systems, proportionate to its needs. It is also to track each use case's purpose and scope, AI types, data, risks and mitigations, status, and governance, and use the information for enterprise-wide decisions."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 6 (child of mas-mindforge:C6)."
@@ -323,7 +325,7 @@ requirements:
     ref: "C6 P2"
     section: "2. AI Risk Management / 2.5 Ensure AI Inventory Capabilities"
     title: "Inventory ownership and upkeep"
-    summary: "Define who owns the inventory overall, for example a control function, and who maintains each use case entry, with policies and processes that keep entries accurate and up to date."
+    summary: "The institution is to define who owns the inventory overall, for example a control function, and who maintains each use case entry, with policies and processes that keep entries accurate and up to date."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 6 (child of mas-mindforge:C6)."
@@ -332,15 +334,15 @@ requirements:
     ref: "C7"
     section: "3. AI Lifecycle Management / 3.1 Use Case Context and Design"
     title: "Use case assessment and proportionate governance at design"
-    summary: "At the design stage, assess whether the intended use is compatible with ethical, regulatory, and organisational standards, and set the level of governance for the use case from its inherent or expected risk materiality."
+    summary: "At the design stage, the institution is to assess whether the intended use is compatible with ethical, regulatory, and organisational standards. It is also to set the level of governance for the use case from its inherent or expected risk materiality."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "Lifecycle stage 1 (Use Case Context and Design). Has 4 Practices."
+    notes: "Lifecycle stage 1 (Use Case Context and Design). The Consideration has 4 Practices."
   - id: mas-mindforge:C7-P1
     ref: "C7 P1"
     section: "3. AI Lifecycle Management / 3.1 Use Case Context and Design"
     title: "Use case ownership and alignment with responsible AI values"
-    summary: "Name a Use Case Owner who is accountable for the use case, and run a preliminary assessment that identifies stakeholders at risk, legal and regulatory requirements, and fit with the organisation's values and standards for responsible AI."
+    summary: "The institution is to name a Use Case Owner who is accountable for the use case. It is also to run a preliminary assessment that identifies stakeholders at risk, legal and regulatory requirements, and fit with its values and standards for responsible AI."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 7 (child of mas-mindforge:C7)."
@@ -348,7 +350,7 @@ requirements:
     ref: "C7 P2"
     section: "3. AI Lifecycle Management / 3.1 Use Case Context and Design"
     title: "Inherent risk materiality assessment and tiering of the use case"
-    summary: "Carry out the inherent risk materiality assessment for the use case, as early as possible, to identify its risks and assign the tier that sets a proportionate level of governance. Revisit it if scope, assumptions, or risk profile change."
+    summary: "As early as possible, the institution is to carry out the inherent risk materiality assessment for the use case, to identify its risks and assign the tier that sets a proportionate level of governance. It is also to revisit the assessment if scope, assumptions, or risk profile change."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 7 (child of mas-mindforge:C7)."
@@ -356,7 +358,7 @@ requirements:
     ref: "C7 P3"
     section: "3. AI Lifecycle Management / 3.1 Use Case Context and Design"
     title: "Use case registered in the AI inventory"
-    summary: "Register the use case in the AI inventory as early in the lifecycle as feasible, and update the entry as the use case evolves."
+    summary: "The institution is to register the use case in the AI inventory as early in the lifecycle as feasible, and update the entry as the use case evolves."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 3 of Consideration 7 (child of mas-mindforge:C7)."
@@ -364,7 +366,7 @@ requirements:
     ref: "C7 P4"
     section: "3. AI Lifecycle Management / 3.1 Use Case Context and Design"
     title: "Proportionate human oversight designed in"
-    summary: "Decide at design whether and how much human oversight the use case needs, given its nature, risk materiality, and feasibility, and make sure that level of oversight can be exercised throughout the lifecycle."
+    summary: "At design, the institution is to decide whether and how much human oversight the use case needs, given its nature, risk materiality, and feasibility. It is also to make sure that level of oversight can be exercised throughout the lifecycle."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 4 of Consideration 7 (child of mas-mindforge:C7)."
@@ -373,15 +375,15 @@ requirements:
     ref: "C8"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Compatibility of data use with ethical, regulatory, and organisational standards"
-    summary: "Evaluate whether the way the AI use case intends to use data is compatible with ethical standards, regulatory requirements, and the organisation's own standards."
+    summary: "The institution is to evaluate whether the way the AI use case intends to use data is compatible with ethical standards, regulatory requirements, and its own standards."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "Lifecycle stage 2 (Data Acquisition and Processing). Has 2 Practices."
+    notes: "Lifecycle stage 2 (Data Acquisition and Processing). The Consideration has 2 Practices."
   - id: mas-mindforge:C8-P1
     ref: "C8 P1"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Data use compliant with ethics, regulation, and policy"
-    summary: "Assess the data intended for the use case for key risks and compliance requirements, and align its use with applicable regulations, guidelines, and internal policies, with extra ethics review or escalation for especially sensitive datasets."
+    summary: "The institution is to assess the data intended for the use case for key risks and compliance requirements. It is also to align the data's use with applicable regulations, guidelines, and internal policies, with extra ethics review or escalation for especially sensitive datasets."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 8 (child of mas-mindforge:C8)."
@@ -389,7 +391,7 @@ requirements:
     ref: "C8 P2"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Third-party data: intellectual property, contracts, and licences"
-    summary: "Check that any third-party data used in the use case respects intellectual property rules and the contractual and licensing terms under which it was obtained."
+    summary: "The institution is to check that any third-party data used in the use case respects intellectual property rules and the contractual and licensing terms under which it was obtained."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 8 (child of mas-mindforge:C8)."
@@ -398,15 +400,15 @@ requirements:
     ref: "C9"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Data management practices for AI use cases"
-    summary: "Apply data management practices that deal with the risks and limitations of processing data for AI use cases, including fitness for purpose, personal attributes, documentation, access, ownership, and bias."
+    summary: "The institution is to apply data management practices that deal with the risks and limitations of processing data for AI use cases, including fitness for purpose, personal attributes, documentation, access, ownership, and bias."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so no FEAT link is recorded. Lifecycle stage 2 (Data Acquisition and Processing). Has 6 Practices."
+    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so the project records no FEAT link. Lifecycle stage 2 (Data Acquisition and Processing). The Consideration has 6 Practices."
   - id: mas-mindforge:C9-P1
     ref: "C9 P1"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Data fit for purpose"
-    summary: "Assess, in proportion to risk materiality, whether the datasets used are fit for purpose, looking at sources, ethics, quality, representativeness, and balance, and document the result."
+    summary: "In proportion to risk materiality, the institution is to assess whether the datasets used are fit for purpose, looking at sources, ethics, quality, representativeness, and balance, and document the result."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 9 (child of mas-mindforge:C9)."
@@ -414,7 +416,7 @@ requirements:
     ref: "C9 P2"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Justified use of personal attributes"
-    summary: "Assess and justify the use of personal attributes in the use case, together with the guardrails applied to them such as pseudonymisation, and document the assessment."
+    summary: "The institution is to assess and justify the use of personal attributes in the use case, together with the guardrails applied to them such as pseudonymisation, and document the assessment."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 9 (child of mas-mindforge:C9)."
@@ -422,7 +424,7 @@ requirements:
     ref: "C9 P3"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Metadata and data sources documented"
-    summary: "Document metadata, sources, and lineage for data used in the use case, including data retrieved at inference time and any synthetic data, to the extent feasible and in line with data management policy and regulatory expectations."
+    summary: "The institution is to document metadata, sources, and lineage for data used in the use case, including data retrieved at inference time and any synthetic data. It is to do so to the extent feasible and in line with data management policy and regulatory expectations."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 3 of Consideration 9 (child of mas-mindforge:C9)."
@@ -430,7 +432,7 @@ requirements:
     ref: "C9 P4"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Data access controls"
-    summary: "Apply access controls to the input and derived data of the use case, name the people who approve access requests, and review periodically whether access granted is still needed."
+    summary: "The institution is to apply access controls to the input and derived data of the use case, and name the people who approve access requests. It is also to review periodically whether access granted is still needed."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 4 of Consideration 9 (child of mas-mindforge:C9)."
@@ -438,7 +440,7 @@ requirements:
     ref: "C9 P5"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Ownership of derived or transformed data"
-    summary: "Assign clear stewardship for derived or transformed data used in the use case, such as feature marts or vector indexes, covering quality, access, security, and secure disposal."
+    summary: "The institution is to assign clear stewardship for derived or transformed data used in the use case, such as feature marts or vector indexes, covering quality, access, security, and secure disposal."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 5 of Consideration 9 (child of mas-mindforge:C9)."
@@ -446,7 +448,7 @@ requirements:
     ref: "C9 P6"
     section: "3. AI Lifecycle Management / 3.2 Data Acquisition and Processing"
     title: "Bias identified and mitigated in training and test data"
-    summary: "Apply bias mitigation to training and test datasets along key protected attributes, in proportion to use case risk, for example bias-aware collection, dataset evaluation, technical bias tests, and rebalancing."
+    summary: "In proportion to use case risk, the institution is to apply bias mitigation to training and test datasets along key protected attributes. Examples are bias-aware collection, dataset evaluation, technical bias tests, and rebalancing."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 6 of Consideration 9 (child of mas-mindforge:C9)."
@@ -455,24 +457,24 @@ requirements:
     ref: "C10"
     section: "3. AI Lifecycle Management / 3.3 Onboarding, Build, and Review"
     title: "AI-specific due diligence when onboarding third-party AI"
-    summary: "When a use case takes on a third-party AI product or service, evaluate the additional AI-specific risks. Review the product against the use case's risk management requirements and test, as needed, that it is fit and suitable in the institution's own context."
+    summary: "When a use case takes on a third-party AI product or service, the institution is to evaluate the additional AI-specific risks. It is also to review the product against the use case's risk management requirements and test, as needed, that it is fit and suitable in the institution's own context."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "Lifecycle stage 3 (Onboarding, Build, and Review). Applies to the handbook's 'onboarding with customisation' and 'onboarding only' deployment patterns. Has a single Practice (C10 P1), which restates the Consideration and is folded into this requirement."
+    notes: "Lifecycle stage 3 (Onboarding, Build, and Review). Applies to the handbook's “onboarding with customisation” and “onboarding only” deployment patterns. The Consideration has a single Practice (C10 P1), which restates the Consideration and is folded into this requirement."
   # ---------------------------------------------------------------- Consideration 11
   - id: mas-mindforge:C11
     ref: "C11"
     section: "3. AI Lifecycle Management / 3.3 Onboarding, Build, and Review"
     title: "Guardrails and metrics built into the AI use case"
-    summary: "Build the AI use case with guardrails and metrics that support effective performance and risk management."
+    summary: "The institution is to build the AI use case with guardrails and metrics that support effective performance and risk management."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so no FEAT link is recorded. Lifecycle stage 3 (Onboarding, Build, and Review). Has 5 Practices."
+    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so the project records no FEAT link. Lifecycle stage 3 (Onboarding, Build, and Review). The Consideration has 5 Practices."
   - id: mas-mindforge:C11-P1
     ref: "C11 P1"
     section: "3. AI Lifecycle Management / 3.3 Onboarding, Build, and Review"
     title: "Risk-aware selection of algorithms and features"
-    summary: "Choose algorithms and features with regard to the use case's objectives and risks, including fairness, explainability, performance, overfitting, implementation complexity, and computational efficiency, weighing the trade-offs. Applies to in-house builds and customised onboarding."
+    summary: "The institution is to choose algorithms and features with regard to the use case's objectives and risks, including fairness, explainability, performance, overfitting, implementation complexity, and computational efficiency, weighing the trade-offs. This applies to in-house builds and customised onboarding."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 11 (child of mas-mindforge:C11)."
@@ -480,15 +482,15 @@ requirements:
     ref: "C11 P2"
     section: "3. AI Lifecycle Management / 3.3 Onboarding, Build, and Review"
     title: "Proportionate guardrails and controls during development"
-    summary: "Identify and apply guardrails and controls during development in proportion to the level and nature of the use case's risks. The handbook points to a guardrail library in Appendix G."
+    summary: "During development, the institution is to identify and apply guardrails and controls in proportion to the level and nature of the use case's risks. The handbook points to a guardrail library in Appendix G."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 11 (child of mas-mindforge:C11)."
   - id: mas-mindforge:C11-P3
     ref: "C11 P3"
     section: "3. AI Lifecycle Management / 3.3 Onboarding, Build, and Review"
-    title: "Use case-specific risk metrics"
-    summary: "Define metrics specific to the use case for assessing effectiveness, quality, and risk. For generative AI this can extend beyond accuracy to qualities such as coherence, bias, security, and ethical implications of outputs."
+    title: "Use-case-specific risk metrics"
+    summary: "The institution is to define metrics specific to the use case for assessing effectiveness, quality, and risk. For generative AI, these can extend beyond accuracy to qualities such as coherence, bias, security, and ethical implications of outputs."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 3 of Consideration 11 (child of mas-mindforge:C11)."
@@ -496,7 +498,7 @@ requirements:
     ref: "C11 P4"
     section: "3. AI Lifecycle Management / 3.3 Onboarding, Build, and Review"
     title: "Calibrated transparency measures and disclosures"
-    summary: "Set transparency measures in proportion to risk materiality, degree of autonomy, and intended users, including design features and an appropriate level of AI disclosure to end users and customers."
+    summary: "The institution is to set transparency measures in proportion to risk materiality, degree of autonomy, and intended users, including design features and an appropriate level of AI disclosure to end users and customers."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 4 of Consideration 11 (child of mas-mindforge:C11)."
@@ -504,7 +506,7 @@ requirements:
     ref: "C11 P5"
     section: "3. AI Lifecycle Management / 3.3 Onboarding, Build, and Review"
     title: "Build documentation for auditability and reproducibility"
-    summary: "Document the key aspects of the build, such as data handling, model training and selection, and evaluation decisions, so that the work can be audited and reproduced as far as the use case allows."
+    summary: "The institution is to document the key aspects of the build, such as data handling, model training and selection, and evaluation decisions, so that the work can be audited and reproduced as far as the use case allows."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 5 of Consideration 11 (child of mas-mindforge:C11)."
@@ -513,15 +515,15 @@ requirements:
     ref: "C12"
     section: "3. AI Lifecycle Management / 3.3 Onboarding, Build, and Review"
     title: "Testing and review before deployment"
-    summary: "Test and review the use case thoroughly before deployment to assess AI-specific risks and to confirm that the expected guardrails, controls, and governance steps were followed."
+    summary: "Before deployment, the institution is to test and review the use case thoroughly to assess AI-specific risks and to confirm that the expected guardrails, controls, and governance steps were followed."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "Lifecycle stage 3 (Onboarding, Build, and Review). Has 2 Practices."
+    notes: "Lifecycle stage 3 (Onboarding, Build, and Review). The Consideration has 2 Practices."
   - id: mas-mindforge:C12-P1
     ref: "C12 P1"
     section: "3. AI Lifecycle Management / 3.3 Onboarding, Build, and Review"
     title: "Builder AI risk self-checks during development"
-    summary: "Have builders test the use case during development against its AI risk metrics and check that guardrails work, document the results, and fix issues early. For generative or agentic AI the handbook suggests simulation or adversarial tests of typical failure modes."
+    summary: "The institution is to have builders test the use case during development against its AI risk metrics, check that guardrails work, document the results, and fix issues early. For generative or agentic AI, the handbook suggests simulation or adversarial tests of typical failure modes."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 12 (child of mas-mindforge:C12)."
@@ -529,7 +531,7 @@ requirements:
     ref: "C12 P2"
     section: "3. AI Lifecycle Management / 3.3 Onboarding, Build, and Review"
     title: "AI-specific review before deployment"
-    summary: "Before deployment, have a party not directly involved in developing, deploying, or operating the use case carry out an AI-specific review in proportion to its risk materiality."
+    summary: "Before deployment, the institution is to have a party not directly involved in developing, deploying, or operating the use case carry out an AI-specific review in proportion to its risk materiality."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 12 (child of mas-mindforge:C12)."
@@ -538,15 +540,15 @@ requirements:
     ref: "C13"
     section: "3. AI Lifecycle Management / 3.4 Deployment"
     title: "Monitoring and contingency plans, and risk-informed deployment"
-    summary: "Before deployment, prepare monitoring and contingency plans for the use case and consider deployment options that reflect its risk."
+    summary: "Before deployment, the institution is to prepare monitoring and contingency plans for the use case and consider deployment options that reflect its risk."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so no FEAT link is recorded. Lifecycle stage 4 (Deployment). Has 4 Practices."
+    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so the project records no FEAT link. Lifecycle stage 4 (Deployment). The Consideration has 4 Practices."
   - id: mas-mindforge:C13-P1
     ref: "C13 P1"
     section: "3. AI Lifecycle Management / 3.4 Deployment"
     title: "Monitoring plan, contingency measures, and accountable person"
-    summary: "Before go-live, define a monitoring plan with metrics, thresholds, and a frequency set by risk materiality, put safeguards and contingency measures in place for breaches or anomalies, and name who is accountable for acting on what monitoring finds."
+    summary: "Before go-live, the institution is to define a monitoring plan with metrics, thresholds, and a frequency set by risk materiality. It is also to put safeguards and contingency measures in place for breaches or anomalies, and name who is accountable for acting on what monitoring finds."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 13 (child of mas-mindforge:C13)."
@@ -554,15 +556,15 @@ requirements:
     ref: "C13 P2"
     section: "3. AI Lifecycle Management / 3.4 Deployment"
     title: "Phased rollout where proportionate"
-    summary: "Consider a phased rollout, in proportion to risk materiality, to limit the impact of AI risks and validate performance step by step before full deployment, with clear guardrails and limits on each phase."
+    summary: "In proportion to risk materiality, the institution is to consider a phased rollout to limit the impact of AI risks and validate performance step by step before full deployment, with clear guardrails and limits on each phase."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 13 (child of mas-mindforge:C13)."
   - id: mas-mindforge:C13-P3
     ref: "C13 P3"
     section: "3. AI Lifecycle Management / 3.4 Deployment"
-    title: "User training and use case-specific resources"
-    summary: "Train the intended users before deployment on the AI-specific risks, their own responsibilities, and how to oversee and use the use case properly, and give them use case-specific resources."
+    title: "User training and use-case-specific resources"
+    summary: "Before deployment, the institution is to train the intended users on the AI-specific risks, their own responsibilities, and how to oversee and use the use case properly, and give them use-case-specific resources."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 3 of Consideration 13 (child of mas-mindforge:C13)."
@@ -570,7 +572,7 @@ requirements:
     ref: "C13 P4"
     section: "3. AI Lifecycle Management / 3.4 Deployment"
     title: "Documentation, security, retention, and approvals before production"
-    summary: "Before production, make sure the use case is documented, including review findings and mitigations, that existing security and governance deployment practices are applied, that data retention is provided for, and that the relevant approvals are obtained."
+    summary: "Before production, the institution is to make sure the use case is documented, including review findings and mitigations, and that existing security and governance deployment practices are applied. It is also to make sure that data retention is provided for and that the relevant approvals are obtained."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 4 of Consideration 13 (child of mas-mindforge:C13)."
@@ -579,15 +581,15 @@ requirements:
     ref: "C14"
     section: "3. AI Lifecycle Management / 3.5 Usage, Monitoring, and Change Management"
     title: "Ongoing monitoring of the use case and its usage"
-    summary: "Monitor the AI use case and how it is used on an ongoing basis so that it stays fit for purpose over time."
+    summary: "The institution is to monitor the AI use case and how it is used on an ongoing basis, so that it stays fit for purpose over time."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "Lifecycle stage 5 (Usage, Monitoring, and Change Management). Has 7 Practices."
+    notes: "Lifecycle stage 5 (Usage, Monitoring, and Change Management). The Consideration has 7 Practices."
   - id: mas-mindforge:C14-P1
     ref: "C14 P1"
     section: "3. AI Lifecycle Management / 3.5 Usage, Monitoring, and Change Management"
     title: "Monitoring of risk metrics, guardrails, and operating environment"
-    summary: "Carry out the monitoring plan after deployment: track and report risk metrics, guardrail effectiveness, and changes in the operating environment at a proportionate intensity, and resolve issues through the incident and problem process, using responses such as rollback or a kill switch when needed."
+    summary: "After deployment, the institution is to carry out the monitoring plan. It is also to track and report risk metrics, guardrail effectiveness, and changes in the operating environment at a proportionate intensity, and to resolve issues through the incident and problem process, using responses such as rollback or a kill switch when needed."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 14 (child of mas-mindforge:C14)."
@@ -595,7 +597,7 @@ requirements:
     ref: "C14 P2"
     section: "3. AI Lifecycle Management / 3.5 Usage, Monitoring, and Change Management"
     title: "Monitoring of data quality, drift, and third-party data risks"
-    summary: "Monitor the quality, drift, and risk indicators of input and training data, including third-party datasets, at a depth that matches risk materiality, and act (for example by retraining) when indicators leave acceptable thresholds."
+    summary: "The institution is to monitor the quality, drift, and risk indicators of input and training data, including third-party datasets, at a depth that matches risk materiality. It is also to act, for example by retraining, when indicators leave acceptable thresholds."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 14 (child of mas-mindforge:C14)."
@@ -603,7 +605,7 @@ requirements:
     ref: "C14 P3"
     section: "3. AI Lifecycle Management / 3.5 Usage, Monitoring, and Change Management"
     title: "Periodic checks for changes in materiality, scope, and key risks"
-    summary: "Have the use case team check periodically whether key aspects of the use case, such as its risk materiality, scope of use, or key risks, have changed, with depth and frequency set by risk materiality, and address or escalate any change."
+    summary: "The institution is to have the use case team check periodically whether key aspects of the use case, such as its risk materiality, scope of use, or key risks, have changed, with depth and frequency set by risk materiality. The team is also to address or escalate any change."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 3 of Consideration 14 (child of mas-mindforge:C14)."
@@ -611,7 +613,7 @@ requirements:
     ref: "C14 P4"
     section: "3. AI Lifecycle Management / 3.5 Usage, Monitoring, and Change Management"
     title: "Periodic AI-specific reviews after deployment"
-    summary: "Carry out AI-specific reviews of the use case after deployment to assess emerging risks, with frequency and intensity driven by risk materiality and by triggers such as major changes, metric breaches, or stakeholder feedback."
+    summary: "After deployment, the institution is to carry out AI-specific reviews of the use case to assess emerging risks. Risk materiality and triggers such as major changes, metric breaches, or stakeholder feedback drive their frequency and intensity."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 4 of Consideration 14 (child of mas-mindforge:C14)."
@@ -619,7 +621,7 @@ requirements:
     ref: "C14 P5"
     section: "3. AI Lifecycle Management / 3.5 Usage, Monitoring, and Change Management"
     title: "Human oversight in operation"
-    summary: "Operate the use case with the degree of human oversight its risk materiality or purpose calls for. Where review over the loop was designed in, carry it out with a suitable frequency and sampling method."
+    summary: "The institution is to operate the use case with the degree of human oversight its risk materiality or purpose calls for. Where it designed in review over the loop, it is to carry out that review with a suitable frequency and sampling method."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 5 of Consideration 14 (child of mas-mindforge:C14)."
@@ -627,7 +629,7 @@ requirements:
     ref: "C14 P6"
     section: "3. AI Lifecycle Management / 3.5 Usage, Monitoring, and Change Management"
     title: "Avenues for enquiry, feedback, and review of AI decisions"
-    summary: "Where applicable, give end users ways to ask questions, give feedback, raise concerns, contest outcomes, or request human review of AI decisions, and provide recourse and remediation to those affected."
+    summary: "Where applicable, the institution is to give end users ways to ask questions, give feedback, raise concerns, contest outcomes, or request human review of AI decisions. It is also to provide recourse and remediation to those affected."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 6 of Consideration 14 (child of mas-mindforge:C14)."
@@ -635,7 +637,7 @@ requirements:
     ref: "C14 P7"
     section: "3. AI Lifecycle Management / 3.5 Usage, Monitoring, and Change Management"
     title: "Security monitoring during usage"
-    summary: "Monitor the unstructured inputs and outputs of generative and agentic AI use cases, on a risk basis, for security threats such as manipulation and prompt injection, and flag or block inappropriate, confidential, or adversarial content."
+    summary: "On a risk basis, the institution is to monitor the unstructured inputs and outputs of generative and agentic AI use cases for security threats such as manipulation and prompt injection. It is also to flag or block inappropriate, confidential, or adversarial content."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 7 of Consideration 14 (child of mas-mindforge:C14)."
@@ -644,24 +646,24 @@ requirements:
     ref: "C15"
     section: "3. AI Lifecycle Management / 3.5 Usage, Monitoring, and Change Management"
     title: "AI change management and traceability"
-    summary: "Record changes to AI use cases or their components so that they can be traced, and put changes with a material effect on risk through review and approval before they are made. This covers in-house and third-party use cases."
+    summary: "The institution is to record changes to AI use cases or their components so that they can be traced. It is also to put changes with a material effect on risk through review and approval before making them. This covers in-house and third-party use cases."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so no FEAT link is recorded. Lifecycle stage 5 (Usage, Monitoring, and Change Management). Has a single Practice (C15 P1), which restates the Consideration and is folded into this requirement. The handbook suggests extending existing IT change management and using version control."
+    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so the project records no FEAT link. Lifecycle stage 5 (Usage, Monitoring, and Change Management). The Consideration has a single Practice (C15 P1), which restates the Consideration and is folded into this requirement. The handbook suggests extending existing IT change management and using version control."
   # ---------------------------------------------------------------- Consideration 16
   - id: mas-mindforge:C16
     ref: "C16"
     section: "4. Enablers / 4.1 Enable AI Governance with Skills, Knowledge, and Culture"
     title: "AI skills, knowledge, culture, and representative teams"
-    summary: "Equip employees with the skills, knowledge, and culture that AI governance and risk management need, and make sure the teams doing that work are sufficiently representative."
+    summary: "The institution is to equip employees with the skills, knowledge, and culture that AI governance and risk management need, and make sure the teams doing that work are sufficiently representative."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so no FEAT link is recorded. Has 4 Practices."
+    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so the project records no FEAT link. The Consideration has 4 Practices."
   - id: mas-mindforge:C16-P1
     ref: "C16 P1"
     section: "4. Enablers / 4.1 Enable AI Governance with Skills, Knowledge, and Culture"
     title: "Role-based AI risk skills"
-    summary: "Work out the skills each role group needs to identify, mitigate, and track AI risks across the lifecycle, and use existing talent strategies to make sure those skills are in place."
+    summary: "The institution is to work out the skills each role group needs to identify, mitigate, and track AI risks across the lifecycle, and use existing talent strategies to make sure those skills are in place."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 1 of Consideration 16 (child of mas-mindforge:C16)."
@@ -669,7 +671,7 @@ requirements:
     ref: "C16 P2"
     section: "4. Enablers / 4.1 Enable AI Governance with Skills, Knowledge, and Culture"
     title: "AI learning and literacy"
-    summary: "Give current and future employees the knowledge of AI capabilities, risks, and responsibilities that their role in managing AI risk requires, and promote a baseline of AI literacy across the enterprise."
+    summary: "The institution is to give current and future employees the knowledge of AI capabilities, risks, and responsibilities that their role in managing AI risk requires. It is also to promote a baseline of AI literacy across the enterprise."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 2 of Consideration 16 (child of mas-mindforge:C16)."
@@ -677,7 +679,7 @@ requirements:
     ref: "C16 P3"
     section: "4. Enablers / 4.1 Enable AI Governance with Skills, Knowledge, and Culture"
     title: "Culture and conduct for responsible AI use"
-    summary: "Check whether existing risk culture and conduct measures are adequate for AI and strengthen them where needed, including rules on inappropriate or unauthorised AI use and vigilance against over-reliance."
+    summary: "The institution is to check whether existing risk culture and conduct measures are adequate for AI, and strengthen them where needed. This includes rules on inappropriate or unauthorised AI use and vigilance against over-reliance."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 3 of Consideration 16 (child of mas-mindforge:C16)."
@@ -685,7 +687,7 @@ requirements:
     ref: "C16 P4"
     section: "4. Enablers / 4.1 Enable AI Governance with Skills, Knowledge, and Culture"
     title: "Representative and interdisciplinary governance teams"
-    summary: "Involve a sufficiently representative and interdisciplinary group of employees in AI governance and risk management, so that a range of technical, professional, cultural, and social perspectives on AI risks and impacts is heard."
+    summary: "The institution is to involve a sufficiently representative and interdisciplinary group of employees in AI governance and risk management, so that a range of technical, professional, cultural, and social perspectives on AI risks and impacts is heard."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
     notes: "Practice 4 of Consideration 16 (child of mas-mindforge:C16)."
@@ -694,7 +696,7 @@ requirements:
     ref: "C17"
     section: "4. Enablers / 4.2 Manage AI Infrastructure"
     title: "AI infrastructure fit for purpose"
-    summary: "Make sure the infrastructure that supports AI deployment is fit for purpose and can manage the scalability, availability, and security risks of the institution's AI use. Existing security and governance practices continue to apply to AI environments."
+    summary: "The institution is to make sure the infrastructure that supports AI deployment is fit for purpose and can manage the scalability, availability, and security risks of its AI use. Existing security and governance practices continue to apply to AI environments."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     verification: primary
-    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so no FEAT link is recorded. Has a single Practice (C17 P1), which restates the Consideration and is folded into this requirement."
+    notes: "MindForge's own mapping (Operationalisation Handbook, Appendix D) states that this Consideration does not correspond directly to an existing FEAT Principle, so the project records no FEAT link. The Consideration has a single Practice (C17 P1), which restates the Consideration and is folded into this requirement."

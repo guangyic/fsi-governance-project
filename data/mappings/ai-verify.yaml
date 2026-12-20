@@ -40,7 +40,7 @@ mappings:
   - requirement_id: ai-verify:1.2-1.4
     control_id: CC-TRAN-04
     relationship: narrower
-    rationale: Outcome 1.2 gives end users information on the purpose, intended use, and intended response of the AI system, with model and data cards as evidence, which is the user information element of the control.
+    rationale: Outcome 1.2 gives end users information on the purpose, intended use, and intended response of the AI system, with model and data cards as evidence. This is the user information element of the control.
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -306,7 +306,7 @@ mappings:
   - requirement_id: ai-verify:7.1-7.3_7.5
     control_id: CC-FAIR-01
     relationship: partial
-    rationale: Outcome 7.5 asks for a strategy to select fairness metrics aligned with the intended application, which sets objectives in part but does not ask who could be disadvantaged or which trade-offs apply.
+    rationale: Outcome 7.5 asks for a strategy to select fairness metrics aligned with the intended application. This sets objectives in part, but the outcome does not ask who could be disadvantaged or which trade-offs apply.
     confidence: medium
     review_status: agreed
   - requirement_id: ai-verify:7.1-7.3_7.5

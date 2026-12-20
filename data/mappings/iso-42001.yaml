@@ -162,7 +162,7 @@ mappings:
   - requirement_id: "iso-42001:A.3.2"
     control_id: CC-GOV-02
     relationship: narrower
-    rationale: "Both require AI roles and responsibilities to be defined and allocated, but the Annex A control does not prescribe lines of defence, a named owner per use case, or escalation paths."
+    rationale: "Both require AI roles and responsibilities to be defined and allocated. The Annex A control does not prescribe lines of defence, a named owner per use case, or escalation paths."
     confidence: medium
     review_status: agreed
   - requirement_id: "iso-42001:A.3.3"

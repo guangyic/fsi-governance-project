@@ -10,7 +10,7 @@ mappings:
   - requirement_id: hkma-ai:art-1
     control_id: CC-GOV-02
     relationship: partial
-    rationale: "The governance framework must set roles across the three lines of defence for approval and monitoring, while the named owner per use case sits in Principle 2 and escalation paths are not covered here."
+    rationale: "The governance framework must set roles across the three lines of defence for approval and monitoring. The named owner per use case sits in Principle 2, and this principle does not cover escalation paths."
     confidence: high
     review_status: agreed
   - requirement_id: hkma-ai:art-1
@@ -28,7 +28,7 @@ mappings:
   - requirement_id: hkma-ai:art-2
     control_id: CC-HUM-01
     relationship: equivalent
-    rationale: "Both ask for a chosen form of human involvement, in the loop, on the loop, or in command, with risk-based triggers, although the principle lists the forms as options and leaves per-use-case selection implicit."
+    rationale: "Both ask for a chosen form of human involvement (in the loop, on the loop, or in command) with risk-based triggers. The principle lists the forms as options and leaves per-use-case selection implicit."
     confidence: medium
     review_status: agreed
   - requirement_id: hkma-ai:art-2
@@ -52,7 +52,7 @@ mappings:
   - requirement_id: hkma-ai:art-3
     control_id: CC-GOV-06
     relationship: partial
-    rationale: "Restricting solutions outside the inventory, telling staff not to use unapproved tools or purposes, and controlling shadow AI overlap with the control, without a stated list of prohibited or restricted uses."
+    rationale: "Restricting solutions outside the inventory, telling staff not to use unapproved tools or purposes, and controlling shadow AI overlap with the control. The principle does not state a list of prohibited or restricted uses."
     confidence: medium
     review_status: agreed
   - requirement_id: hkma-ai:art-4
@@ -112,7 +112,7 @@ mappings:
   - requirement_id: hkma-ai:art-4-testing
     control_id: CC-RISK-04
     relationship: narrower
-    rationale: Material findings from testing must be remediated or mitigated, and residual risk documented and accepted by the approving authority before deployment or continued use, which is the residual risk acceptance element of the control.
+    rationale: Material findings from testing must be remediated or mitigated, and residual risk documented and accepted by the approving authority, before deployment or continued use. This is the residual risk acceptance element of the control.
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -132,7 +132,7 @@ mappings:
   - requirement_id: hkma-ai:art-4-monitoring
     control_id: CC-AGT-08
     relationship: partial
-    rationale: "For AI that takes actions the guidance asks for oversight of the whole process, including intermediate steps, which overlaps with agent monitoring but says nothing on agent testing or phased rollout."
+    rationale: "For AI that takes actions, the guidance asks for oversight of the whole process, including intermediate steps. This overlaps with agent monitoring, but the guidance says nothing on agent testing or phased rollout."
     confidence: medium
     review_status: agreed
   - requirement_id: hkma-ai:art-4-response
@@ -240,7 +240,7 @@ mappings:
   - requirement_id: hkma-ai:art-6
     control_id: CC-GOV-09
     relationship: equivalent
-    rationale: "Both require the resources needed to deliver AI safely to be committed and planned ahead, though the principle speaks of resources and capacity generally and does not list tooling or platforms."
+    rationale: "Both require the resources needed to deliver AI safely to be committed and planned ahead. The principle speaks of resources and capacity generally and does not list tooling or platforms."
     confidence: medium
     review_status: agreed
   - requirement_id: hkma-ai:art-6
@@ -300,7 +300,7 @@ mappings:
   - requirement_id: hkma-ai:art-9
     control_id: CC-HUM-03
     relationship: narrower
-    rationale: "Affected parties must be able to seek clarification, review, or re-assessment, with reviewers empowered to correct outcomes. Channels for feedback and for submitting corrected information are not covered."
+    rationale: "Affected parties must be able to seek clarification, review, or reassessment, with reviewers empowered to correct outcomes. Channels for feedback and for submitting corrected information are not covered."
     confidence: medium
     review_status: agreed
   - requirement_id: hkma-ai:art-9
@@ -372,7 +372,7 @@ mappings:
   - requirement_id: hkma-ai:bdai-3
     control_id: CC-TRAN-03
     relationship: narrower
-    rationale: "Explanations of data types and decision factors are due on request and where appropriate, with a carve-out for fraud and money laundering systems and no mention of consequences for the customer."
+    rationale: "Explanations of data types and decision factors are due on request and where appropriate, with a carve-out for fraud and money laundering systems. The guidance does not mention consequences for the customer."
     confidence: high
     review_status: agreed
   - requirement_id: hkma-ai:bdai-4
@@ -390,25 +390,25 @@ mappings:
   - requirement_id: hkma-ai:genai-1
     control_id: CC-GOV-01
     relationship: narrower
-    rationale: "The board and senior management remain accountable for GenAI-driven decisions, limited to customer-facing generative AI and with customer impact considered by a committee."
+    rationale: "The board and senior management remain accountable for generative AI-driven decisions, limited to customer-facing generative AI and with customer impact considered by a committee."
     confidence: medium
     review_status: agreed
   - requirement_id: hkma-ai:genai-1
     control_id: CC-GOV-03
     relationship: narrower
-    rationale: "Policies and procedures on responsible use are required specifically for GenAI in customer-facing applications, a subset of the AI policy framework."
+    rationale: "Policies and procedures on responsible use are required specifically for generative AI in customer-facing applications, a subset of the AI policy framework."
     confidence: high
     review_status: agreed
   - requirement_id: hkma-ai:genai-1
     control_id: CC-HUM-01
     relationship: narrower
-    rationale: "The circular prescribes one oversight form, human in the loop, for the early stage of customer-facing GenAI, where the control asks for a risk-based choice across all use cases."
+    rationale: "The circular prescribes one oversight form, human in the loop, for the early stage of customer-facing generative AI, where the control asks for a risk-based choice across all use cases."
     confidence: high
     review_status: agreed
   - requirement_id: hkma-ai:genai-1
     control_id: CC-GOV-06
     relationship: partial
-    rationale: "Clearly defining the scope of customer-facing GenAI so that it is not used in unintended areas overlaps with setting permitted uses, without a check on staff adherence."
+    rationale: "Clearly defining the scope of customer-facing generative AI so that it is not used in unintended areas overlaps with setting permitted uses, without a check on staff adherence."
     confidence: medium
     review_status: agreed
   - requirement_id: hkma-ai:genai-1
@@ -432,7 +432,7 @@ mappings:
   - requirement_id: hkma-ai:genai-2
     control_id: CC-HUM-03
     relationship: partial
-    rationale: "Customers get an opt-out with human intervention, or a channel to request review of GenAI decisions, which overlaps with review channels and adds opt-out but omits feedback and correction."
+    rationale: "Customers get an opt-out with human intervention, or a channel to request review of generative AI decisions, which overlaps with review channels and adds opt-out but omits feedback and correction."
     confidence: high
     review_status: agreed
   - requirement_id: hkma-ai:genai-3
@@ -444,13 +444,13 @@ mappings:
   - requirement_id: hkma-ai:genai-3
     control_id: CC-TRAN-04
     relationship: narrower
-    rationale: "Customers must be told the purpose and limitations of the GenAI models, which is the user-information element of the control without system documentation."
+    rationale: "Customers must be told the purpose and limitations of the generative AI models, which is the user-information element of the control without system documentation."
     confidence: medium
     review_status: agreed
   - requirement_id: hkma-ai:genai-4
     control_id: CC-DATA-03
     relationship: narrower
-    rationale: "Compliance with the Personal Data (Privacy) Ordinance and regard to the privacy regulator's AI guidance are required for GenAI, without restating minimisation or privacy-preserving measures."
+    rationale: "Compliance with the Personal Data (Privacy) Ordinance and regard to the privacy regulator's AI guidance are required for generative AI, without restating minimisation or privacy-preserving measures."
     confidence: high
     review_status: agreed
   - requirement_id: hkma-ai:genai-4

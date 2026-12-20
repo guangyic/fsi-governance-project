@@ -8,7 +8,7 @@ mappings:
   - requirement_id: eu-ai-act:art-4
     control_id: CC-GOV-05
     relationship: narrower
-    rationale: Article 4 asks for measures that support AI literacy of staff and others using AI on the firm's behalf, which is one part of the control and omits its culture and speak-up elements.
+    rationale: Article 4 asks for measures that support AI literacy of staff and others using AI on the firm's behalf. This is one part of the control, and it omits the control's culture and speak-up elements.
     confidence: high
     review_status: agreed
   - requirement_id: eu-ai-act:art-4
@@ -22,7 +22,7 @@ mappings:
   - requirement_id: eu-ai-act:art-4a
     control_id: CC-DATA-03
     relationship: narrower
-    rationale: Article 4a sets the lawful basis and safeguards for one specific use of sensitive personal data, bias detection and correction, which is a subset of lawful personal data use in AI.
+    rationale: "Article 4a sets the lawful basis and safeguards for one specific use of sensitive personal data: bias detection and correction. This is a subset of lawful personal data use in AI."
     confidence: high
     review_status: agreed
   - requirement_id: eu-ai-act:art-4a
@@ -62,7 +62,7 @@ mappings:
   - requirement_id: eu-ai-act:art-6
     control_id: CC-RISK-03
     relationship: partial
-    rationale: Both assign a risk class by a consistent method, but Article 6 applies fixed legal criteria with two outcomes and does not ask for an internal materiality tier or control function approval.
+    rationale: Both assign a risk class by a consistent method. Article 6 applies fixed legal criteria with 2 outcomes and does not ask for an internal materiality tier or control function approval.
     confidence: medium
     review_status: agreed
   - requirement_id: eu-ai-act:annex-III-5
@@ -115,7 +115,7 @@ mappings:
   - requirement_id: eu-ai-act:art-10
     control_id: CC-DATA-04
     relationship: narrower
-    rationale: Article 10 expressly requires examining data sets for bias, representativeness, and gaps and addressing them, which matches the control but only for high-risk systems.
+    rationale: Article 10 expressly requires examining datasets for bias, representativeness, and gaps and addressing them, which matches the control but only for high-risk systems.
     confidence: high
     review_status: agreed
   - requirement_id: eu-ai-act:art-10
@@ -245,7 +245,7 @@ mappings:
   - requirement_id: eu-ai-act:art-19
     control_id: CC-MON-02
     relationship: narrower
-    rationale: Article 19 covers only the retention of automatically generated logs by providers for at least six months, which is one element of the control.
+    rationale: Article 19 covers only the retention of automatically generated logs by providers for at least 6 months, which is one element of the control.
     confidence: high
     review_status: agreed
 
@@ -305,7 +305,7 @@ mappings:
   - requirement_id: eu-ai-act:art-26
     control_id: CC-MON-02
     relationship: narrower
-    rationale: Article 26 requires deployers to keep system-generated logs under their control for at least six months, which is the retention element of the control.
+    rationale: Article 26 requires deployers to keep system-generated logs under their control for at least 6 months, which is the retention element of the control.
     confidence: high
     review_status: agreed
   - requirement_id: eu-ai-act:art-26
@@ -385,7 +385,7 @@ mappings:
   - requirement_id: eu-ai-act:art-50
     control_id: CC-TRAN-05
     relationship: equivalent
-    rationale: Article 50 requires machine-readable, detectable marking of synthetic content and disclosure of deep fakes, matching the control's labelling and detectability scope.
+    rationale: Article 50 requires machine-readable, detectable marking of synthetic content and disclosure of deepfakes, matching the control's labelling and detectability scope.
     confidence: medium
     review_status: agreed
 
