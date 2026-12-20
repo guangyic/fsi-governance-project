@@ -722,16 +722,35 @@ function closeToWord(term: string, word: string, budget: number): boolean {
   return false;
 }
 
+/** Query terms this short, with no digit, must match at the start of a word. */
+const MAX_WORD_START_TERM = 3;
+
+/**
+ * The exact test for one query term. A term of 3 characters or fewer with no digit must start a word, so "gov"
+ * finds "governance" and "rag" finds "rag" but not "storage". Longer terms, and terms with a digit, may match
+ * anywhere, as before.
+ */
+function termMatchesExact(term: string, text: string): boolean {
+  if (term.length > MAX_WORD_START_TERM || /\d/.test(term)) return text.includes(term);
+  for (let at = text.indexOf(term); at !== -1; at = text.indexOf(term, at + 1)) {
+    if (at === 0 || !/[\p{L}\p{N}]/u.test(text[at - 1])) return true;
+  }
+  return false;
+}
+
 function termMatchesClose(term: string, index: SearchIndex): boolean {
-  if (index.text.includes(term)) return true;
+  if (termMatchesExact(term, index.text)) return true;
   if (!closeEligible(term)) return false;
   const budget = editBudget(term);
   return index.words.some((word) => closeToWord(term, word, budget));
 }
 
-/** Exact: every term is a substring of index.text (today's behaviour, with hyphens loosened on both sides). */
+/**
+ * Exact: every term is a substring of index.text, with hyphens loosened on both sides. A term of 3 characters or
+ * fewer with no digit must start a word (see termMatchesExact).
+ */
 export function matchesExact(query: string, index: SearchIndex): boolean {
-  return queryTerms(query).every((t) => index.text.includes(t));
+  return queryTerms(query).every((t) => termMatchesExact(t, index.text));
 }
 
 /** Close: every term matches exactly OR is within the edit-distance budget of a word (or of a word's prefix). */
@@ -848,7 +867,7 @@ function planRelated(terms: readonly string[], groups: SynonymGroups): RelatedPl
 
 function matchesPlan(plan: RelatedPlan, index: SearchIndex, groups: SynonymGroups): boolean {
   const { any } = compileGroups(groups);
-  return plan.rest.every((t) => index.text.includes(t)) && plan.slots.every((s) => any[s.group].test(index.text));
+  return plan.rest.every((t) => termMatchesExact(t, index.text)) && plan.slots.every((s) => any[s.group].test(index.text));
 }
 
 /**
@@ -887,8 +906,8 @@ export function searchItems<T>(
   const terms = queryTerms(query);
   if (terms.length === 0) return { items: [...items], mode: "all" };
   const exact = items.filter((item) => {
-    const index = indexOf(item);
-    return terms.every((t) => index.text.includes(t));
+    const { text } = indexOf(item);
+    return terms.every((t) => termMatchesExact(t, text));
   });
   if (exact.length > 0) return { items: exact, mode: "exact" };
   const groups = options?.synonyms;

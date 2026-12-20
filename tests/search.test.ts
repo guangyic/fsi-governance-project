@@ -100,7 +100,12 @@ describe("related search", () => {
   });
   it("prefers exact matches to related ones", () => {
     expect(search("access control")).toEqual({ ids: ["acl"], mode: "exact", related: undefined });
-    expect(search("rag")).toEqual({ ids: ["store"], mode: "exact", related: undefined });
+    expect(search("retrieval")).toEqual({ ids: ["ret"], mode: "exact", related: undefined });
+  });
+  it("lets a short term that only sits inside other words fall through to related terms", () => {
+    // "rag" is inside "storage" and "leverage" but starts no word, so it has no exact match.
+    expect(search("rag")).toEqual({ ids: ["ret"], mode: "related", related: ["retrieval"] });
+    expect(search("rag", null)).toEqual({ ids: [], mode: "close", related: undefined });
   });
   it("prefers related matches to close ones", () => {
     expect(search("rbac", null)).toEqual({ ids: ["typo"], mode: "close", related: undefined });

@@ -13,9 +13,11 @@ export interface QueryState {
   get: (key: string) => string;
   /** Updates the query string in place. A null or empty value removes the parameter. */
   set: (updates: Record<string, string | null>) => void;
+  /** False in the Suspense fallback, which renders before the query is known; true once it is read. */
+  ready: boolean;
 }
 
-const EMPTY: QueryState = { get: () => "", set: () => {} };
+const EMPTY: QueryState = { get: () => "", set: () => {}, ready: false };
 
 function useQueryState(): QueryState {
   const params = useSearchParams();
@@ -34,7 +36,7 @@ function useQueryState(): QueryState {
     },
     [params, pathname, router],
   );
-  return { get, set };
+  return { get, set, ready: true };
 }
 
 /** Wraps a view so that it receives `query`, with the Suspense boundary that static export needs. */

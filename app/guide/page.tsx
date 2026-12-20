@@ -358,7 +358,8 @@ export default function GuidePage() {
                   A framework&rsquo;s page groups its requirements by the framework&rsquo;s own sections. Each row shows
                   the reference, title, and mapped controls. Use the search box to find a requirement or control. When
                   nothing matches exactly, it finds related terms, such as an acronym&rsquo;s expansion, then close
-                  spellings.
+                  spellings. The search in the site header works the same way across controls, requirements, frameworks,
+                  and risks.
                 </p>
                 <p>
                   Select a row for the summary, the source, and each mapping&rsquo;s labels and rationale. &ldquo;Expand

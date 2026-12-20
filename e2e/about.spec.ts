@@ -117,7 +117,7 @@ test.describe("about page", () => {
 });
 
 test.describe("not for indexing", () => {
-  for (const path of ["/", "/about/", "/guide/", "/methodology/", "/downloads/", "/matrix/", "/gap/"]) {
+  for (const path of ["/", "/about/", "/guide/", "/methodology/", "/downloads/", "/matrix/", "/gap/", "/search/"]) {
     test(`${path} asks robots and AI agents not to index or use it`, async ({ page }) => {
       await page.goto(path);
       const robots = await page.locator('meta[name="robots"]').evaluateAll((els) => els.map((el) => el.getAttribute("content")).join(", "));

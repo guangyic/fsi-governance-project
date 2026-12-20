@@ -88,6 +88,21 @@ describe("SYNONYM_GROUPS", () => {
     },
   );
 
+  it.each(["rag", "uat", "sla"])("finds %s only where it starts a word, or else by related terms", (term) => {
+    const startsWord = new RegExp(`(?<![\\p{L}\\p{N}])${term}`, "u");
+    const controls = searchControls(term);
+    const requirements = searchRequirements(term);
+    // Before the start-of-word rule, "rag" matched "storage", "uat" matched "evaluation", and "sla" matched
+    // "legislation", so the exact tier answered and the related tier never ran.
+    for (const { mode, texts } of [
+      { mode: controls.mode, texts: controls.items.map((c) => controlIndex.get(c.id)!.text) },
+      { mode: requirements.mode, texts: requirements.items.map((r) => requirementIndex.get(r.id)!.text) },
+    ]) {
+      if (mode === "exact") for (const text of texts) expect(text).toMatch(startsWord);
+      else expect(["related", "close"]).toContain(mode);
+    }
+  });
+
   it("names the related terms that matched", () => {
     const result = searchControls("rbac");
     expect(result.mode).toBe("related");

@@ -306,6 +306,33 @@ describe("close search", () => {
     expect(matchesExact("governence", governance)).toBe(false);
     expect(matchesExact("", governance)).toBe(true);
   });
+  it("matches a term of 3 characters or fewer only at the start of a word", () => {
+    expect(matchesExact("gov", governance)).toBe(true);
+    expect(matchesExact("gov", ix("AI governance"))).toBe(true);
+    expect(matchesExact("rag", ix("Data storage and coverage"))).toBe(false);
+    expect(matchesExact("rag", ix("RAG pipelines"))).toBe(true);
+    expect(matchesExact("rag", ix("A ragged edge"))).toBe(true);
+    expect(matchesExact("uat", ix("Model evaluation"))).toBe(false);
+    expect(matchesExact("sla", ix("New legislation"))).toBe(false);
+    expect(matchesExact("sla", ix("(SLA) terms"))).toBe(true);
+    expect(matchesExact("ai", ix("Maintain the domain"))).toBe(false);
+    expect(matchesExact("ai", ix("Generative AI"))).toBe(true);
+    // Hyphens count as spaces, so a loosened id part starts a word.
+    expect(matchesExact("cc gov", governance)).toBe(true);
+  });
+  it("keeps substring matching for terms of 4 or more characters, and for terms with a digit", () => {
+    expect(matchesExact("over", governance)).toBe(true);
+    expect(matchesExact("tora", ix("Data storage"))).toBe(true);
+    expect(matchesExact("01", ix("CC-GOV-101"))).toBe(true);
+    expect(matchesExact("v1", ix("Model v12"))).toBe(true);
+    expect(matchesExact("a1", ix("Section 4a1"))).toBe(true);
+  });
+  it("applies the start-of-word rule to the exact step of close matching and of search", () => {
+    expect(matchesClose("rag", ix("Data storage"))).toBe(false);
+    const docs = [{ text: "Data storage" }, { text: "RAG pipelines" }];
+    expect(searchItems(docs, "rag", (d) => ix(d.text)).items).toEqual([{ text: "RAG pipelines" }]);
+    expect(searchItems([docs[0]], "rag", (d) => ix(d.text))).toEqual({ items: [], mode: "close" });
+  });
 
   it("finds a word with a missing or wrong letter", () => {
     expect(matchesClose("governence", governance)).toBe(true);

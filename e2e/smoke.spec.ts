@@ -692,7 +692,7 @@ test.describe("methodology", () => {
 });
 
 test.describe("copy rules", () => {
-  const paths = ["/", "/frameworks/", "/matrix/", "/gap/", "/controls/", "/risks/", "/downloads/", "/methodology/"];
+  const paths = ["/", "/frameworks/", "/matrix/", "/gap/", "/controls/", "/risks/", "/downloads/", "/methodology/", "/search/", "/search/?q=fairness"];
   test("no em dashes in the interface", async ({ page }) => {
     for (const path of paths) {
       await page.goto(path);

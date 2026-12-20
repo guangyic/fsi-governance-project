@@ -6,6 +6,20 @@ export const SITE_TAGLINE = "AI governance frameworks for financial institutions
 export const GUIDE_PATH = "/guide/";
 export const ABOUT_PATH = "/about/";
 
+/** The site search page. It belongs to no navigation item; the header holds its field or link. */
+export const SEARCH_PATH = "/search/";
+/**
+ * The query parameter of the search page, a public interface: /search/?q=rbac opens the results for "rbac".
+ * The page writes it with router.replace as the reader types, so it adds no history entries.
+ */
+export const SEARCH_PARAM = "q";
+
+/** The address of the search page for a query; the bare page for a blank one. */
+export function searchHref(query: string): string {
+  const q = query.trim();
+  return q ? `${SEARCH_PATH}?${new URLSearchParams({ [SEARCH_PARAM]: q })}` : SEARCH_PATH;
+}
+
 export interface NavItem {
   href: string;
   label: string;

@@ -220,8 +220,11 @@ export function ExpandAll({
  * 20rem wide, so it never pushes the other controls onto a new line. On phones the placeholder is 14px, so
  * it fits the field; typed text stays 16px, so phones do not zoom in.
  *
+ * With `wide`, as on the search page, it is not a toolbar item: it takes the full width up to 42rem.
+ *
  * Accessibility: a native `type="search"` input named by a visually hidden `<label>` (`label`). `hint`
  * becomes a visually hidden description, linked with `aria-describedby`. The icon is decorative.
+ * `autoFocus` focuses the field when it mounts; only the search page uses it.
  */
 export function SearchBox({
   label,
@@ -229,6 +232,8 @@ export function SearchBox({
   onChange,
   placeholder,
   hint,
+  wide = false,
+  autoFocus = false,
 }: {
   /** The accessible name, for example "Search controls". */
   label: string;
@@ -237,11 +242,18 @@ export function SearchBox({
   placeholder: string;
   /** What the search covers and how it matches, read by screen readers after the name. */
   hint?: string;
+  wide?: boolean;
+  autoFocus?: boolean;
 }) {
   const id = useId();
   const hintId = `${id}-hint`;
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (autoFocus) input.current?.focus();
+    // Only on mount: focusing again later would take focus from the reader.
+  }, []);
   return (
-    <div className="relative w-full sm:w-auto sm:max-w-lg sm:flex-[1_1_20rem]">
+    <div className={wide ? "relative w-full max-w-2xl" : "relative w-full sm:w-auto sm:max-w-lg sm:flex-[1_1_20rem]"}>
       <label htmlFor={id} className="sr-only">
         {label}
       </label>
@@ -257,6 +269,7 @@ export function SearchBox({
         <path d="M10.25 10.25L13.5 13.5" />
       </svg>
       <input
+        ref={input}
         id={id}
         type="search"
         value={value}

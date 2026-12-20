@@ -21,6 +21,7 @@ const ACTIVE: [string, string | null][] = [
   ["/about/", "About"],
   ["/methodology/", null],
   ["/downloads/", null],
+  ["/search/", null],
 ];
 
 const PAGES = ACTIVE.map(([path]) => path);
