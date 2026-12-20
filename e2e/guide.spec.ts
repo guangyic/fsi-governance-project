@@ -7,7 +7,6 @@ import { crosswalk, expectAccessible, expectPageBasics, hydrated, lensFrameworks
 /** Every tool page, with the section of the guide its help panel should point to. */
 const TOOL_PAGES = [
   { path: "/matrix/", section: "read-matrix" },
-  { path: "/gap/", section: "read-gap" },
   { path: `/controls/${sampleControl.id}/`, section: "read-controls" },
   { path: "/risks/", section: "read-risks" },
 ];

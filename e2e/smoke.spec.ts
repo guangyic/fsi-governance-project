@@ -271,7 +271,8 @@ test.describe("matrix", () => {
     await expect(summaryRows).toHaveCount(crosswalk.frameworks.length);
     await expect(summaryRows.first()).toContainText("%");
 
-    // The grid is the default on wide screens; on narrow screens the list is, and the grid is one press away.
+    // The grid is the default on wide screens; on narrow screens the list is. The layout buttons sit in the Filters drawer.
+    await page.getByTestId("filter-drawer-toggle").click();
     await page.getByRole("button", { name: "Grid" }).click();
     const table = page.getByTestId("matrix-table");
     await expect(table).toBeVisible();
@@ -304,16 +305,20 @@ test.describe("matrix", () => {
     await page.goto("/matrix/?view=list");
     await hydrated(page, { query: true });
     const list = page.getByTestId("matrix-list");
-    const domains = list.locator("details");
+    // Domains are sections; each control inside is a row of its own.
+    const domains = list.locator('details[data-expandable="section"]');
+    const openDomains = list.locator('details[data-expandable="section"][open]');
     await expect(domains).toHaveCount(crosswalk.domains.length);
     const toggle = page.getByTestId("matrix-list-toggle-all");
-    // Narrow screens start closed and wide screens start open, so bring both to the same state first.
+    // Wide screens start with every domain open; a phone starts with only the first open, so rows still show.
+    await expect(domains.first()).toHaveAttribute("open", "");
     if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
-    await expect(list.locator("details[open]")).toHaveCount(crosswalk.domains.length);
+    await expect(openDomains).toHaveCount(crosswalk.domains.length);
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await toggle.click();
-    await expect(list.locator("details[open]")).toHaveCount(0);
-    await domains.first().locator("summary").click();
-    await expect(list.locator("details[open]")).toHaveCount(1);
+    await expect(openDomains).toHaveCount(0);
+    await domains.first().locator("summary").first().click();
+    await expect(openDomains).toHaveCount(1);
     await expect(domains.first().locator("li[data-control-id]").first()).toBeVisible();
     await expectAccessible(page);
   });
@@ -337,6 +342,8 @@ test.describe("matrix", () => {
     const table = page.getByTestId("matrix-table");
     const columns = table.locator("thead th[data-framework-id]");
     const rows = table.locator("tbody tr[data-control-id]");
+    // Stage chips (and, on a phone, the Singapore core 5 toggle) sit in the Filters drawer.
+    await page.getByTestId("filter-drawer-toggle").click();
     if (lensFrameworks.length > 0) {
       await page.getByTestId("fsi-lens-toggle").click();
       await expect(page).toHaveURL(/[?&]lens=fsi/);
@@ -373,7 +380,7 @@ test.describe("gap analysis", () => {
     await page.goto("/gap/");
     await hydrated(page, { query: true });
     await expectPageBasics(page);
-    await expect(page.getByTestId("gap-status")).toContainText("Choose a baseline framework");
+    await expect(page.getByTestId("gap-status")).toContainText("Choose a framework you already follow");
     await expect(page.getByTestId("gap-summary")).toHaveCount(0);
     await expectAccessible(page);
 
@@ -395,7 +402,7 @@ test.describe("gap analysis", () => {
     await expect(page.getByTestId("gap-result")).toHaveCount(gap + partly);
     await expect(page.getByTestId("gap-result-count")).toContainText(`Showing ${gap + partly} of`);
     // The checkbox state lives in the address, so it settles a moment after the click.
-    const showAll = page.getByLabel("Also show covered and not assessed requirements");
+    const showAll = page.getByLabel("Show all requirements");
     await showAll.click();
     await expect(showAll).toBeChecked();
     await expect(page.getByTestId("gap-result")).toHaveCount(targetRequirements);

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import MatrixExplorer from "@/components/MatrixExplorer";
-import { PageBody, PageHeader, PageHelp, SectionTabs } from "@/components/ui";
+import { PageHeader, PageHelp, SectionTabs, containerClass } from "@/components/ui";
 import { getCrosswalk } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Compare frameworks",
-  description: "Canonical controls by frameworks: which frameworks cover which controls, with coverage percentages.",
+  description: "Controls by framework: which frameworks cover which controls, how many agree on each, and coverage percentages.",
 };
 
 export default function MatrixPage() {
@@ -15,26 +15,25 @@ export default function MatrixPage() {
       <PageHeader
         title="Compare frameworks"
         tabs={<SectionTabs section="compare" current="/matrix/" />}
-        intro="Canonical controls against frameworks. Each cell shows the strongest mapping from that framework to the control."
-      >
-        <PageHelp guideHref="/guide/#read-matrix" guideLabel="reading the matrix">
-          <ul>
-            <li>
-              Each row is a canonical control and each column a framework. A cell shows how strongly that framework calls
-              for the control: Full, Partial, Related only (does not count), or blank for no mapping.
-            </li>
-            <li>
-              The percentage under each framework is its coverage: the share of the controls shown that it maps to in full or
-              in part. Filtering changes the controls shown, so it changes the percentages.
-            </li>
-            <li>
-              Select a cell to see the requirements behind it. Your filters are kept in the address bar, so you can share
-              the view.
-            </li>
-          </ul>
-        </PageHelp>
-      </PageHeader>
-      <PageBody>
+        intro={
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <p>See how strongly each framework calls for each control.</p>
+            <div className="text-ink">
+              <PageHelp guideHref="/guide/#read-matrix" guideLabel="reading the matrix">
+                <ul>
+                  <li>Each row is a control and each column a framework. The legend names the cell levels.</li>
+                  <li>
+                    “Frameworks” counts the frameworks shown that cover the control in full or in part. Select its header
+                    or a sort button to order by it.
+                  </li>
+                  <li>Filters change the controls shown, and so the percentages. Select a cell to see its requirements.</li>
+                </ul>
+              </PageHelp>
+            </div>
+          </div>
+        }
+      />
+      <div className={`${containerClass} pb-10 pt-4 sm:pt-5`} data-testid="compare-body">
         <MatrixExplorer
           frameworks={cw.frameworks.map(({ id, name, short_name, fsi_lens }) => ({ id, name, short_name, fsi_lens }))}
           domains={cw.domains}
@@ -42,7 +41,7 @@ export default function MatrixPage() {
           stages={cw.lifecycle_stages}
           mappings={cw.mappings.map(({ framework_id, control_id, relationship }) => ({ framework_id, control_id, relationship }))}
         />
-      </PageBody>
+      </div>
     </>
   );
 }
