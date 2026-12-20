@@ -1,5 +1,5 @@
-# MindForge AI Risk Taxonomy (Operationalisation Handbook, Appendix B). Risk ids are our own. Titles are the source's short risk names.
-# Summaries are our own paraphrase. Links to canonical controls are analyst judgement, not part of the source.
+# MindForge AI Risk Taxonomy (Operationalisation Handbook, Appendix B). Risk IDs are the project's own. Titles are the source's short risk names.
+# Summaries are the project's own paraphrase. Links to canonical controls are analyst judgement, not part of the source.
 schema_version: "1.2.0"
 taxonomy:
   id: mindforge
@@ -9,40 +9,40 @@ taxonomy:
   source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
   source_locator: "Appendix B, MindForge AI Risk Taxonomy, printed pages 131 to 138"
   retrieved_on: "2026-12-18"
-  description: "Forty-one AI risks in seven dimensions, first defined in Phase 1 of Project MindForge for generative AI in banks and lightly revised in Phase 2 for the wider financial sector. For each risk the source gives a definition, secondary dimensions, the lifecycle stages affected (numbered 1 to 5), an ABS top risk tag, and a note on what is AI-specific about it. Counts by dimension: Fairness & Bias 2, Ethics 4, Accountability & Governance 5, Transparency 4, Legal & Regulatory 8, Robustness & Stability 11, and Cyber & Data Security 7."
+  description: "The taxonomy sets out 41 AI risks in 7 dimensions. Project MindForge first defined them in Phase 1 for generative AI in banks and lightly revised them in Phase 2 for the wider financial sector. For each risk the source gives a definition, secondary dimensions, the lifecycle stages affected (numbered 1 to 5), an ABS top risk tag, and a note on what is AI-specific about it. Counts by dimension: Fairness & Bias 2, Ethics 4, Accountability & Governance 5, Transparency 4, Legal & Regulatory 8, Robustness & Stability 11, and Cyber & Data Security 7."
   notes:
-    - "Read from the Operationalisation Handbook PDF on mas.gov.sg on 18 December 2026. Every risk, stage tag, and ABS tag was checked against the Appendix B table."
-    - "Dimension renames between the Phase 1 white paper and the Phase 2 handbooks, as stated in Appendix B: Ethics & Impact became Ethics, Transparency & Explainability became Transparency, and Monitoring & Stability became Robustness & Stability. The Phase 1 white paper's executive summary lists the seven dimensions under the earlier names."
-    - "Appendix B's own list of six risks updated in Phase 2 still uses the Phase 1 dimension names for some rows. One risk, lack of reproducibility, was added in Phase 2."
-    - "Lifecycle stage numbers in the source map to: 1 Use Case Context and Design, 2 Data Acquisition and Processing, 3 Onboarding, Build, and Review, 4 Deployment, and 5 Usage, Monitoring, and Change Management."
+    - "The project read the Operationalisation Handbook PDF on mas.gov.sg on 18 December 2026 and checked every risk, stage tag, and ABS tag against the Appendix B table."
+    - "Appendix B states these dimension renames between the Phase 1 white paper and the Phase 2 handbooks: Ethics & Impact became Ethics, Transparency & Explainability became Transparency, and Monitoring & Stability became Robustness & Stability. The executive summary of the Phase 1 white paper lists the 7 dimensions under the earlier names."
+    - "Appendix B's own list of 6 risks updated in Phase 2 still uses the Phase 1 dimension names for some rows. Phase 2 added 1 risk, lack of reproducibility."
+    - "The source numbers the lifecycle stages as follows: 1 Use Case Context and Design; 2 Data Acquisition and Processing; 3 Onboarding, Build, and Review; 4 Deployment; and 5 Usage, Monitoring, and Change Management."
     - "Many source definitions are worded for generative AI because the taxonomy began in Phase 1. The handbook applies the taxonomy to all AI types."
-    - "Secondary dimensions and the gist of the source's AI-specific element column are kept in each risk's notes, because the schema has no field for them."
-    - "abs_top_risk follows the Appendix B table (11 risks tagged). The ABS handbook itself was not consulted, as it is not a mas.gov.sg document."
+    - "Each risk's notes keep its secondary dimensions and the gist of the source's AI-specific element column, because the schema has no field for them."
+    - "abs_top_risk follows the Appendix B table (11 risks tagged). The project did not consult the ABS handbook itself, as it is not a mas.gov.sg document."
   discrepancies:
     - topic: Number of ABS top risks
-      detail: "The handbooks state that the ABS Handbook on Generative AI Guardrails in Banking highlighted ten top risks, and the list of ten in Subsection 1.1 is identical in the Executive Handbook and the Operationalisation Handbook. The Appendix B taxonomy table in the Operationalisation Handbook tags eleven risks as an ABS top risk. The extra one is 'Adverse or inappropriate impact to individuals and groups' (MF-FAIR-02). The other ten match the list. We follow the Appendix B table for the abs_top_risk boolean because it is the more detailed, risk-by-risk source, and flag the affected risk."
+      detail: "The handbooks state that the ABS Handbook on Generative AI Guardrails in Banking highlighted 10 top risks. The list of 10 in Subsection 1.1 is identical in the Executive Handbook and the Operationalisation Handbook. The Appendix B taxonomy table in the Operationalisation Handbook tags 11 risks as an ABS top risk. The extra one is “Adverse or inappropriate impact to individuals and groups” (MF-FAIR-02). The other 10 match the list. The project follows the Appendix B table for the abs_top_risk boolean, because it is the more detailed, risk-by-risk source, and flags the affected risk."
       sources:
         - title: "MindForge AI Risk Management Executive Handbook (November 2025), Subsection 1.1"
           url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-executive-handbook.pdf
-          statement: "States ten top risks and lists ten. The list does not include 'Adverse or inappropriate impact to individuals and groups'. Count: 10."
+          statement: "States 10 top risks and lists 10. The list does not include “Adverse or inappropriate impact to individuals and groups”. Count: 10."
         - title: "MindForge AI Risk Management Operationalisation Handbook (January 2026), Subsection 1.1"
           url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
-          statement: "Repeats the same statement and the same list of ten. Count: 10."
+          statement: "Repeats the same statement and the same list of 10. Count: 10."
         - title: "MindForge AI Risk Management Operationalisation Handbook (January 2026), Appendix B introduction"
           url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
-          statement: "Says the ABS handbook focused on ten AI risks and that those risks are highlighted in the table."
+          statement: "Says the ABS handbook focused on 10 AI risks and that the table highlights those risks."
         - title: "MindForge AI Risk Management Operationalisation Handbook (January 2026), Appendix B table"
           url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
-          statement: "Eleven rows carry the ABS Top Risk tag, including 'Adverse or inappropriate impact to individuals and groups'. Count: 11."
+          statement: "Carries the ABS Top Risk tag on 11 rows, including “Adverse or inappropriate impact to individuals and groups”. Count: 11."
     - topic: Name of lifecycle stage 3
-      detail: "Appendix B and the subsection headings call stage 3 'Onboarding, Build, and Review'. Several lifecycle figures in both handbooks label the same stage 'Onboarding, Build & Validation'. We use the heading form."
+      detail: "Appendix B and the subsection headings call stage 3 “Onboarding, Build, and Review”. Several lifecycle figures in both handbooks label the same stage “Onboarding, Build & Validation”. The project uses the heading form."
       sources:
         - title: "MindForge AI Risk Management Operationalisation Handbook (January 2026), Appendix B and Subsection 3.3"
           url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
-          statement: "Stage 3 is named Onboarding, Build, and Review."
+          statement: "Names stage 3 Onboarding, Build, and Review."
         - title: "MindForge AI Risk Management Executive Handbook (November 2025), Figures 2.4.1 and 3.0.1"
           url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-executive-handbook.pdf
-          statement: "The lifecycle figures label stage 3 Onboarding, Build & Validation."
+          statement: "Labels stage 3 Onboarding, Build & Validation in the lifecycle figures."
 dimensions:
   - id: fairness-bias
     name: "Fairness & Bias"
@@ -64,7 +64,7 @@ dimensions:
     summary: "Unreliable or degrading performance, weak data, missing monitoring, and resilience or architecture shortfalls. Titled Monitoring & Stability in Phase 1."
   - id: cyber-data-security
     name: "Cyber & Data Security"
-    summary: "Misuse, attacks on models and data, and exposure of sensitive information. Same title in Phase 1. The taxonomy table prints it as 'Cyber and Data Security'."
+    summary: "Misuse, attacks on models and data, and exposure of sensitive information. Same title in Phase 1. The taxonomy table prints it as “Cyber and Data Security”."
 risks:
   - id: MF-FAIR-01
     dimension: fairness-bias
@@ -97,7 +97,7 @@ risks:
     summary: "Model outputs that are harmful or unsuitable for particular people or groups, including differential treatment, exclusion, or reinforcement of stereotypes."
     lifecycle_stages: [ monitoring-change ]
     abs_top_risk: true
-    abs_top_risk_note: "Tagged as an ABS top risk in the Appendix B table of the Operationalisation Handbook, but absent from the list of ten top risks printed in Subsection 1.1 of both the Executive Handbook and the Operationalisation Handbook. The boolean follows the Appendix B table, the more detailed source. See taxonomy.discrepancies."
+    abs_top_risk_note: "The Appendix B table of the Operationalisation Handbook tags this as an ABS top risk. It is absent from the list of 10 top risks printed in Subsection 1.1 of both the Executive Handbook and the Operationalisation Handbook. The boolean follows the Appendix B table, the more detailed source. See taxonomy.discrepancies."
     verification: primary
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     notes: "No secondary dimension listed."
@@ -108,7 +108,7 @@ risks:
         mapping_origin: analyst
         review_status: agreed
       - control_id: CC-RISK-02
-        rationale: "An impact assessment identifies in advance who could be harmed and how."
+        rationale: "An impact assessment identifies in advance who could suffer harm and how."
         confidence: medium
         mapping_origin: analyst
         review_status: agreed
@@ -158,7 +158,7 @@ risks:
     notes: "No secondary dimension listed. The control library has no control aimed at environmental footprint, so both links are weak."
     mitigating_controls:
       - control_id: CC-RISK-02
-        rationale: "A societal impact assessment is the nearest place where environmental effects of a use case would be weighed."
+        rationale: "A societal impact assessment is the nearest place to weigh the environmental effects of a use case."
         confidence: low
         mapping_origin: analyst
         review_status: agreed
@@ -285,7 +285,7 @@ risks:
     abs_top_risk: true
     verification: primary
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
-    notes: "No secondary dimension listed. Renamed in Phase 2 from 'Lack of use case and model governance'. The source says the risk applies to AI and non-AI software alike."
+    notes: "No secondary dimension listed. Renamed in Phase 2 from “Lack of use case and model governance”. The source says the risk applies to AI and non-AI software alike."
     mitigating_controls:
       - control_id: CC-GOV-02
         rationale: "Defined roles and a named owner for each use case establish responsibility for outcomes."
@@ -678,7 +678,7 @@ risks:
     notes: "Secondary dimensions: Fairness & Bias, Ethics, and Legal & Regulatory."
     mitigating_controls:
       - control_id: CC-ROB-04
-        rationale: "Grounding, filtering, and constrained prompts are aimed at fabricated generative outputs."
+        rationale: "Grounding, filtering, and constrained prompts target fabricated generative outputs."
         confidence: high
         mapping_origin: analyst
         review_status: agreed
@@ -943,7 +943,7 @@ risks:
         mapping_origin: analyst
         review_status: agreed
       - control_id: CC-MON-02
-        rationale: "Logged inputs and outputs allow an outcome to be reconstructed even when it cannot be regenerated."
+        rationale: "Logged inputs and outputs allow reconstruction of an outcome even when it cannot be regenerated."
         confidence: medium
         mapping_origin: analyst
         review_status: agreed
@@ -1110,7 +1110,7 @@ risks:
   - id: MF-SEC-07
     dimension: cyber-data-security
     title: "Model inference attacks"
-    summary: "Crafted inputs and analysis of the outputs used to reveal membership, attributes, or features of individuals in the training data, made more severe by natural language interfaces and larger attack surfaces."
+    summary: "Crafted inputs and analysis of the outputs used to reveal membership, attributes, or features of individuals in the training data. Natural language interfaces and larger attack surfaces make the risk more severe."
     lifecycle_stages: [ monitoring-change ]
     abs_top_risk: false
     verification: primary

@@ -2,7 +2,7 @@ The dataset in this repository is licensed under the Creative Commons
 Attribution 4.0 International licence (CC BY 4.0).
 
 Copyright (c) 2026 Guang Yi Chua. Suggested credit: "Guang Yi Chua,
-FSI AI Governance Crosswalk, https://github.com/guangyic/fsi-governance-project,
+AI Governance Crosswalk for Financial Institutions, https://github.com/guangyic/sg-fi-ai-governance-crosswalk,
 licensed under CC BY 4.0."
 
 Covered: the files under /data, /dist, /schema, /review, and /fixtures,
@@ -15,7 +15,7 @@ and the framework documents themselves, which belong to their publishers.
 This dataset holds only paraphrased summaries, identifiers, and short titles
 of those documents, with links to the sources.
 
-Suggested attribution: "FSI AI Governance Crosswalk, by Guang Yi Chua,
+Suggested attribution: "AI Governance Crosswalk for Financial Institutions, by Guang Yi Chua,
 licensed under CC BY 4.0", with a link to the repository.
 
 =======================================================================

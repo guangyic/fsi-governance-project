@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import type { QueryState } from "@/components/query";
-import { ORIGIN_FILTERS, parseStages, toggleStage, type OriginFilter } from "@/lib/crosswalk";
+import { parseStages, toggleStage } from "@/lib/crosswalk";
 import type { LifecycleStage } from "@/lib/types";
 
 const chip = (on: boolean) =>
@@ -11,41 +11,6 @@ const chip = (on: boolean) =>
   }`;
 
 const groupLabel = "mb-1.5 text-sm font-medium";
-
-const ORIGIN_LABEL: Record<OriginFilter, string> = { all: "All", official: "Official", analyst: "Analyst" };
-
-/** All, official, or analyst. One is always pressed. */
-export function OriginFilterControl({
-  value,
-  onChange,
-  counts,
-}: {
-  value: OriginFilter;
-  onChange: (value: OriginFilter) => void;
-  counts: Record<OriginFilter, number>;
-}) {
-  return (
-    <div role="group" aria-label="Mapping origin" data-testid="origin-filter">
-      <p className={groupLabel} aria-hidden="true">
-        Mapping origin
-      </p>
-      <div className="flex flex-wrap gap-1.5">
-        {ORIGIN_FILTERS.map((o) => (
-          <button
-            key={o}
-            type="button"
-            aria-pressed={value === o}
-            data-origin={o}
-            onClick={() => onChange(o)}
-            className={chip(value === o)}
-          >
-            {ORIGIN_LABEL[o]} <span className="tabular-nums font-normal">({counts[o]})</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export const STAGE_PARAM = "stage";
 
@@ -103,7 +68,7 @@ export function StageFilter({
       </div>
       {selected.length > 0 ? (
         <p className="mt-1.5 text-sm text-muted">
-          Showing items tagged with any selected stage. Items that are not stage specific are hidden.
+          Showing items tagged with any selected stage. This hides items that are not stage specific.
         </p>
       ) : null}
     </div>

@@ -4,7 +4,7 @@ mappings:
   - requirement_id: mas-feat:P1
     control_id: CC-FAIR-01
     relationship: partial
-    rationale: Both centre on who could be systematically disadvantaged and whether that is justified, but the principle states an outcome while the control asks for defined fairness objectives and trade-offs per use case.
+    rationale: Both centre on who could be systematically disadvantaged and whether that is justified. The principle states an outcome, while the control asks for defined fairness objectives and trade-offs per use case.
     confidence: high
     review_status: agreed
   - requirement_id: mas-feat:P1
@@ -34,7 +34,7 @@ mappings:
   - requirement_id: mas-feat:P3
     control_id: CC-DATA-01
     relationship: narrower
-    rationale: The principle asks for data to be reviewed for accuracy and relevance, which overlaps with data quality checks, but it says nothing on data governance or fitness across training, testing, and grounding.
+    rationale: The principle asks for data to be reviewed for accuracy and relevance, which overlaps with data quality checks. It says nothing on data governance or fitness across training, testing, and grounding.
     confidence: medium
     review_status: agreed
   - requirement_id: mas-feat:P3
@@ -64,13 +64,13 @@ mappings:
   - requirement_id: mas-feat:P5
     control_id: CC-GOV-03
     relationship: partial
-    rationale: Both anchor AI use in the organisation's ethical principles, but the principle relies on existing firm-wide values and codes, while the control also asks for AI-specific policies, definitions, and review cycles.
+    rationale: Both anchor AI use in the organisation's ethical principles. The principle relies on existing firm-wide values and codes, while the control also asks for AI-specific policies, definitions, and review cycles.
     confidence: high
     review_status: agreed
   - requirement_id: mas-feat:P6
     control_id: CC-GOV-03
     relationship: related
-    rationale: Holding AI-driven decisions to the same ethical standards as human decisions is a principle a firm would embed in policy, but it sets a benchmark rather than requiring approved AI policies and standards.
+    rationale: Holding AI-driven decisions to the same ethical standards as human decisions is a principle a firm would embed in policy. It sets a benchmark and does not require approved AI policies and standards.
     confidence: medium
     review_status: agreed
   - requirement_id: mas-feat:P7
@@ -82,7 +82,7 @@ mappings:
   - requirement_id: mas-feat:P7
     control_id: CC-GOV-02
     relationship: narrower
-    rationale: The accompanying text in para 7.1 calls for clear responsibility and ownership of AIDA-driven decisions, which overlaps with named owners, but the principle does not define roles across lines of defence or escalation paths.
+    rationale: The accompanying text in para 7.1 calls for clear responsibility and ownership of AIDA-driven decisions, which overlaps with named owners. The principle does not define roles across lines of defence or escalation paths.
     confidence: medium
     review_status: agreed
   - requirement_id: mas-feat:P8
@@ -100,7 +100,7 @@ mappings:
   - requirement_id: mas-feat:P9
     control_id: CC-GOV-01
     relationship: narrower
-    rationale: The principle asks firms to raise board and management awareness of AIDA use, which is one element of the control, and stops short of stating board accountability for AI risk or regular risk reporting.
+    rationale: The principle asks firms to raise board and management awareness of AIDA use, which is one element of the control. It stops short of stating board accountability for AI risk or regular risk reporting.
     confidence: high
     review_status: agreed
   - requirement_id: mas-feat:P10
@@ -118,7 +118,7 @@ mappings:
   - requirement_id: mas-feat:P12
     control_id: CC-TRAN-01
     relationship: narrower
-    rationale: The principle asks for proactive disclosure of AIDA use through general communication, which is a less specific form of the control's clear and timely notice at the point of interaction or decision.
+    rationale: The principle asks for proactive disclosure of AIDA use through general communication. This is a less specific form of the control's clear and timely notice at the point of interaction or decision.
     confidence: medium
     review_status: agreed
   - requirement_id: mas-feat:P13
@@ -136,6 +136,6 @@ mappings:
   - requirement_id: mas-feat:P14
     control_id: CC-TRAN-03
     relationship: narrower
-    rationale: The principle covers only the explanation of consequences for the data subject, which is one of the three elements of the control.
+    rationale: The principle covers only the explanation of consequences for the data subject, which is one of the 3 elements of the control.
     confidence: high
     review_status: agreed

@@ -10,7 +10,7 @@ export default function NotFound() {
     <>
       <PageHeader
         title="Page not found"
-        intro="There is nothing at this address. A framework or control id may have changed, or the link may be mistyped."
+        intro="Nothing is at this address. A framework or control ID may have changed, or the link may have a typo."
       />
       <PageBody>
         <p className="mb-3">Try one of these instead:</p>

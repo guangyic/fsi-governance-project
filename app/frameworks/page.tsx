@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import FrameworksList from "@/components/FrameworksList";
-import { PageBody, PageHeader, PageHelp } from "@/components/ui";
+import { PageBody, PageHeader } from "@/components/ui";
+import { buildCoverageIndex, frameworkCoverage } from "@/lib/crosswalk";
 import { getCrosswalk } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -9,26 +10,17 @@ export const metadata: Metadata = {
 };
 
 export default function FrameworksPage() {
-  const { frameworks } = getCrosswalk();
+  const { frameworks, mappings, controls } = getCrosswalk();
+  const index = buildCoverageIndex(mappings);
+  const coverage = Object.fromEntries(frameworks.map((f) => [f.id, frameworkCoverage(index, f.id, controls).percent]));
   return (
     <>
       <PageHeader
         title="Frameworks"
-        intro="Pick a framework to see its requirements and the canonical controls each one maps to. Version, status, and source were checked against the publisher on the retrieval date shown."
-      >
-        <PageHelp guideHref="/guide/#read-frameworks" guideLabel="reading a framework">
-          <ul>
-            <li>
-              Each entry is one framework, with its status (final, consultation, or superseded), what kind of document it
-              is, and the date its source was last checked.
-            </li>
-            <li>Open a framework to read its requirements and the canonical controls each one maps to.</li>
-            <li>The FSI lens narrows the list to the core frameworks for Singapore financial services.</li>
-          </ul>
-        </PageHelp>
-      </PageHeader>
+        intro="Choose a framework to read its requirements and the controls they map to. Coverage is not compliance."
+      />
       <PageBody>
-        <FrameworksList frameworks={frameworks} />
+        <FrameworksList frameworks={frameworks} coverage={coverage} />
       </PageBody>
     </>
   );

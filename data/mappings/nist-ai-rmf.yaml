@@ -197,7 +197,7 @@ mappings:
   - requirement_id: nist-ai-rmf:MAP-1.1
     control_id: CC-GOV-07
     relationship: partial
-    rationale: The subcategory requires the context-specific laws that apply to the system to be understood and documented, which is the control's per use-case screening, as one item in a wider statement of context. It does not require regulatory classification or tracking of obligations to closure.
+    rationale: The subcategory requires the context-specific laws that apply to the system to be understood and documented, as one item in a wider statement of context. This is the control's per use-case screening. It does not require regulatory classification or tracking of obligations to closure.
     confidence: medium
     review_status: agreed
   - requirement_id: nist-ai-rmf:MAP-1.2
@@ -305,7 +305,7 @@ mappings:
   - requirement_id: nist-ai-rmf:MAP-3.5
     control_id: CC-HUM-01
     relationship: partial
-    rationale: Both require human oversight to be deliberately defined for the system, but the subcategory adds assessment and documentation and does not require the form of oversight to be proportionate to risk.
+    rationale: Both require human oversight to be deliberately defined for the system. The subcategory adds assessment and documentation and does not require the form of oversight to be proportionate to risk.
     confidence: high
     review_status: agreed
   - requirement_id: nist-ai-rmf:MAP-3.5
@@ -449,7 +449,7 @@ mappings:
   - requirement_id: nist-ai-rmf:MEASURE-2.6
     control_id: CC-ROB-02
     relationship: partial
-    rationale: Both require evidence that the system behaves robustly and fails safely outside normal conditions, but the subcategory frames this as regular safety evaluation and adds residual risk and response time measures.
+    rationale: Both require evidence that the system behaves robustly and fails safely outside normal conditions. The subcategory frames this as regular safety evaluation and adds residual risk and response time measures.
     confidence: high
     review_status: agreed
   - requirement_id: nist-ai-rmf:MEASURE-2.6
@@ -575,7 +575,7 @@ mappings:
   - requirement_id: nist-ai-rmf:MEASURE-3.3
     control_id: CC-HUM-03
     relationship: partial
-    rationale: Both require channels for affected people to report problems and appeal outcomes, but the subcategory ties them to evaluation metrics and does not mention enquiries, corrected information, or acting on requests.
+    rationale: Both require channels for affected people to report problems and appeal outcomes. The subcategory ties them to evaluation metrics and does not mention enquiries, corrected information, or acting on requests.
     confidence: high
     review_status: agreed
   - requirement_id: nist-ai-rmf:MEASURE-3.3
@@ -671,7 +671,7 @@ mappings:
   - requirement_id: nist-ai-rmf:MANAGE-2.4
     control_id: CC-HUM-04
     relationship: partial
-    rationale: Both require a working means for assigned people to override or switch off the system, but the subcategory adds understood responsibilities and does not require the mechanism to be tested or prompt.
+    rationale: Both require a working means for assigned people to override or switch off the system. The subcategory adds understood responsibilities and does not require the mechanism to be tested or prompt.
     confidence: high
     review_status: agreed
   - requirement_id: nist-ai-rmf:MANAGE-2.4

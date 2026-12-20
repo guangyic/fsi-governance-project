@@ -1,4 +1,4 @@
-# Mappings for Project MindForge. The 'mappings' block is our own analyst judgement. The 'requirement_links' block imports
+# Mappings for Project MindForge. The 'mappings' block is the project's own analyst judgement. The 'requirement_links' block imports
 # MindForge's own published mapping (Operationalisation Handbook, Appendix D) as stated, with mapping_origin: official.
 schema_version: "1.2.0"
 framework_id: mas-mindforge
@@ -6,7 +6,7 @@ mappings:
   - requirement_id: mas-mindforge:C1
     control_id: CC-GOV-02
     relationship: partial
-    rationale: "Sets the operating model and roles across the enterprise and adds board, senior management, and effectiveness measures. The control's named accountable owner for every use case is not in C1; it comes from C7 P1."
+    rationale: "The Consideration sets the operating model and roles across the enterprise and adds board, senior management, and effectiveness measures. The control's named accountable owner for every use case is not in C1; it comes from C7 P1."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -27,28 +27,28 @@ mappings:
   - requirement_id: mas-mindforge:C1-P2
     control_id: CC-GOV-02
     relationship: narrower
-    rationale: "Assigns AI responsibilities to operational governance functions, while a named owner per use case comes from C7 P1 instead."
+    rationale: "The Practice assigns AI responsibilities to operational governance functions, while a named owner per use case comes from C7 P1 instead."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C1-P3
     control_id: CC-GOV-02
     relationship: partial
-    rationale: "Equips the forums and processes that carry the operating model, without itself assigning roles or escalation paths."
+    rationale: "The Practice equips the forums and processes that carry the operating model, without itself assigning roles or escalation paths."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C1-P4
     control_id: CC-INC-03
     relationship: partial
-    rationale: "Feeds effectiveness metrics and feedback into periodic improvement of the governance model, but is not tied to incidents or audits."
+    rationale: "The Practice feeds effectiveness metrics and feedback into periodic improvement of the governance model, but is not tied to incidents or audits."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C1-P4
     control_id: CC-GOV-08
     relationship: related
-    rationale: "Measures the operating effectiveness of the framework but does not call for independent assurance of it."
+    rationale: "The Practice measures the operating effectiveness of the framework but does not call for independent assurance of it."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -62,21 +62,21 @@ mappings:
   - requirement_id: mas-mindforge:C2-P1
     control_id: CC-GOV-03
     relationship: narrower
-    rationale: "Covers the principles and definitions part of the policy set, not the processes each use case must follow."
+    rationale: "The Practice covers the principles and definitions part of the policy set, not the processes each use case must follow."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C2-P1
     control_id: CC-INV-02
     relationship: broader
-    rationale: "Calls for an AI definition and identification framework with rules and responsibilities, a final authority or forum to apply the definition, and measures to limit unsanctioned AI and to catch AI embedded in third-party products. It adds AI principles."
+    rationale: "The Practice calls for an AI definition and identification framework with rules and responsibilities, and a final authority or forum to apply the definition. It also calls for measures to limit unsanctioned AI and to catch AI embedded in third-party products. It adds AI principles."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C2-P2
     control_id: CC-GOV-03
     relationship: partial
-    rationale: "Embeds AI across existing governance documents with periodic reassessment, which overlaps with the control's review cycle but not its content list."
+    rationale: "The Practice embeds AI across existing governance documents with periodic reassessment, which overlaps with the control's review cycle but not its content list."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -90,35 +90,35 @@ mappings:
   - requirement_id: mas-mindforge:C3-P1
     control_id: CC-GOV-04
     relationship: partial
-    rationale: "Adds AI risks to the enterprise taxonomy and a portfolio view, without setting appetite or tolerances."
+    rationale: "The Practice adds AI risks to the enterprise taxonomy and a portfolio view, without setting appetite or tolerances."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C3-P2
     control_id: CC-RISK-04
     relationship: related
-    rationale: "Concerns the adequacy of enterprise-level controls for AI, whereas the control selects treatments for an individual use case."
+    rationale: "The Practice concerns the adequacy of enterprise-level controls for AI, while the control selects treatments for an individual use case."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C3-P3
     control_id: CC-GOV-04
     relationship: narrower
-    rationale: "Covers the key risk indicator element of the control, with named owners."
+    rationale: "The Practice covers the key risk indicator element of the control, with named owners."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C3-P3
     control_id: CC-INC-01
     relationship: narrower
-    rationale: "Asks for AI incidents, issues, and risk events to be tracked by severity and responded to, without setting out a full incident process."
+    rationale: "The Practice asks for AI incidents, issues, and risk events to be tracked by severity and responded to, without setting out a full incident process."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C3-P4
     control_id: CC-GOV-04
     relationship: narrower
-    rationale: "Covers monitoring of indicators against thresholds and the response to breaches, which is one element of the control."
+    rationale: "The Practice covers monitoring of indicators against thresholds and the response to breaches, which is one element of the control."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -146,56 +146,56 @@ mappings:
   - requirement_id: mas-mindforge:C4-P1
     control_id: CC-TPA-01
     relationship: narrower
-    rationale: "Defines the disclosure sought and how it is judged, which is the transparency part of due diligence."
+    rationale: "The Practice defines the disclosure sought and how it is judged, which is the transparency part of due diligence."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C4-P1
     control_id: CC-TPA-05
     relationship: related
-    rationale: "Sets what the deployer asks providers to disclose, the mirror image of the provider-side duty in the control."
+    rationale: "The Practice sets what the deployer asks providers to disclose, the mirror image of the provider-side duty in the control."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C4-P2
     control_id: CC-TPA-01
     relationship: partial
-    rationale: "Evaluates AI risk in procurement and onboarding, and extends beyond onboarding into the post-procurement life of the arrangement."
+    rationale: "The Practice evaluates AI risk in procurement and onboarding, and extends beyond onboarding into the post-procurement life of the arrangement."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C4-P2
     control_id: CC-TPA-03
     relationship: narrower
-    rationale: "Calls for continuous monitoring and reassessment of third-party AI, without the control's detail on provider updates and terms."
+    rationale: "The Practice calls for continuous monitoring and reassessment of third-party AI, without the control's detail on provider updates and terms."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C4-P3
     control_id: CC-TPA-03
     relationship: narrower
-    rationale: "Focuses on one element of the control: spotting AI features that vendors add to or change in existing products."
+    rationale: "The Practice focuses on one element of the control: spotting AI features that vendors add to or change in existing products."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C4-P3
     control_id: CC-INV-02
     relationship: narrower
-    rationale: "Addresses identification of AI embedded in third-party products, one part of the identification control."
+    rationale: "The Practice addresses identification of AI embedded in third-party products, one part of the identification control."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C4-P4
     control_id: CC-TPA-02
     relationship: partial
-    rationale: "Reviews whether contracts and licences cover AI-specific matters, and adds an open-source licence stance that the control lacks."
+    rationale: "The Practice reviews whether contracts and licences cover AI-specific matters, and adds an open-source licence stance that the control lacks."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C4-P5
     control_id: CC-GOV-05
     relationship: narrower
-    rationale: "Applies the competence requirement to the specific case of teams handling third-party AI."
+    rationale: "The Practice applies the competence requirement to the specific case of teams handling third-party AI."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -209,28 +209,28 @@ mappings:
   - requirement_id: mas-mindforge:C5
     control_id: CC-RISK-04
     relationship: narrower
-    rationale: "Calls for controls commensurate with identified risks, without the control's formal acceptance of residual risk."
+    rationale: "The Consideration calls for controls commensurate with identified risks, without the control's formal acceptance of residual risk."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C5
     control_id: CC-RISK-01
     relationship: narrower
-    rationale: "Requires inherent and residual assessments per use case, with documentation and refresh covered elsewhere."
+    rationale: "The Consideration requires inherent and residual assessments per use case, with documentation and refresh covered elsewhere."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C5-P1
     control_id: CC-RISK-03
     relationship: narrower
-    rationale: "Defines tiers and criteria such as impact, complexity, and reliance, but does not require control function approval of a tier."
+    rationale: "The Practice defines tiers and criteria such as impact, complexity, and reliance, but does not require control function approval of a tier."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C5-P2
     control_id: CC-RISK-01
     relationship: narrower
-    rationale: "Defines the inherent assessment and risk identification process, leaving the residual basis to C5 P3."
+    rationale: "The Practice defines the inherent assessment and risk identification process, leaving the residual basis to C5 P3."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -244,7 +244,7 @@ mappings:
   - requirement_id: mas-mindforge:C5-P3
     control_id: CC-RISK-01
     relationship: narrower
-    rationale: "Covers only the residual basis of the use case risk assessment."
+    rationale: "The Practice covers only the residual basis of the use case risk assessment."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -286,42 +286,42 @@ mappings:
   - requirement_id: mas-mindforge:C6-P1
     control_id: CC-INV-01
     relationship: partial
-    rationale: "Sets the inventory's content and form, and adds use of the data for strategic decisions, leaving upkeep to C6 P2."
+    rationale: "The Practice sets the inventory's content and form, and adds use of the data for strategic decisions, leaving upkeep to C6 P2."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C6-P2
     control_id: CC-INV-01
     relationship: narrower
-    rationale: "Covers ownership and maintenance of the inventory, which is the 'current' part of the control."
+    rationale: "The Practice covers ownership and maintenance of the inventory, which is the “current” part of the control."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C7
     control_id: CC-RISK-01
     relationship: partial
-    rationale: "Assesses the use case in context at design, but centres on compatibility and tiering more than a full documented risk analysis."
+    rationale: "The Consideration assesses the use case in context at design, but centres on compatibility and tiering more than a full documented risk analysis."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C7
     control_id: CC-RISK-03
     relationship: narrower
-    rationale: "Sets the level of governance from inherent or expected materiality, without specifying method or approval."
+    rationale: "The Consideration sets the level of governance from inherent or expected materiality, without specifying method or approval."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C7
     control_id: CC-GOV-07
     relationship: narrower
-    rationale: "Tests the intended use against regulatory standards, alongside ethical and organisational ones, without tracking obligations to closure."
+    rationale: "The Consideration tests the intended use against regulatory standards, alongside ethical and organisational ones, without tracking obligations to closure."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C7-P1
     control_id: CC-GOV-02
     relationship: narrower
-    rationale: "Names an accountable Use Case Owner, which is one element of the roles control."
+    rationale: "The Practice names an accountable Use Case Owner, which is one element of the roles control."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -349,7 +349,7 @@ mappings:
   - requirement_id: mas-mindforge:C7-P2
     control_id: CC-RISK-03
     relationship: partial
-    rationale: "Applies the tiering method to the use case early in the lifecycle, without stating who approves the tier."
+    rationale: "The Practice applies the tiering method to the use case early in the lifecycle, without stating who approves the tier."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -363,7 +363,7 @@ mappings:
   - requirement_id: mas-mindforge:C7-P3
     control_id: CC-INV-01
     relationship: narrower
-    rationale: "Covers registering and updating a single use case's entry, not the inventory as a whole."
+    rationale: "The Practice covers registering and updating a single use case's entry, not the inventory as a whole."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -377,7 +377,7 @@ mappings:
   - requirement_id: mas-mindforge:C8
     control_id: CC-DATA-03
     relationship: partial
-    rationale: "Tests data use against regulatory and ethical standards for all data, where the control is specific to personal data and privacy."
+    rationale: "The Consideration tests data use against regulatory and ethical standards for all data, where the control is specific to personal data and privacy."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -391,14 +391,14 @@ mappings:
   - requirement_id: mas-mindforge:C8-P1
     control_id: CC-DATA-03
     relationship: partial
-    rationale: "Aligns data use with all applicable regulation and policy, which includes but is wider than privacy law, and omits minimisation."
+    rationale: "The Practice aligns data use with all applicable regulation and policy, which includes but is wider than privacy law, and omits minimisation."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C8-P2
     control_id: CC-DATA-05
     relationship: narrower
-    rationale: "Covers rights in third-party data only, while the control also covers models and generated content."
+    rationale: "The Practice covers rights in third-party data only, while the control also covers models and generated content."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -447,7 +447,7 @@ mappings:
   - requirement_id: mas-mindforge:C9-P4
     control_id: CC-DATA-06
     relationship: narrower
-    rationale: "Covers access control and periodic access review only, not classification, retention, or disposal."
+    rationale: "The Practice covers access control and periodic access review only, not classification, retention, or disposal."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -461,7 +461,7 @@ mappings:
   - requirement_id: mas-mindforge:C9-P5
     control_id: CC-DATA-01
     relationship: partial
-    rationale: "Assigns stewardship for derived data so its quality is governed, a governance aspect the control mentions only briefly."
+    rationale: "The Practice assigns stewardship for derived data so its quality is governed, a governance aspect the control mentions only briefly."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -482,21 +482,21 @@ mappings:
   - requirement_id: mas-mindforge:C9-P6
     control_id: CC-FAIR-04
     relationship: narrower
-    rationale: "Mitigates bias at the dataset level before deployment, without the control's ongoing post-deployment fairness review."
+    rationale: "The Practice mitigates bias at the dataset level before deployment, without the control's ongoing post-deployment fairness review."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C10
     control_id: CC-TPA-01
     relationship: narrower
-    rationale: "Applies due diligence at the level of a single use case during onboarding, including testing in the institution's context."
+    rationale: "The Consideration applies due diligence at the level of a single use case during onboarding, including testing in the institution's context."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C10
     control_id: CC-ROB-01
     relationship: narrower
-    rationale: "Asks for testing of third-party AI for fitness in context, without requiring documented acceptance thresholds."
+    rationale: "The Consideration asks for testing of third-party AI for fitness in context, without requiring documented acceptance thresholds."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -510,14 +510,14 @@ mappings:
   - requirement_id: mas-mindforge:C11
     control_id: CC-ROB-01
     relationship: narrower
-    rationale: "Requires relevant metrics to be designed in, while the evaluation itself sits under C12."
+    rationale: "The Consideration requires relevant metrics to be designed in, while the evaluation itself sits under C12."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C11-P1
     control_id: CC-TRAN-02
     relationship: partial
-    rationale: "Makes explainability one criterion in choosing algorithms and features, without requiring explanation methods."
+    rationale: "The Practice makes explainability one criterion in choosing algorithms and features, without requiring explanation methods."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -531,28 +531,28 @@ mappings:
   - requirement_id: mas-mindforge:C11-P2
     control_id: CC-RISK-04
     relationship: narrower
-    rationale: "Applies proportionate guardrails and controls during development, one stage of risk treatment."
+    rationale: "The Practice applies proportionate guardrails and controls during development, one stage of risk treatment."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C11-P2
     control_id: CC-ROB-04
     relationship: partial
-    rationale: "Covers guardrails for all AI types, including generative output guardrails, without requiring their effectiveness to be measured here."
+    rationale: "The Practice covers guardrails for all AI types, including generative output guardrails, without requiring their effectiveness to be measured here."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C11-P3
     control_id: CC-ROB-01
     relationship: partial
-    rationale: "Defines the use case's metrics, with evaluation against them handled in C12."
+    rationale: "The Practice defines the use case's metrics, with evaluation against them handled in C12."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C11-P4
     control_id: CC-TRAN-01
     relationship: partial
-    rationale: "Calls for calibrated AI disclosure to end users and customers, which may be judged unnecessary for human-directed uses."
+    rationale: "The Practice calls for calibrated AI disclosure to end users and customers, which may be judged unnecessary for human-directed uses."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -566,35 +566,35 @@ mappings:
   - requirement_id: mas-mindforge:C11-P4
     control_id: CC-TRAN-03
     relationship: narrower
-    rationale: The handbook text covers customer-facing explanations of the data a system used and how it affected the outcome, where the institution chooses to give them, and sharing policies on explanation, appeal, and recourse. That is the control in optional form.
+    rationale: The handbook text covers customer-facing explanations of the data a system used and how it affected the outcome, where the institution chooses to give them. It also covers sharing policies on explanation, appeal, and recourse. That is the control in optional form.
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C11-P5
     control_id: CC-ROB-05
     relationship: partial
-    rationale: "Documents training settings, data splits, and configurations to support reproduction, without mandating versioning or rollback."
+    rationale: "The Practice documents training settings, data splits, and configurations to support reproduction, without mandating versioning or rollback."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C11-P5
     control_id: CC-TRAN-04
     relationship: partial
-    rationale: "Produces build documentation on data, model, and evaluation, aimed at reviewers and auditors more than at users."
+    rationale: "The Practice produces build documentation on data, model, and evaluation, aimed at reviewers and auditors more than at users."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C12
     control_id: CC-ROB-01
     relationship: narrower
-    rationale: "Requires thorough pre-deployment testing of AI-specific risks, with thresholds left to the metrics Practices."
+    rationale: "The Consideration requires thorough pre-deployment testing of AI-specific risks, with thresholds left to the metrics Practices."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C12
     control_id: CC-ROB-03
     relationship: narrower
-    rationale: "Pairs testing with a pre-deployment review, whose independence is specified only in C12 P2."
+    rationale: "The Consideration pairs testing with a pre-deployment review, whose independence is specified only in C12 P2."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -643,28 +643,28 @@ mappings:
   - requirement_id: mas-mindforge:C13
     control_id: CC-MON-01
     relationship: narrower
-    rationale: "Prepares the monitoring plan before go-live, with the monitoring itself under C14."
+    rationale: "The Consideration prepares the monitoring plan before go-live, with the monitoring itself under C14."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C13
     control_id: CC-MON-05
     relationship: narrower
-    rationale: "Requires contingency plans for the use case before deployment, without requiring them to be tested."
+    rationale: "The Consideration requires contingency plans for the use case before deployment, without requiring them to be tested."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C13-P1
     control_id: CC-MON-01
     relationship: partial
-    rationale: "Defines metrics, thresholds, frequency, and accountability for monitoring ahead of deployment, not the monitoring activity."
+    rationale: "The Practice defines metrics, thresholds, frequency, and accountability for monitoring ahead of deployment, not the monitoring activity."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C13-P1
     control_id: CC-MON-05
     relationship: narrower
-    rationale: "Sets safeguards and contingency measures for breaches found in monitoring, without business continuity testing."
+    rationale: "The Practice sets safeguards and contingency measures for breaches found in monitoring, without business continuity testing."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -692,14 +692,14 @@ mappings:
   - requirement_id: mas-mindforge:C13-P4
     control_id: CC-RISK-05
     relationship: narrower
-    rationale: "Requires documentation and relevant approvals before production, without stating that the approving authority scales with tier."
+    rationale: "The Practice requires documentation and relevant approvals before production, without stating that the approving authority scales with tier."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C13-P4
     control_id: CC-TRAN-04
     relationship: partial
-    rationale: "Requires the use case to be documented before go-live, including review findings, without a user-facing information duty."
+    rationale: "The Practice requires the use case to be documented before go-live, including review findings, without a user-facing information duty."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -720,7 +720,7 @@ mappings:
   - requirement_id: mas-mindforge:C14
     control_id: CC-MON-01
     relationship: broader
-    rationale: "Covers ongoing monitoring of the use case and adds oversight, recourse, review, and security monitoring through its Practices."
+    rationale: "The Consideration covers ongoing monitoring of the use case and adds oversight, recourse, review, and security monitoring through its Practices."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -755,14 +755,14 @@ mappings:
   - requirement_id: mas-mindforge:C14-P2
     control_id: CC-MON-01
     relationship: narrower
-    rationale: "Covers the data quality and drift part of post-deployment monitoring."
+    rationale: "The Practice covers the data quality and drift part of post-deployment monitoring."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C14-P2
     control_id: CC-DATA-01
     relationship: partial
-    rationale: "Extends data quality checks into operation, including third-party datasets, without repeating the fitness assessment."
+    rationale: "The Practice extends data quality checks into operation, including third-party datasets, without repeating the fitness assessment."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -776,7 +776,7 @@ mappings:
   - requirement_id: mas-mindforge:C14-P3
     control_id: CC-RISK-01
     relationship: narrower
-    rationale: "Covers the refresh of the risk assessment when the use case changes."
+    rationale: "The Practice covers the refresh of the risk assessment when the use case changes."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -790,7 +790,7 @@ mappings:
   - requirement_id: mas-mindforge:C14-P5
     control_id: CC-HUM-02
     relationship: partial
-    rationale: "Puts the designed oversight into operation with tools, training, and sampling, without explicit attention to automation bias or authority to override."
+    rationale: "The Practice puts the designed oversight into operation with tools, training, and sampling, without explicit attention to automation bias or authority to override."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
@@ -804,14 +804,14 @@ mappings:
   - requirement_id: mas-mindforge:C14-P7
     control_id: CC-SEC-02
     relationship: narrower
-    rationale: "Detects and blocks prompt injection and manipulation in use, but does not cover poisoning or model extraction."
+    rationale: "The Practice detects and blocks prompt injection and manipulation in use, but does not cover poisoning or model extraction."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C14-P7
     control_id: CC-SEC-05
     relationship: narrower
-    rationale: "Uses input and output filtering as the safeguard, without the control's bounding of resource consumption."
+    rationale: "The Practice uses input and output filtering as the safeguard, without the control's bounding of resource consumption."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -832,49 +832,49 @@ mappings:
   - requirement_id: mas-mindforge:C16
     control_id: CC-GOV-05
     relationship: broader
-    rationale: "Covers skills, knowledge, and culture as the control does, and adds representative governance teams."
+    rationale: "The Consideration covers skills, knowledge, and culture as the control does, and adds representative governance teams."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C16-P1
     control_id: CC-GOV-05
     relationship: narrower
-    rationale: "Covers the role-based skills element of the control."
+    rationale: "The Practice covers the role-based skills element of the control."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C16-P2
     control_id: CC-GOV-05
     relationship: narrower
-    rationale: "Covers the training and literacy element of the control."
+    rationale: "The Practice covers the training and literacy element of the control."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C16-P3
     control_id: CC-GOV-05
     relationship: narrower
-    rationale: "Covers the culture element of the control, through conduct and risk culture measures."
+    rationale: "The Practice covers the culture element of the control, through conduct and risk culture measures."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C16-P3
     control_id: CC-GOV-06
     relationship: narrower
-    rationale: "Updates conduct rules against inappropriate or unauthorised AI use, without a full statement of permitted and prohibited uses."
+    rationale: "The Practice updates conduct rules against inappropriate or unauthorised AI use, without a full statement of permitted and prohibited uses."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C17
     control_id: CC-GOV-09
     relationship: narrower
-    rationale: "Covers infrastructure and platforms being fit for purpose, but not the people and tooling resources in the control."
+    rationale: "The Consideration covers infrastructure and platforms being fit for purpose, but not the people and tooling resources in the control."
     confidence: high
     mapping_origin: analyst
     review_status: agreed
   - requirement_id: mas-mindforge:C17
     control_id: CC-SEC-01
     relationship: narrower
-    rationale: "Keeps AI environments under existing security and technology governance, without a use case-level threat assessment."
+    rationale: "The Consideration keeps AI environments under existing security and technology governance, without a use case-level threat assessment."
     confidence: medium
     mapping_origin: analyst
     review_status: agreed
@@ -888,7 +888,7 @@ requirement_links:
     target_ref: "P7"
     target_requirement_ids: [ "mas-feat:P7" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 7: Accountability'."
+    note: "MindForge prints this as “Principle 7: Accountability”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -897,7 +897,7 @@ requirement_links:
     target_ref: "P9"
     target_requirement_ids: [ "mas-feat:P9" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 9: Accountability'."
+    note: "MindForge prints this as “Principle 9: Accountability”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -907,7 +907,7 @@ requirement_links:
     target_scope: framework
     target_requirement_ids: [ "mas-feat:P1", "mas-feat:P2", "mas-feat:P3", "mas-feat:P4", "mas-feat:P5", "mas-feat:P6", "mas-feat:P7", "mas-feat:P8", "mas-feat:P9", "mas-feat:P10", "mas-feat:P11", "mas-feat:P12", "mas-feat:P13", "mas-feat:P14" ]
     mapping_origin: official
-    note: "MindForge does not name individual principles in this row. It describes Consideration 2 as foundational to implementing all 14 Principles. Recorded as one link to the full set, as printed."
+    note: "MindForge does not name individual principles in this row. It describes Consideration 2 as foundational to implementing all 14 Principles. The project records one link to the full set, as printed."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -916,7 +916,7 @@ requirement_links:
     target_ref: "P6"
     target_requirement_ids: [ "mas-feat:P6" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 6: Ethics'."
+    note: "MindForge prints this as “Principle 6: Ethics”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -925,7 +925,7 @@ requirement_links:
     target_ref: "P8"
     target_requirement_ids: [ "mas-feat:P8" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 8: Accountability'."
+    note: "MindForge prints this as “Principle 8: Accountability”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -934,7 +934,7 @@ requirement_links:
     target_ref: "P3"
     target_requirement_ids: [ "mas-feat:P3" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 3: Fairness'."
+    note: "MindForge prints this as “Principle 3: Fairness”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -943,7 +943,7 @@ requirement_links:
     target_ref: "P4"
     target_requirement_ids: [ "mas-feat:P4" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 4: Fairness'."
+    note: "MindForge prints this as “Principle 4: Fairness”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -952,7 +952,7 @@ requirement_links:
     target_ref: "P5"
     target_requirement_ids: [ "mas-feat:P5" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 5: Ethics'."
+    note: "MindForge prints this as “Principle 5: Ethics”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -961,7 +961,7 @@ requirement_links:
     target_ref: "P1"
     target_requirement_ids: [ "mas-feat:P1" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 1: Fairness'."
+    note: "MindForge prints this as “Principle 1: Fairness”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -970,7 +970,7 @@ requirement_links:
     target_ref: "P5"
     target_requirement_ids: [ "mas-feat:P5" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 5: Ethics'."
+    note: "MindForge prints this as “Principle 5: Ethics”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -979,7 +979,7 @@ requirement_links:
     target_ref: "P2"
     target_requirement_ids: [ "mas-feat:P2" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 2: Fairness'. Analyst observation, not part of the source: the handbook's Practice on justifying the use of personal attributes sits under Consideration 9 (Practice 2), for which Appendix D states no direct principle, so this row may be misaligned in the source. The link is imported as printed."
+    note: "MindForge prints this as “Principle 2: Fairness”. Analyst observation, not part of the source: the handbook's Practice on justifying the use of personal attributes sits under Consideration 9 (Practice 2). Appendix D states no direct principle for that Consideration, so this row may be misaligned in the source. The project imports the link as printed."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -988,7 +988,7 @@ requirement_links:
     target_ref: "P12"
     target_requirement_ids: [ "mas-feat:P12" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 12: Transparency'. Analyst observation, not part of the source: Consideration 10 concerns due diligence on third-party AI, and the handbook's Practice on transparency to customers sits under Consideration 11 (Practice 4), for which Appendix D states no direct principle, so this row may be misaligned in the source. The link is imported as printed."
+    note: "MindForge prints this as “Principle 12: Transparency”. Analyst observation, not part of the source: Consideration 10 concerns due diligence on third-party AI, and the handbook's Practice on transparency to customers sits under Consideration 11 (Practice 4). Appendix D states no direct principle for that Consideration, so this row may be misaligned in the source. The project imports the link as printed."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -997,7 +997,7 @@ requirement_links:
     target_ref: "P13"
     target_requirement_ids: [ "mas-feat:P13" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 13: Transparency'. Analyst observation, not part of the source: Consideration 10 concerns due diligence on third-party AI, and the handbook's Practice on transparency to customers sits under Consideration 11 (Practice 4), for which Appendix D states no direct principle, so this row may be misaligned in the source. The link is imported as printed."
+    note: "MindForge prints this as “Principle 13: Transparency”. Analyst observation, not part of the source: Consideration 10 concerns due diligence on third-party AI, and the handbook's Practice on transparency to customers sits under Consideration 11 (Practice 4). Appendix D states no direct principle for that Consideration, so this row may be misaligned in the source. The project imports the link as printed."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1006,7 +1006,7 @@ requirement_links:
     target_ref: "P14"
     target_requirement_ids: [ "mas-feat:P14" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 14: Transparency'. Analyst observation, not part of the source: Consideration 10 concerns due diligence on third-party AI, and the handbook's Practice on transparency to customers sits under Consideration 11 (Practice 4), for which Appendix D states no direct principle, so this row may be misaligned in the source. The link is imported as printed."
+    note: "MindForge prints this as “Principle 14: Transparency”. Analyst observation, not part of the source: Consideration 10 concerns due diligence on third-party AI, and the handbook's Practice on transparency to customers sits under Consideration 11 (Practice 4). Appendix D states no direct principle for that Consideration, so this row may be misaligned in the source. The project imports the link as printed."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1015,7 +1015,7 @@ requirement_links:
     target_ref: "P3"
     target_requirement_ids: [ "mas-feat:P3" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 3: Fairness'."
+    note: "MindForge prints this as “Principle 3: Fairness”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1024,7 +1024,7 @@ requirement_links:
     target_ref: "P3"
     target_requirement_ids: [ "mas-feat:P3" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 3: Fairness'."
+    note: "MindForge prints this as “Principle 3: Fairness”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1033,7 +1033,7 @@ requirement_links:
     target_ref: "P10"
     target_requirement_ids: [ "mas-feat:P10" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 10: Accountability'."
+    note: "MindForge prints this as “Principle 10: Accountability”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1042,7 +1042,7 @@ requirement_links:
     target_ref: "P11"
     target_requirement_ids: [ "mas-feat:P11" ]
     mapping_origin: official
-    note: "Printed by MindForge as 'Principle 11: Accountability'."
+    note: "MindForge prints this as “Principle 11: Accountability”."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1054,7 +1054,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:3.1-3.2", "mas-airg:3.3", "mas-airg:3.4", "mas-airg:3.4(b)", "mas-airg:3.5(a)-(c)", "mas-airg:3.5(d)", "mas-airg:3.5(e)-(f)", "mas-airg:3.5(g)", "mas-airg:3.6" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '2. AI Oversight'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 3 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “2. AI Oversight”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 3 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1064,7 +1064,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:3.1-3.2", "mas-airg:3.3", "mas-airg:3.4", "mas-airg:3.4(b)", "mas-airg:3.5(a)-(c)", "mas-airg:3.5(d)", "mas-airg:3.5(e)-(f)", "mas-airg:3.5(g)", "mas-airg:3.6" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '2. AI Oversight'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 3 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “2. AI Oversight”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 3 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1074,7 +1074,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:4.2-4.4", "mas-airg:4.5-4.9", "mas-airg:4.10_4.12-4.13", "mas-airg:4.11" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '3. Key AI Risk Management Systems, Policies and Procedures'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 4 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “3. Key AI Risk Management Systems, Policies and Procedures”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 4 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1084,7 +1084,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:3.1-3.2", "mas-airg:3.3", "mas-airg:3.4", "mas-airg:3.4(b)", "mas-airg:3.5(a)-(c)", "mas-airg:3.5(d)", "mas-airg:3.5(e)-(f)", "mas-airg:3.5(g)", "mas-airg:3.6" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '2. AI Oversight'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 3 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “2. AI Oversight”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 3 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1094,7 +1094,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:4.2-4.4", "mas-airg:4.5-4.9", "mas-airg:4.10_4.12-4.13", "mas-airg:4.11" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '3. Key AI Risk Management Systems, Policies and Procedures'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 4 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “3. Key AI Risk Management Systems, Policies and Procedures”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 4 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1104,7 +1104,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1114,7 +1114,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:4.2-4.4", "mas-airg:4.5-4.9", "mas-airg:4.10_4.12-4.13", "mas-airg:4.11" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '3. Key AI Risk Management Systems, Policies and Procedures'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 4 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “3. Key AI Risk Management Systems, Policies and Procedures”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 4 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1124,7 +1124,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1134,7 +1134,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:4.2-4.4", "mas-airg:4.5-4.9", "mas-airg:4.10_4.12-4.13", "mas-airg:4.11" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '3. Key AI Risk Management Systems, Policies and Procedures'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 4 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “3. Key AI Risk Management Systems, Policies and Procedures”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 4 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1144,7 +1144,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1154,7 +1154,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1164,7 +1164,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1174,7 +1174,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1184,7 +1184,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1194,7 +1194,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1204,7 +1204,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1214,7 +1214,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1224,7 +1224,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:5.1-5.2", "mas-airg:5.3", "mas-airg:5.4_5.4(a)_5.4(c)", "mas-airg:5.4(b)", "mas-airg:5.4(d)-(e)", "mas-airg:5.4(f)", "mas-airg:5.4(g)", "mas-airg:5.5-5.6", "mas-airg:5.7-5.8", "mas-airg:5.9", "mas-airg:5.10", "mas-airg:5.11", "mas-airg:5.11(a)", "mas-airg:5.11(b)", "mas-airg:5.11(c)_5.11(e)", "mas-airg:5.11(d)", "mas-airg:5.11(f)", "mas-airg:5.11(g)-(h)", "mas-airg:5.12-5.13", "mas-airg:5.14", "mas-airg:5.15", "mas-airg:5.16", "mas-airg:5.17", "mas-airg:5.18-5.21", "mas-airg:5.22", "mas-airg:5.23(a)", "mas-airg:5.23(b)", "mas-airg:5.23(c)_5.23(e)", "mas-airg:5.23(d)", "mas-airg:5.24", "mas-airg:5.25", "mas-airg:5.26" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '4. AI Life Cycle Controls'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “4. AI Life Cycle Controls”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 5 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1234,7 +1234,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:6.1-6.2", "mas-airg:6.3" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '5. AI Capability & Capacity'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 6 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “5. AI Capability & Capacity”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 6 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed
@@ -1244,7 +1244,7 @@ requirement_links:
     target_scope: section
     target_requirement_ids: [ "mas-airg:6.1-6.2", "mas-airg:6.3" ]
     mapping_origin: official
-    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as '5. AI Capability & Capacity'. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 6 in the final text (checked against both MAS PDFs on 18 December 2026). MindForge's link is at section level and described as high level. The requirement ids listed are all of our entries under the final section, not a paragraph-level claim by MindForge, and the handbook has not been reissued against the final text."
+    note: "MindForge cites the proposed Guidelines in the November 2025 consultation paper as “5. AI Capability & Capacity”. The final Guidelines of 7 October 2026 added a new Section 2 (Application of the Guidelines), so this section kept its title and is Section 6 in the final text. The project checked this against both MAS PDFs on 18 December 2026. MindForge's link is at section level, and MindForge describes it as high level. The requirement IDs listed are all the project's entries under the final section, not a paragraph-level claim by MindForge. The handbook has not been reissued against the final text."
     source_url: https://www.mas.gov.sg/-/media/mas-media-library/schemes-and-initiatives/ftig/project-mindforge/mindforge-ai-risk-management-operationalisation-handbook.pdf
     source_locator: "Operationalisation Handbook (January 2026), Appendix D, table 'Mapping Frameworks to the AI Risk Management Handbook', printed pages 142 to 144"
     review_status: agreed

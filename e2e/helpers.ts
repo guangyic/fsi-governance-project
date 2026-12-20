@@ -30,6 +30,8 @@ export function gapPair() {
 export async function hydrated(page: Page, options: { query?: boolean } = {}) {
   await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
   if (options.query) await page.locator("html[data-query-ready]").waitFor({ state: "attached" });
+  // Layout measurements depend on the self-hosted font, so wait for it.
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
 
 /** axe-core scan against WCAG 2.1 A and AA, in the light and the dark colour scheme. */
@@ -62,6 +64,7 @@ export async function expectNoHorizontalOverflow(page: Page) {
 export async function expectPageBasics(page: Page) {
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("h1")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
   expect((await page.title()).length).toBeGreaterThan(5);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{20,}/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");

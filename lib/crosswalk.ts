@@ -231,6 +231,127 @@ export function gapAnalysis<R extends Pick<Requirement, "id" | "framework_id">>(
   return { results, summary };
 }
 
+// ---------------------------------------------------------------- Computed views (additive)
+// These helpers build on the functions above and never change their results.
+
+export interface ControlAgreement {
+  /** Frameworks whose coverage level for the control is Full or Partial. "Related only" does not count. */
+  covering: number;
+  /** Frameworks considered: the number passed in. */
+  total: number;
+}
+
+/** How many of `frameworks` cover the control at Full or Partial level, using `coverageFor`. */
+export function controlAgreement(
+  index: CoverageIndex,
+  frameworks: readonly Pick<Framework, "id">[],
+  controlId: string,
+): ControlAgreement {
+  let covering = 0;
+  for (const f of frameworks) if (coverageFor(index, f.id, controlId).strength > 0) covering++;
+  return { covering, total: frameworks.length };
+}
+
+/** Sort orders for control lists, kept in the `sort` query parameter. "library" is the default. */
+export type ControlSort = "library" | "most-agreed" | "least-covered";
+
+export const SORT_PARAM = "sort";
+
+export const CONTROL_SORTS: readonly { value: ControlSort; label: string }[] = [
+  { value: "library", label: "Library order" },
+  { value: "most-agreed", label: "Most agreed first" },
+  { value: "least-covered", label: "Least covered first" },
+];
+
+/** Reads a sort order from a query string value. Anything unknown means "library". */
+export function parseControlSort(value: string | null | undefined): ControlSort {
+  return value === "most-agreed" || value === "least-covered" ? value : "library";
+}
+
+/**
+ * Orders controls by `controlAgreement`: "most-agreed" puts the highest `covering` first,
+ * "least-covered" the lowest. Ties, and "library", keep the input order. Returns a new array.
+ */
+export function sortControlsByAgreement<C extends Pick<Control, "id">>(
+  controls: readonly C[],
+  index: CoverageIndex,
+  frameworks: readonly Pick<Framework, "id">[],
+  sort: ControlSort,
+): C[] {
+  if (sort === "library") return [...controls];
+  const covering = new Map(controls.map((c) => [c.id, controlAgreement(index, frameworks, c.id).covering]));
+  const sign = sort === "most-agreed" ? -1 : 1;
+  return controls
+    .map((c, i) => ({ c, i }))
+    .sort((a, b) => sign * (covering.get(a.c.id)! - covering.get(b.c.id)!) || a.i - b.i)
+    .map(({ c }) => c);
+}
+
+/** One control that the target framework calls for, with how the baseline covers it. */
+export interface GapControlSummaryItem {
+  control_id: string;
+  /** The baseline framework's coverage of the control. */
+  baseline: CoverageCell;
+  /** The target relationships to the control, as `gapAnalysis` records them, without duplicates. */
+  target_relationships: Relationship[];
+  /** Target requirements that call for the control, in requirement order. */
+  requirement_ids: string[];
+}
+
+export interface GapControlSummary {
+  /** The baseline has no counted mapping (strength 0, which includes "related only"). */
+  not_covered: GapControlSummaryItem[];
+  /**
+   * The baseline covers the control at strength 0.5, or at strength 1 while at least one target
+   * requirement is `broader` or `partial` to it, which the gap rule never counts as covered.
+   */
+  covered_in_part: GapControlSummaryItem[];
+  /** The baseline covers the control at strength 1 and every target relationship is `equivalent` or `narrower`. */
+  covered: GapControlSummaryItem[];
+}
+
+/**
+ * The control-level view of a gap analysis. "Calls for" uses exactly the definition in `gapAnalysis`:
+ * the controls in each target requirement's `controls` list (relationship other than `related`, first
+ * mapping per requirement and control). It reads those lists from `gapAnalysis` itself, so the two can
+ * never disagree. Lists follow the order of `controlOrder` when given (pass the control library),
+ * otherwise first appearance.
+ */
+export function gapControlSummary<R extends Pick<Requirement, "id" | "framework_id">>(
+  data: GapInput<R>,
+  baselineId: string,
+  targetId: string,
+  controlOrder?: readonly Pick<Control, "id">[],
+): GapControlSummary {
+  const { results } = gapAnalysis(data, baselineId, targetId);
+  const byControl = new Map<string, GapControlSummaryItem>();
+  for (const result of results) {
+    for (const c of result.controls) {
+      let item = byControl.get(c.control_id);
+      if (!item) {
+        item = { control_id: c.control_id, baseline: c.baseline, target_relationships: [], requirement_ids: [] };
+        byControl.set(c.control_id, item);
+      }
+      if (!item.target_relationships.includes(c.target_relationship)) item.target_relationships.push(c.target_relationship);
+      if (!item.requirement_ids.includes(result.requirement.id)) item.requirement_ids.push(result.requirement.id);
+    }
+  }
+  let items = [...byControl.values()];
+  if (controlOrder) {
+    const position = new Map(controlOrder.map((c, i) => [c.id, i]));
+    const at = (id: string) => position.get(id) ?? Number.MAX_SAFE_INTEGER;
+    items = items.map((item, i) => ({ item, i })).sort((a, b) => at(a.item.control_id) - at(b.item.control_id) || a.i - b.i).map(({ item }) => item);
+  }
+  const summary: GapControlSummary = { not_covered: [], covered_in_part: [], covered: [] };
+  for (const item of items) {
+    if (item.baseline.strength === 0) summary.not_covered.push(item);
+    else if (item.baseline.strength === 1 && item.target_relationships.every((r) => r === "equivalent" || r === "narrower"))
+      summary.covered.push(item);
+    else summary.covered_in_part.push(item);
+  }
+  return summary;
+}
+
 // ---------------------------------------------------------------- Lookups and filters
 
 export function getFramework<F extends Pick<Framework, "id">>(frameworks: readonly F[], id: string): F | undefined {

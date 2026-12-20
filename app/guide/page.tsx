@@ -1,35 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import {
-  ConfidenceBadge,
-  CoverageBadge,
-  GapBadge,
-  OriginBadge,
-  RelationshipBadge,
-  ReviewBadge,
-  TopRiskBadge,
-  VerificationBadge,
-} from "@/components/Badges";
-import { JumpNav, PageBody, PageHeader, buttonClass, cardClass } from "@/components/ui";
-import { anchorId, formatDate, fsiLensFrameworks, plural } from "@/lib/crosswalk";
+import { CoverageBadge, GapBadge, RelationshipBadge } from "@/components/Badges";
+import { Disclosure, JumpNav, PageBody, PageHeader, buttonClass, cardClass } from "@/components/ui";
+import { anchorId, fsiLensFrameworks } from "@/lib/crosswalk";
 import { getCrosswalk } from "@/lib/data";
 import type { Relationship } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "How to use",
+  title: "Guide",
   description:
-    "A plain-language guide to the crosswalk: what the pieces are, where to start for common tasks, how to read each tool, and what the terms mean.",
+    "How to use the crosswalk: six common tasks with step-by-step help, how to read each tool, the labels on a mapping, and a glossary.",
 };
 
 const CONTENTS = [
-  ["orientation", "The crosswalk in 60 seconds"],
-  ["start", "Start here: pick a task"],
-  ["read-matrix", "Reading the matrix"],
-  ["read-gap", "Reading the gap analysis"],
-  ["read-frameworks", "Reading a framework"],
-  ["read-controls", "Reading a control"],
-  ["read-risks", "Reading the risk taxonomy"],
+  ["example", "How a mapping works"],
+  ["start", "Pick a task"],
+  ["reading", "Reading each tool"],
   ["labels", "Labels on a mapping"],
   ["glossary", "Glossary"],
   ["limits", "Before you rely on it"],
@@ -52,12 +39,12 @@ function listOf(items: string[]): string {
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-16 first:mt-0" data-testid="guide-section">
-      <h2 id={id} className="scroll-mt-16 lg:scroll-mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
+    <section aria-labelledby={id} className="mt-14 first:mt-0" data-testid="guide-section">
+      <h2 id={id} className="text-2xl font-semibold tracking-tight">
         {title}
       </h2>
       {intro ? <div className="mt-2 max-w-3xl text-muted">{intro}</div> : null}
-      <div className="mt-5">{children}</div>
+      <div className="mt-4">{children}</div>
     </section>
   );
 }
@@ -80,79 +67,62 @@ function ToolLink({ href, children, primary = false }: { href: string; children:
   );
 }
 
+/** One task: the question, the button that opens the tool, and the steps behind "Show steps". */
 function Task({
   id,
   question,
   steps,
   links,
-  note,
 }: {
   id: string;
   question: string;
   steps: ReactNode[];
   links: { href: string; label: string }[];
-  note?: ReactNode;
 }) {
   return (
-    <li className={`${cardClass} flex scroll-mt-16 flex-col lg:scroll-mt-4`} data-testid="guide-task" id={id}>
-      <h3 className="text-lg font-semibold leading-snug">{question}</h3>
-      <ol className="mt-3 flex-1 space-y-2 text-sm">
-        {steps.map((s, i) => (
-          <li key={i} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-1">
-            <span
-              aria-hidden="true"
-              className="mt-px inline-flex h-6 w-6 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold tabular-nums text-accent-soft-ink"
-            >
-              {i + 1}
-            </span>
-            <span>
-              <span className="sr-only">Step {i + 1}: </span>
-              {s}
-            </span>
-          </li>
-        ))}
-      </ol>
-      {note ? <p className="mt-3 text-sm text-muted">{note}</p> : null}
-      <div className="mt-4 flex flex-wrap gap-2">
+    <li className={`${cardClass} flex flex-col gap-3`} data-testid="guide-task" id={id}>
+      <h3 className="text-base font-semibold leading-snug">{question}</h3>
+      <div className="flex flex-wrap gap-2">
         {links.map((l, i) => (
           <ToolLink key={l.href} href={l.href} primary={i === 0}>
             {l.label}
           </ToolLink>
         ))}
       </div>
+      <Disclosure title="Show steps" variant="plain" className="-mb-2 mt-auto border-b-0" testId="guide-task-steps">
+        <ol className="list-decimal space-y-1.5 pl-5 text-sm">
+          {steps.map((s, i) => (
+            <li key={i}>{s}</li>
+          ))}
+        </ol>
+      </Disclosure>
     </li>
   );
 }
 
-/** One tool's reading notes: what is on screen, and what each part means. */
-function Reading({ items }: { items: { label: ReactNode; text: ReactNode }[] }) {
+/** One tool's reading notes, collapsed. The id is the target of that tool's help panel. */
+function Reading({ id, title, more, children }: { id: string; title: string; more?: { href: string; label: string }; children: ReactNode }) {
   return (
-    <dl className="max-w-3xl divide-y divide-line border-y border-line">
-      {items.map((item, i) => (
-        <div key={i} className="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
-          <dt className="font-semibold">{item.label}</dt>
-          <dd className="text-[15px] leading-relaxed">{item.text}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-function More({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <p className="mt-4 text-sm">
-      <Link href={href} className="link">
+    <Disclosure id={id} title={title} level={3} variant="plain" testId="guide-reading">
+      <div className="prose-block max-w-3xl text-[15px] leading-relaxed">
         {children}
-      </Link>
-    </p>
+        {more ? (
+          <p>
+            <Link href={more.href} className="link">
+              {more.label}
+            </Link>
+          </p>
+        ) : null}
+      </div>
+    </Disclosure>
   );
 }
 
 function Term({ id, term, children, more }: { id: string; term: string; children: ReactNode; more?: { href: string; label: string } }) {
   return (
-    <div id={`term-${id}`} className="scroll-mt-16 lg:scroll-mt-4 py-4" data-testid="glossary-term">
+    <div id={`term-${id}`} className="break-inside-avoid border-b border-line py-3" data-testid="glossary-term">
       <dt className="font-semibold">{term}</dt>
-      <dd className="mt-1 max-w-3xl text-[15px] leading-relaxed">
+      <dd className="mt-0.5 max-w-3xl text-[15px] leading-relaxed">
         {children}
         {more ? (
           <>
@@ -171,6 +141,7 @@ export default function GuidePage() {
   const cw = getCrosswalk();
   const lens = fsiLensFrameworks(cw.frameworks);
   const lensNames = lens.map((f) => f.short_name);
+  const lensFromMas = lens.filter((f) => f.publisher.includes("Monetary Authority of Singapore")).length;
   const fwById = new Map(cw.frameworks.map((f) => [f.id, f]));
 
   // Worked examples prefer well-known frameworks and controls, and fall back to whatever the dataset has,
@@ -178,9 +149,7 @@ export default function GuidePage() {
   const baseline = fwById.get("mas-airg") ?? cw.frameworks[0];
   const target = fwById.get("eu-ai-act") ?? cw.frameworks.find((f) => f.id !== baseline?.id);
   const readFramework = fwById.get("mas-airg") ?? cw.frameworks[0];
-  const domain = cw.domains.find((d) => d.id === "oversight") ?? cw.domains[0];
   const control = cw.controls.find((c) => c.id === "CC-INV-01") ?? cw.controls[0];
-  const stage = cw.lifecycle_stages.find((s) => s.id === "deployment") ?? cw.lifecycle_stages[0];
   const taxonomy = cw.risk_taxonomies[0];
   const hasTopRisks = cw.risk_taxonomies.some((t) => t.risks.some((r) => r.abs_top_risk));
   const example =
@@ -192,42 +161,15 @@ export default function GuidePage() {
   const exampleFramework = example ? fwById.get(example.framework_id) : undefined;
 
   const gapHref = baseline && target ? `/gap/?baseline=${baseline.id}&target=${target.id}` : "/gap/";
-  const lensMatrixHref = lens.length > 0 ? "/matrix/?lens=fsi" : "/matrix/";
-
-  const pieces = [
-    {
-      count: cw.frameworks.length,
-      noun: "framework",
-      text: "Regulations, supervisory guidance, standards, and voluntary frameworks on AI governance.",
-    },
-    {
-      count: cw.requirements.length,
-      noun: "requirement",
-      text: "Each framework broken into the items a practitioner would cite: a principle, a paragraph, an article, or a clause.",
-    },
-    {
-      count: cw.mappings.length,
-      noun: "mapping",
-      text: "Each one links a requirement to a control and says how closely they match, how firm the basis is, and where it came from.",
-    },
-    {
-      count: cw.controls.length,
-      noun: "canonical control",
-      text: `One shared library in ${plural(cw.domains.length, "domain")}. Every framework is compared through it.`,
-    },
-  ];
+  const stages = cw.lifecycle_stages;
 
   return (
     <>
-      <PageHeader
-        eyebrow="Guide"
-        title="How to use the crosswalk"
-        intro="What the pieces are, where to start for the questions people most often bring, how to read each tool, and what the terms mean. Everything you need is on this site."
-      />
+      <PageHeader title="Guide" intro="Start from a task, learn to read each tool, or look up a label or term." />
 
       <PageBody className="grid grid-cols-1 gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
         {/* Sticky under the site header: a scrolling row of chips on small screens, a side rail from lg up. */}
-        <div className="sticky top-[57px] z-30 -mx-4 -mt-3 border-b border-line bg-page/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:mt-0 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+        <div data-sticky-subnav="" className="sticky top-[57px] z-30 md:top-[65px] -mx-4 -mt-3 border-b border-line bg-page/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:mt-0 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
           <JumpNav
             label="On this page"
             heading="On this page"
@@ -236,52 +178,14 @@ export default function GuidePage() {
         </div>
 
         <div className="min-w-0">
-          {/* ------------------------------------------------------------ Orientation */}
+          {/* ------------------------------------------------------------ Example */}
           <Section
-            id="orientation"
-            title="The crosswalk in 60 seconds"
-            intro={
-              <>
-                A <strong className="text-ink">crosswalk</strong> lines up different rulebooks so you can see where they ask
-                for the same thing. This one does not compare frameworks with each other directly. It maps every framework
-                to one shared list of controls, and compares them through that list.
-              </>
-            }
+            id="example"
+            title="How a mapping works"
+            intro="The crosswalk never compares two frameworks directly. It maps each requirement to a control, then compares frameworks through the control library."
           >
-            <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" data-testid="guide-model">
-              {pieces.map((p, i) => (
-                <li key={p.noun} className="relative rounded-lg border border-line bg-surface p-4">
-                  <p className="text-sm font-medium text-muted">
-                    <span className="sr-only">Part {i + 1}: </span>
-                    {p.noun.charAt(0).toUpperCase() + p.noun.slice(1)}s
-                  </p>
-                  <p className="mt-0.5 text-3xl font-semibold tabular-nums">{p.count.toLocaleString("en-GB")}</p>
-                  <p className="mt-2 text-sm">{p.text}</p>
-                  {i < pieces.length - 1 ? (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -bottom-3 left-1/2 z-10 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border border-line bg-page text-sm text-muted sm:hidden xl:-right-3 xl:bottom-auto xl:left-auto xl:top-1/2 xl:flex xl:translate-x-0 xl:-translate-y-1/2"
-                    >
-                      <span className="xl:hidden">↓</span>
-                      <span className="hidden xl:inline">→</span>
-                    </span>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-
-            <div className="prose-block mt-6 max-w-3xl">
-              <p>
-                <strong>Frameworks have requirements. Requirements map to canonical controls.</strong> Each mapping carries
-                a <a href="#term-relationship" className="link">relationship type</a> (how much of the control the
-                requirement asks for), a <a href="#term-confidence" className="link">confidence</a> level, and an{" "}
-                <a href="#term-origin" className="link">origin</a> (published by the framework itself, or this project's
-                judgement). Everything else on the site is built from these mappings.
-              </p>
-            </div>
-
             {example && exampleRequirement && exampleControl && exampleFramework ? (
-              <figure className={`${cardClass} mt-6 max-w-3xl bg-surface`} data-testid="guide-example-mapping">
+              <figure className={`${cardClass} max-w-3xl bg-surface`} data-testid="guide-example-mapping">
                 <figcaption className="text-sm font-semibold">One real mapping from the dataset</figcaption>
                 <div className="mt-3 grid grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
                   <div className="rounded-md border border-line bg-page p-3">
@@ -299,7 +203,7 @@ export default function GuidePage() {
                     </span>
                   </div>
                   <div className="rounded-md border border-line bg-page p-3">
-                    <p className="text-xs font-medium text-muted">Canonical control</p>
+                    <p className="text-xs font-medium text-muted">Control</p>
                     <p className="mt-0.5 font-medium">
                       <span className="font-mono text-sm">{exampleControl.id}</span> {exampleControl.title}
                     </p>
@@ -309,11 +213,12 @@ export default function GuidePage() {
                   Read it as: the requirement is <strong>{READ_AS[example.relationship]}</strong> the control.{" "}
                   <span className="font-medium">Rationale:</span> {example.rationale}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  <OriginBadge origin={example.mapping_origin} />
-                  <ConfidenceBadge confidence={example.confidence} />
-                  {example.review_status ? <ReviewBadge status={example.review_status} /> : null}
-                </div>
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-0.5 text-sm text-muted" data-testid="guide-example-labels">
+                  <li>Type: {example.relationship}</li>
+                  <li>Confidence: {example.confidence}</li>
+                  <li>Origin: {example.mapping_origin}</li>
+                  <li>Review: {example.review_status === "unreviewed" ? "none yet" : example.review_status}</li>
+                </ul>
                 <p className="mt-3 text-sm">
                   <Link href={`/controls/${exampleControl.id}/#${anchorId("fw", exampleFramework.id)}`} className="link">
                     See this mapping on the control page
@@ -321,87 +226,43 @@ export default function GuidePage() {
                 </p>
               </figure>
             ) : null}
-
-            <div className="prose-block mt-6 max-w-3xl">
-              <p>Two figures are computed from the mappings, and most of the tools show one or the other.</p>
-              <ul className="list-disc space-y-1.5 pl-6">
-                <li>
-                  <strong>Coverage</strong> asks, for one framework: which canonical controls does it call for, in full or
-                  in part? The <Link href="/matrix/" className="link">matrix</Link> shows it for every framework at once.
-                </li>
-                <li>
-                  <strong>Gap analysis</strong> asks, for two frameworks: if you already meet the first, which requirements
-                  of the second are not covered? The <Link href="/gap/" className="link">gap analysis</Link> answers it
-                  requirement by requirement.
-                </li>
-              </ul>
-              <p>
-                Both are indicative. They show where frameworks overlap on paper, not whether a firm complies with any of
-                them.
-              </p>
-            </div>
           </Section>
 
           {/* ------------------------------------------------------------ Tasks */}
-          <Section
-            id="start"
-            title="Start here: pick a task"
-            intro="Each walkthrough takes a few minutes. The buttons open the tool with the right choices already made."
-          >
-            <ul className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+          <Section id="start" title="Pick a task">
+            <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               {baseline && target ? (
                 <Task
                   id="task-gap"
                   question={`I already follow ${baseline.short_name}. What more would ${target.short_name} ask of me?`}
+                  links={[{ href: gapHref, label: `Compare ${baseline.short_name} with ${target.short_name}` }]}
                   steps={[
                     <>
-                      Open the gap analysis with <strong>{baseline.short_name}</strong> as the baseline (what you already
-                      meet) and <strong>{target.short_name}</strong> as the target (what you want to meet).
+                      The comparison opens with {baseline.short_name} as the framework you follow and {target.short_name}{" "}
+                      as the one you want to check.
                     </>,
                     <>
-                      Read the four counts: <GapBadge status="gap" />, <GapBadge status="partly-covered" />,{" "}
+                      Read the 4 counts: <GapBadge status="gap" />, <GapBadge status="partly-covered" />,{" "}
                       <GapBadge status="covered" />, and <GapBadge status="not-assessed" />.
                     </>,
-                    <>
-                      Work down the list. Each card is a {target.short_name} requirement, with the canonical controls involved, how the
-                      requirement relates to each one, and how strongly {baseline.short_name} covers it.
-                    </>,
-                    <>Select a requirement to read it in full, or a control to see what every framework says about it.</>,
+                    <>Below them, read the controls that {target.short_name} calls for and {baseline.short_name} does not cover.</>,
+                    <>Select a requirement to see each control behind its result and the rationale for each mapping.</>,
                   ]}
-                  note={
-                    <>
-                      Expect most results to be partly covered: a requirement counts as covered only when it asks for no
-                      more than controls the baseline covers in full. Press Swap to ask the question the other way round.
-                    </>
-                  }
-                  links={[{ href: gapHref, label: `Compare ${baseline.short_name} with ${target.short_name}` }]}
                 />
               ) : null}
 
               <Task
                 id="task-agreement"
                 question="Which controls do most frameworks agree on?"
+                links={[{ href: "/matrix/?sort=most-agreed", label: "Sort the matrix by agreement" }]}
                 steps={[
+                  <>The matrix lists controls down the side and frameworks across the top.</>,
                   <>
-                    Open the coverage matrix. Each row is a canonical control and each column is a framework.
+                    The Frameworks column counts how many frameworks cover each control at <CoverageBadge level="full" />{" "}
+                    or <CoverageBadge level="partial" />.
                   </>,
-                  <>
-                    Scan along a row. The more cells that read <CoverageBadge level="full" /> or{" "}
-                    <CoverageBadge level="partial" />, the more frameworks call for that control. A blank cell means no
-                    mapping.
-                  </>,
-                  <>
-                    Narrow the view with the Domain filter, or turn on the <a href="#term-fsi-lens" className="link">FSI lens</a>{" "}
-                    to keep only the core frameworks for Singapore financial services.
-                  </>,
-                  <>
-                    For a count per control, use the control library: each control says how many frameworks map to it, and
-                    each control page lists the frameworks that do not.
-                  </>,
-                ]}
-                links={[
-                  { href: lensMatrixHref, label: lens.length > 0 ? "Open the matrix with the FSI lens on" : "Open the matrix" },
-                  ...(domain ? [{ href: `/matrix/?domain=${domain.id}`, label: `${domain.name} only` }] : []),
+                  <>Choose &ldquo;Most agreed first&rdquo; to put the widest agreement at the top.</>,
+                  <>Turn on &ldquo;Singapore core 5&rdquo; to count only the core frameworks.</>,
                 ]}
               />
 
@@ -409,23 +270,11 @@ export default function GuidePage() {
                 <Task
                   id="task-evidence"
                   question="I need evidence examples for a control."
+                  links={[{ href: `/controls/${control.id}/`, label: `Open ${control.id}` }]}
                   steps={[
-                    <>Open the control library and search by keyword or identifier, for example &ldquo;inventory&rdquo;.</>,
-                    <>
-                      Select the control. Evidence examples are in the side panel on a wide screen, and near the top on a
-                      phone.
-                    </>,
-                    <>
-                      Beside them, check the <a href="#term-risk-tier" className="link">risk tiers</a> at which the control is
-                      normally expected and the <a href="#term-lifecycle-stage" className="link">lifecycle stages</a> at which it
-                      operates.
-                    </>,
-                    <>Below, read what each framework asks on the same topic, with a rationale and a link to the source.</>,
-                  ]}
-                  note="The evidence examples are synthetic and illustrative. They do not describe any real organisation."
-                  links={[
-                    { href: `/controls/${control.id}/`, label: `Open ${control.id} ${control.title}` },
-                    { href: "/controls/", label: "Browse all controls" },
+                    <>Search the control library by keyword or ID, for example &ldquo;inventory&rdquo;.</>,
+                    <>Select the control. Its synthetic evidence examples sit under its statement.</>,
+                    <>Below them, read what each framework asks on the same topic, with the rationale and source.</>,
                   ]}
                 />
               ) : null}
@@ -434,24 +283,11 @@ export default function GuidePage() {
                 <Task
                   id="task-framework"
                   question="I want to read one framework, requirement by requirement."
+                  links={[{ href: `/frameworks/${readFramework.id}/`, label: `Open ${readFramework.short_name}` }]}
                   steps={[
-                    <>Open the frameworks list and pick a framework.</>,
-                    <>
-                      &ldquo;About this framework&rdquo; gives its version, its status, a link to the official source, and
-                      the date the source was checked.
-                    </>,
-                    <>
-                      Under &ldquo;Requirements and mapped controls&rdquo;, each requirement lists the canonical controls it
-                      maps to. Filter by keyword, or show only official or only analyst mappings.
-                    </>,
-                    <>
-                      Where a framework publishes its own cross-references to another framework, they appear as
-                      &ldquo;Links to other frameworks&rdquo;.
-                    </>,
-                  ]}
-                  links={[
-                    { href: `/frameworks/${readFramework.id}/`, label: `Open ${readFramework.short_name}` },
-                    { href: "/frameworks/", label: "All frameworks" },
+                    <>Choose a framework from the frameworks list.</>,
+                    <>Search its requirements, or open one of its sections.</>,
+                    <>Select a requirement to see its summary, its controls, and the rationale for each mapping.</>,
                   ]}
                 />
               ) : null}
@@ -460,25 +296,14 @@ export default function GuidePage() {
                 <Task
                   id="task-risks"
                   question="Which controls address a particular AI risk?"
+                  links={[hasTopRisks ? { href: "/risks/?top=1", label: "See the top risks" } : { href: "/risks/", label: "See the AI risks" }]}
                   steps={[
                     <>
-                      Open the risk taxonomy. Risks are grouped by dimension
-                      {taxonomy.dimensions.length > 1
-                        ? `, such as ${taxonomy.dimensions[0].name} or ${taxonomy.dimensions[taxonomy.dimensions.length - 1].name}`
-                        : ""}
-                      .
+                      Open AI risks and choose a dimension
+                      {taxonomy.dimensions.length > 0 ? `, such as ${taxonomy.dimensions[0].name}` : ""}.
                     </>,
-                    <>
-                      Narrow the list by dimension or lifecycle stage{hasTopRisks ? ", or tick “ABS top risks only”" : ""}.
-                    </>,
-                    <>
-                      Each risk lists its mitigating controls, with the reason for each. Select a control for its evidence
-                      examples and framework mappings.
-                    </>,
-                  ]}
-                  links={[
-                    ...(hasTopRisks ? [{ href: "/risks/?top=1", label: "ABS top risks" }] : [{ href: "/risks/", label: "Open the risk taxonomy" }]),
-                    ...(stage ? [{ href: `/risks/?stage=${stage.id}`, label: `Risks at stage ${stage.number}, ${stage.name}` }] : []),
+                    ...(hasTopRisks ? [<>Tick &ldquo;ABS top risks only&rdquo; to narrow the list.</>] : []),
+                    <>Select a risk to see why each control mitigates it.</>,
                   ]}
                 />
               ) : null}
@@ -486,279 +311,94 @@ export default function GuidePage() {
               <Task
                 id="task-data"
                 question="I want the data in BigQuery or Google Sheets."
+                links={[
+                  { href: "/downloads/", label: "Open the data page" },
+                  { href: "/downloads/#bigquery", label: "Load into BigQuery" },
+                ]}
                 steps={[
                   <>
-                    Open Downloads. <span className="font-mono text-[13px]">mappings.csv</span> has one row per mapping, with
-                    framework and control names repeated so that it stands on its own. Other files hold the controls,
-                    frameworks, requirements, links, and risks, and <span className="font-mono text-[13px]">crosswalk.json</span>{" "}
-                    holds everything.
+                    Start with <span className="font-mono text-[13px]">mappings.csv</span>: one row per mapping, with the
+                    framework and control names on each row.
                   </>,
-                  <>
-                    In Google Sheets, import a CSV file. Each file has a header row with snake_case column names.
-                  </>,
-                  <>
-                    In BigQuery, load each file as a table, skip one header row, and give the column names and types
-                    yourself. The Downloads page lists them for every file, with ready-made bq commands and example
-                    queries.
-                  </>,
+                  <>Open &ldquo;Data dictionary&rdquo; for every column, its type, and its allowed values.</>,
+                  <>Open &ldquo;Load into BigQuery&rdquo; for the bq commands and a starter query.</>,
                 ]}
-                note="The data is licensed under CC BY 4.0. The Downloads page gives the suggested credit."
-                links={[{ href: "/downloads/", label: "Open Downloads" }]}
               />
             </ul>
           </Section>
 
-          {/* ------------------------------------------------------------ Matrix */}
-          <Section
-            id="read-matrix"
-            title="Reading the matrix"
-            intro="Every canonical control against every framework, so you can see at a glance where frameworks agree and where they are silent."
-          >
-            <Reading
-              items={[
-                {
-                  label: "Rows and columns",
-                  text: `Each row is a canonical control, grouped under its domain. Each column is a framework. On a phone the matrix starts as a list; the Layout buttons switch between grid and list.`,
-                },
-                {
-                  label: "A cell",
-                  text: (
-                    <>
-                      The strongest mapping from any requirement of that framework to that control.
-                      <ul className="mt-2 space-y-2">
-                        {(
-                          [
-                            ["full", "At least one requirement is equivalent to, or broader than, the control."],
-                            ["partial", "The strongest mapping is partial or narrower."],
-                            ["related", "The framework touches the topic but does not call for the control. Does not count as coverage."],
-                            ["none", "Shown as a blank cell."],
-                          ] as const
-                        ).map(([level, text]) => (
-                          <li key={level} className="grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
-                            <span>
-                              <CoverageBadge level={level} />
-                            </span>
-                            <span>{text}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <span className="mt-2 block">Select a cell to see the requirements behind it.</span>
-                    </>
-                  ),
-                },
-                {
-                  label: "Percentages",
-                  text: (
-                    <>
-                      The figure under each framework name is its <a href="#term-coverage" className="link">coverage</a>: the
-                      share of the controls shown that it maps to in full or in part. Domain rows give the same figure for one
-                      domain. Because the figures use only the controls shown, they change when you filter.
-                    </>
-                  ),
-                },
-                {
-                  label: "Coverage by framework",
-                  text: (
-                    <>
-                      The table below the matrix gives each framework&rsquo;s controls covered, its coverage, and its{" "}
-                      <a href="#term-weighted-coverage" className="link">weighted coverage</a>, which counts a partial mapping
-                      as half. For example, with 10 controls shown, a framework with 6 full and 2 partial has coverage of 80%
-                      and weighted coverage of 70%.
-                    </>
-                  ),
-                },
-                {
-                  label: "Filters",
-                  text: "Domain, lifecycle stage, and the FSI lens narrow the view. Your choices are kept in the address bar, so you can bookmark or share exactly what you see.",
-                },
-              ]}
-            />
-            <p className="mt-4 max-w-3xl text-sm text-muted">
-              Frameworks differ in how finely they are written, so a higher percentage does not make one framework better or
-              stricter than another.
-            </p>
-            <More href="/methodology/#coverage">Methodology: how coverage is computed</More>
-          </Section>
-
-          {/* ------------------------------------------------------------ Gap */}
-          <Section
-            id="read-gap"
-            title="Reading the gap analysis"
-            intro="If you already meet one framework, what would another ask of you in addition?"
-          >
-            <Reading
-              items={[
-                {
-                  label: "Baseline and target",
-                  text: "The baseline is the framework you already meet. The target is the one you want to meet. Each requirement of the target is checked on its own, through the canonical controls it maps to (related mappings are left out).",
-                },
-                {
-                  label: "The four results",
-                  text: (
-                    <ul className="space-y-2">
-                      {(
-                        [
-                          ["covered", "The baseline fully covers every one of those controls, and the requirement asks for no more than they do."],
-                          [
-                            "partly-covered",
-                            "The baseline covers at least one of them, but the test for covered is not met. A requirement that is broader than a control, or only partly overlaps it, is never more than partly covered.",
-                          ],
-                          ["gap", "The baseline covers none of them."],
-                          ["not-assessed", "The requirement has no control to compare through: it is unmapped, or has related mappings only."],
-                        ] as const
-                      ).map(([status, text]) => (
-                        <li key={status} className="grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
-                          <span>
-                            <GapBadge status={status} />
-                          </span>
-                          <span>{text}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ),
-                },
-                {
-                  label: "Each result card",
-                  text: "Under “Canonical controls involved”, the label after the target’s name says how the target requirement relates to that control, and the label after the baseline’s name says how strongly the baseline covers it.",
-                },
-                {
-                  label: "What is listed",
-                  text: "By default only gaps and partly covered requirements are listed. Tick the box to see every requirement. Swap reverses the comparison, and the FSI lens limits the choice of frameworks.",
-                },
-              ]}
-            />
-            <p className="mt-4 max-w-3xl text-sm text-muted">
-              &ldquo;Covered&rdquo; means that the mapped controls overlap. It does not mean that meeting the baseline makes a
-              firm compliant with the target.
-            </p>
-            <More href="/methodology/#gap-analysis">Methodology: how the gap analysis is computed</More>
-          </Section>
-
-          {/* ------------------------------------------------------------ Frameworks */}
-          <Section
-            id="read-frameworks"
-            title="Reading a framework"
-            intro="The frameworks list, and each framework's own page."
-          >
-            <Reading
-              items={[
-                {
-                  label: "The list",
-                  text: "Each entry gives the framework’s publisher, jurisdiction, version, status (final, consultation, or superseded), and nature (for example regulation, supervisory guidance, or standard), with the date its source was last checked.",
-                },
-                {
-                  label: "About this framework",
-                  text: "Version, status, official source, retrieval date, a timeline and change notes where recorded, and the content policy. Paywalled standards are shown as identifiers and titles only, with our own one-line summaries.",
-                },
-                {
-                  label: "Requirements",
-                  text: (
-                    <>
-                      Grouped by the framework&rsquo;s own sections. Each requirement shows how it was checked (its{" "}
-                      <a href="#term-verification" className="link">verification</a>), a paraphrased summary, a link to the
-                      source, and the canonical controls it maps to, each with its <a href="#labels" className="link">labels</a>{" "}
-                      and a one-sentence rationale. A requirement with no suitable control says so, with the reason.
-                    </>
-                  ),
-                },
-                {
-                  label: "Links to other frameworks",
-                  text: (
-                    <>
-                      Some frameworks publish their own cross-references to other frameworks. They are shown as{" "}
-                      <a href="#term-link" className="link">links between frameworks</a> on the pages of both frameworks,
-                      with an origin label that says who made them.
-                    </>
-                  ),
-                },
-              ]}
-            />
-            <More href="/methodology/#verification">Methodology: verification levels</More>
-          </Section>
-
-          {/* ------------------------------------------------------------ Controls */}
-          <Section
-            id="read-controls"
-            title="Reading a control"
-            intro="The control library, and each control's own page."
-          >
-            <Reading
-              items={[
-                {
-                  label: "The library",
-                  text: `All ${plural(cw.controls.length, "canonical control")} by domain. Search by keyword or identifier, or filter by lifecycle stage. Each control shows the risk tiers it applies to and how many frameworks map to it.`,
-                },
-                {
-                  label: "Control profile",
-                  text: (
-                    <>
-                      The <a href="#term-risk-tier" className="link">risk tiers</a> at which the control is normally expected,
-                      synthetic evidence examples, and its <a href="#term-lifecycle-stage" className="link">lifecycle stages</a>.
-                    </>
-                  ),
-                },
-                {
-                  label: "Mappings by framework",
-                  text: "Every requirement that maps to this control, grouped by framework. The coverage label beside each framework is its strongest mapping. “No mapping from” lists the frameworks that do not address the control.",
-                },
-                ...(cw.risk_taxonomies.length > 0
-                  ? [
-                      {
-                        label: "Risks mitigated",
-                        text: "The risks in the risk taxonomy that list this control as a mitigating control.",
-                      },
-                    ]
-                  : []),
-              ]}
-            />
-          </Section>
-
-          {/* ------------------------------------------------------------ Risks */}
-          <Section
-            id="read-risks"
-            title="Reading the risk taxonomy"
-            intro={
-              taxonomy
-                ? `The risks that a framework itself sets out, grouped by its own dimensions. This dataset holds ${cw.risk_taxonomies.map((t) => t.name).join(", ")}.`
-                : "The risks that a framework itself sets out, grouped by its own dimensions."
-            }
-          >
-            <Reading
-              items={[
-                {
-                  label: "A risk",
-                  text: (
-                    <>
-                      An identifier, a short title, a paraphrased summary, the lifecycle stages at which it arises, how it was
-                      checked, and a link to the source. Some carry the <TopRiskBadge /> tag.
-                    </>
-                  ),
-                },
-                {
-                  label: "Mitigating controls",
-                  text: "The canonical controls that mitigate the risk, each with labels and a rationale. Unless marked official, these are this project’s judgement. They do not feed the coverage or gap figures.",
-                },
-                {
-                  label: "Source discrepancies",
-                  text: "Where the source documents disagree with each other, both readings are recorded in a highlighted box rather than quietly resolved.",
-                },
-                {
-                  label: "Filters",
-                  text: "Dimension, ABS top risks only, and lifecycle stage. They are kept in the address bar.",
-                },
-              ]}
-            />
-            <More href="/methodology/#risk-taxonomy">Methodology: risk taxonomy</More>
+          {/* ------------------------------------------------------------ Reading notes */}
+          <Section id="reading" title="Reading each tool">
+            <div className="max-w-3xl border-t border-line">
+              <Reading id="read-matrix" title="Compare frameworks" more={{ href: "/methodology/#coverage", label: "How coverage is computed" }}>
+                <p>
+                  Each row is a control and each column a framework. A cell shows the framework&rsquo;s strongest mapping:
+                  Full, Partial, Related only, or blank. Select a cell to open the control page at that framework&rsquo;s row.
+                </p>
+                <p>
+                  The &ldquo;Frameworks&rdquo; column counts the frameworks shown that cover the control. Choose &ldquo;Most
+                  agreed first&rdquo; or &ldquo;Least covered first&rdquo; to sort by it. &ldquo;Filters&rdquo; holds the
+                  grid or list layout and the lifecycle stages. Filters change the percentages.
+                </p>
+              </Reading>
+              <Reading id="read-gap" title="Compare two frameworks" more={{ href: "/methodology/#gap-analysis", label: "How the gap analysis is computed" }}>
+                <p>
+                  Choose a framework under &ldquo;You already follow&rdquo; and one under &ldquo;You want to check&rdquo;,
+                  or start from an example. 4 counts sort the second framework&rsquo;s requirements: Gap, Partly covered,
+                  Covered, and Not assessed.
+                </p>
+                <p>
+                  2 lists name the controls the second framework calls for that the first does not cover, or covers only
+                  in part. Select a requirement to see each control and its rationale. Covered means the controls
+                  overlap, not that you comply.
+                </p>
+              </Reading>
+              <Reading id="read-frameworks" title="Frameworks" more={{ href: "/methodology/#verification", label: "Verification levels" }}>
+                <p>
+                  A framework&rsquo;s page groups its requirements by the framework&rsquo;s own sections. Each row shows
+                  the reference, title, and mapped controls. Use the search box to find a requirement or control.
+                </p>
+                <p>
+                  Select a row for the summary, the source, and each mapping&rsquo;s labels and rationale. &ldquo;Expand
+                  all&rdquo; opens every section and row. A search match inside a closed row shows &ldquo;Match in
+                  details&rdquo;. Tick &ldquo;Show links to other frameworks&rdquo;, where offered, to
+                  add them to each row.
+                </p>
+              </Reading>
+              <Reading id="read-controls" title="Control library">
+                <p>
+                  The control library lists every control by domain, with how many of the {cw.frameworks.length} frameworks
+                  cover it. Search by keyword or ID, choose a sort order, or set a lifecycle stage under
+                  &ldquo;Filters&rdquo;.
+                </p>
+                <p>
+                  A control&rsquo;s page shows its statement, synthetic evidence examples, risk tiers, and lifecycle
+                  stages. Each framework row below shows its strongest coverage level. Select a row, or &ldquo;Expand
+                  all&rdquo;, for the requirements and rationales.
+                </p>
+              </Reading>
+              <Reading id="read-risks" title="AI risks" more={{ href: "/methodology/#risk-taxonomy", label: "About the risk taxonomy" }}>
+                <p>
+                  AI risks lists the risks of the {taxonomy?.name ?? "risk taxonomy"} by dimension. Each row shows the risk,
+                  any ABS top risk tag, its controls, and a short definition.
+                </p>
+                <p>
+                  Choose a dimension, tick &ldquo;ABS top risks only&rdquo;, or set a stage under &ldquo;Filters&rdquo;.
+                  Select a risk for its full definition and &ldquo;Why these controls&rdquo;. These mappings do not count
+                  towards the coverage or gap figures.
+                </p>
+              </Reading>
+            </div>
           </Section>
 
           {/* ------------------------------------------------------------ Labels */}
           <Section
             id="labels"
             title="Labels on a mapping"
-            intro="Every mapping shows the same labels in the same order. Each one answers a different question."
+            intro="Every mapping carries these labels, in this order. Lists show a label only when it flags an exception, such as low confidence."
           >
             <div className="relative max-w-3xl overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label="Labels on a mapping">
-              <table className="w-full min-w-[34rem] text-left text-sm">
+              <table className="w-full min-w-[30rem] text-left text-sm" data-testid="labels-table">
                 <caption className="sr-only">The labels a mapping carries, with the question each answers and the values it takes</caption>
                 <thead className="bg-surface">
                   <tr>
@@ -774,208 +414,163 @@ export default function GuidePage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
-                  <tr>
-                    <th scope="row" className="px-3 py-2.5 align-top font-semibold">
-                      <a href="#term-origin" className="link">Origin</a>
-                    </th>
-                    <td className="px-3 py-2.5 align-top">Who made this mapping?</td>
-                    <td className="px-3 py-2.5 align-top">
-                      <span className="flex flex-wrap gap-1.5">
-                        <OriginBadge origin="official" />
-                        <OriginBadge origin="analyst" />
-                      </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="px-3 py-2.5 align-top font-semibold">
-                      <a href="#term-relationship" className="link">Relationship</a>
-                    </th>
-                    <td className="px-3 py-2.5 align-top">How much of the control does the requirement ask for?</td>
-                    <td className="px-3 py-2.5 align-top">
-                      <span className="flex flex-wrap gap-1.5">
-                        {(["equivalent", "broader", "narrower", "partial", "related"] as const).map((r) => (
-                          <RelationshipBadge key={r} relationship={r} />
-                        ))}
-                      </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="px-3 py-2.5 align-top font-semibold">
-                      <a href="#term-confidence" className="link">Confidence</a>
-                    </th>
-                    <td className="px-3 py-2.5 align-top">How firm is the basis for the mapping?</td>
-                    <td className="px-3 py-2.5 align-top">
-                      <span className="flex flex-wrap gap-1.5">
-                        <ConfidenceBadge confidence="high" />
-                        <ConfidenceBadge confidence="medium" />
-                        <ConfidenceBadge confidence="low" />
-                      </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="px-3 py-2.5 align-top font-semibold">
-                      <a href="#term-review" className="link">Review</a>
-                    </th>
-                    <td className="px-3 py-2.5 align-top">Did an independent reviewer agree with it?</td>
-                    <td className="px-3 py-2.5 align-top">
-                      <span className="flex flex-wrap gap-1.5">
-                        <ReviewBadge status="agreed" />
-                        <ReviewBadge status="disputed" />
-                        <ReviewBadge status="unreviewed" />
-                      </span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="px-3 py-2.5 align-top font-semibold">
-                      <a href="#term-verification" className="link">Verification</a>
-                    </th>
-                    <td className="px-3 py-2.5 align-top">
-                      How was the requirement itself checked? Shown on the requirement, not the mapping.
-                    </td>
-                    <td className="px-3 py-2.5 align-top">
-                      <span className="flex flex-wrap gap-1.5">
-                        <VerificationBadge verification="primary" />
-                        <VerificationBadge verification="secondary" />
-                        <VerificationBadge verification="unverified" />
-                      </span>
-                    </td>
-                  </tr>
+                  {(
+                    [
+                      ["relationship", "Relationship type", "How much of the control does the requirement ask for?", "equivalent, broader, narrower, partial, related"],
+                      ["confidence", "Confidence", "How firm is the basis for the mapping?", "high, medium, low"],
+                      ["origin", "Origin", "Who made the mapping?", "official, analyst"],
+                      ["verification", "Verification", "How did the project check the requirement itself?", "primary source, secondary only, not verified"],
+                      ["review", "Review", "Did a reviewer agree with the mapping?", "agreed, disputed, none yet"],
+                    ] as const
+                  ).map(([id, label, question, values]) => (
+                    <tr key={id}>
+                      <th scope="row" className="px-3 py-2.5 align-top font-semibold">
+                        <a href={`#term-${id}`} className="link">
+                          {label}
+                        </a>
+                      </th>
+                      <td className="px-3 py-2.5 align-top">{question}</td>
+                      <td className="px-3 py-2.5 align-top text-muted">{values}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
-            <More href="/methodology/#relationships">Methodology: the full definitions and tests</More>
+            <p className="mt-3 text-sm">
+              <Link href="/methodology/#relationships" className="link">
+                Full definitions and tests
+              </Link>
+            </p>
           </Section>
 
           {/* ------------------------------------------------------------ Glossary */}
-          <Section id="glossary" title="Glossary" intro="Plain-language definitions, in alphabetical order. The Methodology page has the full rules.">
-            <dl className="max-w-3xl divide-y divide-line border-y border-line" data-testid="glossary">
+          <Section id="glossary" title="Glossary">
+            <dl className="border-t border-line xl:columns-2 xl:gap-x-10" data-testid="glossary">
               {hasTopRisks ? (
                 <Term id="abs-top-risk" term="ABS top risk">
-                  A tag in the {taxonomy?.name ?? "risk taxonomy"} marking risks highlighted as top risks by the Association of
-                  Banks in Singapore (ABS). Where the source documents disagree on which risks carry it, the disagreement is
-                  shown on the risk taxonomy page.
+                  A tag in the {taxonomy?.name ?? "risk taxonomy"} for risks that the Association of Banks in Singapore
+                  (ABS) names as top risks.
                 </Term>
               ) : null}
               <Term id="baseline-target" term="Baseline and target" more={{ href: "/methodology/#gap-analysis", label: "Gap analysis rules" }}>
-                The two frameworks in a gap analysis. The baseline is the one you already meet; the target is the one you want
-                to meet. Each target requirement is marked covered, partly covered, gap, or not assessed.
+                The two frameworks in a gap analysis: the baseline is the one you already follow, and the target is the
+                one you want to check.
               </Term>
               <Term id="canonical-control" term="Canonical control">
-                One entry in this project&rsquo;s own library of {plural(cw.controls.length, "control")} in{" "}
-                {plural(cw.domains.length, "domain")}, such as an AI use-case inventory. Each has a stable identifier (for
-                example {control?.id ?? "CC-INV-01"}), a summary, the risk tiers it applies to, and evidence examples. Every
-                framework is mapped to this library, and frameworks are compared through it, not against each other.
+                One entry in the project&rsquo;s control library of {cw.controls.length} controls in {cw.domains.length}{" "}
+                domains, with a stable ID such as {control?.id ?? "CC-INV-01"}.
               </Term>
-              <Term id="confidence" term="Confidence" more={{ href: "/methodology/#confidence", label: "Confidence levels" }}>
-                How firm the basis for a mapping is. <strong>High</strong>: explicit text in a primary source that was
-                checked. <strong>Medium</strong>: a reasonable reading that needs interpretation, or based on secondary
-                commentary. <strong>Low</strong>: analogy or inference, or the requirement text was not verified.
+              <Term id="confidence" term="Confidence">
+                How firm a mapping&rsquo;s basis is: high (explicit text in a checked primary source), medium
+                (interpretation or commentary), or low (inference, or an unverified requirement).
               </Term>
               <Term id="coverage" term="Coverage" more={{ href: "/methodology/#coverage", label: "How coverage is computed" }}>
-                How strongly a framework calls for a control, taken from its strongest mapping to it: <strong>full</strong>{" "}
-                (equivalent or broader), <strong>partial</strong> (partial or narrower), <strong>related only</strong>, or no
-                mapping. A framework&rsquo;s coverage percentage is the share of controls it covers in full or in part.
-                Related-only controls do not count.
+                How strongly a framework calls for a control, judged by its strongest mapping: Full (equivalent or
+                broader), Partial (partial or narrower), or Related only. A framework&rsquo;s coverage percentage is the
+                share of controls it covers at Full or Partial.
               </Term>
               <Term id="crosswalk" term="Crosswalk">
-                A side-by-side mapping that shows where different frameworks ask for the same thing. This one maps{" "}
-                {plural(cw.frameworks.length, "framework")} to one shared library of canonical controls.
+                A side-by-side comparison of frameworks. This one compares {cw.frameworks.length} frameworks through one
+                control library, so you can read any two against each other.
               </Term>
               <Term id="domain" term="Domain">
-                One of the {cw.domains.length} groups the canonical controls are organised into
-                {cw.domains.length > 0 ? `: ${listOf(cw.domains.map((d) => d.name))}` : ""}.
+                One of the {cw.domains.length} groups of the control library
+                {cw.domains.length > 0 ? `: ${cw.domains.map((d) => d.name).join("; ")}` : ""}.
               </Term>
               <Term id="evidence" term="Evidence example">
-                An illustrative artefact that would show a control is in place, such as an inventory export or an attestation
-                record. All are synthetic.
+                A synthetic artefact that would show a control in place, such as an inventory export or an attestation
+                record.
               </Term>
               <Term id="framework" term="Framework">
-                A published set of AI governance expectations: a regulation, supervisory guidance, a voluntary framework, a
-                standard, or industry guidance. Each records its version, its status (final, consultation, or superseded), its
-                official source, and the date the source was checked.
+                A published set of AI governance expectations, such as a regulation, supervisory guidance, a standard, or a
+                voluntary framework.
               </Term>
-              {lens.length > 0 ? (
-                <Term id="fsi-lens" term="FSI lens">
-                  A one-click preset that narrows the matrix, the gap analysis, and the frameworks list to the core frameworks
-                  for Singapore financial services: {listOf(lensNames)}. Press the button again to show every framework.
-                </Term>
-              ) : null}
-              <Term id="lifecycle-stage" term="Lifecycle stage" more={{ href: "/methodology/#lifecycle", label: "Lifecycle stages" }}>
-                {cw.lifecycle_stages.length > 0
-                  ? `The ${cw.lifecycle_stages.length} stages of an AI use case taken from Project MindForge: ${cw.lifecycle_stages.map((s) => s.name.toLowerCase()).join("; ")}. `
-                  : "A stage of the AI use case lifecycle. "}
-                The tags on controls are this project&rsquo;s judgement. Controls that apply across the enterprise are shown as
-                &ldquo;not stage specific&rdquo;.
+              <Term id="lifecycle-stage" term="Lifecycle stage">
+                {stages.length > 0
+                  ? `One of the ${stages.length} stages of an AI use case in Project MindForge: ${stages.map((s) => s.name.toLowerCase()).join("; ")}.`
+                  : "A stage of the AI use case lifecycle."}{" "}
+                The project, not the source, tags controls with stages.
               </Term>
-              <Term id="link" term="Link between frameworks" more={{ href: "/methodology/#origin", label: "Mapping origin" }}>
-                A direct cross-reference from a requirement of one framework to a section or requirement of another, such as
-                the cross-references a framework publishes itself. Published ones are imported exactly as printed, and all of
-                them are kept separate from the mappings to canonical controls.
+              <Term id="link" term="Link between frameworks">
+                A cross-reference from a requirement of one framework to a section or requirement of another, such as one a
+                framework publishes itself.
               </Term>
               <Term id="mapping" term="Mapping">
-                A link from one framework requirement to one canonical control. Each carries a relationship type, a one-sentence
-                rationale, a confidence level, an origin, a review status, and a source.
+                The connection from one requirement to one canonical control. It records a relationship type, confidence,
+                origin, review status, rationale, and source.
               </Term>
-              <Term id="origin" term="Origin" more={{ href: "/methodology/#origin", label: "Mapping origin" }}>
-                Where a mapping came from. <strong>Official</strong>: published by the framework&rsquo;s own authors and
-                imported as stated. <strong>Analyst</strong>: this project&rsquo;s own judgement, which is the default.
+              <Term id="origin" term="Origin">
+                Who made a mapping: official (the framework&rsquo;s own authors published it) or analyst (the
+                project&rsquo;s own judgement, the default).
               </Term>
-              <Term id="relationship" term="Relationship type" more={{ href: "/methodology/#relationships", label: "Relationship types" }}>
+              <Term id="relationship" term="Relationship type" more={{ href: "/methodology/#relationships", label: "Tests for each type" }}>
                 How much of the control the requirement asks for, read as &ldquo;the requirement is &hellip; the
-                control&rdquo;. <strong>Equivalent</strong>: same scope and intent. <strong>Broader</strong>: covers the
-                control and goes beyond it. <strong>Narrower</strong>: covers only a subset or a specific case of it.{" "}
-                <strong>Partial</strong>: the two overlap, and each has elements the other lacks. <strong>Related</strong>:
-                same topic, but the requirement does not itself call for the control, so it does not count as coverage.
+                control&rdquo;:
+                <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                  <li>
+                    <strong>Equivalent</strong>: the same scope and intent.
+                  </li>
+                  <li>
+                    <strong>Broader</strong>: covers the whole control and more.
+                  </li>
+                  <li>
+                    <strong>Narrower</strong>: covers only part of the control, or one case of it.
+                  </li>
+                  <li>
+                    <strong>Partial</strong>: overlaps the control, and each has something the other lacks.
+                  </li>
+                  <li>
+                    <strong>Related</strong>: the same topic, but no call for the control, so it never counts as coverage.
+                  </li>
+                </ul>
               </Term>
               <Term id="requirement" term="Requirement">
-                One citable expectation of a framework, at the level a practitioner would cite it: a principle, a numbered
-                paragraph or group of paragraphs, an article, a subcategory, or an annex control. Summaries are paraphrased,
-                with a link to the source.
+                One citable item of a framework, such as a principle, paragraph, article, or clause, summarised in the
+                project&rsquo;s own words.
               </Term>
-              <Term id="review" term="Review status" more={{ href: "/methodology/#review", label: "Review status" }}>
-                Whether an independent reviewer, who did not draft the mapping, agreed with its relationship type and
-                confidence. <strong>Agreed</strong> also covers a dispute that was decided and applied.{" "}
-                <strong>Disputed</strong>: the reviewer disagreed and no decision is recorded yet.{" "}
-                <strong>Not yet reviewed</strong>: the review has not covered it. Disputed mappings still count in the
-                figures.
+              <Term id="review" term="Review status">
+                Whether a reviewer, a separate AI agent that did not draft the mapping, agreed with its type and confidence:
+                agreed, disputed, or none yet.
               </Term>
-              <Term id="risk-taxonomy" term="Risk taxonomy" more={{ href: "/methodology/#risk-taxonomy", label: "Risk taxonomy" }}>
-                A framework&rsquo;s own list of AI risks, grouped by its own dimensions, with each risk mapped to the canonical
-                controls that mitigate it.
+              <Term id="risk-taxonomy" term="Risk taxonomy">
+                A framework&rsquo;s own list of AI risks, grouped by its own dimensions, with the controls that mitigate
+                each risk.
               </Term>
-              <Term id="risk-tier" term="Risk tier" more={{ href: "/methodology/#limitations", label: "Known limitations" }}>
-                An illustrative three-level scale (low, medium, and high) for an AI use case. Each control lists the tiers at
-                which it is normally expected. It is not a regulatory classification, and a firm&rsquo;s own tiering may differ.
+              <Term id="risk-tier" term="Risk tier">
+                An illustrative low, medium, and high scale for AI use cases, not a regulatory classification. Each control
+                lists the tiers where it is normally expected.
               </Term>
-              <Term id="verification" term="Verification" more={{ href: "/methodology/#verification", label: "Verification levels" }}>
-                How a requirement was checked when it was drafted. <strong>Primary</strong>: against the publisher&rsquo;s own
-                text. <strong>Secondary</strong>: against reputable commentary only. <strong>Unverified</strong>: not yet
-                checked, so treat it with caution. Only a mapping on a requirement checked against the primary source can
-                have high confidence.
+              {lens.length > 0 ? (
+                <Term id="fsi-lens" term="Singapore core 5">
+                  A preset that limits the tools to {lens.length} core frameworks for Singapore financial institutions
+                  {lensFromMas > 0 ? `, ${lensFromMas} of them from the Monetary Authority of Singapore (MAS) or a consortium it leads` : ""}
+                  : {listOf(lensNames)}.
+                </Term>
+              ) : null}
+              <Term id="verification" term="Verification">
+                How the project checked a requirement: against the primary source, against a secondary source only, or not
+                at all. Only a primary check allows high confidence.
               </Term>
-              <Term id="weighted-coverage" term="Weighted coverage" more={{ href: "/methodology/#coverage", label: "How coverage is computed" }}>
-                Like the coverage percentage, but a partial mapping counts as half a control and a full mapping as one. It is
-                always equal to or lower than the plain coverage percentage.
+              <Term id="weighted-coverage" term="Weighted coverage">
+                The coverage percentage with each partial mapping counted as half a control. It is never higher than
+                coverage.
               </Term>
             </dl>
           </Section>
 
           {/* ------------------------------------------------------------ Limits */}
-          <Section id="limits" title="Before you rely on it">
-            <ul className="max-w-3xl list-disc space-y-2 pl-6">
-              <li>
-                The mappings are analyst judgement, drafted with AI assistance and challenged by independent AI reviewers.
-                They are not endorsed by any regulator or standards body.
-              </li>
-              <li>Coverage of a control is not compliance. The percentages are indicative and should not be used to rank frameworks.</li>
-              <li>
-                Frameworks change. Each one shows the date its source was checked; this data is as of{" "}
-                <time dateTime={cw.data_as_of}>{formatDate(cw.data_as_of)}</time>.
-              </li>
-              <li>Nothing here is legal advice. Read the source documents before you rely on a framework&rsquo;s requirements.</li>
-            </ul>
-            <More href="/methodology/#limitations">Methodology: known limitations</More>
-          </Section>
+          <p
+            id="limits"
+            className="mt-12 max-w-3xl rounded-lg border-l-4 border-accent bg-surface p-4"
+            data-testid="guide-limits"
+          >
+            AI agents drafted, reviewed, and adjudicated the mappings, and no human has yet checked each one. Before you
+            rely on them, read the{" "}
+            <Link href="/methodology/#limitations" className="link">
+              known limitations
+            </Link>
+            .
+          </p>
         </div>
       </PageBody>
     </>

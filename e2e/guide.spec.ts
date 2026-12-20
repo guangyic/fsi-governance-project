@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { crosswalk, expectAccessible, expectPageBasics, hydrated, lensFrameworks, sampleControl, sampleFramework } from "./helpers";
+import { crosswalk, expectAccessible, expectPageBasics, hydrated, lensFrameworks, sampleControl } from "./helpers";
 
 // The "How to use" guide and the help panel on every tool page. Data-agnostic: links are read from the
 // built page, and expectations come from dist/crosswalk.json.
@@ -7,10 +7,6 @@ import { crosswalk, expectAccessible, expectPageBasics, hydrated, lensFrameworks
 /** Every tool page, with the section of the guide its help panel should point to. */
 const TOOL_PAGES = [
   { path: "/matrix/", section: "read-matrix" },
-  { path: "/gap/", section: "read-gap" },
-  { path: "/frameworks/", section: "read-frameworks" },
-  { path: `/frameworks/${sampleFramework.id}/`, section: "read-frameworks" },
-  { path: "/controls/", section: "read-controls" },
   { path: `/controls/${sampleControl.id}/`, section: "read-controls" },
   { path: "/risks/", section: "read-risks" },
 ];
@@ -41,12 +37,13 @@ test.describe("guide", () => {
     await page.goto("/guide/");
     await hydrated(page);
     await expectPageBasics(page);
-    await expect(page.locator("h1")).toHaveText("How to use the crosswalk");
+    await expect(page.locator("h1")).toHaveText("Guide");
 
     // The in-page navigation lists every section, and every entry has a target.
     const nav = page.getByRole("navigation", { name: "On this page" });
     const hrefs = await nav.locator("a").evaluateAll((els) => els.map((el) => el.getAttribute("href") ?? ""));
-    expect(hrefs.length).toBeGreaterThanOrEqual(8);
+    // One entry per section; the reading notes for the tools are one section of collapsed blocks.
+    expect(hrefs.length).toBeGreaterThanOrEqual(5);
     const present = await ids(page);
     for (const href of hrefs) expect(present, `missing section ${href}`).toContain(href.slice(1));
 
@@ -55,10 +52,18 @@ test.describe("guide", () => {
     for (const href of new Set(inPage)) expect(present, `broken in-page link ${href}`).toContain(href.slice(1));
 
     for (const term of REQUIRED_TERMS) await expect(page.locator(`#term-${term}`)).toHaveCount(1);
-    await expect(page.getByTestId("guide-model").locator("> li")).toHaveCount(4);
-    await expect(page.getByTestId("guide-model")).toContainText(String(crosswalk.controls.length));
-    expect(await page.getByTestId("guide-task").count()).toBeGreaterThanOrEqual(4);
-    await expect(page.getByTestId("guide-task").first().locator("ol > li").first()).toBeVisible();
+    await expect(page.getByTestId("guide-example-mapping")).toBeVisible();
+    expect(await page.getByTestId("guide-task").count()).toBeGreaterThanOrEqual(6);
+    // Each task shows its question and button; its steps sit behind "Show steps".
+    const firstTask = page.getByTestId("guide-task").first();
+    await expect(firstTask.getByTestId("guide-deep-link").first()).toBeVisible();
+    await expect(firstTask.locator("ol > li").first()).toBeHidden();
+    await firstTask.getByTestId("guide-task-steps").locator("summary").click();
+    await expect(firstTask.locator("ol > li").first()).toBeVisible();
+    // The reading notes for each tool are collapsed, with their ids kept for the help panels.
+    for (const id of ["read-matrix", "read-gap", "read-frameworks", "read-controls", "read-risks"]) {
+      await expect(page.locator(`details#${id}`)).toHaveCount(1);
+    }
     await expectAccessible(page);
   });
 

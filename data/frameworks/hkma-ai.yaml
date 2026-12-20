@@ -7,7 +7,7 @@ framework:
   jurisdiction: Hong Kong
   version: Circulars of 15 Oct 2026 (Supervisory Guidance for Responsible Adoption of AI), 5 Nov 2019, and 19 Aug 2024
   status: final
-  status_note: All three circulars are shown as current in the HKMA Banking Regulatory Document Repository at the retrieval date. The 15 October 2026 Supervisory Guidance states that it supersedes the High-level Principles on Artificial Intelligence of 1 November 2019, although the repository still labelled that 2019 circular as current when checked. The 2026 guidance gives no fixed effective date and expects institutions to uplift policies, procedures, and controls in a timely manner.
+  status_note: At the retrieval date, the HKMA Banking Regulatory Document Repository shows all 3 circulars as current. The 15 October 2026 Supervisory Guidance states that it supersedes the High-level Principles on Artificial Intelligence of 1 November 2019, although the repository still labelled that 2019 circular as current when the project checked. The 2026 guidance gives no fixed effective date and expects institutions to uplift policies, procedures, and controls in a timely manner.
   nature: supervisory-guidance
   published_on: "2026-10-15"
   source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
@@ -39,13 +39,13 @@ framework:
   retrieved_on: "2026-12-18"
   content_policy: paraphrase
   fsi_lens: false
-  description: The HKMA's expectations for banks and other authorized institutions that use AI, set out in circulars, not in a single rulebook. The core is the Supervisory Guidance for Responsible Adoption of Artificial Intelligence (Annex A to the circular of 15 October 2026), with nine principles under three pillars, Accountability, Resilience, and Trust (the "ART" Framework). Two consumer protection circulars sit alongside it, the 2019 guiding principles on big data analytics and AI, and the 2024 principles that extend them to customer-facing generative AI. Requirements here follow the nine principles, with Principles 4 and 5 split into their named sub-areas, and the four areas of each consumer protection circular.
+  description: "The HKMA's expectations for banks and other authorized institutions that use AI, set out in circulars, not in a single rulebook. The core is the Supervisory Guidance for Responsible Adoption of Artificial Intelligence (Annex A to the circular of 15 October 2026), with 9 principles under 3 pillars, Accountability, Resilience, and Trust (the “ART” Framework). Alongside it sit 2 consumer protection circulars: the 2019 guiding principles on big data analytics and AI, and the 2024 principles that extend them to customer-facing generative AI. Requirements here follow the 9 principles, with Principles 4 and 5 split into their named sub-areas, and the 4 areas of each consumer protection circular."
   change_notes:
-    - The Supervisory Guidance for Responsible Adoption of Artificial Intelligence (15 October 2026) supersedes the High-level Principles on Artificial Intelligence (circular of 1 November 2019, 12 principles), which is therefore not mapped here.
-    - The 2026 guidance is organised under the new "ART" Framework (Accountability, Resilience, and Trust), announced on the same day, and draws on the second cohort of the GenA.I. Sandbox and on the Financial Stability Board's 2026 sound practices report.
-    - The 2026 guidance qualifies the 2024 generative AI circular on one point. The 2024 text expects a human-in-the-loop approach in the early stage of customer-facing generative AI, and a footnote in the 2026 guidance recognises that human-on-the-loop or human-in-command arrangements may now suit some use cases.
-    - Annex C to the 2026 circular (Concept Note on Governance of Agentic Artificial Intelligence) and the November 2026 Discussion Paper on Agentic A.I. Governance in the Banking Sector are preliminary and state that they create no supervisory requirements, so they are listed as sources only. The Discussion Paper invites responses by 1 February 2027, and further agentic AI guidance may follow.
-    - The 19 August 2024 circular is filed in the HKMA Banking Regulatory Document Repository under document id 20241107-1-EN, which reflects the repository filing date and not the issue date.
+    - The Supervisory Guidance for Responsible Adoption of Artificial Intelligence (15 October 2026) supersedes the High-level Principles on Artificial Intelligence (circular of 1 November 2019, 12 principles), so the project does not map the 2019 principles.
+    - The HKMA organises the 2026 guidance under the new “ART” Framework (Accountability, Resilience, and Trust), announced on the same day. The guidance draws on the second cohort of the GenA.I. Sandbox and on the Financial Stability Board's 2026 sound practices report.
+    - The 2026 guidance qualifies the 2024 generative AI circular on one point. The 2024 text expects a human-in-the-loop approach in the early stage of customer-facing generative AI. A footnote in the 2026 guidance recognises that human-on-the-loop or human-in-command arrangements may now suit some use cases.
+    - Annex C to the 2026 circular (Concept Note on Governance of Agentic Artificial Intelligence) and the November 2026 Discussion Paper on Agentic A.I. Governance in the Banking Sector are preliminary. Both state that they create no supervisory requirements, so the project lists them as sources only. The Discussion Paper invites responses by 1 February 2027, and further agentic AI guidance may follow.
+    - The HKMA Banking Regulatory Document Repository files the 19 August 2024 circular under document ID 20241107-1-EN, which reflects the repository filing date and not the issue date.
   timeline:
     - date: "2019-11-01"
       event: High-level Principles on Artificial Intelligence issued (superseded on 15 October 2026).
@@ -72,77 +72,77 @@ requirements:
     ref: Principle 1
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Accountability"
     title: Board and senior management accountability, AI strategy, and governance framework
-    summary: The board and senior management are accountable for the institution's AI adoption. The board approves an AI strategy that states the approach and risk appetite for AI, and a governance framework sets roles across the three lines of defence for assessing and approving use cases before deployment and for monitoring and managing risk afterwards. Senior management regularly reviews whether the strategy and framework remain suitable and adjusts them with board approval.
+    summary: The board and senior management are accountable for the institution's AI adoption. The board approves an AI strategy that states the approach and risk appetite for AI. A governance framework sets roles across the three lines of defence for assessing and approving use cases before deployment, and for monitoring and managing risk afterwards. Senior management regularly reviews whether the strategy and framework remain suitable, and adjusts them with board approval.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-2
     ref: Principle 2
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Accountability"
     title: Use-case owners and effective human oversight
-    summary: Each deployed AI use case has an assigned owner who defines the system's authority, oversees controls and monitoring, and ensures issues are escalated and fixed. Human oversight may be in the loop, on the loop, or in command, with risk-based triggers for approval or intervention. Reviewers need the competence, information, time, and authority to challenge, override, or stop the system, the effectiveness of oversight should be assured, for example through testing, and staff should apply independent judgement to AI outputs.
+    summary: Each deployed AI use case has an assigned owner who defines the system's authority, oversees controls and monitoring, and makes sure issues are escalated and fixed. Human oversight may be in the loop, on the loop, or in command, with risk-based triggers for approval or intervention. Reviewers need the competence, information, time, and authority to challenge, override, or stop the system. The effectiveness of oversight should be assured, for example through testing, and staff should apply independent judgement to AI outputs.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-3
     ref: Principle 3
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Accountability"
     title: AI use-case inventory and control of unapproved AI
-    summary: The institution keeps an up-to-date inventory of AI use cases approved for deployment, covering internally built, third-party, and embedded solutions, and restricts use of anything outside it. It defines what counts as AI use, standardises the recorded attributes, such as purpose, owner, provider and model, risk classification, approval status, dependencies, and key controls, and assigns responsibility for upkeep. Staff are told what is not allowed, and controls manage "shadow A.I.".
+    summary: The institution keeps an up-to-date inventory of AI use cases approved for deployment, covering internally built, third-party, and embedded solutions, and restricts use of anything outside it. It defines what counts as AI use and assigns responsibility for upkeep. It standardises the recorded attributes, such as purpose, owner, provider and model, risk classification, approval status, dependencies, and key controls. The institution tells staff what is not allowed, and controls manage “shadow A.I.”.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-4
     ref: Principle 4
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Resilience"
     title: Management commensurate with the materiality and risks of the use case
-    summary: The institution has a framework to assess the materiality and risks of each AI use case, looking at factors such as purpose, impact of failure, and maturity. The initial assessment sets the rigour of review and approval needed before deployment, with stricter requirements, including senior management sign-off, for material or higher-risk cases, and effective challenge from control and audit functions. The risk-based approach continues across the lifecycle, and assessments are refreshed regularly.
+    summary: The institution has a framework to assess the materiality and risks of each AI use case, looking at factors such as purpose, impact of failure, and maturity. The initial assessment sets the rigour of review and approval needed before deployment. Material or higher-risk cases face stricter requirements, including senior management sign-off, and effective challenge from control and audit functions. The risk-based approach continues across the lifecycle, and the institution refreshes assessments regularly.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-4-testing
     ref: "Principle 4, Testing, review and validation"
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Resilience"
     title: Testing, review, and validation
-    summary: Use cases are tested and reviewed end to end before deployment and before material changes, against defined acceptance criteria that generally cover reliability, security, fairness, and output variability under representative and stressed conditions. Material or higher-risk use cases get independent validation and, where appropriate, adversarial testing. Material findings are remediated or mitigated, and residual risk is documented and accepted by the approving authority.
+    summary: Before deployment and before material changes, the institution tests and reviews use cases end to end against defined acceptance criteria. These generally cover reliability, security, fairness, and output variability under representative and stressed conditions. Material or higher-risk use cases get independent validation and, where appropriate, adversarial testing. The institution remediates or mitigates material findings, and the approving authority accepts the documented residual risk.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-4-monitoring
     ref: "Principle 4, On-going monitoring"
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Resilience"
     title: Ongoing monitoring tailored to the use case
-    summary: Monitoring is tailored to the nature of the use case so that issues are found and remedied promptly. A monitoring plan should set roles, indicators and escalation thresholds, response actions, and review frequency, and watch for risks such as drift, misuse, safeguard failures, and unfair outcomes. For AI that takes actions, controls should cover the whole process, including intermediate steps. Where AI tests or monitors other AI, its own weaknesses and biases need human oversight and corroborating checks.
+    summary: The institution tailors monitoring to the nature of the use case, so that it finds and remedies issues promptly. A monitoring plan should set roles, indicators and escalation thresholds, response actions, and review frequency, and should watch for risks such as drift, misuse, safeguard failures, and unfair outcomes. For AI that takes actions, controls should cover the whole process, including intermediate steps. Where AI tests or monitors other AI, its own weaknesses and biases need human oversight and corroborating checks.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-4-response
     ref: "Principle 4, Response and recovery"
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Resilience"
     title: Incident response, recovery, and kill switch
-    summary: When incidents or material issues arise, the institution can respond rapidly and recover operations, backed by credible fallback and recovery arrangements with the capacity and expertise for severe but plausible scenarios, including third-party failure. It can contain, suspend, or decommission an errant use case, and material or higher-risk use cases have a built-in kill switch or equivalent for prompt suspension, access revocation, and prevention of further actions. Significant incidents are reported to the HKMA.
+    summary: When incidents or material issues arise, the institution can respond rapidly and recover operations. Credible fallback and recovery arrangements back this, with the capacity and expertise for severe but plausible scenarios, including third-party failure. The institution can contain, suspend, or decommission an errant use case. Material or higher-risk use cases have a built-in kill switch or equivalent for prompt suspension, access revocation, and prevention of further actions. The institution reports significant incidents to the HKMA.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-4-records
     ref: "Principle 4, Auditable records"
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Resilience"
     title: Auditable records across the adoption lifecycle
-    summary: Documentation covers the full lifecycle of each use case, including risk assessment and selection, testing, approvals, deployment records, and material changes. Where a use case produces higher-risk or material outputs, records that allow auditing and outcome tracing are kept as far as practicable, for example sources, model versions, configurations, inputs, and prompts. Records are kept in line with data protection, confidentiality, and retention requirements.
+    summary: Documentation covers the full lifecycle of each use case, including risk assessment and selection, testing, approvals, deployment records, and material changes. Where a use case produces higher-risk or material outputs, the institution keeps, as far as practicable, records that allow auditing and outcome tracing, for example sources, model versions, configurations, inputs, and prompts. It keeps records in line with data protection, confidentiality, and retention requirements.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-5-data
     ref: "Principle 5, Data governance"
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Resilience"
     title: Data governance for AI
-    summary: Data used for AI must be fit for purpose and safeguarded. A data governance framework sets which data may be used, for which purposes, and with which controls, scaled to materiality and risk, and data use stays within those approved limits with clear accountability. Personal data use complies with the Personal Data (Privacy) Ordinance, contracts stop AI service providers reusing customer or confidential data for model training unless authorised, and exposure is minimised by measures such as masking or pseudonymous identifiers.
+    summary: Data used for AI must be fit for purpose and safeguarded. A data governance framework sets which data may be used, for which purposes, and with which controls, scaled to materiality and risk. Data use stays within those approved limits, with clear accountability. Personal data use complies with the Personal Data (Privacy) Ordinance. Contracts stop AI service providers reusing customer or confidential data for model training unless authorised, and measures such as masking or pseudonymous identifiers minimise exposure.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-5-third-party
     ref: "Principle 5, Third-party risks"
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Resilience"
     title: Third-party AI risk management
-    summary: An institution that relies on external AI service providers stays responsible for all AI-generated outcomes and for the robustness of the arrangement. Providers are subject to due diligence and risk assessment before engagement, formal contractual safeguards, generally covering responsibilities, audit rights, data protection, notice of material changes and incidents, and response and recovery, and ongoing monitoring and performance review. Concentration, continuity, substitutability, and exit risks are assessed.
+    summary: An institution that relies on external AI service providers stays responsible for all AI-generated outcomes and for the robustness of the arrangement. Before engagement, it subjects providers to due diligence and risk assessment. It also applies formal contractual safeguards, generally covering responsibilities, audit rights, data protection, notice of material changes and incidents, and response and recovery, and it monitors and reviews provider performance on an ongoing basis. It assesses concentration, continuity, substitutability, and exit risks.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-5-cyber
     ref: "Principle 5, Cyber risks"
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Resilience"
     title: Cybersecurity and access controls for AI
-    summary: Layered cybersecurity and access controls guard against attacks that try to manipulate AI outcomes, such as data poisoning, or to gain unauthorised access to data held by AI systems, such as prompt injection and safeguard bypass. Controls are developed and continually enhanced as the threat landscape and technology change, including frontier AI, and institutions should not rely only on model instructions or filters for assurance.
+    summary: Layered cybersecurity and access controls guard against attacks that try to manipulate AI outcomes, such as data poisoning, or to gain unauthorised access to data held by AI systems, such as prompt injection and safeguard bypass. The institution develops and continually enhances controls as the threat landscape and technology change, including frontier AI. It should not rely only on model instructions or filters for assurance.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-6
@@ -163,14 +163,14 @@ requirements:
     ref: Principle 8
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Trust"
     title: Explainability and transparency
-    summary: The institution understands and documents how explainable each AI use case is and where explainability is limited, with the depth of understanding, documentation, and mitigation scaled to materiality and risk. Internal and external stakeholders receive suitable information, such as the system's purpose, functions, limitations, and the basis for material outcomes. Where a use case's objectives can still be met, more explainable arrangements are preferred.
+    summary: The institution understands and documents how explainable each AI use case is and where explainability is limited, with the depth of understanding, documentation, and mitigation scaled to materiality and risk. Internal and external stakeholders receive suitable information, such as the system's purpose, functions, limitations, and the basis for material outcomes. Where a use case's objectives can still be met, the institution prefers more explainable arrangements.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
   - id: hkma-ai:art-9
     ref: Principle 9
     section: "Supervisory Guidance for Responsible Adoption of AI (circular of 15 Oct 2026), Trust"
     title: Ethical AI and fair treatment of customers
-    summary: AI-driven decisions must not discriminate or show unintended bias against any group of consumers. Where outputs have real consequences for customers, the institution monitors regularly, benchmarks and assesses whether outputs are reasonable, and acts on anomalies. Affected parties can seek clarification, review, or re-assessment, and human reviewers can challenge and correct outcomes. AI use fits corporate values and consumer protection principles, and consumers are told of AI use and its risks before the service.
+    summary: AI-driven decisions must not discriminate or show unintended bias against any group of consumers. Where outputs have real consequences for customers, the institution monitors regularly, benchmarks and assesses whether outputs are reasonable, and acts on anomalies. Affected parties can seek clarification, review, or reassessment, and human reviewers can challenge and correct outcomes. The institution's AI use fits corporate values and consumer protection principles, and it tells consumers of AI use and its risks before the service.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf
     verification: primary
     notes: The principle states that existing consumer protection expectations, including on disclosure and opt-out arrangements, continue to apply.
@@ -178,35 +178,35 @@ requirements:
     ref: Guiding principle 1
     section: Consumer Protection in respect of Use of Big Data Analytics and AI (circular of 5 Nov 2019)
     title: Governance and accountability for BDAI-driven decisions
-    summary: The board and senior management remain accountable for all decisions and processes driven by big data analytics and AI (BDAI). They ensure a documented governance, oversight, and accountability framework, models that are explainable enough for the institution to understand (no "black-box" excuse), adherence to the Code of Banking Practice, the Treat Customers Fairly Charter, and the institution's ethical standards, and proper validation before launch with ongoing reviews of reliability, fairness, accuracy, and relevance.
+    summary: "The board and senior management remain accountable for all decisions and processes driven by big data analytics and AI (BDAI). They make sure of 4 things: a documented governance, oversight, and accountability framework; models explainable enough for the institution to understand (no “black-box” excuse); adherence to the Code of Banking Practice, the Treat Customers Fairly Charter, and the institution's ethical standards; and proper validation before launch, with ongoing reviews of reliability, fairness, accuracy, and relevance."
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20191105-1-EN/20191105-1-EN.pdf
     verification: primary
   - id: hkma-ai:bdai-2
     ref: Guiding principle 2
     section: Consumer Protection in respect of Use of Big Data Analytics and AI (circular of 5 Nov 2019)
     title: Fairness of BDAI outcomes for customers
-    summary: BDAI models should give customers objective, consistent, ethical, and fair outcomes. This includes complying with applicable laws, including those on discrimination, not unjustifiably denying access to basic banking services, taking account of customers' financial capabilities, needs, and digital literacy, using robust models that weigh relevant variables appropriately, and allowing manual intervention to mitigate irresponsible lending decisions where risk or impact is higher.
+    summary: The institution's BDAI models should give customers objective, consistent, ethical, and fair outcomes. This includes complying with applicable laws, including those on discrimination, and not unjustifiably denying access to basic banking services. It also includes taking account of customers' financial capabilities, needs, and digital literacy, using robust models that weigh relevant variables appropriately, and allowing manual intervention to mitigate irresponsible lending decisions where risk or impact is higher.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20191105-1-EN/20191105-1-EN.pdf
     verification: primary
   - id: hkma-ai:bdai-3
     ref: Guiding principle 3
     section: Consumer Protection in respect of Use of Big Data Analytics and AI (circular of 5 Nov 2019)
     title: Transparency and disclosure to customers
-    summary: Customers are told before service provision that the service is powered by BDAI and what risks that carries, and can understand how their data is used. A mechanism lets them enquire about and request review of BDAI decisions, with accessible and fair complaint handling and redress. On request and where appropriate, the institution explains the types of data used and the factors affecting a decision, except for fraud and money laundering monitoring systems. Consumer education and clear communications are also expected.
+    summary: Before service provision, the institution tells customers that the service is powered by BDAI and what risks that carries, and customers can understand how the institution uses their data. A mechanism lets them enquire about and request review of BDAI decisions, with accessible and fair complaint handling and redress. On request and where appropriate, the institution explains the types of data used and the factors affecting a decision, except for fraud and money laundering monitoring systems. The HKMA also expects consumer education and clear communications.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20191105-1-EN/20191105-1-EN.pdf
     verification: primary
   - id: hkma-ai:bdai-4
     ref: Guiding principle 4
     section: Consumer Protection in respect of Use of Big Data Analytics and AI (circular of 5 Nov 2019)
     title: Data privacy and protection
-    summary: Institutions implement effective measures to safeguard customer data. Where BDAI applications collect and process personal data, they comply with the Personal Data (Privacy) Ordinance and related codes, and have regard to the privacy regulator's good practices. They consider privacy by design and data minimisation, meaning collecting and storing the least data for the shortest time, and make any request for consent clear enough to support informed consent.
+    summary: The institution implements effective measures to safeguard customer data. Where BDAI applications collect and process personal data, the institution complies with the Personal Data (Privacy) Ordinance and related codes, and has regard to the privacy regulator's good practices. It considers privacy by design and data minimisation, meaning collecting and storing the least data for the shortest time. It makes any request for consent clear enough to support informed consent.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20191105-1-EN/20191105-1-EN.pdf
     verification: primary
   - id: hkma-ai:genai-1
     ref: Additional principle 1
     section: Consumer Protection in respect of Use of Generative AI (circular of 19 Aug 2024)
     title: Governance and accountability for customer-facing generative AI
-    summary: The board and senior management remain accountable for all GenAI-driven decisions and processes and consider the potential impact of GenAI applications on customers through an appropriate committee. They ensure the scope of customer-facing GenAI is clearly defined so it is not used in unintended areas, that policies, procedures, and controls for responsible use exist, and that models are properly validated, with a human-in-the-loop approach in the early stage of deployment so outputs are accurate and not misleading.
+    summary: The board and senior management remain accountable for all decisions and processes driven by generative AI, and consider the potential impact of generative AI applications on customers through an appropriate committee. They make sure the scope of customer-facing generative AI is clearly defined, so that it is not used in unintended areas, and that policies, procedures, and controls for responsible use exist. They also make sure models are properly validated, with a human-in-the-loop approach in the early stage of deployment, so that outputs are accurate and not misleading.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20241107-1-EN/20241107-1-EN.pdf
     verification: primary
     notes: A footnote to Principle 2 of the 2026 Supervisory Guidance recognises that human-on-the-loop or human-in-command arrangements may now be more appropriate for some customer-facing use cases.
@@ -214,27 +214,27 @@ requirements:
     ref: Additional principle 2
     section: Consumer Protection in respect of Use of Generative AI (circular of 19 Aug 2024)
     title: Fairness, opt-out, and human intervention for generative AI
-    summary: GenAI outputs should not lead to unfair bias or disadvantage against any customer or group. Institutions should consider approaches such as anonymising some data categories, using datasets that represent the population fairly, and adjusting for bias during validation and review. In the early stage, customers should as far as practicable be able to opt out of GenAI and ask for human intervention, or, where opt-out is not possible, have a channel to request review of GenAI-generated decisions.
+    summary: Generative AI outputs should not lead to unfair bias or disadvantage against any customer or group. The institution should consider approaches such as anonymising some data categories, using datasets that represent the population fairly, and adjusting for bias during validation and review. In the early stage, customers should, as far as practicable, be able to opt out of generative AI and ask for human intervention. Where opt-out is not possible, they should have a channel to request review of decisions that generative AI produced.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20241107-1-EN/20241107-1-EN.pdf
     verification: primary
   - id: hkma-ai:genai-3
     ref: Additional principle 3
     section: Consumer Protection in respect of Use of Generative AI (circular of 19 Aug 2024)
     title: Transparency and disclosure of generative AI use
-    summary: Institutions disclose the use of GenAI to customers through proper, accurate, and understandable disclosure, and communicate the use and purpose of the GenAI models and their limitations, so that customers better understand model-generated outputs.
+    summary: The institution discloses its use of generative AI to customers through proper, accurate, and understandable disclosure. It communicates the use and purpose of the generative AI models and their limitations, so that customers better understand model-generated outputs.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20241107-1-EN/20241107-1-EN.pdf
     verification: primary
   - id: hkma-ai:genai-4
     ref: Additional principle 4
     section: Consumer Protection in respect of Use of Generative AI (circular of 19 Aug 2024)
     title: Data privacy and protection for generative AI
-    summary: Institutions implement effective measures to safeguard customer data. Where GenAI applications collect and process personal data, they comply with the Personal Data (Privacy) Ordinance and have due regard to the privacy regulator's AI recommendations, including its 2021 guidance on ethical AI and its 2024 model personal data protection framework for AI.
+    summary: The institution implements effective measures to safeguard customer data. Where generative AI applications collect and process personal data, it complies with the Personal Data (Privacy) Ordinance and has due regard to the privacy regulator's AI recommendations. These include the regulator's 2021 guidance on ethical AI and its 2024 model personal data protection framework for AI.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20241107-1-EN/20241107-1-EN.pdf
     verification: primary
   - id: hkma-ai:genai-proactive-use
     ref: Proactive use of BDAI and GenAI in enhancing consumer protection
     section: Consumer Protection in respect of Use of Generative AI (circular of 19 Aug 2024)
     title: Encouragement to use BDAI and generative AI to enhance consumer protection
-    summary: Institutions are encouraged to explore using BDAI and GenAI to protect consumers better, for example by identifying vulnerable customers, spotting customers who may need more explanation of product features and risks, or issuing fraud alerts on higher-risk transactions.
+    summary: The institution is encouraged to explore using BDAI and generative AI to protect consumers better. Examples are identifying vulnerable customers, spotting customers who may need more explanation of product features and risks, and issuing fraud alerts on higher-risk transactions.
     source_url: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20241107-1-EN/20241107-1-EN.pdf
     verification: primary

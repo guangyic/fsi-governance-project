@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import GapExplorer from "@/components/GapExplorer";
-import { PageBody, PageHeader, PageHelp } from "@/components/ui";
+import { PageHeader, SectionTabs, containerClass } from "@/components/ui";
 import { getCrosswalk } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Gap analysis",
-  description: "Pick a baseline framework and a target framework, and see which target requirements the baseline does not cover.",
+  title: "Compare two frameworks",
+  description: "Choose a framework you already follow and one you want to check, and see what the second asks for that the first does not cover.",
 };
 
 export default function GapPage() {
@@ -13,39 +13,30 @@ export default function GapPage() {
   return (
     <>
       <PageHeader
-        title="Gap analysis"
-        intro="If you already meet one framework, what would another ask of you in addition? Pick a baseline and a target. The address of this page updates with your selection, so you can share the result."
-      >
-        <PageHelp guideHref="/guide/#read-gap" guideLabel="reading the gap analysis">
-          <ul>
-            <li>
-              The baseline is the framework you already meet, and the target is the one you want to meet. Each target
-              requirement is compared through the canonical controls it maps to.
-            </li>
-            <li>
-              <strong>Gap</strong>: the baseline covers none of those controls. <strong>Partly covered</strong>: it covers
-              some, but not enough. <strong>Covered</strong>: it fully covers all of them and the requirement asks for no
-              more. <strong>Not assessed</strong>: there is no control to compare through.
-            </li>
-            <li>
-              Partly covered is the most common result. Covered means the controls overlap, not that you comply.
-            </li>
-          </ul>
-        </PageHelp>
-      </PageHeader>
-      <PageBody>
+        title="Compare two frameworks"
+        tabs={<SectionTabs section="compare" current="/gap/" />}
+        intro="See what a framework you want to check asks for that the one you already follow does not cover."
+      />
+      <div className={`${containerClass} pb-10 pt-4 sm:pt-5`} data-testid="compare-body">
         <GapExplorer
           frameworks={cw.frameworks.map(({ id, name, short_name, fsi_lens }) => ({ id, name, short_name, fsi_lens }))}
           controls={cw.controls.map(({ id, title }) => ({ id, title }))}
           requirements={cw.requirements.map(({ id, framework_id, ref, title, summary }) => ({ id, framework_id, ref, title, summary }))}
-          mappings={cw.mappings.map(({ framework_id, requirement_id, control_id, relationship }) => ({
-            framework_id,
-            requirement_id,
-            control_id,
-            relationship,
-          }))}
+          mappings={cw.mappings.map(
+            ({ framework_id, requirement_id, control_id, relationship, rationale, confidence, review_status, mapping_origin }) => ({
+              framework_id,
+              requirement_id,
+              control_id,
+              relationship,
+              confidence,
+              review_status,
+              mapping_origin,
+              // The gap rule ignores "related" mappings, so their rationale is never shown here.
+              ...(relationship === "related" ? {} : { rationale }),
+            }),
+          )}
         />
-      </PageBody>
+      </div>
     </>
   );
 }

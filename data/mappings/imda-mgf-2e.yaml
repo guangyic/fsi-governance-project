@@ -4,13 +4,13 @@ mappings:
   - requirement_id: imda-mgf-2e:3.5-3.7(1)
     control_id: CC-GOV-02
     relationship: partial
-    rationale: Both call for allocated roles and responsibilities across the AI lifecycle, but the framework does not ask for a named owner per use case or escalation paths, and it adds a coordinating body.
+    rationale: Both call for allocated roles and responsibilities across the AI lifecycle. The framework does not ask for a named owner per use case or escalation paths, and it adds a coordinating body.
     confidence: high
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.5-3.7(1)
     control_id: CC-GOV-01
     relationship: partial
-    rationale: The framework calls the sponsorship and participation of the board and top management crucial, but it does not set out their accountability for AI risk or regular portfolio reporting to them.
+    rationale: The framework calls the sponsorship and participation of the board and top management crucial. It does not set out their accountability for AI risk or regular portfolio reporting to them.
     confidence: medium
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.5-3.7(1)
@@ -96,7 +96,7 @@ mappings:
   - requirement_id: imda-mgf-2e:3.9-3.13
     control_id: CC-RISK-02
     relationship: partial
-    rationale: The risk impact assessment covers risks to individuals and group-level effects and is periodically reviewed, but the framework does not frame it around rights or wellbeing or fix it to a pre-deployment point.
+    rationale: The risk impact assessment covers risks to individuals and group-level effects and is subject to periodic review. The framework does not frame the assessment around rights or wellbeing or fix it to a pre-deployment point.
     confidence: medium
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.9-3.13
@@ -108,7 +108,7 @@ mappings:
   - requirement_id: imda-mgf-2e:3.14-3.17
     control_id: CC-HUM-01
     relationship: equivalent
-    rationale: The framework is the source of the in, over, and out of the loop taxonomy and asks for the level to be chosen by probability and severity of harm, which is the control's scope and intent.
+    rationale: The framework is the source of the in, over, and out of the loop taxonomy. It asks for the level to be chosen by probability and severity of harm, which is the control's scope and intent.
     confidence: high
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.14-3.17
@@ -132,7 +132,7 @@ mappings:
   - requirement_id: imda-mgf-2e:3.23(b)
     control_id: CC-DATA-01
     relationship: narrower
-    rationale: The framework lists the quality factors to understand and address, such as accuracy, completeness, and relevance, but covers model development data only and not the governance of data used to ground or operate AI.
+    rationale: The framework lists the quality factors to understand and address, such as accuracy, completeness, and relevance. It covers model development data only and not the governance of data used to ground or operate AI.
     confidence: high
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.23(c)
@@ -282,13 +282,13 @@ mappings:
   - requirement_id: imda-mgf-2e:3.46-3.47
     control_id: CC-TRAN-01
     relationship: broader
-    rationale: The paragraphs ask organisations to tell people when AI is used in products, services, and decisions about them, and add disclosure of risk mitigation steps, the role of AI in the decision, its effect on the individual, and whether it is reversible.
+    rationale: The paragraphs ask organisations to tell people when AI is used in products, services, and decisions about them. They add disclosure of risk mitigation steps, the role of AI in the decision, its effect on the individual, and whether it is reversible.
     confidence: high
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.48
     control_id: CC-TRAN-03
     relationship: partial
-    rationale: Both cover explanations of a specific decision and its consequences on request, but the framework asks for a policy on what to explain and when, and does not specify explaining what data was used.
+    rationale: Both cover explanations of a specific decision and its consequences on request. The framework asks for a policy on what to explain and when, and does not specify explaining what data was used.
     confidence: high
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.49-3.51
@@ -336,19 +336,19 @@ mappings:
   - requirement_id: imda-mgf-2e:3.57-3.58
     control_id: CC-GOV-06
     relationship: related
-    rationale: Both set boundaries on use, but the framework's policy binds external users of an AI-powered service, while the control governs which AI uses and tools the organisation's own staff may adopt.
+    rationale: Both set boundaries on use. The framework's policy binds external users of an AI-powered service, while the control governs which AI uses and tools the organisation's own staff may adopt.
     confidence: medium
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.59-3.61
     control_id: CC-TPA-01
     relationship: partial
-    rationale: Both ask the deployer to obtain information from the provider on data, training, and bias safeguards, but the framework does not frame this as a pre-onboarding risk assessment scaled to materiality.
+    rationale: Both ask the deployer to obtain information from the provider on data, training, and bias safeguards. The framework does not frame this as a pre-onboarding risk assessment scaled to materiality.
     confidence: medium
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.59-3.61
     control_id: CC-TPA-05
     relationship: related
-    rationale: The information listed in paragraph 3.60 is what the control expects providers to supply, but the framework addresses the deployer asking for it and not a provider's duty to give it.
+    rationale: The information listed in paragraph 3.60 is what the control expects providers to supply. The framework, however, addresses the deployer asking for it and not a provider's duty to give it.
     confidence: medium
     review_status: agreed
   - requirement_id: imda-mgf-2e:3.59-3.61

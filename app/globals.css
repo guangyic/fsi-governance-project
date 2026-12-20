@@ -71,15 +71,36 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-soft-ink: var(--accent-soft-ink);
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    /* Clears the sticky header when the page jumps to an anchor. */
-    scroll-padding-top: 5rem;
+    /*
+      The one mechanism that clears the sticky header when the page jumps to an anchor: the header is 57px
+      tall below 768px and 65px from 768px up, so a target lands 7px below it. No element adds a
+      scroll-margin of its own. A page with a second sticky bar on phones (the guide's "On this page")
+      marks it with data-sticky-subnav, and the padding grows by that bar's height.
+    */
+    scroll-padding-top: 4rem;
+  }
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+  /* The guide's "On this page" bar is 57px tall and sticky below lg. */
+  @media (max-width: 767px) {
+    html:has([data-sticky-subnav]) {
+      scroll-padding-top: calc(4rem + 57px);
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    html:has([data-sticky-subnav]) {
+      scroll-padding-top: calc(4.5rem + 57px);
+    }
   }
 
   body {

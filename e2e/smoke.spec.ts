@@ -33,28 +33,40 @@ test.describe("home", () => {
     await expect(page.getByTestId("stat-requirements")).toHaveText(crosswalk.requirements.length.toLocaleString("en-GB"));
     await expect(page.getByTestId("stat-canonical-controls")).toHaveText(crosswalk.controls.length.toLocaleString("en-GB"));
     await expect(page.getByTestId("stat-mappings")).toHaveText(crosswalk.mappings.length.toLocaleString("en-GB"));
-    await expect(page.locator(`main time[datetime="${crosswalk.data_as_of}"]`)).toBeVisible();
+    // "Data as of" lives in the footer only.
+    await expect(page.locator(`footer time[datetime="${crosswalk.data_as_of}"]`)).toBeVisible();
+    await expect(page.locator("main")).not.toContainText("Data as of");
     const main = page.locator("main");
-    for (const href of ["/frameworks/", "/matrix/", "/gap/", "/controls/", "/risks/", "/downloads/", "/methodology/"]) {
+    for (const href of ["/matrix/", "/gap/", "/controls/", "/downloads/", "/methodology/#limitations"]) {
       await expect(main.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
     await expectAccessible(page);
   });
 
-  test("the FSI lens call to action opens the matrix with the lens on", async ({ page }) => {
-    test.skip(lensFrameworks.length === 0, "no framework is flagged for the FSI lens");
+  test("the Singapore core 5 coverage on the home page matches the matrix with the lens on", async ({ page }) => {
+    test.skip(lensFrameworks.length === 0, "no framework is flagged for the Singapore core 5");
     await page.goto("/");
-    await hydrated(page);
-    await page.getByTestId("fsi-lens-cta").click();
-    await expect(page).toHaveURL(/\/matrix\/\?lens=fsi$/);
+    const homeRows = page.getByTestId("home-coverage").locator("tbody tr");
+    await expect(homeRows).toHaveCount(lensFrameworks.length);
+    // Lens frameworks keep the order of the dataset.
+    expect(await homeRows.evaluateAll((els) => els.map((el) => el.getAttribute("data-framework-id")))).toEqual(
+      lensFrameworks.map((f) => f.id),
+    );
+    const homeCells = await homeRows.evaluateAll((els) => els.map((el) => el.querySelectorAll("td")[0]?.textContent?.trim()));
+    await expect(page.getByTestId("home-coverage")).toContainText("Coverage is not compliance");
+
+    await page.goto("/matrix/?lens=fsi");
     await hydrated(page, { query: true });
     await expect(page.getByTestId("fsi-lens-toggle")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("fsi-lens-toggle")).toContainText("Singapore core 5");
     const rows = page.getByTestId("coverage-summary").locator("tbody tr");
     await expect(rows).toHaveCount(lensFrameworks.length);
-    // Lens frameworks keep the order of the dataset.
     expect(await rows.evaluateAll((els) => els.map((el) => el.getAttribute("data-framework-id")))).toEqual(
       lensFrameworks.map((f) => f.id),
     );
+    // With every control shown, the matrix's "Controls covered" equals the home page figure.
+    const matrixCells = await rows.evaluateAll((els) => els.map((el) => el.querySelectorAll("td")[0]?.textContent?.trim()));
+    expect(matrixCells).toEqual(homeCells);
   });
 });
 
@@ -66,17 +78,23 @@ test.describe("navigation", () => {
     const menu = page.getByRole("button", { name: "Menu" });
     if (isMobile) {
       await expect(menu).toHaveAttribute("aria-expanded", "false");
-      await expect(nav.getByRole("link", { name: "Methodology" })).toBeHidden();
+      await expect(nav.getByRole("link", { name: "About" })).toBeHidden();
       await menu.click();
       await expect(menu).toHaveAttribute("aria-expanded", "true");
       await expectAccessible(page);
     } else {
       await expect(menu).toBeHidden();
     }
-    await nav.getByRole("link", { name: "Methodology" }).click();
+    await nav.getByRole("link", { name: "About" }).click();
+    await expect(page).toHaveURL(/\/about\/$/);
+    await expect(page.locator("h1")).toHaveText("About");
+    await expect(page.getByRole("navigation", { name: "Primary" }).locator('[aria-current="page"]')).toHaveCount(1);
+
+    // Methodology and the data page sit in the footer; no navigation item is current there.
+    await page.getByRole("contentinfo").getByRole("link", { name: "Methodology", exact: true }).click();
     await expect(page).toHaveURL(/\/methodology\/$/);
     await expect(page.locator("h1")).toHaveText("Methodology");
-    await expect(page.getByRole("navigation", { name: "Primary" }).locator('[aria-current="page"]')).toHaveCount(1);
+    await expect(page.getByRole("navigation", { name: "Primary" }).locator('[aria-current="page"]')).toHaveCount(0);
   });
 
   test("the skip link moves focus to the main content", async ({ page }) => {
@@ -112,8 +130,8 @@ test.describe("frameworks list", () => {
     await expectAccessible(page);
   });
 
-  test("the FSI lens toggle filters the frameworks and is linkable", async ({ page }) => {
-    test.skip(lensFrameworks.length === 0, "no framework is flagged for the FSI lens");
+  test("the Singapore core 5 toggle filters the frameworks and is linkable", async ({ page }) => {
+    test.skip(lensFrameworks.length === 0, "no framework is flagged for the Singapore core 5");
     await page.goto("/frameworks/");
     await hydrated(page, { query: true });
     const toggle = page.getByTestId("fsi-lens-toggle");
@@ -150,11 +168,14 @@ test.describe("framework detail", () => {
     await hydrated(page);
     await expectPageBasics(page);
     await expect(page.locator("h1")).toHaveText(fw.name);
+    // Version and publisher live in a closed disclosure; the official source and retrieval date stay visible.
     const meta = page.getByTestId("framework-meta");
     await expect(meta).toContainText(fw.publisher);
     await expect(meta).toContainText(fw.version);
-    await expect(meta.locator(`a[href="${fw.source_url}"]`).first()).toBeVisible();
-    await expect(meta.locator(`time[datetime="${fw.retrieved_on}"]`)).toBeVisible();
+    await expect(meta.locator(`a[href="${fw.source_url}"]`).first()).toBeAttached();
+    const source = page.getByTestId("framework-source");
+    await expect(source.locator(`a[href="${fw.source_url}"]`).first()).toBeVisible();
+    await expect(source.locator(`time[datetime="${fw.retrieved_on}"]`)).toBeVisible();
     await expect(page.getByTestId("requirement")).toHaveCount(requirements.length);
     await expect(page.getByTestId("mapping")).toHaveCount(mappings.length);
     const unmapped = requirements.filter((r) => !mappings.some((m) => m.requirement_id === r.id));
@@ -171,7 +192,7 @@ test.describe("framework detail", () => {
     test.skip(requirements.length === 0, "the sample framework has no requirements");
     await page.goto(`/frameworks/${fw.id}/`);
     await hydrated(page);
-    const filter = page.getByLabel("Filter requirements");
+    const filter = page.getByLabel("Search requirements");
     await filter.fill(requirements[0].title);
     const shown = page.getByTestId("requirement");
     await expect(shown.first()).toContainText(requirements[0].title);
@@ -183,40 +204,23 @@ test.describe("framework detail", () => {
     await expect(shown).toHaveCount(requirements.length);
   });
 
-  test("the origin filter separates official from analyst mappings", async ({ page }) => {
-    // Prefer a framework that has both origins; any framework with mappings will do.
-    const hasOfficial = (id: string) =>
-      crosswalk.mappings.some((m) => m.framework_id === id && m.mapping_origin === "official") ||
-      crosswalk.requirement_links.some((l) => l.framework_id === id && l.mapping_origin === "official");
-    const fw = crosswalk.frameworks.find((f) => hasOfficial(f.id)) ?? sampleFramework;
-    const items = [
-      ...crosswalk.mappings.filter((m) => m.framework_id === fw.id),
-      ...crosswalk.requirement_links.filter((l) => l.framework_id === fw.id),
-    ];
-    const official = items.filter((i) => i.mapping_origin === "official").length;
-    const analyst = items.length - official;
-
+  test("mapping origin shows as plain text on each mapping, with no origin filter", async ({ page }) => {
+    // The origin filter was removed (every mapping today is analyst judgement); the origin stays on each mapping.
+    const fw = sampleFramework;
+    const mappings = crosswalk.mappings.filter((m) => m.framework_id === fw.id);
+    test.skip(mappings.length === 0, "the sample framework has no mappings");
+    const official = mappings.filter((m) => m.mapping_origin === "official").length;
     await page.goto(`/frameworks/${fw.id}/`);
     await hydrated(page);
-    const group = page.getByRole("group", { name: "Mapping origin" });
+    await expect(page.getByRole("group", { name: "Mapping origin" })).toHaveCount(0);
     const explorer = page.locator("section[aria-labelledby='requirements-heading']");
-    const shown = explorer.locator("[data-origin]:not(button)");
-    await expect(group.locator('button[data-origin="all"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(shown).toHaveCount(items.length);
-
-    await group.locator('button[data-origin="official"]').click();
-    await expect(group.locator('button[data-origin="official"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(group.locator('button[data-origin="all"]')).toHaveAttribute("aria-pressed", "false");
-    await expect(shown).toHaveCount(official);
-    await expect(explorer.locator('[data-origin="analyst"]:not(button)')).toHaveCount(0);
+    await expect(explorer.locator('[data-testid="mapping"][data-origin="official"]')).toHaveCount(official);
+    await expect(explorer.locator('[data-testid="mapping"][data-origin="analyst"]')).toHaveCount(mappings.length - official);
+    await page.getByTestId("expand-all").click();
+    const first = page.getByTestId("mapping").first();
+    await expect(first).toBeVisible();
+    await expect(first.getByTestId("mapping-facts")).toContainText(/Origin: (official|analyst)/);
     await expectAccessible(page);
-
-    await group.locator('button[data-origin="analyst"]').click();
-    await expect(shown).toHaveCount(analyst);
-    await expect(explorer.locator('[data-origin="official"]:not(button)')).toHaveCount(0);
-
-    await group.locator('button[data-origin="all"]').click();
-    await expect(shown).toHaveCount(items.length);
   });
 
   test("links between frameworks show on both ends", async ({ page }) => {
@@ -226,6 +230,9 @@ test.describe("framework detail", () => {
     const incomingToSource = crosswalk.requirement_links.filter((l) => l.target_framework_id === link.framework_id);
     await page.goto(`/frameworks/${link.framework_id}/`);
     await hydrated(page);
+    // Links out of a framework show once the reader turns them on; links in sit in their own section.
+    await expect(page.getByTestId("requirement-link")).toHaveCount(incomingToSource.length);
+    await page.getByLabel("Show links to other frameworks").check();
     await expect(page.getByTestId("requirement-link")).toHaveCount(outgoing.length + incomingToSource.length);
     await expect(page.getByTestId("requirement-link").first()).toContainText(/Origin: (official|analyst)/);
     await expect(page.getByTestId("link-note")).toHaveCount(
@@ -264,7 +271,8 @@ test.describe("matrix", () => {
     await expect(summaryRows).toHaveCount(crosswalk.frameworks.length);
     await expect(summaryRows.first()).toContainText("%");
 
-    // The grid is the default on wide screens; on narrow screens the list is, and the grid is one press away.
+    // The grid is the default on wide screens; on narrow screens the list is. The layout buttons sit in the Filters drawer.
+    await page.getByTestId("filter-drawer-toggle").click();
     await page.getByRole("button", { name: "Grid" }).click();
     const table = page.getByTestId("matrix-table");
     await expect(table).toBeVisible();
@@ -297,16 +305,20 @@ test.describe("matrix", () => {
     await page.goto("/matrix/?view=list");
     await hydrated(page, { query: true });
     const list = page.getByTestId("matrix-list");
-    const domains = list.locator("details");
+    // Domains are sections; each control inside is a row of its own.
+    const domains = list.locator('details[data-expandable="section"]');
+    const openDomains = list.locator('details[data-expandable="section"][open]');
     await expect(domains).toHaveCount(crosswalk.domains.length);
     const toggle = page.getByTestId("matrix-list-toggle-all");
-    // Narrow screens start closed and wide screens start open, so bring both to the same state first.
+    // Wide screens start with every domain open; a phone starts with only the first open, so rows still show.
+    await expect(domains.first()).toHaveAttribute("open", "");
     if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
-    await expect(list.locator("details[open]")).toHaveCount(crosswalk.domains.length);
+    await expect(openDomains).toHaveCount(crosswalk.domains.length);
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await toggle.click();
-    await expect(list.locator("details[open]")).toHaveCount(0);
-    await domains.first().locator("summary").click();
-    await expect(list.locator("details[open]")).toHaveCount(1);
+    await expect(openDomains).toHaveCount(0);
+    await domains.first().locator("summary").first().click();
+    await expect(openDomains).toHaveCount(1);
     await expect(domains.first().locator("li[data-control-id]").first()).toBeVisible();
     await expectAccessible(page);
   });
@@ -318,15 +330,20 @@ test.describe("matrix", () => {
     const cell = page.getByTestId("matrix-table").locator("td[data-level] a").first();
     await cell.click();
     await expect(page).toHaveURL(/\/controls\/CC-[A-Z]+-\d+\/#fw-/);
-    await expect(page.getByTestId("mapping").first()).toBeVisible();
+    // The framework row named in the address opens, even when the page starts with rows closed.
+    const hash = new URL(page.url()).hash;
+    await expect(page.locator(hash)).toHaveAttribute("open", "");
+    await expect(page.locator(hash).getByTestId("mapping").first()).toBeVisible();
   });
 
-  test("the FSI lens, the domain filter, and the stage filter narrow the matrix", async ({ page }) => {
+  test("the Singapore core 5 toggle, the domain filter, and the stage filter narrow the matrix", async ({ page }) => {
     await page.goto("/matrix/?view=grid");
     await hydrated(page, { query: true });
     const table = page.getByTestId("matrix-table");
     const columns = table.locator("thead th[data-framework-id]");
     const rows = table.locator("tbody tr[data-control-id]");
+    // Stage chips (and, on a phone, the Singapore core 5 toggle) sit in the Filters drawer.
+    await page.getByTestId("filter-drawer-toggle").click();
     if (lensFrameworks.length > 0) {
       await page.getByTestId("fsi-lens-toggle").click();
       await expect(page).toHaveURL(/[?&]lens=fsi/);
@@ -363,7 +380,7 @@ test.describe("gap analysis", () => {
     await page.goto("/gap/");
     await hydrated(page, { query: true });
     await expectPageBasics(page);
-    await expect(page.getByTestId("gap-status")).toContainText("Choose a baseline framework");
+    await expect(page.getByTestId("gap-status")).toContainText("Choose a framework you already follow");
     await expect(page.getByTestId("gap-summary")).toHaveCount(0);
     await expectAccessible(page);
 
@@ -385,7 +402,7 @@ test.describe("gap analysis", () => {
     await expect(page.getByTestId("gap-result")).toHaveCount(gap + partly);
     await expect(page.getByTestId("gap-result-count")).toContainText(`Showing ${gap + partly} of`);
     // The checkbox state lives in the address, so it settles a moment after the click.
-    const showAll = page.getByLabel("Also show covered and not assessed requirements");
+    const showAll = page.getByLabel("Show all requirements");
     await showAll.click();
     await expect(showAll).toBeChecked();
     await expect(page.getByTestId("gap-result")).toHaveCount(targetRequirements);
@@ -409,8 +426,8 @@ test.describe("gap analysis", () => {
     await expect(page.getByTestId("target-select")).toHaveValue(baseline.id);
   });
 
-  test("the FSI lens limits the frameworks on offer", async ({ page }) => {
-    test.skip(lensFrameworks.length === 0, "no framework is flagged for the FSI lens");
+  test("the Singapore core 5 toggle limits the frameworks on offer", async ({ page }) => {
+    test.skip(lensFrameworks.length === 0, "no framework is flagged for the Singapore core 5");
     await page.goto("/gap/?lens=fsi");
     await hydrated(page, { query: true });
     await expect(page.getByTestId("fsi-lens-toggle")).toHaveAttribute("aria-pressed", "true");
@@ -451,6 +468,8 @@ test.describe("controls list", () => {
 
     await page.goto("/controls/");
     await hydrated(page, { query: true });
+    // The stage filter lives behind the Filters button.
+    await page.getByTestId("filter-drawer-toggle").click();
     const filter = page.getByTestId("stage-filter");
     const rows = page.getByTestId("control");
     await expect(filter.locator('button[data-stage=""]')).toHaveAttribute("aria-pressed", "true");
@@ -493,7 +512,7 @@ test.describe("control detail", () => {
     await expect(page.locator("main")).toContainText(control.id);
     await expect(page.locator("main")).toContainText(control.summary);
     await expect(page.getByTestId("evidence-examples").locator("li")).toHaveCount(control.evidence_examples.length);
-    await expect(page.getByTestId("risk-tiers").locator("li")).toHaveCount(3);
+    await expect(page.getByTestId("risk-tiers").locator("li")).toHaveCount(control.risk_tier_applicability.length);
     await expect(page.getByTestId("framework-group")).toHaveCount(frameworkIds.size);
     await expect(page.getByTestId("mapping")).toHaveCount(mappings.length);
     if (mappings.length > 0) {
@@ -504,15 +523,8 @@ test.describe("control detail", () => {
       await expect(first).toContainText("Origin:");
       await expect(first.locator(`a[href^="https://"]`)).toHaveCount(1);
 
-      const official = mappings.filter((m) => m.mapping_origin === "official").length;
-      const group = page.getByRole("group", { name: "Mapping origin" });
-      await group.locator('button[data-origin="official"]').click();
-      await expect(page.getByTestId("mapping")).toHaveCount(official);
-      await group.locator('button[data-origin="analyst"]').click();
-      await expect(page.getByTestId("mapping")).toHaveCount(mappings.length - official);
-      await expect(page.locator('[data-testid="mapping"][data-origin="official"]')).toHaveCount(0);
-      await group.locator('button[data-origin="all"]').click();
-      await expect(page.getByTestId("mapping")).toHaveCount(mappings.length);
+      // The page no longer offers a mapping origin filter; each mapping states its origin in its labels.
+      await expect(page.getByTestId("origin-filter")).toHaveCount(0);
     }
     if (crosswalk.lifecycle_stages.length > 0) {
       const tags = control.lifecycle_stages ?? [];
@@ -538,7 +550,7 @@ test.describe("control detail", () => {
     test.skip(!control, "every control has a mapping in this dataset");
     await page.goto(`/controls/${control!.id}/`);
     await expectPageBasics(page);
-    await expect(page.getByTestId("mapping-summary")).toContainText("No framework requirement is mapped");
+    await expect(page.getByTestId("mapping-summary")).toContainText("No framework requirement maps to this control");
     await expectAccessible(page);
   });
 
@@ -546,6 +558,11 @@ test.describe("control detail", () => {
     const disputed = crosswalk.mappings.find((m) => m.review_status === "disputed");
     test.skip(!disputed, "no disputed mapping in this dataset");
     await page.goto(`/controls/${disputed!.control_id}/`);
+    await hydrated(page);
+    // The framework row flags the dispute at rest, and the mapping says so once the row is open.
+    const row = page.locator(`[data-testid="framework-group"][data-framework-id="${disputed!.framework_id}"]`);
+    await expect(row.locator("summary")).toContainText("Review: disputed");
+    if ((await row.getAttribute("open")) === null) await row.locator("summary").click();
     await expect(page.getByTestId("mapping").filter({ hasText: "Review: disputed" }).first()).toBeVisible();
   });
 });
@@ -555,7 +572,7 @@ test.describe("risk taxonomy", () => {
     await page.goto("/risks/");
     await hydrated(page, { query: true });
     await expectPageBasics(page);
-    await expect(page.locator("h1")).toHaveText("Risk taxonomy");
+    await expect(page.locator("h1")).toHaveText("AI risks");
 
     if (crosswalk.risk_taxonomies.length === 0) {
       await expect(page.getByTestId("no-taxonomies")).toBeVisible();
@@ -609,6 +626,7 @@ test.describe("risk taxonomy", () => {
 
     const stage = crosswalk.lifecycle_stages.find((s) => allRisks.some((r) => r.lifecycle_stages.includes(s.id)));
     if (stage) {
+      await page.getByTestId("filter-drawer-toggle").click();
       await page.getByTestId("stage-filter").locator(`button[data-stage="${stage.id}"]`).click();
       await expect(page).toHaveURL(new RegExp(`[?&]stage=${stage.id}`));
       await expect(risks).toHaveCount(allRisks.filter((r) => r.lifecycle_stages.includes(stage.id)).length);
@@ -661,7 +679,8 @@ test.describe("methodology", () => {
       "limitations",
       "disclaimer",
     ]) {
-      await expect(page.locator(`h2#${id}`)).toBeVisible();
+      // Visible sections keep their h2 id; label definitions and process detail are collapsed sections with the id.
+      await expect(page.locator(`#${id}`)).toBeVisible();
     }
     await expect(page.getByTestId("disclaimer")).toContainText("not legal");
     await expect(page.locator("main")).toContainText("review/disputed.md");

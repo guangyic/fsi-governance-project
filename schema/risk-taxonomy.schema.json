@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/guangyic/fsi-governance-project/schema/risk-taxonomy.schema.json",
+  "$id": "https://github.com/guangyic/sg-fi-ai-governance-crosswalk/schema/risk-taxonomy.schema.json",
   "title": "Risk taxonomy file",
   "description": "A published AI risk taxonomy, with each risk mapped to the canonical controls that mitigate it.",
   "type": "object",

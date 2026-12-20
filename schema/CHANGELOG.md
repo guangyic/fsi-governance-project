@@ -41,3 +41,17 @@ Data changes that a consumer may notice. These are not schema changes, but they 
 - The review disputes were adjudicated. 168 mappings changed type, confidence, or rationale, 2 were removed, 28 were added, and 12 agreed mappings were retyped for consistency, so coverage figures differ from the previous release. No mapping now has `review_status: disputed`. The record is in `review/decisions.yaml` and `docs/DECISIONS.md`.
 - The validator now allows `high` confidence only on a requirement whose `verification` is `primary`. The published data already met this rule.
 - The gap analysis in the explorer is stricter: a target requirement is "covered" only where it is `equivalent` or `narrower` to each control it maps to. This is a change in `lib/crosswalk.ts`, not in the data.
+
+## 1.2.1 (2026-12-20)
+
+Text-only data revision, treated as a patch. No schema file changed, and the shape of `/dist/crosswalk.json` and the CSVs is unchanged. The schema files and the `schema_version` declared in every data file stay at `1.2.0`, because `schema_version` is a coded field and the validator requires all data files to match the control library.
+
+The free-text prose in `/data` was copy edited to the house style: British spelling, active voice where it does not change meaning, shorter sentences, "the project" in place of "we", "our", and "us", numerals for counts, curly quotation marks, one term for each concept, and one sentence pattern for each relationship type in mapping rationales. The paraphrases keep their meaning, and every summary, note, and rationale keeps the modal strength of the text it replaced (must, should, is expected to, may, is encouraged to, and the directive form of an original imperative). Official titles and short titles taken from a framework are unchanged.
+
+Nothing else changed. Every ID, key, relationship type, confidence, review status, mapping origin, verification level, URL, date, number, risk tier, lifecycle stage, and the order and set of records are identical to the previous release.
+
+Field types with prose edited: domain descriptions, control summaries, evidence examples, framework descriptions, status notes, change notes, timeline events, additional source titles written by the project, requirement summaries, requirement notes, requirement titles written by the project, mapping rationales, requirement link notes, taxonomy description and notes, discrepancy details and source statements, dimension summaries, risk summaries, risk notes, the ABS top risk note, and risk-control rationales. Data file header comments were reworded in the same way.
+
+Records touched: 906 text fields in 741 records. By record type: 2 domains, 53 controls, 450 requirements, 176 mappings, 38 requirement links, 1 risk dimension, 6 risks, the metadata block of all 14 frameworks, and the taxonomy metadata block. No unmapped reason changed.
+
+The project was renamed in the same release. The repository is now `guangyic/sg-fi-ai-governance-crosswalk` and the site is `https://sg-fi-ai-governance-crosswalk.vercel.app`. The `$id` of each schema file changed to the new repository address; nothing else in the schema files changed. Consumers that fetch files by address, or that resolve schemas by `$id`, need the new addresses.

@@ -1,4 +1,4 @@
-# NIST AI RMF 1.0 (NIST AI 100-1). Summaries are our own paraphrases of the 72 Core subcategories.
+# NIST AI RMF 1.0 (NIST AI 100-1). Summaries are the project's own paraphrases of the 72 Core subcategories.
 schema_version: "1.2.0"
 framework:
   id: nist-ai-rmf
@@ -8,7 +8,7 @@ framework:
   jurisdiction: United States
   version: '1.0'
   status: final
-  status_note: AI RMF 1.0 (NIST AI 100-1) remains the current final version. On 9 December 2026 NIST released an initial public draft of its successor, the Super Intelligence Risk Management Framework 2.0 (SI RMF 2.0, NIST SP 2400-101 ipd), for comment until 8 February 2027. This crosswalk stays on 1.0 until a final 2.0 is published.
+  status_note: AI RMF 1.0 (NIST AI 100-1) remains the current final version. On 9 December 2026 NIST released an initial public draft of its successor, the Super Intelligence Risk Management Framework 2.0 (SI RMF 2.0, NIST SP 2400-101 ipd), for comment until 8 February 2027. The crosswalk stays on 1.0 until NIST publishes a final 2.0.
   nature: voluntary-framework
   published_on: '2023-01-26'
   source_url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
@@ -28,14 +28,14 @@ framework:
   retrieved_on: '2026-12-18'
   content_policy: paraphrase
   fsi_lens: true
-  description: A voluntary, sector-neutral framework for managing AI risk. Its Core has four functions (GOVERN, MAP, MEASURE, and MANAGE) broken into 19 categories and 72 subcategories, each written as an outcome. Requirements here are the 72 subcategories, paraphrased.
+  description: A voluntary, sector-neutral framework for managing AI risk. Its Core has 4 functions (GOVERN, MAP, MEASURE, and MANAGE) broken into 19 categories and 72 subcategories, each written as an outcome. Requirements here are the 72 subcategories, paraphrased.
   change_notes:
-  - AI RMF 1.0 was published on 26 January 2023 and has not been amended. All 72 subcategories in this file were checked against the NIST AI 100-1 text on 2026-12-18.
-  - 'A draft successor was released on 9 December 2026: the Super Intelligence Risk Management Framework 2.0 (SI RMF 2.0), Initial Public Draft, NIST SP 2400-101 ipd, open for comment until 8 February 2027. It is a draft, so it is recorded here and not used.'
-  - 'The draft renames the framework: NIST states that an executive order of 29 September 2026 directed agencies to use ''super intelligence'' (SI) in place of ''artificial intelligence'', and NIST web pages now use ''SI'' while still calling the 2023 document AI RMF 1.0.'
-  - The draft keeps the four functions and the same 72 subcategory identifiers, and NIST says the changes are intended to be backwards compatible with existing crosswalks. Subcategories gain short titles and several are reworded.
-  - 'Rewording in the draft that would affect mappings if finalised: GOVERN 3.1 and MAP 1.2 drop demographic diversity in favour of skills and expertise; MEASURE 2.11 becomes fairness and accuracy, including systematic error; MEASURE 2.12 changes from environmental impact to resource efficiency. The draft also rewords GOVERN 4.1, GOVERN 6.1, MAP 2.2, and MEASURE 3.3, and changes the trustworthiness characteristics by retitling 3.7 as Fair and adding 3.8, Accurate with Systematic Error Managed. Mappings for these should be revisited when 2.0 is final.'
-  - NIST says it plans to revise several companion resources (it names the Playbook, Roadmap, Crosswalk, and Perspectives) once a final SI RMF is released. It does not name the profiles.
+  - NIST published AI RMF 1.0 on 26 January 2023 and has not amended it. The project checked all 72 subcategories in this file against the NIST AI 100-1 text on 18 December 2026.
+  - 'NIST released a draft successor on 9 December 2026: the Super Intelligence Risk Management Framework 2.0 (SI RMF 2.0), Initial Public Draft, NIST SP 2400-101 ipd, open for comment until 8 February 2027. It is a draft, so the project records it here and does not use it.'
+  - 'The draft renames the framework. NIST states that an executive order of 29 September 2026 directed agencies to use “super intelligence” (SI) in place of “artificial intelligence”. NIST web pages now use “SI” while still calling the 2023 document AI RMF 1.0.'
+  - The draft keeps the 4 functions and the same 72 subcategory IDs, and NIST says the changes are intended to be backwards compatible with existing crosswalks. Subcategories gain short titles, and several are reworded.
+  - 'Rewording in the draft that would affect mappings if finalised: GOVERN 3.1 and MAP 1.2 drop demographic diversity in favour of skills and expertise; MEASURE 2.11 becomes fairness and accuracy, including systematic error; and MEASURE 2.12 changes from environmental impact to resource efficiency. The draft also rewords GOVERN 4.1, GOVERN 6.1, MAP 2.2, and MEASURE 3.3. It changes the trustworthiness characteristics by retitling 3.7 as Fair and adding 3.8, Accurate with Systematic Error Managed. The project should revisit mappings for these when 2.0 is final.'
+  - NIST says it plans to revise several companion resources (it names the Playbook, Roadmap, Crosswalk, and Perspectives) once it releases a final SI RMF. It does not name the profiles.
   timeline:
   - date: '2023-01-26'
     event: AI RMF 1.0 (NIST AI 100-1) published
@@ -65,56 +65,56 @@ requirements:
   ref: GOVERN 1.2
   section: GOVERN
   title: Trustworthy AI characteristics in policy
-  summary: The characteristics of trustworthy AI are built into the organisation's policies, processes, procedures, and practices.
+  summary: The organisation builds the characteristics of trustworthy AI into its policies, processes, procedures, and practices.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-1.3
   ref: GOVERN 1.3
   section: GOVERN
   title: Level of risk management set by risk tolerance
-  summary: Processes exist to decide how much risk management activity is needed, based on the organisation's risk tolerance.
+  summary: The organisation has processes to decide how much risk management activity it needs, based on its risk tolerance.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-1.4
   ref: GOVERN 1.4
   section: GOVERN
   title: Risk management process set through transparent policies
-  summary: The AI risk management process and its outcomes are established through transparent policies, procedures, and other controls that reflect organisational risk priorities.
+  summary: The organisation establishes the AI risk management process and its outcomes through transparent policies, procedures, and other controls that reflect its risk priorities.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-1.5
   ref: GOVERN 1.5
   section: GOVERN
   title: Monitoring and periodic review of the risk management process
-  summary: Ongoing monitoring and periodic review of the risk management process and its outcomes are planned, with roles and responsibilities defined and a review frequency set.
+  summary: The organisation plans ongoing monitoring and periodic review of the risk management process and its outcomes, with defined roles and responsibilities and a set review frequency.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-1.6
   ref: GOVERN 1.6
   section: GOVERN
   title: AI system inventory
-  summary: Mechanisms exist to inventory AI systems, and they are resourced in line with the organisation's risk priorities.
+  summary: The organisation has mechanisms to inventory AI systems, and resources them in line with its risk priorities.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-1.7
   ref: GOVERN 1.7
   section: GOVERN
   title: Decommissioning and phase-out
-  summary: Processes and procedures exist to decommission and phase out AI systems safely, without adding risk or damaging trust in the organisation.
+  summary: The organisation has processes and procedures to decommission and phase out AI systems safely, without adding risk or damaging trust in the organisation.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-2.1
   ref: GOVERN 2.1
   section: GOVERN
   title: Roles, responsibilities, and lines of communication
-  summary: Roles, responsibilities, and lines of communication for mapping, measuring, and managing AI risk are documented and clear to people and teams across the organisation.
+  summary: The organisation documents roles, responsibilities, and lines of communication for mapping, measuring, and managing AI risk, and makes them clear to people and teams across the organisation.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-2.2
   ref: GOVERN 2.2
   section: GOVERN
   title: AI risk management training
-  summary: Staff and partners are trained in AI risk management so that they can carry out their duties in line with policies, procedures, and agreements.
+  summary: The organisation trains staff and partners in AI risk management, so that they can carry out their duties in line with policies, procedures, and agreements.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-2.3
@@ -128,7 +128,7 @@ requirements:
   ref: GOVERN 3.1
   section: GOVERN
   title: Diverse team informs risk decisions
-  summary: Decisions about mapping, measuring, and managing AI risk across the lifecycle are informed by a team that is diverse in demographics, disciplines, experience, expertise, and background.
+  summary: A team that is diverse in demographics, disciplines, experience, expertise, and background informs decisions about mapping, measuring, and managing AI risk across the lifecycle.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-3.2
@@ -142,7 +142,7 @@ requirements:
   ref: GOVERN 4.1
   section: GOVERN
   title: Critical thinking and safety-first mindset
-  summary: Policies and practices encourage critical thinking and a safety-first mindset in the design, development, deployment, and use of AI, so that negative impacts are minimised.
+  summary: Policies and practices encourage critical thinking and a safety-first mindset in the design, development, deployment, and use of AI, to minimise negative impacts.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-4.2
@@ -163,7 +163,7 @@ requirements:
   ref: GOVERN 5.1
   section: GOVERN
   title: Collecting and using external feedback on impacts
-  summary: Policies and practices exist to collect, consider, prioritise, and integrate feedback from people outside the team that built or deployed the AI about its potential impacts on individuals and society.
+  summary: The organisation has policies and practices to collect, consider, prioritise, and integrate feedback about the AI's potential impacts on individuals and society from people outside the team that built or deployed it.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:GOVERN-5.2
@@ -184,161 +184,161 @@ requirements:
   ref: GOVERN 6.2
   section: GOVERN
   title: Contingency for third-party failures
-  summary: Contingency processes exist to handle failures or incidents in third-party data or AI systems that are considered high risk.
+  summary: The organisation has contingency processes to handle failures or incidents in third-party data or AI systems that it considers high risk.
   source_url: https://airc.nist.gov/airmf-resources/playbook/govern/
   verification: primary
 - id: nist-ai-rmf:MAP-1.1
   ref: MAP 1.1
   section: MAP
   title: Intended purpose and deployment context
-  summary: The intended purposes, potential benefits, applicable laws and norms, and expected deployment settings of the AI system are understood and documented, including users, positive and negative impacts, assumptions, limitations, and related test metrics.
+  summary: The organisation understands and documents the intended purposes, potential benefits, applicable laws and norms, and expected deployment settings of the AI system. This includes users, positive and negative impacts, assumptions, limitations, and related test metrics.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-1.2
   ref: MAP 1.2
   section: MAP
   title: Interdisciplinary and diverse AI actors
-  summary: The people who establish context bring interdisciplinary skills, demographic diversity, and broad domain and user experience expertise, their participation is documented, and interdisciplinary collaboration is prioritised.
+  summary: The people who establish context bring interdisciplinary skills, demographic diversity, and broad domain and user experience expertise. The organisation documents their participation and prioritises interdisciplinary collaboration.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-1.3
   ref: MAP 1.3
   section: MAP
   title: Mission and goals for AI
-  summary: The organisation's mission and its relevant goals for AI technology are understood and documented.
+  summary: The organisation understands and documents its mission and its relevant goals for AI technology.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-1.4
   ref: MAP 1.4
   section: MAP
   title: Business value and context of use
-  summary: The business value or context of business use is clearly defined, or re-evaluated where an existing AI system is being assessed.
+  summary: The organisation clearly defines the business value or context of business use, or re-evaluates it where it is assessing an existing AI system.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-1.5
   ref: MAP 1.5
   section: MAP
   title: Organisational risk tolerances
-  summary: The organisation's risk tolerances are determined and documented.
+  summary: The organisation determines and documents its risk tolerances.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-1.6
   ref: MAP 1.6
   section: MAP
   title: System requirements and socio-technical design
-  summary: System requirements are elicited from and understood by relevant AI actors, and design decisions take socio-technical implications into account to address AI risks.
+  summary: Relevant AI actors elicit and understand the system requirements, and design decisions take socio-technical implications into account to address AI risks.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-2.1
   ref: MAP 2.1
   section: MAP
   title: Tasks and methods defined
-  summary: The specific tasks the AI system will support, and the methods used to carry them out, such as classification, generation, or recommendation, are defined.
+  summary: The organisation defines the specific tasks the AI system will support, and the methods used to carry them out, such as classification, generation, or recommendation.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-2.2
   ref: MAP 2.2
   section: MAP
   title: Knowledge limits and human use of outputs documented
-  summary: The system's knowledge limits, and how people may use and oversee its output, are documented in enough detail to support the decisions and actions of relevant AI actors.
+  summary: The organisation documents the system's knowledge limits, and how people may use and oversee its output, in enough detail to support the decisions and actions of relevant AI actors.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-2.3
   ref: MAP 2.3
   section: MAP
   title: Scientific integrity and test considerations
-  summary: Scientific integrity and test, evaluation, verification, and validation considerations are identified and documented, including experimental design, data collection and selection, system trustworthiness, and construct validation.
+  summary: The organisation identifies and documents scientific integrity and test, evaluation, verification, and validation considerations, including experimental design, data collection and selection, system trustworthiness, and construct validation.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-3.1
   ref: MAP 3.1
   section: MAP
   title: Potential benefits
-  summary: The potential benefits of the system's intended functionality and performance are examined and documented.
+  summary: The organisation examines and documents the potential benefits of the system's intended functionality and performance.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-3.2
   ref: MAP 3.2
   section: MAP
   title: Potential costs of errors
-  summary: The potential costs, including non-monetary costs, of expected or actual AI errors and of system functionality and trustworthiness are examined and documented in relation to the organisation's risk tolerance.
+  summary: The organisation examines and documents, in relation to its risk tolerance, the potential costs of expected or actual AI errors and of system functionality and trustworthiness, including non-monetary costs.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-3.3
   ref: MAP 3.3
   section: MAP
   title: Targeted application scope
-  summary: The targeted scope of application is specified and documented, based on the system's capability, the established context, and how the system is categorised.
+  summary: The organisation specifies and documents the targeted scope of application, based on the system's capability, the established context, and how the system is categorised.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-3.4
   ref: MAP 3.4
   section: MAP
   title: Operator and practitioner proficiency
-  summary: Processes for the proficiency of operators and practitioners in AI system performance and trustworthiness, and in relevant technical standards and certifications, are defined, assessed, and documented.
+  summary: The organisation defines, assesses, and documents processes for the proficiency of operators and practitioners in AI system performance and trustworthiness, and in relevant technical standards and certifications.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-3.5
   ref: MAP 3.5
   section: MAP
   title: Human oversight processes
-  summary: Processes for human oversight are defined, assessed, and documented in line with the organisation's governance policies.
+  summary: The organisation defines, assesses, and documents processes for human oversight in line with its governance policies.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-4.1
   ref: MAP 4.1
   section: MAP
   title: Mapping legal and technology risks of components
-  summary: Approaches for mapping the technology and legal risks of the system's components, including third-party data and software, are in place, followed, and documented, and cover the risk of infringing third-party intellectual property or other rights.
+  summary: The organisation has, follows, and documents approaches for mapping the technology and legal risks of the system's components, including third-party data and software. These cover the risk of infringing third-party intellectual property or other rights.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-4.2
   ref: MAP 4.2
   section: MAP
   title: Internal risk controls for components
-  summary: Internal risk controls for the components of the AI system, including third-party AI technologies, are identified and documented.
+  summary: The organisation identifies and documents internal risk controls for the components of the AI system, including third-party AI technologies.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-5.1
   ref: MAP 5.1
   section: MAP
   title: Likelihood and magnitude of impacts
-  summary: The likelihood and magnitude of each identified impact, beneficial and harmful, are identified and documented, drawing on expected use, past uses in similar contexts, public incident reports, and feedback from outside the team.
+  summary: The organisation identifies and documents the likelihood and magnitude of each identified impact, beneficial and harmful. It draws on expected use, past uses in similar contexts, public incident reports, and feedback from outside the team.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MAP-5.2
   ref: MAP 5.2
   section: MAP
   title: Regular engagement and feedback on impacts
-  summary: Practices and personnel are in place, and documented, to support regular engagement with relevant AI actors and to integrate feedback about positive, negative, and unanticipated impacts.
+  summary: The organisation has, and documents, practices and personnel to support regular engagement with relevant AI actors and to integrate feedback about positive, negative, and unanticipated impacts.
   source_url: https://airc.nist.gov/airmf-resources/playbook/map/
   verification: primary
 - id: nist-ai-rmf:MEASURE-1.1
   ref: MEASURE 1.1
   section: MEASURE
   title: Selecting measurement approaches and metrics
-  summary: Approaches and metrics for measuring the risks identified in MAP are selected, starting with the most significant risks, and any risks or trustworthiness characteristics that will not or cannot be measured are documented.
+  summary: The organisation selects approaches and metrics for measuring the risks identified in MAP, starting with the most significant risks. It documents any risks or trustworthiness characteristics that it will not or cannot measure.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-1.2
   ref: MEASURE 1.2
   section: MEASURE
   title: Regular reassessment of metrics and controls
-  summary: The appropriateness of AI metrics and the effectiveness of existing controls are regularly assessed and updated, including reports of errors and potential impacts on affected communities.
+  summary: The organisation regularly assesses and updates the appropriateness of AI metrics and the effectiveness of existing controls, including reports of errors and potential impacts on affected communities.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-1.3
   ref: MEASURE 1.3
   section: MEASURE
   title: Independent assessors and consultation
-  summary: Internal experts who were not front-line developers of the system, or independent assessors, take part in regular assessments and updates, and domain experts, users, external AI actors, and affected communities are consulted as risk tolerance requires.
+  summary: Internal experts who were not front-line developers of the system, or independent assessors, take part in regular assessments and updates. The organisation consults domain experts, users, external AI actors, and affected communities as risk tolerance requires.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.1
   ref: MEASURE 2.1
   section: MEASURE
   title: Documenting test sets, metrics, and tools
-  summary: The test sets, metrics, and details of the tools used in test, evaluation, verification, and validation are documented.
+  summary: The organisation documents the test sets, metrics, and details of the tools used in test, evaluation, verification, and validation.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.2
@@ -352,209 +352,209 @@ requirements:
   ref: MEASURE 2.3
   section: MEASURE
   title: Performance demonstrated for deployment-like conditions
-  summary: System performance or assurance criteria are measured, qualitatively or quantitatively, and demonstrated for conditions similar to the deployment setting, and the measures are documented.
+  summary: The organisation measures system performance or assurance criteria, qualitatively or quantitatively, demonstrates them for conditions similar to the deployment setting, and documents the measures.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.4
   ref: MEASURE 2.4
   section: MEASURE
   title: Monitoring in production
-  summary: The functionality and behaviour of the AI system and its components are monitored when in production.
+  summary: The organisation monitors the functionality and behaviour of the AI system and its components in production.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.5
   ref: MEASURE 2.5
   section: MEASURE
   title: Validity, reliability, and generalisability limits
-  summary: The AI system to be deployed is shown to be valid and reliable, and the limits on how far it generalises beyond the conditions under which it was developed are documented.
+  summary: The organisation shows that the AI system to be deployed is valid and reliable, and documents the limits on how far it generalises beyond the conditions under which it was developed.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.6
   ref: MEASURE 2.6
   section: MEASURE
   title: Safety evaluation and safe failure
-  summary: The AI system is evaluated regularly for safety risks, is shown to be safe with residual negative risk within tolerance, and can fail safely, especially when pushed beyond its knowledge limits. Safety metrics reflect reliability, robustness, real-time monitoring, and response times for failures.
+  summary: The organisation evaluates the AI system regularly for safety risks and shows that it is safe, with residual negative risk within tolerance, and can fail safely, especially when pushed beyond its knowledge limits. Safety metrics reflect reliability, robustness, real-time monitoring, and response times for failures.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.7
   ref: MEASURE 2.7
   section: MEASURE
   title: Security and resilience evaluation
-  summary: The security and resilience of the AI system are evaluated and documented.
+  summary: The organisation evaluates and documents the security and resilience of the AI system.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.8
   ref: MEASURE 2.8
   section: MEASURE
   title: Transparency and accountability risks
-  summary: Risks associated with transparency and accountability are examined and documented.
+  summary: The organisation examines and documents risks associated with transparency and accountability.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.9
   ref: MEASURE 2.9
   section: MEASURE
   title: Model explained, validated, and interpreted in context
-  summary: The AI model is explained, validated, and documented, and system output is interpreted within its context, to inform responsible use and governance.
+  summary: The organisation explains, validates, and documents the AI model, and interprets system output within its context, to inform responsible use and governance.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.10
   ref: MEASURE 2.10
   section: MEASURE
   title: Privacy risk
-  summary: The privacy risk of the AI system is examined and documented.
+  summary: The organisation examines and documents the privacy risk of the AI system.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.11
   ref: MEASURE 2.11
   section: MEASURE
   title: Fairness and bias evaluation
-  summary: Fairness and bias are evaluated, and the results are documented.
+  summary: The organisation evaluates fairness and bias, and documents the results.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.12
   ref: MEASURE 2.12
   section: MEASURE
   title: Environmental impact and sustainability
-  summary: The environmental impact and sustainability of AI model training and management activities are assessed and documented.
+  summary: The organisation assesses and documents the environmental impact and sustainability of AI model training and management activities.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-2.13
   ref: MEASURE 2.13
   section: MEASURE
   title: Effectiveness of test metrics and processes
-  summary: The effectiveness of the test, evaluation, verification, and validation metrics and processes used in MEASURE is itself evaluated and documented.
+  summary: The organisation evaluates and documents the effectiveness of the test, evaluation, verification, and validation metrics and processes used in MEASURE.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-3.1
   ref: MEASURE 3.1
   section: MEASURE
   title: Tracking existing and emergent risks
-  summary: Approaches, personnel, and documentation are in place to identify and track existing, unanticipated, and emergent AI risks on a regular basis, using factors such as intended and actual performance in deployment.
+  summary: The organisation has approaches, personnel, and documentation to identify and track existing, unanticipated, and emergent AI risks on a regular basis, using factors such as intended and actual performance in deployment.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-3.2
   ref: MEASURE 3.2
   section: MEASURE
   title: Risk tracking where measurement is difficult
-  summary: Risk tracking approaches are considered for settings where AI risks are hard to assess with current measurement techniques or where metrics do not yet exist.
+  summary: The organisation considers risk tracking approaches for settings where AI risks are hard to assess with current measurement techniques, or where metrics do not yet exist.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-3.3
   ref: MEASURE 3.3
   section: MEASURE
   title: Feedback and appeal processes
-  summary: Feedback processes let end users and affected communities report problems and appeal system outcomes, and these processes are built into the system's evaluation metrics.
+  summary: Feedback processes let end users and affected communities report problems and appeal system outcomes, and the organisation builds these processes into the system's evaluation metrics.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-4.1
   ref: MEASURE 4.1
   section: MEASURE
   title: Context-informed measurement approaches
-  summary: Measurement approaches for identifying AI risks are tied to the deployment context, informed by consultation with domain experts and other end users, and documented.
+  summary: The organisation ties measurement approaches for identifying AI risks to the deployment context, informs them by consultation with domain experts and other end users, and documents them.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-4.2
   ref: MEASURE 4.2
   section: MEASURE
   title: Validating consistent performance with expert input
-  summary: Measurement results on system trustworthiness in deployment and across the lifecycle are informed by input from domain experts and relevant AI actors, to confirm that the system performs consistently as intended, and the results are documented.
+  summary: Input from domain experts and relevant AI actors informs measurement results on system trustworthiness in deployment and across the lifecycle, to confirm that the system performs consistently as intended. The organisation documents the results.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MEASURE-4.3
   ref: MEASURE 4.3
   section: MEASURE
   title: Identifying performance improvements or declines
-  summary: Measurable improvements or declines in performance are identified and documented, based on consultation with relevant AI actors, including affected communities, and on field data about context-relevant risks and trustworthiness.
+  summary: The organisation identifies and documents measurable improvements or declines in performance, based on consultation with relevant AI actors, including affected communities, and on field data about context-relevant risks and trustworthiness.
   source_url: https://airc.nist.gov/airmf-resources/playbook/measure/
   verification: primary
 - id: nist-ai-rmf:MANAGE-1.1
   ref: MANAGE 1.1
   section: MANAGE
   title: Go or no-go determination
-  summary: A determination is made on whether the AI system achieves its intended purposes and stated objectives, and on whether its development or deployment should proceed.
+  summary: The organisation determines whether the AI system achieves its intended purposes and stated objectives, and whether its development or deployment should proceed.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-1.2
   ref: MANAGE 1.2
   section: MANAGE
   title: Prioritising risk treatment
-  summary: Treatment of documented AI risks is prioritised according to impact, likelihood, and available resources or methods.
+  summary: The organisation prioritises treatment of documented AI risks according to impact, likelihood, and available resources or methods.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-1.3
   ref: MANAGE 1.3
   section: MANAGE
   title: Risk response planning
-  summary: Responses to the AI risks judged high priority are developed, planned, and documented, with options that include mitigating, transferring, avoiding, or accepting the risk.
+  summary: The organisation develops, plans, and documents responses to the AI risks it judges high priority, with options that include mitigating, transferring, avoiding, or accepting the risk.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-1.4
   ref: MANAGE 1.4
   section: MANAGE
   title: Documenting residual risk
-  summary: Negative residual risks, meaning the sum of unmitigated risks, to downstream acquirers of AI systems and to end users are documented.
+  summary: The organisation documents negative residual risks, meaning the sum of unmitigated risks, to downstream acquirers of AI systems and to end users.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-2.1
   ref: MANAGE 2.1
   section: MANAGE
   title: Resources and non-AI alternatives
-  summary: The resources needed to manage AI risks are taken into account, together with viable non-AI alternative systems, approaches, or methods, to reduce the size or likelihood of potential impacts.
+  summary: To reduce the size or likelihood of potential impacts, the organisation takes into account the resources needed to manage AI risks, together with viable non-AI alternative systems, approaches, or methods.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-2.2
   ref: MANAGE 2.2
   section: MANAGE
   title: Sustaining the value of deployed AI
-  summary: Mechanisms are in place and applied to sustain the value of deployed AI systems.
+  summary: The organisation has and applies mechanisms to sustain the value of deployed AI systems.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-2.3
   ref: MANAGE 2.3
   section: MANAGE
   title: Responding to previously unknown risks
-  summary: Procedures are followed to respond to and recover from a previously unknown risk once it is identified.
+  summary: The organisation follows procedures to respond to and recover from a previously unknown risk once it is identified.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-2.4
   ref: MANAGE 2.4
   section: MANAGE
   title: Superseding, disengaging, or deactivating AI
-  summary: Mechanisms are in place and applied, with responsibilities assigned and understood, to supersede, disengage, or deactivate AI systems whose performance or outcomes are inconsistent with intended use.
+  summary: The organisation has and applies mechanisms, with responsibilities assigned and understood, to supersede, disengage, or deactivate AI systems whose performance or outcomes are inconsistent with intended use.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-3.1
   ref: MANAGE 3.1
   section: MANAGE
   title: Monitoring third-party resources
-  summary: AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented.
+  summary: The organisation regularly monitors AI risks and benefits from third-party resources, and applies and documents risk controls.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-3.2
   ref: MANAGE 3.2
   section: MANAGE
   title: Monitoring pre-trained models
-  summary: Pre-trained models used in development are monitored as part of the regular monitoring and maintenance of the AI system.
+  summary: The organisation monitors pre-trained models used in development as part of the regular monitoring and maintenance of the AI system.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-4.1
   ref: MANAGE 4.1
   section: MANAGE
   title: Post-deployment monitoring plans
-  summary: Post-deployment monitoring plans are implemented, with mechanisms for capturing and evaluating input from users and other AI actors, appeal and override, decommissioning, incident response, recovery, and change management.
+  summary: The organisation implements post-deployment monitoring plans, with mechanisms for capturing and evaluating input from users and other AI actors, appeal and override, decommissioning, incident response, recovery, and change management.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-4.2
   ref: MANAGE 4.2
   section: MANAGE
   title: Continual improvement
-  summary: Measurable activities for continual improvement are built into AI system updates and include regular engagement with interested parties, including relevant AI actors.
+  summary: The organisation builds measurable activities for continual improvement into AI system updates, including regular engagement with interested parties and relevant AI actors.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary
 - id: nist-ai-rmf:MANAGE-4.3
   ref: MANAGE 4.3
   section: MANAGE
   title: Incident communication and tracking
-  summary: Incidents and errors are communicated to relevant AI actors, including affected communities, and processes for tracking, responding to, and recovering from incidents and errors are followed and documented.
+  summary: The organisation communicates incidents and errors to relevant AI actors, including affected communities. It follows and documents processes for tracking, responding to, and recovering from incidents and errors.
   source_url: https://airc.nist.gov/airmf-resources/playbook/manage/
   verification: primary

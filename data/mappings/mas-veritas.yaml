@@ -5,7 +5,7 @@ mappings:
   - requirement_id: mas-veritas:G1-G2
     control_id: CC-INV-02
     relationship: narrower
-    rationale: G1 asks only whether AIDA is defined in the firm, which is one element of the control, and does not cover the identification process, embedded third-party AI, or an arbiter for unclear cases.
+    rationale: G1 asks only whether AIDA is defined in the firm, which is one element of the control. It does not cover the identification process, embedded third-party AI, or an arbiter for unclear cases.
     confidence: high
     review_status: agreed
   - requirement_id: mas-veritas:G1-G2
@@ -17,7 +17,7 @@ mappings:
   - requirement_id: mas-veritas:G3_G8
     control_id: CC-RISK-03
     relationship: narrower
-    rationale: The questions require a materiality framework with defined levels and a rating for each use case, as the control does, but do not require a control function to approve the rating.
+    rationale: The questions require a materiality framework with defined levels and a rating for each use case, as the control does. They do not require a control function to approve the rating.
     confidence: high
     review_status: agreed
   - requirement_id: mas-veritas:G4
@@ -175,7 +175,7 @@ mappings:
   - requirement_id: mas-veritas:EA1-EA3
     control_id: CC-GOV-03
     relationship: narrower
-    rationale: The questions require organisational values and ethical AI principles to be defined, which is the principles element of the control, without a definition of AI, process standards, or a review cycle.
+    rationale: The questions require the firm to define organisational values and ethical AI principles, which is the principles element of the control. They do not cover a definition of AI, process standards, or a review cycle.
     confidence: high
     review_status: agreed
   - requirement_id: mas-veritas:EA4
@@ -187,13 +187,13 @@ mappings:
   - requirement_id: mas-veritas:EA5-EA6
     control_id: CC-GOV-02
     relationship: partial
-    rationale: Naming commitment owners and the stakeholders who hold them to account overlaps with a named accountable owner per use case, but the checklist frames ownership around ethical commitments, not roles across functions.
+    rationale: Naming commitment owners and the stakeholders who hold them to account overlaps with a named accountable owner per use case. The checklist, however, frames ownership around ethical commitments, not roles across functions.
     confidence: medium
     review_status: agreed
   - requirement_id: mas-veritas:EA7
     control_id: CC-HUM-03
     relationship: partial
-    rationale: EA7 presumes recourse channels exist and adds a check on whether they are used, with an explanation for unusual usage, while the control focuses on providing channels and acting on requests.
+    rationale: EA7 presumes recourse channels exist and adds a check on whether people use them, with an explanation for unusual usage. The control focuses on providing channels and acting on requests.
     confidence: high
     review_status: agreed
   - requirement_id: mas-veritas:EA8
