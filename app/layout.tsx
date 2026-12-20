@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { HashOpener } from "@/components/ui";
 import { AUTHOR_NAME, AUTHOR_URL, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import "@fontsource-variable/inter";
 import "./globals.css";
 
 export const metadata: Metadata = {
