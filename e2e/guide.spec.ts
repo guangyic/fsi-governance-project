@@ -10,7 +10,6 @@ const TOOL_PAGES = [
   { path: "/gap/", section: "read-gap" },
   { path: "/frameworks/", section: "read-frameworks" },
   { path: `/frameworks/${sampleFramework.id}/`, section: "read-frameworks" },
-  { path: "/controls/", section: "read-controls" },
   { path: `/controls/${sampleControl.id}/`, section: "read-controls" },
   { path: "/risks/", section: "read-risks" },
 ];

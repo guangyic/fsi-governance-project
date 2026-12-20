@@ -336,7 +336,10 @@ test.describe("matrix", () => {
     const cell = page.getByTestId("matrix-table").locator("td[data-level] a").first();
     await cell.click();
     await expect(page).toHaveURL(/\/controls\/CC-[A-Z]+-\d+\/#fw-/);
-    await expect(page.getByTestId("mapping").first()).toBeVisible();
+    // The framework row named in the address opens, even when the page starts with rows closed.
+    const hash = new URL(page.url()).hash;
+    await expect(page.locator(hash)).toHaveAttribute("open", "");
+    await expect(page.locator(hash).getByTestId("mapping").first()).toBeVisible();
   });
 
   test("the Singapore core 5 toggle, the domain filter, and the stage filter narrow the matrix", async ({ page }) => {
@@ -469,6 +472,8 @@ test.describe("controls list", () => {
 
     await page.goto("/controls/");
     await hydrated(page, { query: true });
+    // The stage filter lives behind the Filters button.
+    await page.getByTestId("filter-drawer-toggle").click();
     const filter = page.getByTestId("stage-filter");
     const rows = page.getByTestId("control");
     await expect(filter.locator('button[data-stage=""]')).toHaveAttribute("aria-pressed", "true");
@@ -511,7 +516,7 @@ test.describe("control detail", () => {
     await expect(page.locator("main")).toContainText(control.id);
     await expect(page.locator("main")).toContainText(control.summary);
     await expect(page.getByTestId("evidence-examples").locator("li")).toHaveCount(control.evidence_examples.length);
-    await expect(page.getByTestId("risk-tiers").locator("li")).toHaveCount(3);
+    await expect(page.getByTestId("risk-tiers").locator("li")).toHaveCount(control.risk_tier_applicability.length);
     await expect(page.getByTestId("framework-group")).toHaveCount(frameworkIds.size);
     await expect(page.getByTestId("mapping")).toHaveCount(mappings.length);
     if (mappings.length > 0) {
@@ -522,15 +527,8 @@ test.describe("control detail", () => {
       await expect(first).toContainText("Origin:");
       await expect(first.locator(`a[href^="https://"]`)).toHaveCount(1);
 
-      const official = mappings.filter((m) => m.mapping_origin === "official").length;
-      const group = page.getByRole("group", { name: "Mapping origin" });
-      await group.locator('button[data-origin="official"]').click();
-      await expect(page.getByTestId("mapping")).toHaveCount(official);
-      await group.locator('button[data-origin="analyst"]').click();
-      await expect(page.getByTestId("mapping")).toHaveCount(mappings.length - official);
-      await expect(page.locator('[data-testid="mapping"][data-origin="official"]')).toHaveCount(0);
-      await group.locator('button[data-origin="all"]').click();
-      await expect(page.getByTestId("mapping")).toHaveCount(mappings.length);
+      // The page no longer offers a mapping origin filter; each mapping states its origin in its labels.
+      await expect(page.getByTestId("origin-filter")).toHaveCount(0);
     }
     if (crosswalk.lifecycle_stages.length > 0) {
       const tags = control.lifecycle_stages ?? [];
@@ -556,7 +554,7 @@ test.describe("control detail", () => {
     test.skip(!control, "every control has a mapping in this dataset");
     await page.goto(`/controls/${control!.id}/`);
     await expectPageBasics(page);
-    await expect(page.getByTestId("mapping-summary")).toContainText("No framework requirement is mapped");
+    await expect(page.getByTestId("mapping-summary")).toContainText("No framework requirement maps to this control");
     await expectAccessible(page);
   });
 
@@ -564,6 +562,11 @@ test.describe("control detail", () => {
     const disputed = crosswalk.mappings.find((m) => m.review_status === "disputed");
     test.skip(!disputed, "no disputed mapping in this dataset");
     await page.goto(`/controls/${disputed!.control_id}/`);
+    await hydrated(page);
+    // The framework row flags the dispute at rest, and the mapping says so once the row is open.
+    const row = page.locator(`[data-testid="framework-group"][data-framework-id="${disputed!.framework_id}"]`);
+    await expect(row.locator("summary")).toContainText("Review: disputed");
+    if ((await row.getAttribute("open")) === null) await row.locator("summary").click();
     await expect(page.getByTestId("mapping").filter({ hasText: "Review: disputed" }).first()).toBeVisible();
   });
 });
@@ -627,6 +630,7 @@ test.describe("risk taxonomy", () => {
 
     const stage = crosswalk.lifecycle_stages.find((s) => allRisks.some((r) => r.lifecycle_stages.includes(s.id)));
     if (stage) {
+      await page.getByTestId("filter-drawer-toggle").click();
       await page.getByTestId("stage-filter").locator(`button[data-stage="${stage.id}"]`).click();
       await expect(page).toHaveURL(new RegExp(`[?&]stage=${stage.id}`));
       await expect(risks).toHaveCount(allRisks.filter((r) => r.lifecycle_stages.includes(stage.id)).length);
