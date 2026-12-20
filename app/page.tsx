@@ -52,7 +52,7 @@ export default function HomePage() {
       <section aria-labelledby="home-heading" className="border-b border-line bg-surface" data-testid="home-hero">
         <div className={`${containerClass} py-8 sm:py-10`}>
           <p className="mb-3 text-sm font-medium text-muted" data-testid="home-byline">
-            An open dataset and explorer by{" "}
+            Open data and tools by{" "}
             <Link href={`${ABOUT_PATH}#author`} className="link">
               {AUTHOR_NAME}
             </Link>
@@ -96,7 +96,7 @@ export default function HomePage() {
               label={cw.requirements.length === 1 ? "requirement" : "requirements"}
               testId="stat-requirements"
             >
-              Each thing a framework asks for.
+              What each framework asks for, clause by clause.
             </FlowNode>
             <FlowLink>
               <span className="tabular-nums" data-testid="stat-mappings">
@@ -105,7 +105,7 @@ export default function HomePage() {
               {cw.mappings.length === 1 ? "mapping links" : "mappings link"} them to
             </FlowLink>
             <FlowNode value={cw.controls.length} label={cw.controls.length === 1 ? "control" : "controls"} testId="stat-canonical-controls">
-              A neutral library in {cw.domains.length} domains. The crosswalk compares every framework against it.
+              One library in {cw.domains.length} domains. The crosswalk compares every framework against it.
             </FlowNode>
           </div>
         </figure>

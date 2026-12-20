@@ -103,7 +103,7 @@ export function StageFilter({
       </div>
       {selected.length > 0 ? (
         <p className="mt-1.5 text-sm text-muted">
-          Showing items tagged with any selected stage. Items that are not stage specific are hidden.
+          Showing items tagged with any selected stage. This hides items that are not stage specific.
         </p>
       ) : null}
     </div>

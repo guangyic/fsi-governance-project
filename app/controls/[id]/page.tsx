@@ -129,8 +129,8 @@ export default async function ControlPage({ params }: { params: Promise<Params> 
                 <PageHelp guideHref="/guide/#read-controls" guideLabel="reading a control">
             <ul>
               <li>Each framework row shows its strongest coverage level and the requirements behind it.</li>
-              <li>Open a row for each mapping&rsquo;s summary, rationale, type, and confidence.</li>
-              <li>Risk tiers use an illustrative low, medium, and high scale, not a regulatory classification.</li>
+              <li>Select a row for each mapping&rsquo;s summary, rationale, type, and confidence.</li>
+              <li>The risk tiers and lifecycle stages above say where the control normally applies.</li>
             </ul>
           </PageHelp>
               </div>

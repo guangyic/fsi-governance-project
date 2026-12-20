@@ -19,12 +19,7 @@ export function FrameworkStats({
     {
       key: "covered",
       value: covered,
-      label: (
-        <>
-          <span className="sm:hidden">Controls covered</span>
-          <span className="hidden sm:inline">Canonical controls covered</span>
-        </>
-      ),
+      label: "Controls covered",
     },
   ];
   return (

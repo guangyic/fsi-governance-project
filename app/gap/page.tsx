@@ -15,7 +15,7 @@ export default function GapPage() {
       <PageHeader
         title="Compare two frameworks"
         tabs={<SectionTabs section="compare" current="/gap/" />}
-        intro="See what one framework asks for that another, which you already follow, does not cover."
+        intro="See what a framework you want to check asks for that the one you already follow does not cover."
       />
       <div className={`${containerClass} pb-10 pt-4 sm:pt-5`} data-testid="compare-body">
         <GapExplorer

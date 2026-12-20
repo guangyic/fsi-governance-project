@@ -87,7 +87,7 @@ test.describe("matrix: the Frameworks column and its sort", () => {
     await expect(page).toHaveURL(/[?&]sort=most-agreed/);
     await expect(sortButton("Most agreed first")).toHaveAttribute("aria-pressed", "true");
     await expect(table.locator('tbody th[scope="rowgroup"]')).toHaveCount(0);
-    await expect(page.getByTestId("matrix-count")).toContainText("most agreed first, without domain rows");
+    await expect(page.getByTestId("matrix-count")).toContainText("most agreed first, without domain groups");
     let order = (await agreementColumn(page)).map((r) => r.covering);
     expect(order).toHaveLength(crosswalk.controls.length);
     expect(order).toEqual([...order].sort((a, b) => b - a));

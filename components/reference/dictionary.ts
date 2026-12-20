@@ -57,23 +57,23 @@ export const ENUMS = {
 export const MULTI_SEPARATOR = " | ";
 
 const MAPPINGS: Docs<typeof MAPPINGS_COLUMNS> = {
-  framework_id: { type: "STRING", text: "Id of the framework, for example mas-airg.", joins: "frameworks.framework_id" },
+  framework_id: { type: "STRING", text: "ID of the framework, for example mas-airg.", joins: "frameworks.framework_id" },
   framework_name: { type: "STRING", text: "Full name of the framework, repeated on every row." },
   framework_version: { type: "STRING", text: "Version or edition of the framework, as the publisher states it." },
   framework_status: { type: "STRING", text: "Status of the framework.", values: ENUMS.status },
   requirement_id: {
     type: "STRING",
-    text: "Id of the requirement: the framework id, a colon, and a slug of the reference. Unique across all frameworks.",
+    text: "ID of the requirement: the framework ID, a colon, and a slug of the reference. Unique across all frameworks.",
     joins: "requirements.requirement_id",
   },
   requirement_ref: { type: "STRING", text: "The citation as the source uses it, for example Art. 14 or GOVERN 1.1." },
   requirement_title: { type: "STRING", text: "Short title of the requirement." },
   control_id: {
     type: "STRING",
-    text: "Id of the canonical control, for example CC-INV-01.",
+    text: "ID of the control, for example CC-INV-01.",
     joins: "canonical_controls.control_id",
   },
-  control_title: { type: "STRING", text: "Title of the canonical control, repeated on every row." },
+  control_title: { type: "STRING", text: "Title of the control, repeated on every row." },
   control_domain: { type: "STRING", text: "Name of the control's domain, repeated on every row." },
   relationship: {
     type: "STRING",
@@ -85,7 +85,7 @@ const MAPPINGS: Docs<typeof MAPPINGS_COLUMNS> = {
   rationale: { type: "STRING", text: "One sentence, 20 to 400 characters, that says why the relationship type fits." },
   requirement_verification: {
     type: "STRING",
-    text: "How the requirement itself was checked when it was drafted.",
+    text: "How the project checked the requirement itself when it was drafted.",
     values: ENUMS.verification,
   },
   source_url: {
@@ -103,9 +103,9 @@ const MAPPINGS: Docs<typeof MAPPINGS_COLUMNS> = {
 const CONTROLS: Docs<typeof CONTROLS_COLUMNS> = {
   control_id: {
     type: "STRING",
-    text: "Stable id of the control: CC, a three or four letter code, and two digits. Never renumbered or reused.",
+    text: "Stable ID of the control: CC, a 3- or 4-letter code, and 2 digits. Never renumbered or reused.",
   },
-  domain_id: { type: "STRING", text: "Id of the control's domain, for example governance." },
+  domain_id: { type: "STRING", text: "ID of the control's domain, for example governance." },
   domain_name: { type: "STRING", text: "Name of the control's domain." },
   title: { type: "STRING", text: "Short title of the control, 3 to 90 characters." },
   summary: { type: "STRING", text: "What the control is, 20 to 500 characters." },
@@ -113,7 +113,7 @@ const CONTROLS: Docs<typeof CONTROLS_COLUMNS> = {
   applies_medium: { type: "BOOL", text: "true if the control is normally expected for a medium risk AI use case." },
   applies_high: {
     type: "BOOL",
-    text: "true if the control is normally expected for a high risk AI use case. The three-tier scale is illustrative.",
+    text: "true if the control is normally expected for a high risk AI use case. The 3-tier scale is illustrative.",
   },
   evidence_examples: {
     type: "STRING",
@@ -122,13 +122,13 @@ const CONTROLS: Docs<typeof CONTROLS_COLUMNS> = {
   },
   lifecycle_stages: {
     type: "STRING",
-    text: "Ids of the lifecycle stages at which the control mainly operates. Empty for enterprise-level controls.",
+    text: "IDs of the lifecycle stages at which the control mainly operates. Empty for enterprise-level controls.",
     multi: true,
   },
 };
 
 const FRAMEWORKS: Docs<typeof FRAMEWORKS_COLUMNS> = {
-  framework_id: { type: "STRING", text: "Id of the framework, for example mas-airg." },
+  framework_id: { type: "STRING", text: "ID of the framework, for example mas-airg." },
   name: { type: "STRING", text: "Full name of the framework." },
   short_name: { type: "STRING", text: "Short name used in tables, at most 30 characters." },
   publisher: { type: "STRING", text: "Who publishes the framework." },
@@ -146,7 +146,7 @@ const FRAMEWORKS: Docs<typeof FRAMEWORKS_COLUMNS> = {
   },
   fsi_lens: { type: "BOOL", text: "true if the framework is part of the Singapore core 5 preset." },
   requirement_count: { type: "INT64", text: "Number of requirements modelled for the framework." },
-  mapping_count: { type: "INT64", text: "Number of mappings from its requirements to canonical controls." },
+  mapping_count: { type: "INT64", text: "Number of mappings from its requirements to controls." },
   source_url: { type: "STRING", text: "Official source of the framework." },
   retrieved_on: { type: "DATE", text: "Date the source was last retrieved and checked." },
 };
@@ -154,9 +154,9 @@ const FRAMEWORKS: Docs<typeof FRAMEWORKS_COLUMNS> = {
 const REQUIREMENTS: Docs<typeof REQUIREMENTS_COLUMNS> = {
   requirement_id: {
     type: "STRING",
-    text: "Id of the requirement: the framework id, a colon, and a slug of the reference. Unique across all frameworks.",
+    text: "ID of the requirement: the framework ID, a colon, and a slug of the reference. Unique across all frameworks.",
   },
-  framework_id: { type: "STRING", text: "Id of the framework.", joins: "frameworks.framework_id" },
+  framework_id: { type: "STRING", text: "ID of the framework.", joins: "frameworks.framework_id" },
   ref: { type: "STRING", text: "The citation as the source uses it, for example Art. 14 or para 4.10 to 4.13." },
   section: { type: "STRING", text: "Grouping within the framework, for example a function, chapter, or pillar." },
   title: { type: "STRING", text: "Short title of the requirement." },
@@ -164,16 +164,16 @@ const REQUIREMENTS: Docs<typeof REQUIREMENTS_COLUMNS> = {
     type: "STRING",
     text: "The project's paraphrase of the requirement. For a paywalled source, a one-line summary only.",
   },
-  verification: { type: "STRING", text: "How the requirement was checked.", values: ENUMS.verification },
+  verification: { type: "STRING", text: "How the project checked the requirement.", values: ENUMS.verification },
   source_url: { type: "STRING", text: "Deep link to the requirement where one exists, otherwise the framework's source." },
 };
 
 const REQUIREMENT_LINKS: Docs<typeof REQUIREMENT_LINKS_COLUMNS> = {
-  framework_id: { type: "STRING", text: "Id of the framework the link starts from.", joins: "frameworks.framework_id" },
-  requirement_id: { type: "STRING", text: "Id of the requirement the link starts from.", joins: "requirements.requirement_id" },
+  framework_id: { type: "STRING", text: "ID of the framework the link starts from.", joins: "frameworks.framework_id" },
+  requirement_id: { type: "STRING", text: "ID of the requirement the link starts from.", joins: "requirements.requirement_id" },
   requirement_ref: { type: "STRING", text: "Citation of that requirement." },
   requirement_title: { type: "STRING", text: "Title of that requirement." },
-  target_framework_id: { type: "STRING", text: "Id of the framework the link points to.", joins: "frameworks.framework_id" },
+  target_framework_id: { type: "STRING", text: "ID of the framework the link points to.", joins: "frameworks.framework_id" },
   target_ref: {
     type: "STRING",
     text: "Citation in the target framework, as it stands in the target's current version.",
@@ -185,7 +185,7 @@ const REQUIREMENT_LINKS: Docs<typeof REQUIREMENT_LINKS_COLUMNS> = {
   },
   target_requirement_ids: {
     type: "STRING",
-    text: "Ids of the modelled requirements that fall under the target citation.",
+    text: "IDs of the modelled requirements that fall under the target citation.",
     multi: true,
     joins: "requirements.requirement_id",
   },
@@ -208,32 +208,32 @@ const REQUIREMENT_LINKS: Docs<typeof REQUIREMENT_LINKS_COLUMNS> = {
 };
 
 const RISKS: Docs<typeof RISKS_COLUMNS> = {
-  taxonomy_id: { type: "STRING", text: "Id of the risk taxonomy, for example mindforge." },
-  risk_id: { type: "STRING", text: "Stable id of the risk within the taxonomy." },
-  dimension_id: { type: "STRING", text: "Id of the taxonomy's dimension that the risk belongs to." },
+  taxonomy_id: { type: "STRING", text: "ID of the risk taxonomy, for example mindforge." },
+  risk_id: { type: "STRING", text: "Stable ID of the risk within the taxonomy." },
+  dimension_id: { type: "STRING", text: "ID of the taxonomy's dimension that the risk belongs to." },
   dimension_name: { type: "STRING", text: "Name of that dimension, as the source gives it." },
   title: { type: "STRING", text: "Short title of the risk." },
   summary: { type: "STRING", text: "The project's paraphrase of the risk." },
-  lifecycle_stages: { type: "STRING", text: "Ids of the lifecycle stages the source tags the risk with.", multi: true },
+  lifecycle_stages: { type: "STRING", text: "IDs of the lifecycle stages the source tags the risk with.", multi: true },
   abs_top_risk: {
     type: "BOOL",
     text: "true if the source marks the risk as a top risk identified by the Association of Banks in Singapore.",
   },
   abs_top_risk_note: { type: "STRING", text: "Set where the source documents disagree on that tag for this risk." },
-  verification: { type: "STRING", text: "How the risk was checked.", values: ENUMS.verification },
+  verification: { type: "STRING", text: "How the project checked the risk.", values: ENUMS.verification },
   source_url: { type: "STRING", text: "Link to the source of the risk." },
   retrieved_on: { type: "DATE", text: "Date the taxonomy's source was last retrieved and checked." },
 };
 
 const RISK_CONTROL_MAPPINGS: Docs<typeof RISK_CONTROL_MAPPINGS_COLUMNS> = {
-  taxonomy_id: { type: "STRING", text: "Id of the risk taxonomy." },
-  risk_id: { type: "STRING", text: "Id of the risk.", joins: "risks.risk_id" },
+  taxonomy_id: { type: "STRING", text: "ID of the risk taxonomy." },
+  risk_id: { type: "STRING", text: "ID of the risk.", joins: "risks.risk_id" },
   risk_title: { type: "STRING", text: "Title of the risk, repeated on every row." },
-  control_id: { type: "STRING", text: "Id of a canonical control that mitigates the risk.", joins: "canonical_controls.control_id" },
+  control_id: { type: "STRING", text: "ID of a control that mitigates the risk.", joins: "canonical_controls.control_id" },
   control_title: { type: "STRING", text: "Title of that control, repeated on every row." },
   rationale: { type: "STRING", text: "One sentence on why the control mitigates the risk." },
-  confidence: { type: "STRING", text: "How firmly the source supports the link.", values: ENUMS.confidence },
-  mapping_origin: { type: "STRING", text: "Who made the link.", values: ENUMS.mapping_origin },
+  confidence: { type: "STRING", text: "How firmly the source supports the mapping.", values: ENUMS.confidence },
+  mapping_origin: { type: "STRING", text: "Who made the mapping.", values: ENUMS.mapping_origin },
   review_status: { type: "STRING", text: "Outcome of the review.", values: ENUMS.review_status },
 };
 
@@ -252,7 +252,7 @@ export const CSV_FILES: readonly CsvFileDoc[] = [
   {
     name: "mappings.csv",
     table: "mappings",
-    rowIs: "mapping from a requirement to a canonical control",
+    rowIs: "mapping from a requirement to a control",
     key: ["requirement_id", "control_id"],
     columns: MAPPINGS_COLUMNS,
     docs: MAPPINGS,
@@ -260,7 +260,7 @@ export const CSV_FILES: readonly CsvFileDoc[] = [
   {
     name: "canonical_controls.csv",
     table: "canonical_controls",
-    rowIs: "canonical control",
+    rowIs: "control",
     key: ["control_id"],
     columns: CONTROLS_COLUMNS,
     docs: CONTROLS,
@@ -337,14 +337,14 @@ export const JSON_KEYS: { [K in keyof Crosswalk]: string } = {
   data_as_of: "The latest retrieval date across all frameworks.",
   domains: "The control domains: id, name, and description. Descriptions appear only here.",
   controls:
-    "The canonical controls. Risk tiers, evidence examples, and lifecycle stages are arrays here, not columns or separated text.",
+    "The controls. Risk tiers, evidence examples, and lifecycle stages are arrays here, not columns or separated text.",
   frameworks:
     "The frameworks, with everything in frameworks.csv plus description, change notes, timeline, and further sources.",
   requirements: "The requirements, with everything in requirements.csv plus any notes.",
-  mappings: "The mappings to canonical controls, one object per mapping, without the repeated names.",
+  mappings: "The mappings to controls, one object per mapping, without the repeated names.",
   unmapped: "Requirements that deliberately map to no control, each with the reason. Appears only here.",
-  lifecycle_stages: "The lifecycle stages: id, number, name, and description. The stage ids used in the CSV files are defined here.",
-  requirement_links: "The links between frameworks, with target requirement ids as an array.",
+  lifecycle_stages: "The lifecycle stages: id, number, name, and description. It defines the stage IDs that the CSV files use.",
+  requirement_links: "The links between frameworks, with target requirement IDs as an array.",
   risk_taxonomies:
     "Each risk taxonomy with its dimensions, notes, recorded source discrepancies, and risks, each risk with its mitigating controls.",
 };

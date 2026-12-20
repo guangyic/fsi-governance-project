@@ -63,7 +63,9 @@ export function StageChips({ query, stages }: { query: QueryState; stages: Lifec
         })}
       </div>
       {selected.length > 0 ? (
-        <p className="mt-1.5 text-sm text-muted">Showing controls tagged with any selected stage.</p>
+        <p className="mt-1.5 text-sm text-muted">
+          Showing controls tagged with any selected stage. This hides controls that are not stage specific.
+        </p>
       ) : null}
     </div>
   );

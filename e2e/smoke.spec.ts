@@ -192,7 +192,7 @@ test.describe("framework detail", () => {
     test.skip(requirements.length === 0, "the sample framework has no requirements");
     await page.goto(`/frameworks/${fw.id}/`);
     await hydrated(page);
-    const filter = page.getByLabel("Filter requirements");
+    const filter = page.getByLabel("Search requirements");
     await filter.fill(requirements[0].title);
     const shown = page.getByTestId("requirement");
     await expect(shown.first()).toContainText(requirements[0].title);

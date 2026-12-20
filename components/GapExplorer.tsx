@@ -183,7 +183,7 @@ function GapView({ frameworks, controls, requirements, mappings, query }: GapPro
 
       {!baseline && !target && examples.length > 0 ? (
         <div className="mt-4" data-testid="gap-examples">
-          <p className="text-sm font-medium">Or start from an example, the framework you follow first:</p>
+          <p className="text-sm font-medium">Or start from an example. The framework you already follow comes first:</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {examples.map(({ baseline: b, target: t }) => (
               <li key={`${b.id}|${t.id}`}>

@@ -111,7 +111,7 @@ test.describe("framework page", () => {
     await expect(button).toHaveAttribute("aria-expanded", "false");
     await button.click();
     await expect(button).toHaveAttribute("aria-expanded", "true");
-    await expect(button).toHaveText("Collapse all");
+    await expect(button).toHaveText("Hide all rationales");
     expect((await openState(page, "#requirements-list details")).every(Boolean)).toBe(true);
     const firstMapping = page.getByTestId("mapping").first();
     await expect(firstMapping).toBeVisible();
@@ -142,14 +142,14 @@ test.describe("framework page", () => {
     await hydrated(page);
     const row = page.locator(`#${anchorId("req", target!.id)}`);
     await expect(row).toBeHidden();
-    await page.getByLabel("Filter requirements").fill(target!.word);
+    await page.getByLabel("Search requirements").fill(target!.word);
     await expect(row).toBeVisible();
     await expect(row).toHaveAttribute("open", "");
     await expect(row.getByText(target!.word, { exact: false }).first()).toBeVisible();
     await expect(page.getByTestId("requirement-count")).toContainText(`of ${large.requirement_count}`);
     await expectAccessible(page);
     // Clearing the search restores the default view.
-    await page.getByLabel("Filter requirements").fill("");
+    await page.getByLabel("Search requirements").fill("");
     await expect(page.getByTestId("requirement")).toHaveCount(large.requirement_count);
     await expect(row).toBeHidden();
   });
@@ -158,7 +158,7 @@ test.describe("framework page", () => {
     test.skip(!mindforge, "MindForge is not in this dataset");
     await page.goto(`/frameworks/${mindforge!.id}/`);
     await hydrated(page);
-    const filter = page.getByLabel("Filter requirements");
+    const filter = page.getByLabel("Search requirements");
     await filter.fill("third-party");
     const hyphen = await page.getByTestId("requirement").count();
     await filter.fill("third party");
@@ -180,12 +180,12 @@ test.describe("framework page", () => {
     await toggle.check();
     await expect(page.getByTestId("cross-references")).toHaveCount(new Set(outgoing.map((l) => l.requirement_id)).size);
     await expect(page.getByTestId("requirement-link")).toHaveCount(outgoing.length + incoming.length);
-    // The count line reads "n cross-references".
+    // The count line reads "n links to other frameworks".
     const r = outgoing[0].requirement_id;
     const n = outgoing.filter((l) => l.requirement_id === r).length;
     await page.locator(`#${anchorId("req", r)} > summary`).click();
     await expect(page.locator(`#${anchorId("req", r)}`).getByTestId("cross-references")).toContainText(
-      `${n} cross-reference${n === 1 ? "" : "s"}`,
+      n === 1 ? "1 link to another framework" : `${n} links to other frameworks`,
     );
     await toggle.uncheck();
     await expect(page.getByTestId("cross-references")).toHaveCount(0);

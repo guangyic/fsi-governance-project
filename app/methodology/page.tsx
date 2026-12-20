@@ -198,7 +198,7 @@ export default function MethodologyPage() {
               <li>
                 <strong>No human has yet checked each decision.</strong> AI agents drafted, reviewed, and adjudicated every
                 mapping, and they can misread or misstate a source. The verification, confidence, and review labels show
-                how much checking each item has had.
+                how much checking each requirement and mapping has had.
               </li>
               <li>
                 <strong>The mappings are analyst judgement.</strong> No regulator or standards body endorses them, and
@@ -361,7 +361,7 @@ export default function MethodologyPage() {
 
           {/* ------------------------------------------------------------ Label definitions */}
           <Section id="label-definitions" title="Label definitions" testId="label-definitions">
-            <p>Open a label to see its values. The guide&apos;s glossary gives a one-line meaning for each.</p>
+            <p>Select a label to see its values. The guide&apos;s glossary gives a one-line meaning for each.</p>
             <div className="border-t border-line">
               <Block id="relationships" title="Relationship types" count={5}>
                 <p>Read each type as &ldquo;the requirement is &hellip; the canonical control&rdquo;.</p>
@@ -526,12 +526,12 @@ export default function MethodologyPage() {
                       key: "agreed",
                       cells: [
                         <ReviewBadge key="b" status="agreed" />,
-                        "The reviewer agreed with the relationship type and confidence level, or the adjudicator decided a dispute about the mapping and the project applied the result.",
+                        "The reviewer agreed with the relationship type and confidence level. Or the adjudicator decided a dispute about the mapping, and the project applied the result.",
                       ],
                     },
                     {
                       key: "disputed",
-                      cells: [<ReviewBadge key="b" status="disputed" />, "The reviewer disagreed, and no decision is recorded yet."],
+                      cells: [<ReviewBadge key="b" status="disputed" />, "The reviewer disagreed, and the adjudicator has not yet decided."],
                     },
                     {
                       key: "unreviewed",
@@ -598,8 +598,8 @@ export default function MethodologyPage() {
                       </p>
                     }
                   >
-                    Where a framework has parent and child requirements, such as a MindForge Consideration and its
-                    Practices, judge the parent on its own statement and let the children carry their own mappings. Where
+                    Some frameworks have parent and child requirements, such as a MindForge Consideration and its
+                    Practices. Judge the parent on its own statement, and let the children carry their own mappings. Where
                     the crosswalk does not model the children separately, it folds their text into the parent, and the
                     framework&apos;s notes say so.
                   </Rule>
@@ -699,7 +699,7 @@ export default function MethodologyPage() {
                   <li>
                     <strong>Requirement IDs.</strong> An ID is the framework ID, a colon, and a slug of the reference, for
                     example <Code>eu-ai-act:art-14</Code>. In an ID, a hyphen joins the two ends of an unbroken range, and
-                    an underscore joins items that are not contiguous: <Code>mas-airg:4.10_4.12-4.13</Code> covers
+                    an underscore joins parts that are not contiguous. So <Code>mas-airg:4.10_4.12-4.13</Code> covers
                     paragraphs 4.10, 4.12, and 4.13, and not 4.11.
                   </li>
                   <li>
@@ -800,7 +800,7 @@ export default function MethodologyPage() {
                       </li>
                       <li>
                         <strong>Consistency.</strong> The adjudicator retyped {n(rec.retyped_for_consistency)} agreed
-                        mappings to follow rule M1, as the reviewer had asked once the rule was settled.
+                        mappings to follow rule M1, as the reviewer had asked once adjudication settled the rule.
                       </li>
                     </ul>
                     <Disclosure title="Disputes by framework" testId="adjudication-by-framework">
@@ -869,8 +869,8 @@ export default function MethodologyPage() {
                       ]}
                     />
                     <p className="text-sm">
-                      The first column comes from the decision log. The second comes from the data on this site, so it moves
-                      as the data changes. At adjudication, weighted coverage fell by 0 to 5 percentage points for 12 of the
+                      The first column comes from the decision log. The second comes from the dataset in this release, so
+                      it moves as the data changes. At adjudication, weighted coverage fell by 0 to 5 percentage points for 12 of the
                       14 frameworks. It rose by 1 point for MindForge because of the added mappings. It fell from 9 to 0 for
                       NIST AI 600-1 under rule M3.
                     </p>
@@ -984,13 +984,13 @@ export default function MethodologyPage() {
                       The project maps every framework to one library of {cw.controls.length} controls in{" "}
                       {cw.domains.length} domains and compares frameworks through it. With {fwCount} frameworks, pairwise
                       mapping would need {n(pairwise)} separate crosswalks, and each new framework would add one per
-                      existing framework. The hub design needs one mapping file per framework and gives a consuming
+                      existing framework. The library design needs one mapping file per framework and gives a consuming
                       application a stable list of controls to key on. The cost: every comparison between two frameworks
                       passes through two judgement calls, so the gap analysis is indicative.
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-semibold">How the controls and domains were chosen</dt>
+                    <dt className="font-semibold">How the project chose the controls and domains</dt>
                     <dd className="mt-1">
                       The project drafted the library before any mapping. It has added, changed, or removed no control
                       since, including in adjudication, because the library is a contract with a consuming application.{" "}
@@ -1020,7 +1020,7 @@ export default function MethodologyPage() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-semibold">AI agents for drafting and review, and how disputes are decided</dt>
+                    <dt className="font-semibold">AI agents for drafting and review, and how the adjudicator decides disputes</dt>
                     <dd className="mt-1">
                       3 separate roles, all AI agents: drafters, reviewers that saw only the stored rationale, and an
                       adjudicator that did neither.
@@ -1100,8 +1100,8 @@ export default function MethodologyPage() {
                 </SubHeading>
                 <p>
                   Requirements on {CONTROL_GAPS.length} themes had no good home in the control library. The project added
-                  no control, because the library is a shared contract. 2 themes are the strongest candidates for a later
-                  version, because several of the Singapore core 5 frameworks raise them: environmental impact and
+                  no control, because the library is a shared contract. Several of the Singapore core 5 frameworks raise 2
+                  themes, which makes them the strongest candidates for a later version: environmental impact and
                   sustainability, and AI strategy and the case for using AI at all. A use-case-level check against the
                   firm&apos;s own values (FEAT Principle 5) is a third.
                 </p>
@@ -1161,8 +1161,8 @@ export default function MethodologyPage() {
                   </li>
                   <li>
                     ISO/IEC 42001 is a paywalled standard. For it, the dataset holds only clause and control IDs, short
-                    titles, and the project&apos;s own one-line summaries of at most 200 characters, a limit the validator
-                    enforces. Its framework page says &ldquo;identifiers and titles only&rdquo;.
+                    titles, and the project&apos;s own one-line summaries. The validator holds each summary to 200
+                    characters. Its framework page says &ldquo;identifiers and titles only&rdquo;.
                   </li>
                   <li>The framework documents remain the property of their publishers. Read the source for the text.</li>
                 </ul>

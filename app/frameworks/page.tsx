@@ -17,7 +17,7 @@ export default function FrameworksPage() {
     <>
       <PageHeader
         title="Frameworks"
-        intro="Choose a framework to read its requirements and the canonical controls they map to. Coverage is not compliance."
+        intro="Choose a framework to read its requirements and the controls they map to. Coverage is not compliance."
       />
       <PageBody>
         <FrameworksList frameworks={frameworks} coverage={coverage} />

@@ -23,8 +23,8 @@ export default function MatrixPage() {
                 <ul>
                   <li>Each row is a control and each column a framework. The legend names the cell levels.</li>
                   <li>
-                    “Frameworks” counts the frameworks shown that cover the control in full or in part. Select its header
-                    or a sort button to order by it.
+                    The “Frameworks” column counts the frameworks shown that cover the control in full or in part. Select
+                    its header, or choose a sort order, to rank by it.
                   </li>
                   <li>Filters change the controls shown, and so the percentages. Select a cell to see its requirements.</li>
                 </ul>

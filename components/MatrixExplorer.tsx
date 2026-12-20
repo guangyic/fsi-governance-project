@@ -266,7 +266,7 @@ function MatrixView({ frameworks, domains, controls, stages, mappings, query }: 
         <p role="status" aria-live="polite" className="text-sm" data-testid="matrix-count">
           Showing {plural(visibleControls.length, "control")} against{" "}
           {plural(visibleFrameworks.length, "framework")}
-          {sorted ? `, ${CONTROL_SORTS.find((s) => s.value === sort)!.label.toLowerCase()}, without domain rows` : ""}.
+          {sorted ? `, ${CONTROL_SORTS.find((s) => s.value === sort)!.label.toLowerCase()}, without domain groups` : ""}.
         </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {view === "grid" ? <CoverageLegend /> : null}

@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!fw) return {};
   return {
     title: fw.name,
-    description: `Requirements of ${fw.name} (${fw.publisher}, version ${fw.version}) and the canonical controls they map to.`,
+    description: `Requirements of ${fw.name} (${fw.publisher}, version ${fw.version}) and the controls they map to.`,
   };
 }
 
@@ -137,9 +137,9 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
         )}
         {idsOnly ? (
           <p className="mt-2 max-w-3xl text-sm" data-testid="content-policy-note">
-            <strong>Identifiers and titles only.</strong> The source text is not freely available, so the dataset holds only
-            clause and control IDs, short titles, and the project&rsquo;s own one-line summaries. Refer to your licensed
-            copy for the text.
+            <strong>Identifiers and titles only.</strong> The source text is not freely available. The dataset holds only
+            clause and control IDs, short titles, and the project&rsquo;s own one-line summaries. Read your licensed copy
+            for the text.
           </p>
         ) : null}
       </PageHeader>
@@ -224,7 +224,7 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
                   : "Summaries in the project's own words, with links to the source."}
               </Row>
               <Row term="Coverage">
-                Maps to {coverage.covered} of {plural(coverage.total, "canonical control")} ({coverage.percent}%).{" "}
+                Maps to {coverage.covered} of {plural(coverage.total, "control")} ({coverage.percent}%).{" "}
                 <Link href="/methodology/#coverage" className="link text-sm">
                   How coverage is computed
                 </Link>
@@ -241,8 +241,8 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
               testId="incoming-links"
             >
               <p className="mb-4 max-w-3xl text-sm text-muted">
-                {plural(incoming.length, "link")} from requirements of other frameworks to {fw.short_name}. If a note says the
-                source cites an earlier numbering, this page shows the current reference and the note keeps the earlier one.
+                {plural(incoming.length, "link")} from requirements of other frameworks to {fw.short_name}. Where a source cites
+                an earlier numbering, the link shows the current reference and its note keeps the earlier one.
               </p>
               <ul className="space-y-2">
                 {incoming.map((l) => (

@@ -111,7 +111,7 @@ export default function AboutPage() {
               AI agents drafted, reviewed, and adjudicated the mappings, and no human has yet checked each decision.
               Drafters worked to a written mapping guide. Separate AI reviewers challenged each mapping, and a third AI
               agent decided every dispute and recorded the reason.
-              {rec ? ` The reviewers checked ${n(rec.reviewed)} items, and the adjudicator recorded ${n(rec.decided)} decisions.` : ""}{" "}
+              {rec ? ` The reviewers checked ${n(rec.reviewed)} mappings and links, and the adjudicator recorded ${n(rec.decided)} decisions.` : ""}{" "}
               <Link href="/methodology/" className="link">
                 Read the methodology
               </Link>{" "}

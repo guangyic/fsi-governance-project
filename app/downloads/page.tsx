@@ -32,7 +32,7 @@ const n = (value: number) => value.toLocaleString("en-GB");
 const TABLE = (name: string) => `\`your_project.crosswalk.${name}\``;
 
 /** Coverage by framework, computed the way the matrix computes it. */
-const COVERAGE_SQL = `-- Coverage of the canonical controls by each framework, computed as on the matrix page.
+const COVERAGE_SQL = `-- Coverage of the controls by each framework, computed as on the matrix page.
 -- A framework's strength on a control is its strongest mapping to that control:
 -- equivalent or broader = 1, partial or narrower = 0.5, related = 0.
 WITH strength AS (
@@ -65,7 +65,7 @@ GROUP BY s.framework_id, t.controls
 ORDER BY weighted_coverage_percent DESC, s.framework_id;`;
 
 /** A join across two files on requirement_id. */
-const JOIN_SQL = `-- Requirements that no canonical control covers: no mapping at all, or related mappings only.
+const JOIN_SQL = `-- Requirements that no control covers: no mapping at all, or related mappings only.
 SELECT
   r.framework_id,
   r.requirement_id,
@@ -89,7 +89,7 @@ ORDER BY control_id, stage_id;`;
 const VERSION_NOTES: Record<string, ReactNode> = {
   "1.0.0": (
     <p>
-      Initial version. It defined the canonical control library, with each control&apos;s ID, domain, title, summary,
+      Initial version. It defined the control library, with each control&apos;s ID, domain, title, summary,
       risk tier applicability, and evidence examples. It also defined the framework files with their requirements, the
       mappings with relationship, rationale, and confidence, and the crosswalk.json bundle.
     </p>
@@ -118,7 +118,7 @@ const VERSION_NOTES: Record<string, ReactNode> = {
   ),
   "1.2.0": (
     <>
-      <p>Additive in the schema. No field changed or went away, and the canonical control fields are untouched.</p>
+      <p>Additive in the schema. No field changed or went away, and the control fields are untouched.</p>
       <ul className="list-disc space-y-1 pl-6">
         <li>
           A <Code>target_scope</Code> on each link between frameworks (requirement, section, or framework). A link to a
@@ -132,7 +132,7 @@ const VERSION_NOTES: Record<string, ReactNode> = {
       <p>Data changes in the same release, which alter IDs and values but not the schema:</p>
       <ul className="list-disc space-y-1 pl-6">
         <li>
-          The project renamed 5 MAS AIRG requirement IDs that read as unbroken ranges and were not. No canonical control ID
+          The project renamed 5 MAS AIRG requirement IDs that read as unbroken ranges and were not. No control ID
           changed.
         </li>
         <li>
@@ -290,7 +290,7 @@ bq load --source_format=CSV --skip_leading_rows=1 --allow_quoted_newlines \\
                 and <Code>risk_id</Code>.
               </li>
               <li>
-                Changes follow semantic versioning, and the project never renumbers or reuses a canonical control ID.
+                Changes follow semantic versioning, and the project never renumbers or reuses a control ID.
               </li>
             </InShort>
           </Section>
@@ -532,7 +532,7 @@ bq load --source_format=CSV --skip_leading_rows=1 --allow_quoted_newlines \\
                 .
               </p>
               <CodeBlock label="Coverage query (BigQuery SQL)" code={COVERAGE_SQL} testId="sql-example" />
-              <Disclosure title="What it returns on this release" testId="sql-expected">
+              <Disclosure title="What it returns in this release" testId="sql-expected">
                 <div className="prose-block">
                   <p className="text-sm">
                     The build computed this table with the same functions the matrix uses. If your result differs, check
@@ -561,7 +561,7 @@ bq load --source_format=CSV --skip_leading_rows=1 --allow_quoted_newlines \\
               <SubHeading>Joining two files</SubHeading>
               <p>
                 A left join keeps the rows that have no match. This query lists the requirements that no control covers,
-                which the gap analysis shows as not assessed. On this release it returns{" "}
+                which the gap analysis shows as not assessed. In this release it returns{" "}
                 {plural(uncoveredRequirements, "row")}.
               </p>
               <CodeBlock label="Join query (BigQuery SQL)" code={JOIN_SQL} testId="sql-join-example" />
@@ -587,14 +587,14 @@ bq load --source_format=CSV --skip_leading_rows=1 --allow_quoted_newlines \\
                 <li>Rename each sheet after its file, without .csv, for example mappings and requirements.</li>
               </ol>
               <p>
-                To bring a column from one sheet into another, look it up on the shared ID. For example, to show each
-                requirement&apos;s summary next to its mappings, put this in the first empty column of row 2 of the
-                mappings sheet and fill it down:
+                To bring a column from one sheet into another, look it up on the shared ID. For example, this formula
+                shows each requirement&apos;s summary next to its mappings. Put it in the first empty column of row 2 of
+                the mappings sheet, and fill it down:
               </p>
               <CodeBlock label="Google Sheets formula" code={lookupFormula} testId="sheets-formula" />
               <p>
-                Column {reqIdCol} of mappings.csv is <Code>requirement_id</Code>. For a count of mappings by framework and
-                relationship, insert a pivot table on the mappings sheet with <Code>framework_id</Code> as rows,{" "}
+                Column {reqIdCol} of mappings.csv is <Code>requirement_id</Code>. To count mappings by framework and
+                relationship, insert a pivot table on the mappings sheet. Set <Code>framework_id</Code> as rows,{" "}
                 <Code>relationship</Code> as columns, and the count of <Code>control_id</Code> as values.
               </p>
             </Block>
@@ -602,8 +602,8 @@ bq load --source_format=CSV --skip_leading_rows=1 --allow_quoted_newlines \\
             <Block id="schema" title="Schema version and stability" testId="schema">
               <p>
                 This release follows schema version <strong data-testid="schema-version">{cw.schema_version}</strong>. The
-                schema is a contract with a companion application, an AI use-case triage app, which reads the risk tier
-                applicability and evidence examples of the canonical controls.
+                schema is a contract with a companion application, an AI use-case triage app. That app reads the risk tier
+                applicability and evidence examples of the controls.
               </p>
               <SubHeading>What the project promises</SubHeading>
               <ul className="list-disc space-y-2 pl-6">
@@ -613,7 +613,7 @@ bq load --source_format=CSV --skip_leading_rows=1 --allow_quoted_newlines \\
                   schema files or to the shape of crosswalk.json.
                 </li>
                 <li>
-                  <strong>Stable control IDs.</strong> The project never renumbers or reuses a canonical control ID. The
+                  <strong>Stable control IDs.</strong> The project never renumbers or reuses a control ID. The
                   control fields (ID, domain, title, summary, risk tier applicability, and evidence examples) have kept their
                   shape since version 1.0.0.
                 </li>

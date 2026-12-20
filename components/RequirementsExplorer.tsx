@@ -107,7 +107,7 @@ function RowDetail({ r, frameworkSourceUrl, showLinks }: { r: RequirementRow; fr
       </p>
 
       {r.mappings.length > 0 ? (
-        <ul className="space-y-2" aria-label={`Canonical controls mapped to ${r.ref}`}>
+        <ul className="space-y-2" aria-label={`Controls mapped to ${r.ref}`}>
           {r.mappings.map((m) => (
             <li
               key={m.control_id}
@@ -134,14 +134,14 @@ function RowDetail({ r, frameworkSourceUrl, showLinks }: { r: RequirementRow; fr
         </ul>
       ) : (
         <p className="rounded-md border border-dashed border-line-strong p-3" data-testid="unmapped">
-          <span className="font-medium">Not mapped to a canonical control.</span>{" "}
-          {r.unmapped_reason ? `Reason: ${r.unmapped_reason}` : "No canonical control maps to this requirement."}
+          <span className="font-medium">Not mapped to a control.</span>{" "}
+          {r.unmapped_reason ? `Reason: ${r.unmapped_reason}` : "No control maps to this requirement."}
         </p>
       )}
 
       {showLinks && r.links.length > 0 ? (
         <div data-testid="cross-references">
-          <p className="font-semibold">{plural(r.links.length, "cross-reference")}</p>
+          <p className="font-semibold">{plural(r.links.length, "link to another framework", "links to other frameworks")}</p>
           <ul className="mt-1.5 space-y-2">
             {r.links.map((l) => (
               <LinkItem key={`${l.target_framework_id}|${l.target_ref}`} link={l} direction="out" />
@@ -190,7 +190,7 @@ export default function RequirementsExplorer({
         </h2>
         <div className="w-full sm:flex sm:w-auto sm:items-center sm:gap-3">
           <label htmlFor={inputId} className="mb-1 block shrink-0 text-sm font-medium sm:mb-0">
-            Filter requirements
+            Search requirements
           </label>
           <input
             id={inputId}
@@ -222,7 +222,7 @@ export default function RequirementsExplorer({
             Show links to other frameworks
           </label>
         ) : null}
-        <ExpandAll target={LIST_ID} openLabel="Show all rationales" closeLabel="Collapse all" className="sm:ml-auto" />
+        <ExpandAll target={LIST_ID} openLabel="Show all rationales" closeLabel="Hide all rationales" className="sm:ml-auto" />
       </div>
 
       <div className="mb-3 mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
@@ -236,7 +236,7 @@ export default function RequirementsExplorer({
         </Link>
       </div>
 
-      {visible.length === 0 ? <p>No requirements match this search. Clear the filter box to see them all.</p> : null}
+      {visible.length === 0 ? <p>No requirements match this search. Clear the search box to see them all.</p> : null}
 
       <div id={LIST_ID} className="space-y-2">
         {sections.map((group, i) => (

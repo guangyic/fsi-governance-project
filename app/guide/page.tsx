@@ -242,7 +242,7 @@ export default function GuidePage() {
                       as the one you want to check.
                     </>,
                     <>
-                      Read the four counts: <GapBadge status="gap" />, <GapBadge status="partly-covered" />,{" "}
+                      Read the 4 counts: <GapBadge status="gap" />, <GapBadge status="partly-covered" />,{" "}
                       <GapBadge status="covered" />, and <GapBadge status="not-assessed" />.
                     </>,
                     <>Below them, read the controls that {target.short_name} calls for and {baseline.short_name} does not cover.</>,
@@ -332,52 +332,58 @@ export default function GuidePage() {
             <div className="max-w-3xl border-t border-line">
               <Reading id="read-matrix" title="Compare frameworks" more={{ href: "/methodology/#coverage", label: "How coverage is computed" }}>
                 <p>
-                  Each row is a control and each column a framework. A cell shows the framework&rsquo;s strongest mapping
-                  to the control: Full, Partial, Related only, or blank for no mapping.
+                  Each row is a control and each column a framework. A cell shows the framework&rsquo;s strongest mapping:
+                  Full, Partial, Related only, or blank. Select a cell to open the control page at that framework&rsquo;s row.
                 </p>
                 <p>
-                  The percentage under each framework is its coverage of the controls shown, so filters change it. The
-                  Frameworks column counts the frameworks shown that cover a control at Full or Partial. Select a cell to
-                  see the requirements behind it.
+                  The &ldquo;Frameworks&rdquo; column counts the frameworks shown that cover the control. Choose &ldquo;Most
+                  agreed first&rdquo; or &ldquo;Least covered first&rdquo; to sort by it. &ldquo;Filters&rdquo; holds the
+                  grid or list layout and the lifecycle stages. Filters change the percentages.
                 </p>
               </Reading>
               <Reading id="read-gap" title="Compare two frameworks" more={{ href: "/methodology/#gap-analysis", label: "How the gap analysis is computed" }}>
                 <p>
-                  Choose the framework you already follow and the one you want to check. The tool tests each requirement
-                  of the second through the controls it calls for.
+                  Choose a framework under &ldquo;You already follow&rdquo; and one under &ldquo;You want to check&rdquo;,
+                  or start from an example. 4 counts sort the second framework&rsquo;s requirements: Gap, Partly covered,
+                  Covered, and Not assessed.
                 </p>
                 <p>
-                  Each count states what its result means. The control list shows what the second framework needs that
-                  the first lacks. Covered means the controls overlap, not that you comply.
+                  2 lists name the controls the second framework calls for that the first does not cover, or covers only
+                  in part. Select a requirement to see each control and its rationale. Covered means the controls
+                  overlap, not that you comply.
                 </p>
               </Reading>
               <Reading id="read-frameworks" title="Frameworks" more={{ href: "/methodology/#verification", label: "Verification levels" }}>
                 <p>
-                  A framework&rsquo;s page groups its requirements by the framework&rsquo;s own sections. Each row shows a
-                  requirement&rsquo;s reference, title, and mapped controls.
+                  A framework&rsquo;s page groups its requirements by the framework&rsquo;s own sections. Each row shows
+                  the reference, title, and mapped controls. Use the search box to find a requirement or control.
                 </p>
                 <p>
-                  Select a row for the summary, the source link, and each mapping&rsquo;s labels and rationale. Turn on
-                  &ldquo;Show links to other frameworks&rdquo; to see the cross-references a framework publishes.
+                  Select a row for the summary, the source, and each mapping&rsquo;s labels and rationale. &ldquo;Show all
+                  rationales&rdquo; opens every row. Tick &ldquo;Show links to other frameworks&rdquo;, where offered, to
+                  add them to each row.
                 </p>
               </Reading>
               <Reading id="read-controls" title="Control library">
                 <p>
-                  The control library lists every control by domain, with the number of frameworks that cover it. A
-                  control&rsquo;s page shows its statement, synthetic evidence examples, risk tiers, and lifecycle stages.
+                  The control library lists every control by domain, with how many of the {cw.frameworks.length} frameworks
+                  cover it. Search by keyword or ID, choose a sort order, or set a lifecycle stage under
+                  &ldquo;Filters&rdquo;.
                 </p>
                 <p>
-                  Below them, each framework row shows its strongest coverage level. Select a row for the requirements,
-                  types, and rationales behind it.
+                  A control&rsquo;s page shows its statement, synthetic evidence examples, risk tiers, and lifecycle
+                  stages. Each framework row below shows its strongest coverage level. Select a row, or &ldquo;Expand
+                  all&rdquo;, for the requirements and rationales.
                 </p>
               </Reading>
               <Reading id="read-risks" title="AI risks" more={{ href: "/methodology/#risk-taxonomy", label: "About the risk taxonomy" }}>
                 <p>
-                  AI risks lists the risks of the {taxonomy?.name ?? "risk taxonomy"}, grouped by its own dimensions.
-                  Select a risk for its full definition and the reason each control mitigates it.
+                  AI risks lists the risks of the {taxonomy?.name ?? "risk taxonomy"} by dimension. Each row shows the risk,
+                  any ABS top risk tag, a short definition, and the IDs of its controls.
                 </p>
                 <p>
-                  These risk-to-control mappings are analyst judgement unless labelled official. They do not count
+                  Choose a dimension, tick &ldquo;ABS top risks only&rdquo;, or set a stage under &ldquo;Filters&rdquo;.
+                  Select a risk for its full definition and &ldquo;Why these controls&rdquo;. These mappings do not count
                   towards the coverage or gap figures.
                 </p>
               </Reading>
@@ -489,8 +495,8 @@ export default function GuidePage() {
                 framework publishes itself.
               </Term>
               <Term id="mapping" term="Mapping">
-                A link from one requirement to one canonical control. It records a relationship type, confidence, origin,
-                review status, rationale, and source.
+                The connection from one requirement to one canonical control. It records a relationship type, confidence,
+                origin, review status, rationale, and source.
               </Term>
               <Term id="origin" term="Origin">
                 Who made a mapping: official (the framework&rsquo;s own authors published it) or analyst (the

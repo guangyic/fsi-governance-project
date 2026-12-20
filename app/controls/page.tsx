@@ -29,7 +29,7 @@ export default function ControlsPage() {
       <PageHeader
         title="Control library"
         tabs={<SectionTabs section="controls" current="/controls/" />}
-        intro={`The ${cw.controls.length} controls, in ${cw.domains.length} domains, that the crosswalk maps framework requirements to. Select a control for its evidence examples and mappings.`}
+        intro={`The crosswalk maps framework requirements to these ${cw.controls.length} controls in ${cw.domains.length} domains. Select a control for its evidence examples and mappings.`}
       />
       <PageBody className="pt-5! sm:pt-6!">
         <ControlsExplorer
