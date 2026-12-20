@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { NATURE_LABEL, NatureBadge, StatusBadge } from "@/components/Badges";
+import { NATURE_LABEL, StatusBadge } from "@/components/Badges";
 import { LinkItem, type LinkRow } from "@/components/LinkItem";
 import RequirementsExplorer, { type RequirementRow } from "@/components/RequirementsExplorer";
-import { ExternalLink, FactList, PageBody, PageHeader, PageHelp, disclosureClass } from "@/components/ui";
+import { ClampedText } from "@/components/frameworks/ClampedText";
+import { FrameworkStats } from "@/components/frameworks/FrameworkStats";
+import { FrameworkSwitcher } from "@/components/frameworks/FrameworkSwitcher";
+import { Disclosure, ExternalLink, PageBody, PageHeader, secondaryButtonClass } from "@/components/ui";
 import {
   buildCoverageIndex,
   formatDate,
   frameworkCoverage,
+  fsiLensFrameworks,
   getFramework,
   incomingLinks,
   linksForRequirement,
@@ -18,6 +22,7 @@ import {
   requirementsForFramework,
 } from "@/lib/crosswalk";
 import { getCrosswalk } from "@/lib/data";
+import { LENS_LABEL } from "@/lib/site";
 
 type Params = { id: string };
 
@@ -41,7 +46,7 @@ function Row({ term, children }: { term: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
       <dt className="text-sm font-medium text-muted">{term}</dt>
-      <dd>{children}</dd>
+      <dd className="min-w-0">{children}</dd>
     </div>
   );
 }
@@ -87,111 +92,91 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
     unmapped_reason: unmappedReason.get(r.id),
   }));
   const coverage = frameworkCoverage(buildCoverageIndex(fwMappings), fw.id, cw.controls);
-  const unmappedCount = rows.filter((r) => r.mappings.length === 0).length;
+  const idsOnly = fw.content_policy === "ids-and-titles-only";
+  const sourceLine = (
+    <p className="text-sm text-muted" data-testid="framework-source">
+      <ExternalLink href={fw.source_url}>Official source</ExternalLink> · retrieved{" "}
+      <time dateTime={fw.retrieved_on}>{formatDate(fw.retrieved_on)}</time> ·{" "}
+      <a href="#framework-details" className="link">
+        Version, status, and sources
+      </a>
+    </p>
+  );
 
   return (
     <>
       <PageHeader
         breadcrumb={[{ href: "/frameworks/", label: "Frameworks" }, { label: fw.short_name }]}
-        eyebrow={fw.short_name}
         title={fw.name}
         intro={
-          <>
-            {fw.publisher} · {fw.jurisdiction}
-          </>
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>
+              {fw.publisher} · {fw.jurisdiction}
+            </span>
+            {fw.status !== "final" ? <StatusBadge status={fw.status} /> : null}
+          </span>
         }
       >
-        <div className="flex flex-wrap items-center gap-1.5">
-          <StatusBadge status={fw.status} />
-          <NatureBadge nature={fw.nature} />
-          {fw.fsi_lens ? (
-            <span className="inline-flex items-center rounded border border-line-strong px-2 py-0.5 text-xs font-medium leading-5">
-              Singapore core 5
-            </span>
-          ) : null}
-        </div>
-        <div className="mt-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <FactList
-            facts={[
-              { label: rows.length === 1 ? "Requirement" : "Requirements", value: rows.length },
-              { label: fwMappings.length === 1 ? "Mapping" : "Mappings", value: fwMappings.length },
-              { label: "Canonical controls covered", value: `${coverage.covered} of ${coverage.total} (${coverage.percent}%)` },
-            ]}
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <FrameworkStats
+            requirements={rows.length}
+            mappings={fwMappings.length}
+            covered={`${coverage.covered} of ${coverage.total} (${coverage.percent}%)`}
           />
-          <a href="#requirements-heading" className="link inline-block py-1 text-sm font-medium">
-            Jump to requirements
-          </a>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3 lg:ml-auto">
+            <Link href={`/gap/?baseline=${fw.id}`} className={secondaryButtonClass} data-testid="compare-framework">
+              Compare with another framework
+            </Link>
+            <FrameworkSwitcher current={fw.id} frameworks={cw.frameworks.map(({ id, short_name }) => ({ id, short_name }))} />
+          </div>
         </div>
-        <div className="mt-5">
-          <PageHelp guideHref="/guide/#read-frameworks" guideLabel="reading a framework">
-            <ul>
-              <li>
-                &ldquo;About this framework&rdquo; gives the version, status, official source, and the date the source was
-                checked. Coverage counts the canonical controls this framework maps to in full or in part.
-              </li>
-              <li>
-                Each requirement lists the canonical controls it maps to. The labels on a mapping say who made it, how much
-                of the control the requirement asks for, how firm the basis is, and whether a reviewer agreed.
-              </li>
-              <li>
-                Links to other frameworks are direct cross-references between frameworks. Their origin label says whether
-                the framework&rsquo;s own authors published them.
-              </li>
-            </ul>
-          </PageHelp>
-        </div>
+        {fw.description ? (
+          <ClampedText text={fw.description} className="mt-4" footer={sourceLine} />
+        ) : (
+          <div className="mt-4">{sourceLine}</div>
+        )}
+        {idsOnly ? (
+          <p className="mt-2 max-w-3xl text-sm" data-testid="content-policy-note">
+            <strong>Identifiers and titles only.</strong> The source text is not freely available, so the dataset holds only
+            clause and control IDs, short titles, and the project&rsquo;s own one-line summaries. Refer to your licensed
+            copy for the text.
+          </p>
+        ) : null}
       </PageHeader>
 
-      <PageBody>
-        <nav aria-label="Switch framework" className="mb-10">
-          <p className="mb-2 text-sm font-medium text-muted" aria-hidden="true">
-            Switch framework
-          </p>
-          <ul className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0">
-            {cw.frameworks.map((f) => (
-              <li key={f.id} className="shrink-0">
-                <Link
-                  href={`/frameworks/${f.id}/`}
-                  aria-current={f.id === fw.id ? "page" : undefined}
-                  className={`inline-flex min-h-9 items-center whitespace-nowrap rounded-md border px-2.5 py-1 text-sm font-medium ${
-                    f.id === fw.id
-                      ? "border-accent bg-accent text-accent-ink"
-                      : "border-line-strong bg-page text-ink hover:bg-surface"
-                  }`}
-                >
-                  {f.short_name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <PageBody className="space-y-10">
+        <section aria-labelledby="requirements-heading">
+          <RequirementsExplorer requirements={rows} frameworkSourceUrl={fw.source_url} headingId="requirements-heading" />
+        </section>
 
-        <section aria-labelledby="about-heading" className="mb-14">
-          <h2 id="about-heading" className="text-2xl font-semibold tracking-tight">
-            About this framework
-          </h2>
-          <p className="mt-3 max-w-3xl">{fw.description}</p>
-          <dl className="mt-5 max-w-5xl divide-y divide-line border-y border-line" data-testid="framework-meta">
-            <Row term="Publisher">{fw.publisher}</Row>
-            <Row term="Jurisdiction">{fw.jurisdiction}</Row>
-            <Row term="Version">{fw.version}</Row>
-            <Row term="Status">
-              <StatusBadge status={fw.status} />
-              {fw.status_note ? <p className="mt-1.5 max-w-3xl text-sm">{fw.status_note}</p> : null}
-            </Row>
-            <Row term="Nature">{NATURE_LABEL[fw.nature]}</Row>
-            {fw.published_on ? <Row term="Published">{formatDate(fw.published_on)}</Row> : null}
-            {fw.effective_on ? <Row term="Effective">{formatDate(fw.effective_on)}</Row> : null}
-            <Row term="Source">
-              <ExternalLink href={fw.source_url}>Official source</ExternalLink>
-              <span className="text-sm text-muted">
-                {" "}
-                (retrieved <time dateTime={fw.retrieved_on}>{formatDate(fw.retrieved_on)}</time>)
-              </span>
+        <div className="space-y-2">
+          <Disclosure id="framework-details" title="Version, status, and sources" level={2}>
+            <dl className="max-w-5xl divide-y divide-line" data-testid="framework-meta">
+              <Row term="Publisher">{fw.publisher}</Row>
+              <Row term="Jurisdiction">{fw.jurisdiction}</Row>
+              <Row term="Version">{fw.version}</Row>
+              <Row term="Status">
+                <StatusBadge status={fw.status} />
+                {fw.status_note ? <p className="mt-1.5 max-w-3xl text-sm">{fw.status_note}</p> : null}
+              </Row>
+              <Row term="Nature">{NATURE_LABEL[fw.nature]}</Row>
+              {fw.fsi_lens ? (
+                <Row term={LENS_LABEL}>
+                  Yes: one of the {fsiLensFrameworks(cw.frameworks).length} frameworks in this preset.
+                </Row>
+              ) : null}
+              {fw.published_on ? <Row term="Published">{formatDate(fw.published_on)}</Row> : null}
+              {fw.effective_on ? <Row term="Effective">{formatDate(fw.effective_on)}</Row> : null}
+              <Row term="Source">
+                <ExternalLink href={fw.source_url}>Official source</ExternalLink>
+                <span className="text-sm text-muted">
+                  {" "}
+                  (retrieved {formatDate(fw.retrieved_on)})
+                </span>
+              </Row>
               {fw.additional_sources?.length ? (
-                <details className="mt-1.5">
-                  <summary className={disclosureClass}>{plural(fw.additional_sources.length, "further source")}</summary>
-                  <ul className="mt-2 space-y-1 text-sm">
+                <Row term="Further sources">
+                  <ul className="space-y-1 text-sm">
                     {fw.additional_sources.map((s) => (
                       <li key={s.url}>
                         <ExternalLink href={s.url}>{s.title}</ExternalLink>
@@ -199,14 +184,11 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
                       </li>
                     ))}
                   </ul>
-                </details>
+                </Row>
               ) : null}
-            </Row>
-            {fw.timeline?.length ? (
-              <Row term="Timeline">
-                <details>
-                  <summary className={disclosureClass}>{plural(fw.timeline.length, "dated event")}</summary>
-                  <ol className="mt-2 space-y-1.5">
+              {fw.timeline?.length ? (
+                <Row term="Timeline">
+                  <ol className="space-y-1.5">
                     {fw.timeline.map((t) => (
                       <li key={`${t.date}-${t.event}`} className="grid gap-x-3 sm:grid-cols-[9.5rem_1fr]">
                         <time dateTime={t.date} className="font-medium tabular-nums">
@@ -225,73 +207,51 @@ export default async function FrameworkPage({ params }: { params: Promise<Params
                       </li>
                     ))}
                   </ol>
-                </details>
-              </Row>
-            ) : null}
-            {fw.change_notes?.length ? (
-              <Row term="Change notes">
-                <details>
-                  <summary className={disclosureClass}>
-                    {plural(fw.change_notes.length, "change note")}
-                  </summary>
-                  <ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-sm">
+                </Row>
+              ) : null}
+              {fw.change_notes?.length ? (
+                <Row term="Change notes">
+                  <ul className="max-w-3xl list-disc space-y-1 pl-5 text-sm">
                     {fw.change_notes.map((n) => (
                       <li key={n}>{n}</li>
                     ))}
                   </ul>
-                </details>
+                </Row>
+              ) : null}
+              <Row term="Content policy">
+                {idsOnly
+                  ? "Identifiers and titles only, with the project's own one-line summaries."
+                  : "Summaries in the project's own words, with links to the source."}
               </Row>
-            ) : null}
-            <Row term="Content policy">
-              {fw.content_policy === "ids-and-titles-only" ? (
-                <p data-testid="content-policy-note">
-                  <strong>Identifiers and titles only.</strong> The source text is not freely available, so this dataset
-                  holds only clause and control identifiers, short titles, and our own one-line summaries. Refer to your
-                  licensed copy for the text.
-                </p>
-              ) : (
-                <p>Paraphrased summaries in our own words, with links to the source.</p>
-              )}
-            </Row>
-            <Row term="Coverage">
-              Maps to {coverage.covered} of {plural(coverage.total, "canonical control")} ({coverage.percent}%).{" "}
-              <Link href="/methodology/#coverage" className="link text-sm">
-                How coverage is computed
-              </Link>
-            </Row>
-          </dl>
-        </section>
+              <Row term="Coverage">
+                Maps to {coverage.covered} of {plural(coverage.total, "canonical control")} ({coverage.percent}%).{" "}
+                <Link href="/methodology/#coverage" className="link text-sm">
+                  How coverage is computed
+                </Link>
+              </Row>
+            </dl>
+          </Disclosure>
 
-        <section aria-labelledby="requirements-heading">
-          <h2 id="requirements-heading" className="scroll-mt-4 text-2xl font-semibold tracking-tight">
-            Requirements and mapped controls
-          </h2>
-          <p className="mb-5 mt-2 max-w-3xl text-muted">
-            {plural(rows.length, "requirement")} and {plural(fwMappings.length, "mapping")}.
-            {unmappedCount > 0
-              ? ` ${unmappedCount === 1 ? "1 requirement is" : `${unmappedCount} requirements are`} not mapped to any control; the reason is shown with each.`
-              : ""}
-          </p>
-          <RequirementsExplorer requirements={rows} />
-        </section>
-
-        {incoming.length > 0 ? (
-          <section aria-labelledby="incoming-heading" className="mt-12" data-testid="incoming-links">
-            <h2 id="incoming-heading" className="text-2xl font-semibold tracking-tight">
-              Links from other frameworks
-            </h2>
-            <p className="mb-4 mt-2 max-w-3xl text-muted">
-              {plural(incoming.length, "direct link")} from requirements of other frameworks to {fw.short_name}. Where a
-              note says that the source cites an earlier numbering, the reference shown here is the current one and the
-              earlier one is kept in the note.
-            </p>
-            <ul className="space-y-2">
-              {incoming.map((l) => (
-                <LinkItem key={`${l.requirement_id}|${l.target_ref}`} link={l} direction="in" />
-              ))}
-            </ul>
-          </section>
-        ) : null}
+          {incoming.length > 0 ? (
+            <Disclosure
+              id="incoming-links"
+              title="Links from other frameworks"
+              count={incoming.length}
+              level={2}
+              testId="incoming-links"
+            >
+              <p className="mb-4 max-w-3xl text-sm text-muted">
+                {plural(incoming.length, "link")} from requirements of other frameworks to {fw.short_name}. If a note says the
+                source cites an earlier numbering, this page shows the current reference and the note keeps the earlier one.
+              </p>
+              <ul className="space-y-2">
+                {incoming.map((l) => (
+                  <LinkItem key={`${l.requirement_id}|${l.target_ref}`} link={l} direction="in" />
+                ))}
+              </ul>
+            </Disclosure>
+          ) : null}
+        </div>
       </PageBody>
     </>
   );

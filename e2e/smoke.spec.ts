@@ -168,11 +168,14 @@ test.describe("framework detail", () => {
     await hydrated(page);
     await expectPageBasics(page);
     await expect(page.locator("h1")).toHaveText(fw.name);
+    // Version and publisher live in a closed disclosure; the official source and retrieval date stay visible.
     const meta = page.getByTestId("framework-meta");
     await expect(meta).toContainText(fw.publisher);
     await expect(meta).toContainText(fw.version);
-    await expect(meta.locator(`a[href="${fw.source_url}"]`).first()).toBeVisible();
-    await expect(meta.locator(`time[datetime="${fw.retrieved_on}"]`)).toBeVisible();
+    await expect(meta.locator(`a[href="${fw.source_url}"]`).first()).toBeAttached();
+    const source = page.getByTestId("framework-source");
+    await expect(source.locator(`a[href="${fw.source_url}"]`).first()).toBeVisible();
+    await expect(source.locator(`time[datetime="${fw.retrieved_on}"]`)).toBeVisible();
     await expect(page.getByTestId("requirement")).toHaveCount(requirements.length);
     await expect(page.getByTestId("mapping")).toHaveCount(mappings.length);
     const unmapped = requirements.filter((r) => !mappings.some((m) => m.requirement_id === r.id));
@@ -201,40 +204,23 @@ test.describe("framework detail", () => {
     await expect(shown).toHaveCount(requirements.length);
   });
 
-  test("the origin filter separates official from analyst mappings", async ({ page }) => {
-    // Prefer a framework that has both origins; any framework with mappings will do.
-    const hasOfficial = (id: string) =>
-      crosswalk.mappings.some((m) => m.framework_id === id && m.mapping_origin === "official") ||
-      crosswalk.requirement_links.some((l) => l.framework_id === id && l.mapping_origin === "official");
-    const fw = crosswalk.frameworks.find((f) => hasOfficial(f.id)) ?? sampleFramework;
-    const items = [
-      ...crosswalk.mappings.filter((m) => m.framework_id === fw.id),
-      ...crosswalk.requirement_links.filter((l) => l.framework_id === fw.id),
-    ];
-    const official = items.filter((i) => i.mapping_origin === "official").length;
-    const analyst = items.length - official;
-
+  test("mapping origin shows as plain text on each mapping, with no origin filter", async ({ page }) => {
+    // The origin filter was removed (every mapping today is analyst judgement); the origin stays on each mapping.
+    const fw = sampleFramework;
+    const mappings = crosswalk.mappings.filter((m) => m.framework_id === fw.id);
+    test.skip(mappings.length === 0, "the sample framework has no mappings");
+    const official = mappings.filter((m) => m.mapping_origin === "official").length;
     await page.goto(`/frameworks/${fw.id}/`);
     await hydrated(page);
-    const group = page.getByRole("group", { name: "Mapping origin" });
+    await expect(page.getByRole("group", { name: "Mapping origin" })).toHaveCount(0);
     const explorer = page.locator("section[aria-labelledby='requirements-heading']");
-    const shown = explorer.locator("[data-origin]:not(button)");
-    await expect(group.locator('button[data-origin="all"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(shown).toHaveCount(items.length);
-
-    await group.locator('button[data-origin="official"]').click();
-    await expect(group.locator('button[data-origin="official"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(group.locator('button[data-origin="all"]')).toHaveAttribute("aria-pressed", "false");
-    await expect(shown).toHaveCount(official);
-    await expect(explorer.locator('[data-origin="analyst"]:not(button)')).toHaveCount(0);
+    await expect(explorer.locator('[data-testid="mapping"][data-origin="official"]')).toHaveCount(official);
+    await expect(explorer.locator('[data-testid="mapping"][data-origin="analyst"]')).toHaveCount(mappings.length - official);
+    await page.getByTestId("expand-all").click();
+    const first = page.getByTestId("mapping").first();
+    await expect(first).toBeVisible();
+    await expect(first.getByTestId("mapping-facts")).toContainText(/Origin: (official|analyst)/);
     await expectAccessible(page);
-
-    await group.locator('button[data-origin="analyst"]').click();
-    await expect(shown).toHaveCount(analyst);
-    await expect(explorer.locator('[data-origin="official"]:not(button)')).toHaveCount(0);
-
-    await group.locator('button[data-origin="all"]').click();
-    await expect(shown).toHaveCount(items.length);
   });
 
   test("links between frameworks show on both ends", async ({ page }) => {
@@ -244,6 +230,9 @@ test.describe("framework detail", () => {
     const incomingToSource = crosswalk.requirement_links.filter((l) => l.target_framework_id === link.framework_id);
     await page.goto(`/frameworks/${link.framework_id}/`);
     await hydrated(page);
+    // Links out of a framework show once the reader turns them on; links in sit in their own section.
+    await expect(page.getByTestId("requirement-link")).toHaveCount(incomingToSource.length);
+    await page.getByLabel("Show links to other frameworks").check();
     await expect(page.getByTestId("requirement-link")).toHaveCount(outgoing.length + incomingToSource.length);
     await expect(page.getByTestId("requirement-link").first()).toContainText(/Origin: (official|analyst)/);
     await expect(page.getByTestId("link-note")).toHaveCount(

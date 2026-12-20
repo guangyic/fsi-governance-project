@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MappingBadges } from "@/components/MappingMeta";
+import { MappingFacts } from "@/components/Badges";
 import { ExternalLink } from "@/components/ui";
 import { anchorId } from "@/lib/crosswalk";
 import type { RequirementLink } from "@/lib/types";
@@ -14,39 +14,39 @@ export interface LinkRow extends RequirementLink {
   targets: { id: string; ref: string; title: string }[];
 }
 
-/** One direct link between frameworks. `direction` says which end the current page is. */
+/** One link between frameworks. `direction` says which end the current page is. Labels are plain text (spec rule 4). */
 export function LinkItem({ link, direction }: { link: LinkRow; direction: "out" | "in" }) {
   return (
     <li className="rounded-md border border-line bg-surface p-3" data-testid="requirement-link" data-origin={link.mapping_origin}>
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <p className="font-medium">
-          {direction === "out" ? (
-            <>
-              {link.target_framework_name ? (
-                <Link href={`/frameworks/${link.target_framework_id}/`} className="link">
-                  {link.target_framework_name}
-                </Link>
-              ) : (
-                link.target_framework_id
-              )}
-              : {link.target_ref}
-            </>
-          ) : (
-            <>
-              <Link href={`/frameworks/${link.framework_id}/#${anchorId("req", link.requirement_id)}`} className="link">
-                {link.source_framework_name} <span className="font-mono text-sm">{link.source_ref}</span> {link.source_title}
-              </Link>{" "}
-              cites {link.target_ref}
-            </>
-          )}
-        </p>
-        <MappingBadges mapping={link} />
+      <p className="font-medium">
+        {direction === "out" ? (
+          <>
+            {link.target_framework_name ? (
+              <Link href={`/frameworks/${link.target_framework_id}/`} className="link">
+                {link.target_framework_name}
+              </Link>
+            ) : (
+              link.target_framework_id
+            )}
+            : {link.target_ref}
+          </>
+        ) : (
+          <>
+            <Link href={`/frameworks/${link.framework_id}/#${anchorId("req", link.requirement_id)}`} className="link">
+              {link.source_framework_name} <span className="font-mono text-sm">{link.source_ref}</span> {link.source_title}
+            </Link>{" "}
+            cites {link.target_ref}
+          </>
+        )}
+      </p>
+      <div className="mt-1">
+        <MappingFacts mapping={link} />
       </div>
       {link.target_scope !== "requirement" ? (
         <p className="mt-2 text-sm text-muted" data-testid="link-scope">
           {link.target_scope === "section"
-            ? "Section-level link. The source names the section as a whole, not the individual paragraphs listed here."
-            : "Framework-level link. The source names the framework as a whole, not the individual requirements listed here."}
+            ? "Section-level link. The source names the whole section, not the paragraphs listed here."
+            : "Framework-level link. The source names the whole framework, not the requirements listed here."}
         </p>
       ) : null}
       {link.targets.length > 0 ? (

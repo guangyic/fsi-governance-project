@@ -8,8 +8,6 @@ import { crosswalk, expectAccessible, expectPageBasics, hydrated, lensFrameworks
 const TOOL_PAGES = [
   { path: "/matrix/", section: "read-matrix" },
   { path: "/gap/", section: "read-gap" },
-  { path: "/frameworks/", section: "read-frameworks" },
-  { path: `/frameworks/${sampleFramework.id}/`, section: "read-frameworks" },
   { path: `/controls/${sampleControl.id}/`, section: "read-controls" },
   { path: "/risks/", section: "read-risks" },
 ];
