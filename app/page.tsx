@@ -38,7 +38,7 @@ export default function HomePage() {
     <div>
       {/* First screen: who made it, what it is, who it is for, three ways in, and the compact diagram. From lg up
           the band fills the first screen, so the coverage table starts below it. */}
-      <div className="flex flex-col justify-center border-b border-line bg-surface lg:min-h-[calc(100svh-4rem-1px)]">
+      <div className="border-b border-line bg-surface">
         <section aria-labelledby="home-heading" data-testid="home-hero">
           <div className={`${containerClass} pt-8 sm:pt-12`}>
             <p className="mb-3 text-sm font-medium text-muted" data-testid="home-byline">
