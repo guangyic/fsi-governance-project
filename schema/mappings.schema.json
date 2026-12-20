@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/guangyic/fsi-governance-project/schema/mappings.schema.json",
+  "$id": "https://github.com/guangyic/sg-fi-ai-governance-crosswalk/schema/mappings.schema.json",
   "title": "Mapping file",
   "description": "Mappings from one framework's requirements to canonical controls. One entry per requirement and control pair.",
   "type": "object",

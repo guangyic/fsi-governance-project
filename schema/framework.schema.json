@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/guangyic/fsi-governance-project/schema/framework.schema.json",
+  "$id": "https://github.com/guangyic/sg-fi-ai-governance-crosswalk/schema/framework.schema.json",
   "title": "Framework file",
   "description": "One AI governance framework: its metadata, provenance, and the requirements that are mapped to canonical controls.",
   "type": "object",

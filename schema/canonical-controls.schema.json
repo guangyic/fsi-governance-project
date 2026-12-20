@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/guangyic/fsi-governance-project/schema/canonical-controls.schema.json",
+  "$id": "https://github.com/guangyic/sg-fi-ai-governance-crosswalk/schema/canonical-controls.schema.json",
   "title": "Canonical control library",
   "description": "The canonical AI governance controls that every framework requirement maps to. Shared contract with a companion AI use-case triage app, which consumes risk_tier_applicability and evidence_examples.",
   "type": "object",

@@ -73,7 +73,7 @@ export const DISCLAIMER =
   "AI agents drafted, reviewed, and adjudicated these mappings, and no human has yet checked each one. No regulator or standards body endorses them. Check the source documents before you rely on anything here.";
 
 /** Link to the source repository. Can be overridden at build time with NEXT_PUBLIC_REPO_URL. */
-export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || "https://github.com/guangyic/fsi-governance-project";
+export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || "https://github.com/guangyic/sg-fi-ai-governance-crosswalk";
 
 /** Where to report an error in the data or the site. */
 export const ISSUES_URL = `${REPO_URL}/issues`;

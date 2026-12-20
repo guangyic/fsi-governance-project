@@ -5,8 +5,8 @@ type: dataset
 authors:
   - family-names: Chua
     given-names: Guang Yi
-repository-code: "https://github.com/guangyic/fsi-governance-project"
-url: "https://fsi-governance-crosswalk.vercel.app"
+repository-code: "https://github.com/guangyic/sg-fi-ai-governance-crosswalk"
+url: "https://sg-fi-ai-governance-crosswalk.vercel.app"
 license:
   - CC-BY-4.0
   - MIT

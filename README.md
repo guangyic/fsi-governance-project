@@ -7,7 +7,7 @@ An open crosswalk of AI governance frameworks relevant to Singapore financial se
 
 **Author and maintainer:** [Guang Yi Chua](https://github.com/guangyic) ([LinkedIn](https://www.linkedin.com/in/guangyic))
 
-**Live explorer:** [fsi-governance-crosswalk.vercel.app](https://fsi-governance-crosswalk.vercel.app)
+**Live explorer:** [sg-fi-ai-governance-crosswalk.vercel.app](https://sg-fi-ai-governance-crosswalk.vercel.app)
 
 > **Not legal advice.** The mappings are analyst judgement, drafted with AI assistance. They are not endorsed by any regulator or standards body, and they do not show compliance with any framework. Check the source documents, and take professional advice, before relying on them.
 
@@ -243,6 +243,6 @@ Each heading below has a factual record of what was decided and where the reason
 - **Code** (the explorer, scripts, and tests): MIT. See [`LICENSE`](LICENSE).
 - **Data** (everything under `data/`, `dist/`, `schema/`, `review/`, and `fixtures/`): Creative Commons Attribution 4.0 International (CC BY 4.0). See [`LICENSE-DATA`](LICENSE-DATA).
 
-Copyright (c) 2026 Guang Yi Chua. If you reuse the data, a suitable credit is: "Guang Yi Chua, AI Governance Crosswalk for Financial Institutions, https://github.com/guangyic/fsi-governance-project, licensed under CC BY 4.0."
+Copyright (c) 2026 Guang Yi Chua. If you reuse the data, a suitable credit is: "Guang Yi Chua, AI Governance Crosswalk for Financial Institutions, https://github.com/guangyic/sg-fi-ai-governance-crosswalk, licensed under CC BY 4.0."
 
 The framework documents themselves belong to their publishers. This dataset holds only paraphrased summaries, identifiers, and short titles, with links to the sources.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/guangyic/fsi-governance-project/schema/crosswalk.schema.json",
+  "$id": "https://github.com/guangyic/sg-fi-ai-governance-crosswalk/schema/crosswalk.schema.json",
   "title": "Generated crosswalk bundle",
   "description": "Shape of /dist/crosswalk.json: all controls, frameworks, requirements, and mappings in one denormalised file.",
   "type": "object",
