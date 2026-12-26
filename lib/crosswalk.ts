@@ -625,6 +625,337 @@ export function searchRequirements<R extends Pick<Requirement, "ref" | "title" |
   return requirements.filter((r) => matchesQuery(query, [r.ref, r.title, r.summary, r.section]));
 }
 
+/**
+ * Hyphens and dashes count as spaces, so "third-party" finds "Third Party" and ids such as
+ * CC-GOV-01 still match, as long as both the query and the fields are loosened the same way.
+ */
+export function loosenText(value: string): string {
+  return value.replace(/[-\u2010-\u2013]/g, " ");
+}
+
+/** A searchable item prepared once: normalised, loosened haystack plus its distinct words. */
+export interface SearchIndex {
+  text: string;
+  words: readonly string[];
+}
+
+/** Words shorter than this are left out of the index used for close matching. */
+const MIN_INDEX_WORD = 3;
+/** Query terms shorter than this, or with a digit in them, must match exactly. */
+const MIN_CLOSE_TERM = 4;
+
+export function buildSearchIndex(fields: readonly (string | undefined)[]): SearchIndex {
+  const text = loosenText(normaliseText(fields.filter(Boolean).join(" \n ")));
+  const words = new Set<string>();
+  for (const word of text.match(/[\p{L}\p{N}]+/gu) ?? []) {
+    if (word.length >= MIN_INDEX_WORD) words.add(word);
+  }
+  return { text, words: [...words] };
+}
+
+function queryTerms(query: string): string[] {
+  return loosenText(normaliseText(query)).split(/\s+/).filter(Boolean);
+}
+
+/** Edits allowed for a term that may match closely: 1 for 4 to 7 characters, 2 for 8 or more. */
+function editBudget(term: string): number {
+  return term.length >= 8 ? 2 : 1;
+}
+
+function closeEligible(term: string): boolean {
+  return term.length >= MIN_CLOSE_TERM && !/\d/.test(term);
+}
+
+/**
+ * True when the optimal string alignment distance (insert, delete, substitute, or swap two
+ * adjacent characters) between a and b is at most max. Only cells within max of the diagonal
+ * are computed, and the loop stops as soon as a whole row is over the limit.
+ */
+function withinEditDistance(a: string, b: string, max: number): boolean {
+  const n = a.length;
+  const m = b.length;
+  if (Math.abs(n - m) > max) return false;
+  if (a === b) return true;
+  const over = max + 1;
+  let before = new Array<number>(m + 1).fill(over);
+  let prev = new Array<number>(m + 1);
+  let cur = new Array<number>(m + 1);
+  for (let j = 0; j <= m; j++) prev[j] = j <= max ? j : over;
+  for (let i = 1; i <= n; i++) {
+    cur.fill(over);
+    cur[0] = i <= max ? i : over;
+    let rowMin = cur[0];
+    const lo = Math.max(1, i - max);
+    const hi = Math.min(m, i + max);
+    const ai = a.charCodeAt(i - 1);
+    for (let j = lo; j <= hi; j++) {
+      const bj = b.charCodeAt(j - 1);
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ai === bj ? 0 : 1));
+      if (i > 1 && j > 1 && ai === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === bj) {
+        v = Math.min(v, before[j - 2] + 1);
+      }
+      if (v > over) v = over;
+      cur[j] = v;
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > max) return false;
+    const spare = before;
+    before = prev;
+    prev = cur;
+    cur = spare;
+  }
+  return prev[m] <= max;
+}
+
+/**
+ * True when the term is within its edit budget of the word, or of the start of the word
+ * (the term's length, plus or minus one), so a typo in a word still being typed matches.
+ * The first characters must be equal.
+ */
+function closeToWord(term: string, word: string, budget: number): boolean {
+  if (term.charCodeAt(0) !== word.charCodeAt(0)) return false;
+  if (withinEditDistance(term, word, budget)) return true;
+  const len = term.length;
+  for (let p = len - 1; p <= len + 1; p++) {
+    if (p < word.length && withinEditDistance(term, word.slice(0, p), budget)) return true;
+  }
+  return false;
+}
+
+/** Query terms this short, with no digit, must match at the start of a word. */
+const MAX_WORD_START_TERM = 3;
+
+/**
+ * The exact test for one query term. A term of 3 characters or fewer with no digit must start a word, so "gov"
+ * finds "governance" and "rag" finds "rag" but not "storage". Longer terms, and terms with a digit, may match
+ * anywhere, as before.
+ */
+function termMatchesExact(term: string, text: string): boolean {
+  if (term.length > MAX_WORD_START_TERM || /\d/.test(term)) return text.includes(term);
+  for (let at = text.indexOf(term); at !== -1; at = text.indexOf(term, at + 1)) {
+    if (at === 0 || !/[\p{L}\p{N}]/u.test(text[at - 1])) return true;
+  }
+  return false;
+}
+
+function termMatchesClose(term: string, index: SearchIndex): boolean {
+  if (termMatchesExact(term, index.text)) return true;
+  if (!closeEligible(term)) return false;
+  const budget = editBudget(term);
+  return index.words.some((word) => closeToWord(term, word, budget));
+}
+
+/**
+ * Exact: every term is a substring of index.text, with hyphens loosened on both sides. A term of 3 characters or
+ * fewer with no digit must start a word (see termMatchesExact).
+ */
+export function matchesExact(query: string, index: SearchIndex): boolean {
+  return queryTerms(query).every((t) => termMatchesExact(t, index.text));
+}
+
+/** Close: every term matches exactly OR is within the edit-distance budget of a word (or of a word's prefix). */
+export function matchesClose(query: string, index: SearchIndex): boolean {
+  return queryTerms(query).every((t) => termMatchesClose(t, index));
+}
+
+/**
+ * Groups of terms or phrases treated as related for search, such as an acronym and its expansion. Each phrase
+ * is lower case, with hyphens written as spaces and single spaces between words. lib/search-synonyms.ts holds
+ * the project's list.
+ */
+export type SynonymGroups = readonly (readonly string[])[];
+
+/** One synonym phrase found in the query: its group, and the group's phrase that the reader typed (singular). */
+interface RelatedSlot {
+  group: number;
+  typed: string;
+}
+
+/** A query read against synonym groups: the phrases found in it, and the terms left over. */
+interface RelatedPlan {
+  slots: RelatedSlot[];
+  rest: string[];
+}
+
+/** Letters and digits only at both ends, so "rbac," still reads as the phrase "rbac". */
+function trimTerm(term: string): string {
+  return term.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+}
+
+const LETTER_OR_DIGIT = "[\\p{L}\\p{N}]";
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * A phrase on word boundaries, or its plural with a final "s". Its words may be split by any spaces, but not by
+ * a line break between fields.
+ */
+function phrasePattern(phrase: string): string {
+  return phrase.split(" ").map(escapeRegExp).join("[^\\S\\n]+");
+}
+
+interface CompiledGroups {
+  /** Phrase to group number. */
+  lookup: Map<string, number>;
+  longest: number;
+  /** One pattern per group, matching any of its phrases on word boundaries. */
+  any: RegExp[];
+  /** One pattern per phrase, by group, in group order. */
+  each: RegExp[][];
+}
+
+const compiled = new WeakMap<SynonymGroups, CompiledGroups>();
+
+function compileGroups(groups: SynonymGroups): CompiledGroups {
+  const cached = compiled.get(groups);
+  if (cached) return cached;
+  const lookup = new Map<string, number>();
+  let longest = 1;
+  const wrap = (body: string) => new RegExp(`(?<!${LETTER_OR_DIGIT})(?:${body})s?(?!${LETTER_OR_DIGIT})`, "u");
+  groups.forEach((group, g) => {
+    for (const phrase of group) {
+      if (!lookup.has(phrase)) lookup.set(phrase, g);
+      longest = Math.max(longest, phrase.split(" ").length);
+    }
+  });
+  const result: CompiledGroups = {
+    lookup,
+    longest,
+    any: groups.map((group) => wrap(group.map(phrasePattern).join("|"))),
+    each: groups.map((group) => group.map((phrase) => wrap(phrasePattern(phrase)))),
+  };
+  compiled.set(groups, result);
+  return result;
+}
+
+/**
+ * Finds synonym phrases in the query on word boundaries, longest first: the phrase with the most words wins,
+ * then the longer one, then the earlier one. Phrases do not overlap. A phrase typed with a final "s" counts.
+ * Null when the query holds none.
+ */
+function planRelated(terms: readonly string[], groups: SynonymGroups): RelatedPlan | null {
+  const { lookup, longest } = compileGroups(groups);
+  const words = terms.map(trimTerm);
+  const found: { start: number; size: number; phrase: string; group: number }[] = [];
+  for (let start = 0; start < words.length; start++) {
+    for (let size = Math.min(longest, words.length - start); size >= 1; size--) {
+      const slice = words.slice(start, start + size);
+      if (slice.some((w) => w === "")) continue;
+      const typed = slice.join(" ");
+      const phrase = lookup.has(typed) ? typed : typed.endsWith("s") ? typed.slice(0, -1) : typed;
+      const group = lookup.get(phrase);
+      if (group !== undefined) found.push({ start, size, phrase, group });
+    }
+  }
+  if (found.length === 0) return null;
+  found.sort((a, b) => b.size - a.size || b.phrase.length - a.phrase.length || a.start - b.start);
+  const taken = new Array<boolean>(terms.length).fill(false);
+  const chosen: typeof found = [];
+  for (const f of found) {
+    if (taken.slice(f.start, f.start + f.size).some(Boolean)) continue;
+    for (let i = f.start; i < f.start + f.size; i++) taken[i] = true;
+    chosen.push(f);
+  }
+  chosen.sort((a, b) => a.start - b.start);
+  return {
+    slots: chosen.map((f) => ({ group: f.group, typed: f.phrase })),
+    rest: terms.filter((_, i) => !taken[i]),
+  };
+}
+
+function matchesPlan(plan: RelatedPlan, index: SearchIndex, groups: SynonymGroups): boolean {
+  const { any } = compileGroups(groups);
+  return plan.rest.every((t) => termMatchesExact(t, index.text)) && plan.slots.every((s) => any[s.group].test(index.text));
+}
+
+/**
+ * Related: the query holds at least one synonym phrase (on word boundaries, longest first), the item holds
+ * a phrase of that phrase's group on word boundaries, and every other term matches exactly.
+ * False when the query holds no synonym phrase.
+ */
+export function matchesRelated(query: string, index: SearchIndex, groups: SynonymGroups): boolean {
+  const plan = planRelated(queryTerms(query), groups);
+  return plan !== null && matchesPlan(plan, index, groups);
+}
+
+export type SearchMode = "all" | "exact" | "related" | "close";
+
+export interface SearchResult<T> {
+  items: T[];
+  mode: SearchMode;
+  /**
+   * Mode "related" only: the group phrases that matched at least one returned item, by synonym phrase in query
+   * order and then in group order, without the phrases the reader typed.
+   */
+  related?: string[];
+}
+
+/**
+ * "all" for a blank query (returns every item). Otherwise the exact matches with mode "exact"; only if there
+ * are none and options.synonyms is given, the related matches with mode "related"; only if there are none,
+ * the close matches with mode "close" (possibly empty). Close matching never uses synonyms. Input order is kept.
+ */
+export function searchItems<T>(
+  items: readonly T[],
+  query: string,
+  indexOf: (item: T) => SearchIndex,
+  options?: { synonyms?: SynonymGroups },
+): SearchResult<T> {
+  const terms = queryTerms(query);
+  if (terms.length === 0) return { items: [...items], mode: "all" };
+  const exact = items.filter((item) => {
+    const { text } = indexOf(item);
+    return terms.every((t) => termMatchesExact(t, text));
+  });
+  if (exact.length > 0) return { items: exact, mode: "exact" };
+  const groups = options?.synonyms;
+  const plan = groups ? planRelated(terms, groups) : null;
+  if (groups && plan) {
+    const related = items.filter((item) => matchesPlan(plan, indexOf(item), groups));
+    if (related.length > 0) return { items: related, mode: "related", related: relatedPhrases(plan, related, indexOf, groups) };
+  }
+  const close = items.filter((item) => {
+    const index = indexOf(item);
+    return terms.every((t) => termMatchesClose(t, index));
+  });
+  return { items: close, mode: "close" };
+}
+
+/**
+ * The related phrases, in SearchResult.related order, that at least one of the given items holds. A list that
+ * filters search results further (by lifecycle stage, say) passes the rows it still shows, so its note never names
+ * a term that only hidden rows hold. Empty when the query holds no synonym phrase.
+ */
+export function relatedTermsIn<T>(
+  query: string,
+  items: readonly T[],
+  indexOf: (item: T) => SearchIndex,
+  groups: SynonymGroups,
+): string[] {
+  const plan = planRelated(queryTerms(query), groups);
+  return plan ? relatedPhrases(plan, items, indexOf, groups) : [];
+}
+
+function relatedPhrases<T>(
+  plan: RelatedPlan,
+  items: readonly T[],
+  indexOf: (item: T) => SearchIndex,
+  groups: SynonymGroups,
+): string[] {
+  const { each } = compileGroups(groups);
+  const typed = new Set(plan.slots.map((s) => s.typed));
+  const out: string[] = [];
+  for (const slot of plan.slots) {
+    groups[slot.group].forEach((phrase, i) => {
+      if (typed.has(phrase) || out.includes(phrase)) return;
+      if (items.some((item) => each[slot.group][i].test(indexOf(item).text))) out.push(phrase);
+    });
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- Formatting
 
 const MONTHS = [

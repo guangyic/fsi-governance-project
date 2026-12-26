@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   NO_COVERAGE,
@@ -5,6 +6,7 @@ import {
   anchorId,
   applyLens,
   buildCoverageIndex,
+  buildSearchIndex,
   controlsInDomain,
   coverageCell,
   coverageFor,
@@ -18,16 +20,21 @@ import {
   groupControlsByDomain,
   groupMappingsByFramework,
   groupRequirementsBySection,
+  loosenText,
   mappingsForControl,
   mappingsForFramework,
   mappingsForRequirement,
+  matchesClose,
+  matchesExact,
   matchesQuery,
   plural,
   relationshipStrength,
   requirementsForFramework,
   searchControls,
+  searchItems,
   searchRequirements,
 } from "@/lib/crosswalk";
+import type { Crosswalk } from "@/lib/types";
 import { controls, domains, frameworks, mappings, requirements } from "./fixtures";
 
 describe("relationshipStrength", () => {
@@ -274,6 +281,145 @@ describe("text search", () => {
     expect(searchRequirements(requirements, "inventory").map((r) => r.id)).toEqual(["a:3", "b:2"]);
     expect(searchRequirements(requirements, "part two").map((r) => r.id)).toEqual(["a:3"]);
     expect(searchRequirements(requirements, "1 board oversight").map((r) => r.id)).toEqual(["a:1"]);
+  });
+});
+
+describe("close search", () => {
+  const ix = (...fields: (string | undefined)[]) => buildSearchIndex(fields);
+  const governance = ix("CC-GOV-01", "Board accountability", "The board sets AI governance and reviews fairness.");
+
+  it("treats hyphens and dashes as spaces", () => {
+    expect(loosenText("third-party \u2010 a\u2013b")).toBe("third party   a b");
+  });
+  it("builds a normalised, loosened index of distinct words of 3 or more characters", () => {
+    const index = ix("CC-GOV-01", undefined, "Résumé AI risk; risk review");
+    expect(index.text).toBe("cc gov 01 \n resume ai risk; risk review");
+    expect(index.words).toEqual(["gov", "resume", "risk", "review"]);
+  });
+
+  it("matches exactly with hyphens loosened on both sides", () => {
+    expect(matchesExact("third-party", ix("Third Party risk"))).toBe(true);
+    expect(matchesExact("third party", ix("Third-party vendors"))).toBe(true);
+    expect(matchesExact("cc-gov-01", governance)).toBe(true);
+    expect(matchesExact("cc gov 01", governance)).toBe(true);
+    expect(matchesExact("cc\u2013gov\u201301", governance)).toBe(true);
+    expect(matchesExact("governence", governance)).toBe(false);
+    expect(matchesExact("", governance)).toBe(true);
+  });
+  it("matches a term of 3 characters or fewer only at the start of a word", () => {
+    expect(matchesExact("gov", governance)).toBe(true);
+    expect(matchesExact("gov", ix("AI governance"))).toBe(true);
+    expect(matchesExact("rag", ix("Data storage and coverage"))).toBe(false);
+    expect(matchesExact("rag", ix("RAG pipelines"))).toBe(true);
+    expect(matchesExact("rag", ix("A ragged edge"))).toBe(true);
+    expect(matchesExact("uat", ix("Model evaluation"))).toBe(false);
+    expect(matchesExact("sla", ix("New legislation"))).toBe(false);
+    expect(matchesExact("sla", ix("(SLA) terms"))).toBe(true);
+    expect(matchesExact("ai", ix("Maintain the domain"))).toBe(false);
+    expect(matchesExact("ai", ix("Generative AI"))).toBe(true);
+    // Hyphens count as spaces, so a loosened id part starts a word.
+    expect(matchesExact("cc gov", governance)).toBe(true);
+  });
+  it("keeps substring matching for terms of 4 or more characters, and for terms with a digit", () => {
+    expect(matchesExact("over", governance)).toBe(true);
+    expect(matchesExact("tora", ix("Data storage"))).toBe(true);
+    expect(matchesExact("01", ix("CC-GOV-101"))).toBe(true);
+    expect(matchesExact("v1", ix("Model v12"))).toBe(true);
+    expect(matchesExact("a1", ix("Section 4a1"))).toBe(true);
+  });
+  it("applies the start-of-word rule to the exact step of close matching and of search", () => {
+    expect(matchesClose("rag", ix("Data storage"))).toBe(false);
+    const docs = [{ text: "Data storage" }, { text: "RAG pipelines" }];
+    expect(searchItems(docs, "rag", (d) => ix(d.text)).items).toEqual([{ text: "RAG pipelines" }]);
+    expect(searchItems([docs[0]], "rag", (d) => ix(d.text))).toEqual({ items: [], mode: "close" });
+  });
+
+  it("finds a word with a missing or wrong letter", () => {
+    expect(matchesClose("governence", governance)).toBe(true);
+    expect(matchesClose("goverance", governance)).toBe(true);
+    expect(matchesClose("acountability", governance)).toBe(true);
+  });
+  it("finds a word with two letters swapped", () => {
+    expect(matchesClose("fairenss", governance)).toBe(true);
+    expect(matchesClose("baord", governance)).toBe(true);
+  });
+  it("finds a word still being typed, with a typo", () => {
+    expect(matchesClose("governen", governance)).toBe(true);
+    expect(matchesClose("acountab", governance)).toBe(true);
+  });
+  it("keeps to the edit budget", () => {
+    // 4 to 7 characters allow 1 edit, 8 or more allow 2.
+    expect(matchesClose("borad", ix("board"))).toBe(true);
+    expect(matchesClose("brrad", ix("board"))).toBe(false);
+    expect(matchesClose("goovernence", governance)).toBe(true);
+    expect(matchesClose("goovernenze", governance)).toBe(false);
+  });
+  it("never matches a short term or a term with digits closely", () => {
+    expect(matchesClose("rsk", ix("AI risk"))).toBe(false);
+    expect(matchesClose("rsk", ix("AI rsk"))).toBe(true);
+    expect(matchesClose("cc-gov-02", governance)).toBe(false);
+    expect(matchesClose("1.3", ix("1.2 Inventory"))).toBe(false);
+    expect(matchesClose("risk2", ix("AI risks"))).toBe(false);
+  });
+  it("requires the first letter to match", () => {
+    expect(matchesClose("faitness", governance)).toBe(true);
+    expect(matchesClose("gairness", governance)).toBe(false);
+  });
+  it("needs every term, each exact or close", () => {
+    expect(matchesClose("board governence", governance)).toBe(true);
+    expect(matchesClose("baord governence", governance)).toBe(true);
+    expect(matchesClose("governence cyber", governance)).toBe(false);
+    expect(matchesClose("thrid party", ix("Third-party providers"))).toBe(true);
+  });
+
+  const items = [
+    { id: "a", index: ix("Fairness testing before deployment") },
+    { id: "b", index: ix("Fairnes review of outcomes") },
+    { id: "c", index: ix("Model inventory") },
+  ];
+  const search = (query: string) => {
+    const result = searchItems(items, query, (item) => item.index);
+    return { ids: result.items.map((item) => item.id), mode: result.mode };
+  };
+
+  it("returns every item for a blank query", () => {
+    expect(search("")).toEqual({ ids: ["a", "b", "c"], mode: "all" });
+    expect(search("   ")).toEqual({ ids: ["a", "b", "c"], mode: "all" });
+  });
+  it("returns only exact matches when there are any, even if others match closely", () => {
+    expect(matchesClose("fairness", items[1].index)).toBe(true);
+    expect(search("fairness")).toEqual({ ids: ["a"], mode: "exact" });
+    expect(search("fairnes")).toEqual({ ids: ["a", "b"], mode: "exact" });
+  });
+  it("falls back to close matches, in input order, when nothing matches exactly", () => {
+    expect(search("fairenss")).toEqual({ ids: ["a", "b"], mode: "close" });
+    expect(search("invetnory")).toEqual({ ids: ["c"], mode: "close" });
+  });
+  it("returns nothing, in close mode, for nonsense", () => {
+    expect(search("zzzzqqqq")).toEqual({ ids: [], mode: "close" });
+  });
+});
+
+describe("close search on the real controls", () => {
+  const cw = JSON.parse(readFileSync("dist/crosswalk.json", "utf8")) as Crosswalk;
+  const indexes = new Map(cw.controls.map((c) => [c.id, buildSearchIndex([c.id, c.title, c.summary])]));
+  const search = (query: string) => searchItems(cw.controls, query, (c) => indexes.get(c.id)!);
+
+  it.each([
+    ["fairnss", "CC-FAIR-01"],
+    ["explainabilty", "CC-TRAN-02"],
+    ["inventroy", "CC-INV-01"],
+    ["thrid party", "CC-TPA-01"],
+  ])("keeps the typo %s to a small, plausible set", (query, expected) => {
+    const result = search(query);
+    expect(result.mode).toBe("close");
+    const ids = result.items.map((c) => c.id);
+    expect(ids).toContain(expected);
+    expect(ids.length).toBeLessThanOrEqual(10);
+    expect(ids.length).toBeLessThan(cw.controls.length / 4);
+  });
+  it("finds nothing for nonsense", () => {
+    expect(search("zzzzqqqq")).toEqual({ items: [], mode: "close" });
   });
 });
 

@@ -1,22 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useMemo, useState } from "react";
 import { SortControl } from "@/components/SortControl";
 import { AgreementCount } from "@/components/controls/parts";
 import { STAGE_PARAM, StageFilter, selectedStages } from "@/components/Filters";
 import { withQuery, type QueryState } from "@/components/query";
-import { FilterDrawer, JumpNav, cardTitleLinkClass, inputClass, type FilterChip } from "@/components/ui";
+import { FilterDrawer, JumpNav, SearchBox, SearchMatchNote, cardTitleLinkClass, type FilterChip } from "@/components/ui";
 import {
   SORT_PARAM,
+  buildSearchIndex,
   filterByStages,
   groupControlsByDomain,
   parseControlSort,
   plural,
-  searchControls,
   toggleStage,
   type ControlSort,
 } from "@/lib/crosswalk";
+import { preferHyphenatedPhrases, relatedTermsWithSynonyms, searchWithSynonyms } from "@/lib/search";
 import type { Control, Domain, LifecycleStage } from "@/lib/types";
 
 export type ControlRow = Pick<Control, "id" | "domain" | "title" | "summary" | "lifecycle_stages"> & {
@@ -68,10 +69,18 @@ function ControlsView({
   query: QueryState;
 }) {
   const [text, setText] = useState("");
-  const inputId = useId();
+  const indexes = useMemo(() => new Map(controls.map((c) => [c, buildSearchIndex([c.id, c.title, c.summary])])), [controls]);
   const sort = parseControlSort(query.get(SORT_PARAM));
   const stageIds = selectedStages(query, stages);
-  const visible = filterByStages(searchControls(controls, text), stageIds);
+  const found = useMemo(() => {
+    const indexOf = (c: ControlRow) => indexes.get(c)!;
+    const result = searchWithSynonyms(controls, text, indexOf);
+    // An id such as CC-GOV-01 finds that one control, not every control that holds "gov" and "01" apart.
+    return result.mode === "exact" ? { ...result, items: preferHyphenatedPhrases(result.items, text, indexOf) } : result;
+  }, [controls, text, indexes]);
+  const visible = filterByStages(found.items, stageIds);
+  // The note names only terms that a row still shown holds, not terms that only rows hidden by a stage hold.
+  const related = found.mode === "related" ? relatedTermsWithSynonyms(text, visible, (c) => indexes.get(c)!) : undefined;
   const groups = groupControlsByDomain(domains, visible);
   const shown = new Set(visible.map((c) => c.id));
   const byId = new Map(controls.map((c) => [c.id, c]));
@@ -88,20 +97,13 @@ function ControlsView({
   return (
     <div>
       <div className="flex flex-wrap items-center gap-3">
-        <div className="w-full sm:w-80">
-          <label htmlFor={inputId} className="sr-only">
-            Search controls
-          </label>
-          <input
-            id={inputId}
-            type="search"
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Search controls, for example: fairness"
-            className={`${inputClass} py-1.5`}
-            autoComplete="off"
-          />
-        </div>
+        <SearchBox
+          label="Search controls"
+          value={text}
+          onChange={setText}
+          placeholder={`Search ${plural(controls.length, "control")} by keyword or ID`}
+          hint="When nothing matches exactly, finds related terms, then close spellings."
+        />
         <SortControl value={sort} onChange={(next) => query.set({ [SORT_PARAM]: next === "library" ? null : next })} />
         {stages.length > 0 ? (
           <FilterDrawer chips={chips}>
@@ -112,6 +114,7 @@ function ControlsView({
       <p role="status" aria-live="polite" className="mt-3 text-sm text-muted" data-testid="control-count">
         Showing {visible.length} of {plural(controls.length, "control")}
         {sort === "library" ? "." : `, ${sort === "most-agreed" ? "most agreed" : "least covered"} first, without domain groups.`}
+        {visible.length > 0 ? <SearchMatchNote query={text} mode={found.mode} related={related} /> : null}
       </p>
 
       {visible.length === 0 ? (

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import type { SearchMode } from "@/lib/crosswalk";
+import { quoteList } from "@/lib/search";
 import { COMPARE_TABS, CONTROLS_TABS, type SectionTab } from "@/lib/site";
 
 /** The one content width used by the header, every page, and the footer. */
@@ -274,7 +276,36 @@ export function PageHelp({
 // Pages use these shared pieces rather than building parallel versions.
 // The client-side ones live in ui-client.tsx and are re-exported here.
 
-export { ExpandAll, FilterDrawer, HashOpener, type FilterChip } from "./ui-client";
+export { ExpandAll, FilterDrawer, HashOpener, SearchBox, type FilterChip } from "./ui-client";
+
+/**
+ * SearchMatchNote: the extra sentence of a list's count line when SearchBox found nothing exact. In mode "related"
+ * it names up to three related terms that matched; in mode "close" it says the list shows close spellings. In
+ * any other mode it renders nothing. Put it inside the line's `role="status"` element, after the "Showing n of m"
+ * text, and only while the list has at least one row.
+ */
+export function SearchMatchNote({ query, mode, related = [] }: { query: string; mode: SearchMode; related?: readonly string[] }) {
+  if (mode === "close") {
+    return (
+      <span data-testid="close-match-note">
+        {" "}
+        No exact match. Showing close matches for &ldquo;{query.trim()}&rdquo;.
+      </span>
+    );
+  }
+  if (mode === "related" && related.length > 0) {
+    return (
+      <span data-testid="related-match-note">
+        {" "}
+        No exact match. Showing related terms: {quoteList(related.slice(0, MAX_RELATED_TERMS))}.
+      </span>
+    );
+  }
+  return null;
+}
+
+/** The most related terms SearchMatchNote names. */
+const MAX_RELATED_TERMS = 3;
 
 /** A down-pointing chevron for disclosure summaries. Pass a `group-open/<name>:rotate-180` class to turn it. */
 export function Chevron({ className = "" }: { className?: string }) {
